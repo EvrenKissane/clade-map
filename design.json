@@ -680,7 +680,7 @@
   },
   {
    "id": "drive-the-screens",
-   "does": "A headless browser, run inside the closed room where the application is started from the run's copy, reaching nothing but that application: drives each case a person uses through the application's screens (proof.cases.through_screens) as a person would, from what its case is tried as, and keeps each screen it reaches, its picture and its structure (each element with its role, name and state, as the browser gives it), in the run's copy, as the run's evidence (run.screens). Each screen's proof is then decided where a rule can by a tool, its command reading the kept structure; where only the look can tell, by the judging model, reading the picture, where it reads images; else by the person, shown the pictures. Runs only in a copy, never on a real run.",
+   "does": "A headless browser, run inside the closed room where the application is started from the run's copy, reaching nothing but that application: drives each case a person uses through the application's screens (proof.cases.through_screens) as a person would, from what its case is tried as, and keeps each screen it reaches, its picture and its structure (each element with its role, name and state, as the browser gives it), in the run's copy, as the run's evidence (run.screens). Each screen's proof is then decided where a rule can by a tool, its command reading the kept structure; where only the look can tell, by the second open model, which reads images, from the picture; else by the person, shown the pictures. Runs only in a copy, never on a real run.",
    "refuses": [
     "a room that reaches anything but the application started in it, stopping it and keeping it as something broken",
     "an application that does not start in the room, kept as something broken with what it printed",
@@ -1639,7 +1639,7 @@
      ]
     }
    ],
-   "from_today": "Split out of know-the-limits/limits.schema.json (parties, user_requirements). goals is dropped: which part serves a need is held once, in parts.serves. A need a duty places is now a commitment, in commitments; uses_up points to available or team-available. Clade's own 146 needs move here at build step 4, all unchanged but two, with three added, so 149 in all, and one party added, P-4 Administrators (map decision 38), who manage access to the team's repositories on GitHub: they install Clade's GitHub App on them, grant access when no one in a role can reach one, and, for a team running Clade itself, put its API up once from the released image, entering only its app and address; known from GitHub and kept nowhere else: UR-150 reworded as map decision 13 says, true when 'Everything Clade keeps or writes for a goal stays within the repositories named for it, the shared library and the team's library counting as named for every goal; anything it reads from outside them, such as a public source or a page a person links, is copied into one of them first and read from there; and it reads from no other repository.'; UR-147 reworded, needs 'To have a goal broken into parts using at most 10 minutes of the team's GPU server and no money spent.', true when 'Breaking a goal into parts uses at most 10 minutes of the team's GPU server and spends no money.', measure 10 minutes of the team's GPU server, at most, its risk drawing on A-13 in place of A-1; and UR-153 added, Access and security, for P-1, P-2 and P-3: needs 'To have the team's model server reachable only by the team, kept updated and locked down, with its keys rotated on a set schedule, and each of these checked every day.', true when 'The team's model server listens only on the team's private network; its machine has no security update waiting and runs only the services Clade and the team need, each reachable only from the team's machines; each of its keys is rotated within the schedule its server record sets; and the daily look checks each of these on the server and keeps any failure as a noticed item.', no measure, its miss reaching other goals and people outside the team; UR-154 added, Access and security, for P-4: needs 'To be asked only for access or details that only they can grant or give, each once, with why.', true when 'An Administrator is asked only to grant access or give a detail that no one else on the team can, each once, in an issue in the repository it concerns or as a team-level request, with who needs it and why.', no measure, its miss reaching the work built on it; and UR-155 added, Where it works, for P-4: needs 'To set Clade up for their team by installing one GitHub App, asked nothing more where the team uses the hosted API.', true when 'A hosted team's Administrator installs Clade's GitHub App on the team's repositories and is asked nothing else; a self-run team's Administrator makes one GitHub App for both jobs and puts the API up once from the released image, entering only that app and its address.', no measure, its miss reaching the work built on it. Required by: parties UR-12; user_requirements G-39; category UR-14; measure UR-32; serves the rank of measures (UR-42); risks each step's level and checks (rules); effect UR-12's why; for_part map decision 3."
+   "from_today": "Split out of know-the-limits/limits.schema.json (parties, user_requirements). goals is dropped: which part serves a need is held once, in parts.serves. A need a duty places is now a commitment, in commitments; uses_up points to available or team-available. Clade's own 146 needs move here at build step 4 with every party, need and rewording new-needs.json holds (P-4 Administrators and P-5 Legal and compliance; UR-153 to UR-165; UR-133, UR-147 and UR-150 reworded), so 159 in all. Required by: parties UR-12; user_requirements G-39; category UR-14; measure UR-32; serves the rank of measures (UR-42); risks each step's level and checks (rules); effect UR-12's why; for_part map decision 3."
   },
   {
    "id": "duties",
@@ -4548,7 +4548,7 @@
     {
      "name": "judge",
      "type": "record",
-     "holds": "The second open model, of another family than model's, that judges: pinned the same way, with a licence for any use and its own settings, served on the same machine in model's place while there is judging to do.",
+     "holds": "The second open model, of another family than model's, that judges and reads images, so it can judge how a screen looks: pinned the same way, with a licence for any use and its own settings, served on the same machine in model's place while there is judging to do.",
      "required": false,
      "absent_means": "None is pinned yet, so no judge runs until one is."
     },
@@ -51908,12 +51908,43 @@
   {
    "question": "Every member of Altio-AI can read every repository in it (its base permission is read), so a contract kept in altio-legal for Legal and compliance alone (UR-159) would be read by all four members. How is it closed?",
    "options": [
+    "The team decides: Clade makes altio-legal private and tells its Administrator who GitHub lets read it, such as every member through the organization's base permission; closing it further is the team's to do in GitHub, never Clade's",
     "Before altio-legal is made, set the organization's base permission to none and give a team of every member read on today's repositories, so no one loses what they reach today and only altio-legal is closed, given to Legal and compliance alone",
     "Keep contracts in another organization",
     "Accept that every member of Altio-AI reads contracts"
    ],
-   "recommendation": "Base permission none, a team of every member keeping today's reach",
-   "why": "It is GitHub's own way to close one repository in an organization, changes nothing anyone reaches today, and keeps every team repository in one organization."
+   "recommendation": "The team decides: Clade makes altio-legal private and tells its Administrator who GitHub lets read it, such as every member through the organization's base permission; closing it further is the team's to do in GitHub, never Clade's",
+   "why": "Anything restricted from anyone on a team is the team's to decide; Clade shows only what GitHub lets each person reach and changes no one's access.",
+   "settled": {
+    "answer": "The team decides who on it sees what: Clade makes altio-legal private and tells its Administrator who GitHub lets read it (every member of Altio-AI, through its base permission of read); closing it further is the team's to do in GitHub, never Clade's. Altio-AI's settings are left as they are.",
+    "on": "11 Dec"
+   }
+  },
+  {
+   "question": "Who is in Altio-AI's Developers and Legal and compliance teams when the team's setup needs both (decision 73)?",
+   "options": [
+    "Evren in both, until a teammate takes one",
+    "Wait for a teammate in each"
+   ],
+   "recommendation": "Evren in both, until a teammate takes one",
+   "why": "The team's setup is not held up, and a teammate takes a role over by being added to its team.",
+   "settled": {
+    "answer": "Evren is in both, until a teammate takes one.",
+    "on": "11 Dec"
+   }
+  },
+  {
+   "question": "What judges how a screen looks, for the browser tool (decision 74)?",
+   "options": [
+    "The second open model, chosen from those that read images",
+    "The person, for every screen"
+   ],
+   "recommendation": "The second open model, chosen from those that read images",
+   "why": "A person judging every screen's look would not scale; a model that reads images and did none of the work judges it.",
+   "settled": {
+    "answer": "The second open model, chosen from open models that read images, of another family than the first and licensed for any use.",
+    "on": "11 Dec"
+   }
   }
  ],
  "repository": {
@@ -52279,7 +52310,7 @@
   {
    "order": 1,
    "builds": "clade-v1, today's repository renamed; clade and clade-library in clade-ai, a new organization, and altio-team in Altio-AI, all private; LICENSE; the foundation carried over (guides, checks, hook, severity, rules, rooms, model server, review tool, machine list); a contract for each record it commits.",
-   "how": "By hand: Evren makes clade-ai, which no tool can, and Altio-AI's teams Developers, Legal and compliance and Administrators; the agent renames EvrenKissane/clade clade-v1, points today's clone at it, makes the three new ones and carries each piece where the design puts it, for Evren to decide.",
+   "how": "By hand: Evren makes clade-ai, which no tool can, and Altio-AI's teams Developers, Legal and compliance and Administrators, himself in each for now; the agent renames EvrenKissane/clade clade-v1, points today's clone at it, makes the new ones and carries each piece where the design puts it.",
    "proves": "run-the-checks passes in clade, each check catching its case, the commit check refusing a change with no review; today's folder links to clade-v1; LICENSE names Evren's company; Evren's answers are in kept and team-kept; the server answers; each room builds.",
    "uses": [
     "run-the-checks",
@@ -52350,7 +52381,7 @@
   {
    "order": 7,
    "builds": "Starting a worker: run-a-worker on the open model in closed rooms beside the API; open-model swapping in the second model to judge; make-brief; and the workers of the person's part (judging a question already answered, filing what is said unasked, structuring a setting) and of a first session.",
-   "how": "By hand from starting a worker in this design, once Evren has picked the second open model (another family than Qwen, licensed for any use, fitting the card alone); Evren decides each change in the pane.",
+   "how": "By hand from starting a worker in this design, once Evren has picked the second open model (another family than Qwen, licensed for any use, reading images, fitting the card alone); Evren decides each change in the pane.",
    "proves": "A token planted in a record is refused; a run's sent list holds only its step's reads; a worker and three rooms on the open model, writing in pieces until done, each leave a run that meets its contract; the second open model is swapped in, settles a reworded question, and is swapped back.",
    "uses": [
     "run-a-worker",
@@ -52504,7 +52535,7 @@
  "session": [
   {
    "moment": "1 · In today's repository, he asks to start",
-   "you": "Asks his agent, in today's repository, to start building Clade anew; when asked, makes the clade-ai organization and Altio-AI's teams for Clade's roles, which no tool can.",
+   "you": "Asks his agent, in today's repository, to start building Clade anew; when asked, makes the clade-ai organization and Altio-AI's teams for Clade's roles, himself in each, which no tool can.",
    "agent": "Builds step 1 by hand in a copy: renames today's repository clade-v1 and relinks it; makes clade and clade-library in clade-ai, altio-team in Altio-AI; copies the foundation in; runs the proof.",
    "clade": "Nothing of the new Clade yet. What runs for the proof is carried over from today's repository: its checks and hook, the open model's server and the rooms.",
    "kept": "run: the proof's output; kept: his answers and decisions, settled in his review of the map",
