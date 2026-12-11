@@ -51875,11 +51875,16 @@
   {
    "question": "In a teammate's session, the steps of knowing what a goal must comply with cannot read a contract kept for Legal alone, since Clade acts only as the signed-in person; how do they go on?",
    "options": [
+    "Every team has someone in Legal and compliance and someone in Developers before its setup finishes, one person may be both; a step needing what only Legal and compliance reaches goes to them by the one rule, never waiting on no one",
     "The step waits, as a request through the one rule, for a session of someone who reaches the contract's repository, Legal and compliance for a contract",
     "Such steps read and write as the team's app, as background work does, showing each person only what GitHub lets them reach"
    ],
-   "recommendation": "The step waits for someone who reaches it",
-   "why": "Nothing then acts beyond what the person may do, and Legal and compliance is already asked at that stage."
+   "recommendation": "Every team has someone in Legal and compliance and someone in Developers before its setup finishes, one person may be both; a step needing what only Legal and compliance reaches goes to them by the one rule, never waiting on no one",
+   "why": "Even a small project with legal duties needs someone answerable for them, who may name themselves; a larger one has Legal anyway. So a step is never left with no one who may reach a contract.",
+   "settled": {
+    "answer": "Every team has at least one person in Legal and compliance and one in Developers before its setup finishes (one person may be both, as on a small team where they name themselves); a step needing what only Legal and compliance reaches goes to one of them by the one rule and waits only for their session, never on no one. UR-156's fallback to whoever stated the goal goes, since no team is without Legal and compliance. To build into the design.",
+    "on": "11 Dec"
+   }
   },
   {
    "question": "A proof about a screen can today be checked only by a person, by hand, since nothing in the design sees a running application's screens; should Clade have a tool that does?",
@@ -51902,7 +51907,11 @@
     "Leave it: an Administrator passes it on by hand"
    ],
    "recommendation": "At each session's start",
-   "why": "It reuses who-takes-it's one rule at a moment that already exists, and an item waits only until anyone on the team opens a session."
+   "why": "It reuses who-takes-it's one rule at a moment that already exists, and an item waits only until anyone on the team opens a session.",
+   "settled": {
+    "answer": "At each session's start, walk-a-goal sends through who-takes-it again each open request or decision whose taker no longer holds the role it needs or can no longer reach its repository. To build into the design.",
+    "on": "11 Dec"
+   }
   }
  ],
  "repository": {
