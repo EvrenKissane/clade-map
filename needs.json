@@ -1,0 +1,4516 @@
+[
+ {
+  "id": "UR-7",
+  "needs": "To state a goal in their own words, with any files or links that explain it.",
+  "true_when": "The person can state the goal in their own words, with any files or links that explain it.",
+  "goals": [
+   "G-2"
+  ],
+  "level": "serious",
+  "risks": [
+   {
+    "misses": "Files or links given with the goal go unread",
+    "reaches": [
+     "the work built on it",
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [
+     "Claude Ultra plan on Evren's account (formerly Max 20x)",
+     "Evren's working time"
+    ],
+    "level": "serious",
+    "because": [
+     "kind drawn on: money",
+     "reaches: other goals, the work built on it"
+    ]
+   },
+   {
+    "misses": "The person must word the goal in a set form, not their own",
+    "reaches": [],
+    "harms_a_person": false,
+    "uses_up": [
+     "Evren's working time"
+    ],
+    "level": "minor",
+    "because": [
+     "kind drawn on: time"
+    ]
+   }
+  ],
+  "goal_name": "The right goal for the problem is clearly stated."
+ },
+ {
+  "id": "UR-30",
+  "needs": "To have Clade bring what it knows about their kind of goal, such as software.",
+  "true_when": "Where Clade holds what is known about the goal's kind, such as software, it is used on the goal.",
+  "goals": [
+   "G-2"
+  ],
+  "level": "serious",
+  "risks": [
+   {
+    "misses": "What Clade knows of the goal's kind is not used on the goal",
+    "reaches": [
+     "the work built on it",
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [
+     "Claude Ultra plan on Evren's account (formerly Max 20x)",
+     "Evren's working time"
+    ],
+    "level": "serious",
+    "because": [
+     "kind drawn on: money",
+     "reaches: other goals, the work built on it"
+    ]
+   }
+  ],
+  "goal_name": "The right goal for the problem is clearly stated."
+ },
+ {
+  "id": "UR-27",
+  "needs": "To be asked what each unclear word in their goal means to them.",
+  "true_when": "The person has been asked what each unclear word in the goal means to them.",
+  "goals": [
+   "G-2"
+  ],
+  "level": "serious",
+  "risks": [
+   {
+    "misses": "An unclear word in the goal is guessed at instead of asked",
+    "reaches": [
+     "the work built on it",
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [
+     "Claude Ultra plan on Evren's account (formerly Max 20x)",
+     "Evren's working time"
+    ],
+    "level": "serious",
+    "because": [
+     "kind drawn on: money",
+     "reaches: other goals, the work built on it"
+    ]
+   }
+  ],
+  "goal_name": "The right goal for the problem is clearly stated."
+ },
+ {
+  "id": "UR-28",
+  "needs": "To be asked about what they intend by their goal but never said.",
+  "true_when": "The person has been asked about what they intend by the goal but never said.",
+  "goals": [
+   "G-2"
+  ],
+  "level": "serious",
+  "risks": [
+   {
+    "misses": "Something the person intends but never said is never asked about",
+    "reaches": [
+     "the work built on it",
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [
+     "Claude Ultra plan on Evren's account (formerly Max 20x)",
+     "Evren's working time"
+    ],
+    "level": "serious",
+    "because": [
+     "kind drawn on: money",
+     "reaches: other goals, the work built on it"
+    ]
+   }
+  ],
+  "goal_name": "The right goal for the problem is clearly stated."
+ },
+ {
+  "id": "UR-8",
+  "needs": "To be told when the goal as stated would not solve the problem behind it.",
+  "true_when": "Where the goal as stated would not solve the problem behind it, the person has been told so.",
+  "goals": [
+   "G-2"
+  ],
+  "level": "serious",
+  "risks": [
+   {
+    "misses": "A goal that would not solve its problem goes ahead untold",
+    "reaches": [
+     "the work built on it",
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [
+     "Claude Ultra plan on Evren's account (formerly Max 20x)",
+     "Evren's working time"
+    ],
+    "level": "serious",
+    "because": [
+     "kind drawn on: money",
+     "reaches: other goals, the work built on it"
+    ]
+   }
+  ],
+  "goal_name": "The right goal for the problem is clearly stated."
+ },
+ {
+  "id": "UR-29",
+  "needs": "To have each phrase of their goal checkable, with a measure where a word like \"quickly\" needs one.",
+  "true_when": "Every phrase of the goal can be checked, and each word like \"quickly\" in it has a measure.",
+  "goals": [
+   "G-2"
+  ],
+  "level": "serious",
+  "risks": [
+   {
+    "misses": "A phrase of the goal cannot be checked, or lacks its measure",
+    "reaches": [
+     "the work built on it",
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [
+     "Claude Ultra plan on Evren's account (formerly Max 20x)",
+     "Evren's working time"
+    ],
+    "level": "serious",
+    "because": [
+     "kind drawn on: money",
+     "reaches: other goals, the work built on it"
+    ]
+   }
+  ],
+  "goal_name": "The right goal for the problem is clearly stated."
+ },
+ {
+  "id": "UR-9",
+  "needs": "To correct the wording of their goal before any work on it starts.",
+  "true_when": "Before any work starts, the person has been able to correct the goal's wording.",
+  "goals": [
+   "G-2"
+  ],
+  "level": "serious",
+  "risks": [
+   {
+    "misses": "Work starts on goal wording the person could not correct",
+    "reaches": [
+     "the work built on it",
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [
+     "Claude Ultra plan on Evren's account (formerly Max 20x)",
+     "Evren's working time"
+    ],
+    "level": "serious",
+    "because": [
+     "kind drawn on: money",
+     "reaches: other goals, the work built on it"
+    ]
+   }
+  ],
+  "goal_name": "The right goal for the problem is clearly stated."
+ },
+ {
+  "id": "UR-10",
+  "needs": "To agree, before work starts, on what would show their goal reached, in each situation it must work in.",
+  "true_when": "Before work starts, the person has agreed what would show the goal reached, in each situation it must work in.",
+  "goals": [
+   "G-2"
+  ],
+  "level": "serious",
+  "risks": [
+   {
+    "misses": "What shows the goal reached is set without the person agreeing",
+    "reaches": [
+     "the work built on it",
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [
+     "Claude Ultra plan on Evren's account (formerly Max 20x)",
+     "Evren's working time"
+    ],
+    "level": "serious",
+    "because": [
+     "kind drawn on: money",
+     "reaches: other goals, the work built on it"
+    ]
+   },
+   {
+    "misses": "A situation the goal must work in has no agreed proof",
+    "reaches": [
+     "the work built on it",
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [
+     "Claude Ultra plan on Evren's account (formerly Max 20x)",
+     "Evren's working time"
+    ],
+    "level": "serious",
+    "because": [
+     "kind drawn on: money",
+     "reaches: other goals, the work built on it"
+    ]
+   }
+  ],
+  "goal_name": "The right goal for the problem is clearly stated."
+ },
+ {
+  "id": "UR-31",
+  "needs": "To be asked about each kind of party left out when they say who their goal is for, such as those who pay for it or are affected by it.",
+  "true_when": "The person has been asked about each kind of party their answer left out, such as those who pay for the goal or are affected by it.",
+  "goals": [
+   "G-39"
+  ],
+  "level": "serious",
+  "risks": [
+   {
+    "misses": "A party the goal affects, or that pays for it, is never asked about",
+    "reaches": [
+     "the work built on it",
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [
+     "Claude Ultra plan on Evren's account (formerly Max 20x)",
+     "Evren's working time"
+    ],
+    "level": "serious",
+    "because": [
+     "kind drawn on: money",
+     "reaches: other goals, the work built on it"
+    ]
+   }
+  ],
+  "goal_name": "For each group of people the goal touches, what that group needs from the goal is known, with the reason for each need of that group."
+ },
+ {
+  "id": "UR-13",
+  "needs": "To be shown the gaps in what they said a party needs, each with a recommended answer.",
+  "true_when": "Each gap in what the person said a party needs has been shown to them, with a recommended answer.",
+  "goals": [
+   "G-39"
+  ],
+  "level": "serious",
+  "risks": [
+   {
+    "misses": "A gap in what a party needs is never shown to the person",
+    "reaches": [
+     "the work built on it",
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [
+     "Claude Ultra plan on Evren's account (formerly Max 20x)",
+     "Evren's working time"
+    ],
+    "level": "serious",
+    "because": [
+     "kind drawn on: money",
+     "reaches: other goals, the work built on it"
+    ]
+   },
+   {
+    "misses": "A gap is shown without a recommended answer",
+    "reaches": [],
+    "harms_a_person": false,
+    "uses_up": [
+     "Evren's working time"
+    ],
+    "level": "minor",
+    "because": [
+     "kind drawn on: time"
+    ]
+   }
+  ],
+  "goal_name": "For each group of people the goal touches, what that group needs from the goal is known, with the reason for each need of that group."
+ },
+ {
+  "id": "UR-32",
+  "needs": "To have each user requirement checkable, with a measure where a word like \"quickly\" needs one.",
+  "true_when": "Every user requirement can be checked, and each word like \"quickly\" in one has a measure.",
+  "goals": [
+   "G-39"
+  ],
+  "level": "serious",
+  "risks": [
+   {
+    "misses": "A user requirement cannot be checked, or lacks its measure",
+    "reaches": [
+     "the work built on it",
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [
+     "Claude Ultra plan on Evren's account (formerly Max 20x)",
+     "Evren's working time"
+    ],
+    "level": "serious",
+    "because": [
+     "kind drawn on: money",
+     "reaches: other goals, the work built on it"
+    ]
+   }
+  ],
+  "goal_name": "For each group of people the goal touches, what that group needs from the goal is known, with the reason for each need of that group."
+ },
+ {
+  "id": "UR-33",
+  "needs": "To correct each user requirement before work on their goal starts.",
+  "true_when": "Before work starts, the person has been able to correct each user requirement.",
+  "goals": [
+   "G-39"
+  ],
+  "level": "serious",
+  "risks": [
+   {
+    "misses": "Work starts on user requirements the person could not correct",
+    "reaches": [
+     "the work built on it",
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [
+     "Claude Ultra plan on Evren's account (formerly Max 20x)",
+     "Evren's working time"
+    ],
+    "level": "serious",
+    "because": [
+     "kind drawn on: money",
+     "reaches: other goals, the work built on it"
+    ]
+   }
+  ],
+  "goal_name": "For each group of people the goal touches, what that group needs from the goal is known, with the reason for each need of that group."
+ },
+ {
+  "id": "UR-136",
+  "needs": "To be guided through changing or retiring a user requirement after work has started, with everything the change touches shown.",
+  "true_when": "When a user requirement is changed or retired after work has started, the person is guided through it and shown everything the change touches.",
+  "goals": [
+   "G-39"
+  ],
+  "level": "serious",
+  "risks": [
+   {
+    "misses": "A changed or retired requirement leaves what rests on it broken",
+    "reaches": [
+     "the work built on it",
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [
+     "Claude Ultra plan on Evren's account (formerly Max 20x)",
+     "Evren's working time"
+    ],
+    "level": "serious",
+    "because": [
+     "kind drawn on: money",
+     "reaches: other goals, the work built on it"
+    ]
+   }
+  ],
+  "goal_name": "For each group of people the goal touches, what that group needs from the goal is known, with the reason for each need of that group."
+ },
+ {
+  "id": "UR-12",
+  "needs": "To see each party their goal touches, with what each needs from it and why.",
+  "true_when": "The person can see each party the goal touches, with what each needs from it and why.",
+  "goals": [
+   "G-39"
+  ],
+  "level": "minor",
+  "risks": [
+   {
+    "misses": "A party, a need of it, or why, is not shown to the person",
+    "reaches": [],
+    "harms_a_person": false,
+    "uses_up": [
+     "Evren's working time"
+    ],
+    "level": "minor",
+    "because": [
+     "kind drawn on: time"
+    ]
+   }
+  ],
+  "goal_name": "For each group of people the goal touches, what that group needs from the goal is known, with the reason for each need of that group."
+ },
+ {
+  "id": "UR-14",
+  "needs": "To find the user requirements of one party, section or goal without reading them all.",
+  "true_when": "The person can find the user requirements of one party, section or goal without reading the rest.",
+  "goals": [
+   "G-39"
+  ],
+  "level": "minor",
+  "risks": [
+   {
+    "misses": "Finding one party's, section's or goal's needs means reading all",
+    "reaches": [],
+    "harms_a_person": false,
+    "uses_up": [
+     "Evren's working time"
+    ],
+    "level": "minor",
+    "because": [
+     "kind drawn on: time"
+    ]
+   }
+  ],
+  "goal_name": "For each group of people the goal touches, what that group needs from the goal is known, with the reason for each need of that group."
+ },
+ {
+  "id": "UR-15",
+  "needs": "To add what Clade knows about a kind of goal, such as software, for finding gaps in what people say they need.",
+  "true_when": "A Maintainer can add what Clade knows about a kind of goal, such as software, and it is then used to find gaps in what people say they need.",
+  "goals": [
+   "G-39"
+  ],
+  "level": "serious",
+  "risks": [
+   {
+    "misses": "A Maintainer cannot add knowledge of a kind, or it goes unused",
+    "reaches": [
+     "the work built on it",
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [
+     "Claude Ultra plan on Evren's account (formerly Max 20x)",
+     "Evren's working time"
+    ],
+    "level": "serious",
+    "because": [
+     "kind drawn on: money",
+     "reaches: other goals, the work built on it"
+    ]
+   }
+  ],
+  "goal_name": "For each group of people the goal touches, what that group needs from the goal is known, with the reason for each need of that group."
+ },
+ {
+  "id": "UR-16",
+  "needs": "To know each law, standard and agreement their goal must comply with, and why it applies.",
+  "true_when": "The person can see each law, standard and agreement the goal must comply with, and why it applies.",
+  "goals": [
+   "G-40"
+  ],
+  "level": "serious",
+  "risks": [
+   {
+    "misses": "A law, standard or agreement that applies to the goal is missed",
+    "reaches": [
+     "the work built on it",
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [
+     "Claude Ultra plan on Evren's account (formerly Max 20x)",
+     "Evren's working time"
+    ],
+    "level": "serious",
+    "because": [
+     "kind drawn on: money",
+     "reaches: other goals, the work built on it"
+    ]
+   },
+   {
+    "misses": "A source that does not apply to the goal is held to",
+    "reaches": [
+     "the work built on it",
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [
+     "Claude Ultra plan on Evren's account (formerly Max 20x)",
+     "Evren's working time"
+    ],
+    "level": "serious",
+    "because": [
+     "kind drawn on: money",
+     "reaches: other goals, the work built on it"
+    ]
+   }
+  ],
+  "goal_name": "Each thing the goal must comply with is known, with the reason that thing applies and the duties that thing places on each group of people the goal touches."
+ },
+ {
+  "id": "UR-34",
+  "needs": "To know which version of each source their goal is held to.",
+  "true_when": "The person can see which version of each source the goal is held to.",
+  "goals": [
+   "G-40"
+  ],
+  "level": "serious",
+  "risks": [
+   {
+    "misses": "The goal is held to a version of a source no longer in force",
+    "reaches": [
+     "the work built on it",
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [
+     "Claude Ultra plan on Evren's account (formerly Max 20x)",
+     "Evren's working time"
+    ],
+    "level": "serious",
+    "because": [
+     "kind drawn on: money",
+     "reaches: other goals, the work built on it"
+    ]
+   },
+   {
+    "misses": "The version of a source the goal is held to is not shown",
+    "reaches": [],
+    "harms_a_person": false,
+    "uses_up": [
+     "Evren's working time"
+    ],
+    "level": "minor",
+    "because": [
+     "kind drawn on: time"
+    ]
+   }
+  ],
+  "goal_name": "Each thing the goal must comply with is known, with the reason that thing applies and the duties that thing places on each group of people the goal touches."
+ },
+ {
+  "id": "UR-35",
+  "needs": "To see in plain words each duty a source places on them, with the source's own words beside it.",
+  "true_when": "The person can see each duty a source places on them in plain words, with the source's own words beside it.",
+  "goals": [
+   "G-40"
+  ],
+  "level": "serious",
+  "risks": [
+   {
+    "misses": "A duty's plain words say other than the source's own words",
+    "reaches": [
+     "the work built on it",
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [
+     "Claude Ultra plan on Evren's account (formerly Max 20x)",
+     "Evren's working time"
+    ],
+    "level": "serious",
+    "because": [
+     "kind drawn on: money",
+     "reaches: other goals, the work built on it"
+    ]
+   },
+   {
+    "misses": "A duty is shown without plain words, or without the source's",
+    "reaches": [],
+    "harms_a_person": false,
+    "uses_up": [
+     "Evren's working time"
+    ],
+    "level": "minor",
+    "because": [
+     "kind drawn on: time"
+    ]
+   }
+  ],
+  "goal_name": "Each thing the goal must comply with is known, with the reason that thing applies and the duties that thing places on each group of people the goal touches."
+ },
+ {
+  "id": "UR-36",
+  "needs": "To see which commitments each duty on their goal needs: a technical requirement, a governance document, a contract or a role requirement.",
+  "true_when": "The person can see which commitments each duty needs: a technical requirement, a governance document, a contract or a role requirement.",
+  "goals": [
+   "G-40"
+  ],
+  "level": "serious",
+  "risks": [
+   {
+    "misses": "A commitment a duty needs is not named for it",
+    "reaches": [
+     "the work built on it",
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [
+     "Claude Ultra plan on Evren's account (formerly Max 20x)",
+     "Evren's working time"
+    ],
+    "level": "serious",
+    "because": [
+     "kind drawn on: money",
+     "reaches: other goals, the work built on it"
+    ]
+   }
+  ],
+  "goal_name": "Each thing the goal must comply with is known, with the reason that thing applies and the duties that thing places on each group of people the goal touches."
+ },
+ {
+  "id": "UR-37",
+  "needs": "To see what is available to reach their goal: money, agents and tools.",
+  "true_when": "The person can see what is available to reach the goal: money, agents and tools.",
+  "goals": [
+   "G-172"
+  ],
+  "level": "serious",
+  "risks": [
+   {
+    "misses": "Something available is left out, or shown with a wrong amount",
+    "reaches": [
+     "the work built on it",
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [
+     "Claude Ultra plan on Evren's account (formerly Max 20x)",
+     "Evren's working time"
+    ],
+    "level": "serious",
+    "because": [
+     "kind drawn on: money",
+     "reaches: other goals, the work built on it"
+    ]
+   }
+  ],
+  "goal_name": "What is available to reach the goal is known."
+ },
+ {
+  "id": "UR-17",
+  "needs": "To set the most that the work on a goal may cost, where they want a limit.",
+  "true_when": "The person can set the most the work on a goal may cost, or set no limit.",
+  "goals": [
+   "G-172"
+  ],
+  "level": "serious",
+  "risks": [
+   {
+    "misses": "The person cannot set a cost limit, or the one set is lost",
+    "reaches": [
+     "the work built on it"
+    ],
+    "harms_a_person": false,
+    "uses_up": [
+     "Claude Ultra plan on Evren's account (formerly Max 20x)"
+    ],
+    "level": "serious",
+    "because": [
+     "kind drawn on: money",
+     "reaches: the work built on it"
+    ]
+   }
+  ],
+  "goal_name": "What is available to reach the goal is known."
+ },
+ {
+  "id": "UR-18",
+  "needs": "To see the parts their goal is broken into, each in one sentence understood without code.",
+  "true_when": "The person can see each part, in one sentence understood without code.",
+  "goals": [
+   "G-3"
+  ],
+  "level": "serious",
+  "risks": [
+   {
+    "misses": "A part takes code, or more than a sentence, to understand",
+    "reaches": [],
+    "harms_a_person": false,
+    "uses_up": [
+     "Evren's working time"
+    ],
+    "level": "minor",
+    "because": [
+     "kind drawn on: time"
+    ]
+   },
+   {
+    "misses": "A part's sentence says other than what the part will build",
+    "reaches": [
+     "the work built on it",
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [
+     "Claude Ultra plan on Evren's account (formerly Max 20x)",
+     "Evren's working time"
+    ],
+    "level": "serious",
+    "because": [
+     "kind drawn on: money",
+     "reaches: other goals, the work built on it"
+    ]
+   }
+  ],
+  "goal_name": "The goal is broken into the parts that reach it within the limits, with none missing and none extra."
+ },
+ {
+  "id": "UR-21",
+  "needs": "To see the order the parts of their goal must be done in.",
+  "true_when": "The person can see the order the parts must be done in.",
+  "goals": [
+   "G-3"
+  ],
+  "level": "serious",
+  "risks": [
+   {
+    "misses": "Parts are ordered so that some wait on, or redo, others' work",
+    "reaches": [
+     "the work built on it"
+    ],
+    "harms_a_person": false,
+    "uses_up": [
+     "Claude Ultra plan on Evren's account (formerly Max 20x)",
+     "Evren's working time"
+    ],
+    "level": "serious",
+    "because": [
+     "kind drawn on: money",
+     "reaches: the work built on it"
+    ]
+   },
+   {
+    "misses": "The order the parts must be done in is not shown",
+    "reaches": [],
+    "harms_a_person": false,
+    "uses_up": [
+     "Evren's working time"
+    ],
+    "level": "minor",
+    "because": [
+     "kind drawn on: time"
+    ]
+   }
+  ],
+  "goal_name": "The goal is broken into the parts that reach it within the limits, with none missing and none extra."
+ },
+ {
+  "id": "UR-19",
+  "needs": "To see which user requirements each part of their goal serves.",
+  "true_when": "The person can see which user requirements each part serves.",
+  "goals": [
+   "G-3"
+  ],
+  "level": "serious",
+  "risks": [
+   {
+    "misses": "A part is shown serving a requirement it does not serve",
+    "reaches": [
+     "the work built on it",
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [
+     "Claude Ultra plan on Evren's account (formerly Max 20x)",
+     "Evren's working time"
+    ],
+    "level": "serious",
+    "because": [
+     "kind drawn on: money",
+     "reaches: other goals, the work built on it"
+    ]
+   },
+   {
+    "misses": "Parts are shown without the requirements each serves",
+    "reaches": [],
+    "harms_a_person": false,
+    "uses_up": [
+     "Evren's working time"
+    ],
+    "level": "minor",
+    "because": [
+     "kind drawn on: time"
+    ]
+   }
+  ],
+  "goal_name": "The goal is broken into the parts that reach it within the limits, with none missing and none extra."
+ },
+ {
+  "id": "UR-20",
+  "needs": "To have everything their goal must meet, each thing intended, user requirement and duty, served by at least one part before work starts.",
+  "true_when": "Before work starts, every thing intended, user requirement and duty is served by at least one part.",
+  "goals": [
+   "G-3"
+  ],
+  "level": "serious",
+  "risks": [
+   {
+    "misses": "A thing intended or user requirement is served by no part",
+    "reaches": [
+     "the work built on it",
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [
+     "Claude Ultra plan on Evren's account (formerly Max 20x)",
+     "Evren's working time"
+    ],
+    "level": "serious",
+    "because": [
+     "kind drawn on: money",
+     "reaches: other goals, the work built on it"
+    ]
+   },
+   {
+    "misses": "A duty of the goal is served by no part",
+    "reaches": [
+     "the work built on it",
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [
+     "Claude Ultra plan on Evren's account (formerly Max 20x)",
+     "Evren's working time"
+    ],
+    "level": "serious",
+    "because": [
+     "kind drawn on: money",
+     "reaches: other goals, the work built on it"
+    ]
+   }
+  ],
+  "goal_name": "The goal is broken into the parts that reach it within the limits, with none missing and none extra."
+ },
+ {
+  "id": "UR-25",
+  "needs": "To have each commitment that a duty of their goal needs made by at least one part before work starts.",
+  "true_when": "Before work starts, every commitment each duty needs is made by at least one part.",
+  "goals": [
+   "G-3"
+  ],
+  "level": "serious",
+  "risks": [
+   {
+    "misses": "A commitment a duty needs is made by no part",
+    "reaches": [
+     "the work built on it",
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [
+     "Claude Ultra plan on Evren's account (formerly Max 20x)",
+     "Evren's working time"
+    ],
+    "level": "serious",
+    "because": [
+     "kind drawn on: money",
+     "reaches: other goals, the work built on it"
+    ]
+   }
+  ],
+  "goal_name": "The goal is broken into the parts that reach it within the limits, with none missing and none extra."
+ },
+ {
+  "id": "UR-38",
+  "needs": "To have every part of their goal serve at least one thing intended, user requirement or duty.",
+  "true_when": "Every part serves at least one thing intended, user requirement or duty.",
+  "goals": [
+   "G-3"
+  ],
+  "level": "serious",
+  "risks": [
+   {
+    "misses": "A part serves nothing the goal must meet",
+    "reaches": [
+     "the work built on it",
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [
+     "Claude Ultra plan on Evren's account (formerly Max 20x)",
+     "Evren's working time"
+    ],
+    "level": "serious",
+    "because": [
+     "kind drawn on: money",
+     "reaches: other goals, the work built on it"
+    ]
+   }
+  ],
+  "goal_name": "The goal is broken into the parts that reach it within the limits, with none missing and none extra."
+ },
+ {
+  "id": "UR-23",
+  "needs": "To know, before work starts, whether the parts of their goal fit within the limit set on what it may cost.",
+  "true_when": "Before work starts, the person knows whether the parts fit within the limit set on what the goal may cost.",
+  "goals": [
+   "G-3"
+  ],
+  "level": "serious",
+  "risks": [
+   {
+    "misses": "Parts that cost more than the limit go ahead unknown",
+    "reaches": [
+     "the work built on it"
+    ],
+    "harms_a_person": false,
+    "uses_up": [
+     "Claude Ultra plan on Evren's account (formerly Max 20x)",
+     "Evren's working time"
+    ],
+    "level": "serious",
+    "because": [
+     "kind drawn on: money",
+     "reaches: the work built on it"
+    ]
+   }
+  ],
+  "goal_name": "The goal is broken into the parts that reach it within the limits, with none missing and none extra."
+ },
+ {
+  "id": "UR-22",
+  "needs": "To change how a goal is broken into parts, before work starts.",
+  "true_when": "Before work starts, the person has been able to change the parts.",
+  "goals": [
+   "G-3"
+  ],
+  "level": "serious",
+  "risks": [
+   {
+    "misses": "Work starts on parts a Developer could not change",
+    "reaches": [
+     "the work built on it",
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [
+     "Claude Ultra plan on Evren's account (formerly Max 20x)",
+     "Evren's working time"
+    ],
+    "level": "serious",
+    "because": [
+     "kind drawn on: money",
+     "reaches: other goals, the work built on it"
+    ]
+   }
+  ],
+  "goal_name": "The goal is broken into the parts that reach it within the limits, with none missing and none extra."
+ },
+ {
+  "id": "UR-145",
+  "needs": "To have the parts of their goal right with at most one correction.",
+  "true_when": "The person adds, removes, merges or splits at most one part before approving the parts.",
+  "goals": [
+   "G-3"
+  ],
+  "level": "serious",
+  "risks": [
+   {
+    "misses": "The person changes more than one part before approving them",
+    "reaches": [],
+    "harms_a_person": false,
+    "uses_up": [
+     "Claude Ultra plan on Evren's account (formerly Max 20x)",
+     "Evren's working time"
+    ],
+    "level": "serious",
+    "because": [
+     "kind drawn on: money"
+    ]
+   }
+  ],
+  "goal_name": "The goal is broken into the parts that reach it within the limits, with none missing and none extra."
+ },
+ {
+  "id": "UR-146",
+  "needs": "To spend at most 5 minutes of their own time on the parts of a goal.",
+  "true_when": "The person spends at most 5 minutes on the parts of a goal.",
+  "goals": [
+   "G-3"
+  ],
+  "level": "minor",
+  "risks": [
+   {
+    "misses": "The person spends more than 5 minutes on the parts of a goal",
+    "reaches": [],
+    "harms_a_person": false,
+    "uses_up": [
+     "Evren's working time"
+    ],
+    "level": "minor",
+    "because": [
+     "kind drawn on: time"
+    ]
+   }
+  ],
+  "goal_name": "The goal is broken into the parts that reach it within the limits, with none missing and none extra."
+ },
+ {
+  "id": "UR-147",
+  "needs": "To have a goal broken into parts for at most $1 of model use.",
+  "true_when": "Breaking a goal into parts costs at most $1 of model use, at list price.",
+  "goals": [
+   "G-3"
+  ],
+  "level": "serious",
+  "risks": [
+   {
+    "misses": "Breaking a goal into parts costs more than $1 of model use",
+    "reaches": [],
+    "harms_a_person": false,
+    "uses_up": [
+     "Claude Ultra plan on Evren's account (formerly Max 20x)"
+    ],
+    "level": "serious",
+    "because": [
+     "kind drawn on: money"
+    ]
+   }
+  ],
+  "goal_name": "The goal is broken into the parts that reach it within the limits, with none missing and none extra."
+ },
+ {
+  "id": "UR-148",
+  "needs": "To have the parts of their goal within 10 minutes of starting.",
+  "true_when": "The parts of the goal are handed on within 10 minutes of starting.",
+  "goals": [
+   "G-3"
+  ],
+  "level": "minor",
+  "risks": [
+   {
+    "misses": "The parts are handed on more than 10 minutes after starting",
+    "reaches": [],
+    "harms_a_person": false,
+    "uses_up": [
+     "Evren's working time"
+    ],
+    "level": "minor",
+    "because": [
+     "kind drawn on: time"
+    ]
+   }
+  ],
+  "goal_name": "The goal is broken into the parts that reach it within the limits, with none missing and none extra."
+ },
+ {
+  "id": "UR-39",
+  "needs": "To see, for each part of their goal, what makes one way of reaching it better than another, in plain words.",
+  "true_when": "The person can see, for each part, what makes one way of reaching it better than another, in plain words.",
+  "goals": [
+   "G-9"
+  ],
+  "level": "serious",
+  "risks": [
+   {
+    "misses": "what makes one way better than another is not shown for a part",
+    "reaches": [
+     "the work built on it",
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [],
+    "level": "serious",
+    "because": [
+     "reaches: other goals, the work built on it"
+    ]
+   },
+   {
+    "misses": "what makes a way better is shown only in technical words",
+    "reaches": [
+     "the work built on it",
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [],
+    "level": "serious",
+    "because": [
+     "reaches: other goals, the work built on it"
+    ]
+   }
+  ],
+  "goal_name": "For each part, it is known what makes one way better than another, how well a way must do to be used, and what it must show before it runs without the person."
+ },
+ {
+  "id": "UR-40",
+  "needs": "To see how well a way must do before it is used for a part of their goal, as a number.",
+  "true_when": "The person can see, as a number, how well a way must do before it is used for each part.",
+  "goals": [
+   "G-9"
+  ],
+  "level": "serious",
+  "risks": [
+   {
+    "misses": "the bar a way must meet before it is used is not shown",
+    "reaches": [
+     "the work built on it",
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [],
+    "level": "serious",
+    "because": [
+     "reaches: other goals, the work built on it"
+    ]
+   },
+   {
+    "misses": "the bar a way must meet is shown without a number",
+    "reaches": [
+     "the work built on it",
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [],
+    "level": "serious",
+    "because": [
+     "reaches: other goals, the work built on it"
+    ]
+   }
+  ],
+  "goal_name": "For each part, it is known what makes one way better than another, how well a way must do to be used, and what it must show before it runs without the person."
+ },
+ {
+  "id": "UR-41",
+  "needs": "To set how well a way must do before it is used for a part of their goal.",
+  "true_when": "The person can set how well a way must do before it is used for each part.",
+  "goals": [
+   "G-9"
+  ],
+  "level": "serious",
+  "risks": [
+   {
+    "misses": "the person cannot set the bar a way must meet for a part",
+    "reaches": [
+     "the work built on it",
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [],
+    "level": "serious",
+    "because": [
+     "reaches: other goals, the work built on it"
+    ]
+   }
+  ],
+  "goal_name": "For each part, it is known what makes one way better than another, how well a way must do to be used, and what it must show before it runs without the person."
+ },
+ {
+  "id": "UR-42",
+  "needs": "To set which comes first, such as quality, speed or cost, where two measures of how well a way does conflict.",
+  "true_when": "The person can set which measure comes first, such as quality, speed or cost, where two conflict.",
+  "goals": [
+   "G-9"
+  ],
+  "level": "serious",
+  "risks": [
+   {
+    "misses": "the person cannot set which measure comes first in a conflict",
+    "reaches": [
+     "the work built on it",
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [],
+    "level": "serious",
+    "because": [
+     "reaches: other goals, the work built on it"
+    ]
+   }
+  ],
+  "goal_name": "For each part, it is known what makes one way better than another, how well a way must do to be used, and what it must show before it runs without the person."
+ },
+ {
+  "id": "UR-79",
+  "needs": "To set how much better a different way must be on each measure before it replaces the way in use for a part of their goal.",
+  "true_when": "The person can set, for each measure, how much better a different way must be before it replaces the way in use for a part.",
+  "goals": [
+   "G-9"
+  ],
+  "level": "serious",
+  "risks": [
+   {
+    "misses": "the person cannot set the gain a different way needs to replace one",
+    "reaches": [
+     "the work built on it",
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [],
+    "level": "serious",
+    "because": [
+     "reaches: other goals, the work built on it"
+    ]
+   }
+  ],
+  "goal_name": "For each part, it is known what makes one way better than another, how well a way must do to be used, and what it must show before it runs without the person."
+ },
+ {
+  "id": "UR-43",
+  "needs": "To know what a part of their goal must show before it runs without a person checking it.",
+  "true_when": "The person can see what each part must show before it runs without a person checking it.",
+  "goals": [
+   "G-9"
+  ],
+  "level": "serious",
+  "risks": [
+   {
+    "misses": "what a part must show to run unchecked is not shown",
+    "reaches": [
+     "the work built on it",
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [
+     "Evren's working time"
+    ],
+    "level": "serious",
+    "because": [
+     "reaches: other goals, the work built on it"
+    ]
+   }
+  ],
+  "goal_name": "For each part, it is known what makes one way better than another, how well a way must do to be used, and what it must show before it runs without the person."
+ },
+ {
+  "id": "UR-44",
+  "needs": "To have the way chosen for each part of their goal meet every user requirement and duty that part serves, using only what is available.",
+  "true_when": "The way chosen for each part meets every user requirement and duty the part serves, using only what is available.",
+  "goals": [
+   "G-50"
+  ],
+  "level": "serious",
+  "risks": [
+   {
+    "misses": "the way chosen breaks a need or duty its part serves",
+    "reaches": [
+     "the work built on it",
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [],
+    "level": "serious",
+    "because": [
+     "reaches: other goals, the work built on it"
+    ]
+   },
+   {
+    "misses": "the way chosen needs more than is available",
+    "reaches": [
+     "the work built on it",
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [
+     "Claude Ultra plan on Evren's account (formerly Max 20x)",
+     "Memory on Evren's laptop",
+     "Processor cores on Evren's laptop",
+     "Disk on Evren's laptop",
+     "Download speed of the laptop's connection",
+     "Upload speed of the laptop's connection",
+     "Memory on the GPU server",
+     "Processor threads on the GPU server",
+     "Disk on the GPU server",
+     "Graphics memory on the GPU server's NVIDIA RTX 3090 Ti",
+     "Download speed of the GPU server's connection",
+     "Upload speed of the GPU server's connection",
+     "Hours a day the GPU server is on",
+     "Evren's working time"
+    ],
+    "level": "serious",
+    "because": [
+     "kind drawn on: money",
+     "reaches: other goals, the work built on it"
+    ]
+   }
+  ],
+  "goal_name": "For each part with nothing under it, the best of the ways that stay within the limits is chosen."
+ },
+ {
+  "id": "UR-45",
+  "needs": "To see the ways considered for each part of their goal, with why the one chosen is best.",
+  "true_when": "The person can see the ways considered for each part, with why the one chosen is best.",
+  "goals": [
+   "G-50"
+  ],
+  "level": "serious",
+  "risks": [
+   {
+    "misses": "the ways considered for a part are not shown",
+    "reaches": [
+     "the work built on it",
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [],
+    "level": "serious",
+    "because": [
+     "reaches: other goals, the work built on it"
+    ]
+   },
+   {
+    "misses": "no reason is shown for why the chosen way is best",
+    "reaches": [
+     "the work built on it",
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [],
+    "level": "serious",
+    "because": [
+     "reaches: other goals, the work built on it"
+    ]
+   }
+  ],
+  "goal_name": "For each part with nothing under it, the best of the ways that stay within the limits is chosen."
+ },
+ {
+  "id": "UR-143",
+  "needs": "To judge the ways proposed for reaching each part of their goal, instead of working them out themselves.",
+  "true_when": "The person is shown ways proposed for each part to judge, and works out none themselves.",
+  "goals": [
+   "G-50"
+  ],
+  "level": "serious",
+  "risks": [
+   {
+    "misses": "the person must work out the ways for a part themselves",
+    "reaches": [
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [
+     "Evren's working time"
+    ],
+    "level": "serious",
+    "because": [
+     "reaches: other goals"
+    ]
+   }
+  ],
+  "goal_name": "For each part with nothing under it, the best of the ways that stay within the limits is chosen."
+ },
+ {
+  "id": "UR-46",
+  "needs": "To understand, for each part of their goal, what goes in, what happens to it and what comes out, without reading code.",
+  "true_when": "For each part, the person can see what goes in, what happens to it and what comes out, without reading code.",
+  "goals": [
+   "G-1"
+  ],
+  "level": "serious",
+  "risks": [
+   {
+    "misses": "A part's inputs, workings or outputs shown only in code",
+    "reaches": [
+     "the work built on it",
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [
+     "Evren's working time",
+     "Claude Ultra plan on Evren's account (formerly Max 20x)"
+    ],
+    "level": "serious",
+    "because": [
+     "kind drawn on: money",
+     "reaches: other goals, the work built on it"
+    ]
+   }
+  ],
+  "goal_name": "Any goal a person states is reached, kept reached, and reached better each time."
+ },
+ {
+  "id": "UR-47",
+  "needs": "To see an overview of how each part of their goal is reached before its details.",
+  "true_when": "The person sees an overview of how each part is reached before its details.",
+  "goals": [
+   "G-1"
+  ],
+  "level": "minor",
+  "risks": [
+   {
+    "misses": "A part's details shown with no overview first",
+    "reaches": [],
+    "harms_a_person": false,
+    "uses_up": [
+     "Evren's working time"
+    ],
+    "level": "minor",
+    "because": [
+     "kind drawn on: time"
+    ]
+   }
+  ],
+  "goal_name": "Any goal a person states is reached, kept reached, and reached better each time."
+ },
+ {
+  "id": "UR-149",
+  "needs": "To see only what they need to make their next decision.",
+  "true_when": "Everything Clade shows a person bears on the next decision they make, and they make it without looking anywhere else.",
+  "goals": [
+   "G-1"
+  ],
+  "level": "serious",
+  "risks": [
+   {
+    "misses": "Shown things that do not bear on the next decision",
+    "reaches": [
+     "the work built on it",
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [
+     "Evren's working time"
+    ],
+    "level": "serious",
+    "because": [
+     "reaches: other goals, the work built on it"
+    ]
+   },
+   {
+    "misses": "Something the next decision needs is not shown",
+    "reaches": [
+     "the work built on it",
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [
+     "Evren's working time"
+    ],
+    "level": "serious",
+    "because": [
+     "reaches: other goals, the work built on it"
+    ]
+   }
+  ],
+  "goal_name": "Any goal a person states is reached, kept reached, and reached better each time."
+ },
+ {
+  "id": "UR-48",
+  "needs": "To know who or what acts at each point in reaching each part of their goal.",
+  "true_when": "The person can see who or what acts at each point in reaching each part.",
+  "goals": [
+   "G-1"
+  ],
+  "level": "serious",
+  "risks": [
+   {
+    "misses": "Who or what acts at a point is not shown",
+    "reaches": [],
+    "harms_a_person": false,
+    "uses_up": [
+     "Evren's working time",
+     "Claude Ultra plan on Evren's account (formerly Max 20x)"
+    ],
+    "level": "serious",
+    "because": [
+     "kind drawn on: money"
+    ]
+   },
+   {
+    "misses": "The wrong actor shown at a point",
+    "reaches": [
+     "the work built on it",
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [
+     "Evren's working time",
+     "Claude Ultra plan on Evren's account (formerly Max 20x)"
+    ],
+    "level": "serious",
+    "because": [
+     "kind drawn on: money",
+     "reaches: other goals, the work built on it"
+    ]
+   }
+  ],
+  "goal_name": "Any goal a person states is reached, kept reached, and reached better each time."
+ },
+ {
+  "id": "UR-49",
+  "needs": "To have what Clade shows them about how their goal is reached match what actually happens.",
+  "true_when": "What Clade shows about how the goal is reached matches what actually happens.",
+  "goals": [
+   "G-1"
+  ],
+  "level": "serious",
+  "risks": [
+   {
+    "misses": "What is shown of how the goal is reached differs from what runs",
+    "reaches": [
+     "the work built on it",
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [
+     "Evren's working time",
+     "Claude Ultra plan on Evren's account (formerly Max 20x)"
+    ],
+    "level": "serious",
+    "because": [
+     "kind drawn on: money",
+     "reaches: other goals, the work built on it"
+    ]
+   }
+  ],
+  "goal_name": "Any goal a person states is reached, kept reached, and reached better each time."
+ },
+ {
+  "id": "UR-50",
+  "needs": "To trace what Clade shows them down to what actually runs.",
+  "true_when": "From anything Clade shows, the person can reach what actually runs.",
+  "goals": [
+   "G-1"
+  ],
+  "level": "serious",
+  "risks": [
+   {
+    "misses": "Something shown leads to nothing that runs",
+    "reaches": [],
+    "harms_a_person": false,
+    "uses_up": [
+     "Evren's working time",
+     "Claude Ultra plan on Evren's account (formerly Max 20x)"
+    ],
+    "level": "serious",
+    "because": [
+     "kind drawn on: money"
+    ]
+   },
+   {
+    "misses": "Something shown leads to the wrong part of what runs",
+    "reaches": [
+     "the work built on it",
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [
+     "Evren's working time",
+     "Claude Ultra plan on Evren's account (formerly Max 20x)"
+    ],
+    "level": "serious",
+    "because": [
+     "kind drawn on: money",
+     "reaches: other goals, the work built on it"
+    ]
+   }
+  ],
+  "goal_name": "Any goal a person states is reached, kept reached, and reached better each time."
+ },
+ {
+  "id": "UR-51",
+  "needs": "To see what could go wrong in reaching each part of their goal, with how likely it is and the harm it would do.",
+  "true_when": "The person can see what could go wrong in reaching each part, with how likely it is and the harm it would do.",
+  "goals": [
+   "G-5"
+  ],
+  "level": "serious",
+  "risks": [
+   {
+    "misses": "something that could go wrong in a part is not shown",
+    "reaches": [
+     "the work built on it",
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [],
+    "level": "serious",
+    "because": [
+     "reaches: other goals, the work built on it"
+    ]
+   },
+   {
+    "misses": "a risk is shown without how likely it is or the harm it does",
+    "reaches": [
+     "the work built on it",
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [],
+    "level": "serious",
+    "because": [
+     "reaches: other goals, the work built on it"
+    ]
+   }
+  ],
+  "goal_name": "Each part is guarded against each thing that could go wrong in reaching it, in proportion to how likely that thing is and the harm it would do."
+ },
+ {
+  "id": "UR-52",
+  "needs": "To have each part of their goal guarded in proportion to how likely each risk is and the harm it would do.",
+  "true_when": "Each part is guarded in proportion to how likely each risk is and the harm it would do.",
+  "goals": [
+   "G-5"
+  ],
+  "level": "serious",
+  "risks": [
+   {
+    "misses": "a risk is guarded less than its likelihood and harm call for",
+    "reaches": [
+     "the work built on it",
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [],
+    "level": "serious",
+    "because": [
+     "reaches: other goals, the work built on it"
+    ]
+   },
+   {
+    "misses": "a risk is guarded more than its likelihood and harm call for",
+    "reaches": [],
+    "harms_a_person": false,
+    "uses_up": [
+     "Claude Ultra plan on Evren's account (formerly Max 20x)",
+     "Evren's working time"
+    ],
+    "level": "serious",
+    "because": [
+     "kind drawn on: money"
+    ]
+   }
+  ],
+  "goal_name": "Each part is guarded against each thing that could go wrong in reaching it, in proportion to how likely that thing is and the harm it would do."
+ },
+ {
+  "id": "UR-53",
+  "needs": "To be told where a risk in reaching their goal has no guard in proportion to it.",
+  "true_when": "Where a risk has no guard in proportion to it, the person has been told.",
+  "goals": [
+   "G-5"
+  ],
+  "level": "serious",
+  "risks": [
+   {
+    "misses": "the person is not told a risk has no guard in proportion to it",
+    "reaches": [
+     "the work built on it",
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [],
+    "level": "serious",
+    "because": [
+     "reaches: other goals, the work built on it"
+    ]
+   }
+  ],
+  "goal_name": "Each part is guarded against each thing that could go wrong in reaching it, in proportion to how likely that thing is and the harm it would do."
+ },
+ {
+  "id": "UR-54",
+  "needs": "To check that the technical work behind each Business user's goal works as intended.",
+  "true_when": "A Developer can check that the technical work behind each Business user's goal works as intended.",
+  "goals": [
+   "G-5"
+  ],
+  "level": "serious",
+  "risks": [
+   {
+    "misses": "a Developer cannot check a Business user's technical work",
+    "reaches": [
+     "the work built on it",
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [],
+    "level": "serious",
+    "because": [
+     "reaches: other goals, the work built on it"
+    ]
+   }
+  ],
+  "goal_name": "Each part is guarded against each thing that could go wrong in reaching it, in proportion to how likely that thing is and the harm it would do."
+ },
+ {
+  "id": "UR-55",
+  "needs": "To have each guard on the work toward their goal in place, and shown to work, before what it guards against could happen.",
+  "true_when": "Each guard is in place, and shown to work, before what it guards against could happen.",
+  "goals": [
+   "G-6"
+  ],
+  "level": "serious",
+  "risks": [
+   {
+    "misses": "a guard is not in place when what it guards against can happen",
+    "reaches": [
+     "the work built on it",
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [],
+    "level": "serious",
+    "because": [
+     "reaches: other goals, the work built on it"
+    ]
+   },
+   {
+    "misses": "a guard in place does not work",
+    "reaches": [
+     "the work built on it",
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [],
+    "level": "serious",
+    "because": [
+     "reaches: other goals, the work built on it"
+    ]
+   }
+  ],
+  "goal_name": "Each part is reached by the way chosen for it, with its guards in place."
+ },
+ {
+  "id": "UR-56",
+  "needs": "To have no part of their goal start before the parts it depends on are done.",
+  "true_when": "No part starts before the parts it depends on are done.",
+  "goals": [
+   "G-6"
+  ],
+  "level": "serious",
+  "risks": [
+   {
+    "misses": "a part starts before a part it depends on is done",
+    "reaches": [
+     "the work built on it",
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [
+     "Claude Ultra plan on Evren's account (formerly Max 20x)",
+     "Evren's working time"
+    ],
+    "level": "serious",
+    "because": [
+     "kind drawn on: money",
+     "reaches: other goals, the work built on it"
+    ]
+   }
+  ],
+  "goal_name": "Each part is reached by the way chosen for it, with its guards in place."
+ },
+ {
+  "id": "UR-57",
+  "needs": "To see what each part of their goal cost and how long it took.",
+  "true_when": "The person can see what each part cost and how long it took.",
+  "goals": [
+   "G-6"
+  ],
+  "level": "serious",
+  "risks": [
+   {
+    "misses": "what a part cost or how long it took is not shown",
+    "reaches": [
+     "the work built on it",
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [],
+    "level": "serious",
+    "because": [
+     "reaches: other goals, the work built on it"
+    ]
+   },
+   {
+    "misses": "what a part cost or how long it took is shown wrong",
+    "reaches": [
+     "the work built on it",
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [],
+    "level": "serious",
+    "because": [
+     "reaches: other goals, the work built on it"
+    ]
+   }
+  ],
+  "goal_name": "Each part is reached by the way chosen for it, with its guards in place."
+ },
+ {
+  "id": "UR-58",
+  "needs": "To have each part of their goal proven to do as well as it must before it is used.",
+  "true_when": "Each part is proven to do as well as it must before it is used.",
+  "goals": [
+   "G-178"
+  ],
+  "level": "serious",
+  "risks": [
+   {
+    "misses": "a part that does worse than it must is used",
+    "reaches": [
+     "the work built on it",
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [],
+    "level": "serious",
+    "because": [
+     "reaches: other goals, the work built on it"
+    ]
+   }
+  ],
+  "goal_name": "Each part is proven to do well enough to be used."
+ },
+ {
+  "id": "UR-59",
+  "needs": "To see how far each way of reaching a part of their goal has come, from first drafted to trusted to run without a person.",
+  "true_when": "The person can see how far each way of reaching a part has come, from first drafted to trusted to run without a person.",
+  "goals": [
+   "G-178"
+  ],
+  "level": "serious",
+  "risks": [
+   {
+    "misses": "how far a way has come is not shown",
+    "reaches": [
+     "the work built on it",
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [],
+    "level": "serious",
+    "because": [
+     "reaches: other goals, the work built on it"
+    ]
+   },
+   {
+    "misses": "a way is shown further along than it has come",
+    "reaches": [
+     "the work built on it",
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [],
+    "level": "serious",
+    "because": [
+     "reaches: other goals, the work built on it"
+    ]
+   }
+  ],
+  "goal_name": "Each part is proven to do well enough to be used."
+ },
+ {
+  "id": "UR-60",
+  "needs": "To see what would prove each thing intended, each user requirement and each duty of their goal.",
+  "true_when": "The person can see what would prove each thing intended, user requirement and duty.",
+  "goals": [
+   "G-59",
+   "G-60",
+   "G-61"
+  ],
+  "level": "serious",
+  "risks": [
+   {
+    "misses": "Proof is fitted to the work after it, not set before",
+    "reaches": [
+     "the work built on it",
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [
+     "Claude Ultra plan on Evren's account (formerly Max 20x)",
+     "Evren's working time"
+    ],
+    "level": "serious",
+    "because": [
+     "kind drawn on: money",
+     "reaches: other goals, the work built on it"
+    ]
+   }
+  ],
+  "goal_name": "What is intended by the goal is proven true."
+ },
+ {
+  "id": "UR-61",
+  "needs": "To see the evidence for each thing intended, each user requirement and each duty of their goal, beside what it had to show.",
+  "true_when": "The person can see the evidence for each thing intended, user requirement and duty, beside what it had to show.",
+  "goals": [
+   "G-59",
+   "G-60",
+   "G-61"
+  ],
+  "level": "minor",
+  "risks": [
+   {
+    "misses": "Evidence is shown apart from what it had to show, or not at all",
+    "reaches": [],
+    "harms_a_person": false,
+    "uses_up": [
+     "Evren's working time"
+    ],
+    "level": "minor",
+    "because": [
+     "kind drawn on: time"
+    ]
+   }
+  ],
+  "goal_name": "What is intended by the goal is proven true."
+ },
+ {
+  "id": "UR-62",
+  "needs": "To have a duty on their goal count as met only when each commitment it needs is made and proven.",
+  "true_when": "A duty counts as met only once each commitment it needs is made and proven.",
+  "goals": [
+   "G-61"
+  ],
+  "level": "serious",
+  "risks": [
+   {
+    "misses": "A duty counts as met with a commitment missing or unproven",
+    "reaches": [
+     "the work built on it",
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [
+     "Claude Ultra plan on Evren's account (formerly Max 20x)",
+     "Evren's working time"
+    ],
+    "level": "serious",
+    "because": [
+     "kind drawn on: money",
+     "reaches: other goals, the work built on it"
+    ]
+   }
+  ],
+  "goal_name": "For each thing the goal must comply with, the goal is proven to comply with that thing."
+ },
+ {
+  "id": "UR-63",
+  "needs": "To see, for each situation their goal must work in, the proof that covers it, or that none does.",
+  "true_when": "For each situation the goal must work in, the person can see the proof that covers it, or that none does.",
+  "goals": [
+   "G-62"
+  ],
+  "level": "serious",
+  "risks": [
+   {
+    "misses": "A situation no proof covers is not marked as uncovered",
+    "reaches": [
+     "the work built on it",
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [
+     "Claude Ultra plan on Evren's account (formerly Max 20x)",
+     "Evren's working time"
+    ],
+    "level": "serious",
+    "because": [
+     "kind drawn on: money",
+     "reaches: other goals, the work built on it"
+    ]
+   }
+  ],
+  "goal_name": "What proves the goal is reached holds for every case met in use."
+ },
+ {
+  "id": "UR-64",
+  "needs": "To be told plainly whether their goal is reached, and what is still open if it is not.",
+  "true_when": "The person is told plainly whether the goal is reached, and what is still open if it is not.",
+  "goals": [
+   "G-33"
+  ],
+  "level": "serious",
+  "risks": [
+   {
+    "misses": "The goal is called reached while something is still open",
+    "reaches": [
+     "the work built on it",
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [
+     "Claude Ultra plan on Evren's account (formerly Max 20x)",
+     "Evren's working time"
+    ],
+    "level": "serious",
+    "because": [
+     "kind drawn on: money",
+     "reaches: other goals, the work built on it"
+    ]
+   },
+   {
+    "misses": "What is still open is not said when the goal is not reached",
+    "reaches": [],
+    "harms_a_person": false,
+    "uses_up": [
+     "Evren's working time"
+    ],
+    "level": "minor",
+    "because": [
+     "kind drawn on: time"
+    ]
+   }
+  ],
+  "goal_name": "The goal is proven to be reached."
+ },
+ {
+  "id": "UR-65",
+  "needs": "To be told when the work toward their goal stops matching what they intended, such as an agent building something other than what was asked.",
+  "true_when": "When the work stops matching what the person intended, such as an agent building something other than what was asked, the person is told.",
+  "goals": [
+   "G-65"
+  ],
+  "level": "serious",
+  "risks": [
+   {
+    "misses": "the person is not told the work stopped matching what was intended",
+    "reaches": [
+     "the work built on it",
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [
+     "Claude Ultra plan on Evren's account (formerly Max 20x)"
+    ],
+    "level": "serious",
+    "because": [
+     "kind drawn on: money",
+     "reaches: other goals, the work built on it"
+    ]
+   }
+  ],
+  "goal_name": "Each thing that goes wrong is noticed when it happens."
+ },
+ {
+  "id": "UR-66",
+  "needs": "To see the signs that would show their goal is no longer reached.",
+  "true_when": "The person can see the signs that would show the goal is no longer reached.",
+  "goals": [
+   "G-65"
+  ],
+  "level": "serious",
+  "risks": [
+   {
+    "misses": "the signs that the goal is no longer reached are not shown",
+    "reaches": [
+     "the work built on it",
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [],
+    "level": "serious",
+    "because": [
+     "reaches: other goals, the work built on it"
+    ]
+   },
+   {
+    "misses": "the signs shown miss a way the goal can stop being reached",
+    "reaches": [
+     "the work built on it",
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [],
+    "level": "serious",
+    "because": [
+     "reaches: other goals, the work built on it"
+    ]
+   }
+  ],
+  "goal_name": "Each thing that goes wrong is noticed when it happens."
+ },
+ {
+  "id": "UR-67",
+  "needs": "To see what a change to what their goal brought about will touch, before it takes effect.",
+  "true_when": "Before a change to what the goal brought about takes effect, the person can see what it will touch.",
+  "goals": [
+   "G-117"
+  ],
+  "level": "serious",
+  "risks": [
+   {
+    "misses": "what a change will touch is not shown before it takes effect",
+    "reaches": [
+     "the work built on it",
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [],
+    "level": "serious",
+    "because": [
+     "reaches: other goals, the work built on it"
+    ]
+   },
+   {
+    "misses": "something a change touches is left out of what is shown",
+    "reaches": [
+     "the work built on it",
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [],
+    "level": "serious",
+    "because": [
+     "reaches: other goals, the work built on it"
+    ]
+   }
+  ],
+  "goal_name": "Before each change made on purpose takes effect, that change is proven not to stop the goal being reached."
+ },
+ {
+  "id": "UR-68",
+  "needs": "To have each change to what their goal brought about proven not to stop it being reached, before the change takes effect.",
+  "true_when": "Before a change to what the goal brought about takes effect, it is proven not to stop the goal being reached.",
+  "goals": [
+   "G-117"
+  ],
+  "level": "serious",
+  "risks": [
+   {
+    "misses": "a change that stops the goal being reached takes effect",
+    "reaches": [
+     "the work built on it",
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [],
+    "level": "serious",
+    "because": [
+     "reaches: other goals, the work built on it"
+    ]
+   }
+  ],
+  "goal_name": "Before each change made on purpose takes effect, that change is proven not to stop the goal being reached."
+ },
+ {
+  "id": "UR-69",
+  "needs": "To be told when anything their goal depends on changes, such as a source's text by even one character, a user requirement, what is available, or a situation it meets in use, with what the change touches.",
+  "true_when": "When anything the goal depends on changes, such as a source's text by even one character, a user requirement, what is available, or a situation it meets in use, the person is told, with what the change touches.",
+  "goals": [
+   "G-65"
+  ],
+  "level": "serious",
+  "risks": [
+   {
+    "misses": "the person is not told something the goal depends on changed",
+    "reaches": [
+     "the work built on it",
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [],
+    "level": "serious",
+    "because": [
+     "reaches: other goals, the work built on it"
+    ]
+   },
+   {
+    "misses": "the person is told of a change without what it touches",
+    "reaches": [
+     "the work built on it",
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [
+     "Evren's working time"
+    ],
+    "level": "serious",
+    "because": [
+     "reaches: other goals, the work built on it"
+    ]
+   }
+  ],
+  "goal_name": "Each thing that goes wrong is noticed when it happens."
+ },
+ {
+  "id": "UR-70",
+  "needs": "To update whatever a change to something their goal depends on touches, such as a duty and its commitments.",
+  "true_when": "The person can update whatever a change to something the goal depends on touches, such as a duty and its commitments.",
+  "goals": [
+   "G-67"
+  ],
+  "level": "serious",
+  "risks": [
+   {
+    "misses": "something a dependency's change touched is left as it was",
+    "reaches": [
+     "the work built on it",
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [],
+    "level": "serious",
+    "because": [
+     "reaches: other goals, the work built on it"
+    ]
+   }
+  ],
+  "goal_name": "Each thing that goes wrong is put right, along with the harm done."
+ },
+ {
+  "id": "UR-71",
+  "needs": "To have what a change stopped reached again, with the harm done while it was not reached put right.",
+  "true_when": "What a change stopped is reached again, and the harm done while it was not reached is put right.",
+  "goals": [
+   "G-67"
+  ],
+  "level": "serious",
+  "risks": [
+   {
+    "misses": "the goal stays unreached after a change stopped it",
+    "reaches": [
+     "the work built on it",
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [],
+    "level": "serious",
+    "because": [
+     "reaches: other goals, the work built on it"
+    ]
+   },
+   {
+    "misses": "the harm done while the goal was unreached is left as it is",
+    "reaches": [
+     "the work built on it",
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [],
+    "level": "serious",
+    "because": [
+     "reaches: other goals, the work built on it"
+    ]
+   }
+  ],
+  "goal_name": "Each thing that goes wrong is put right, along with the harm done."
+ },
+ {
+  "id": "UR-72",
+  "needs": "To have each thing that went wrong with their goal kept, so it is guarded against next time.",
+  "true_when": "Each thing that went wrong with the goal is kept, and is guarded against next time.",
+  "goals": [
+   "G-67"
+  ],
+  "level": "serious",
+  "risks": [
+   {
+    "misses": "a thing that went wrong is not kept",
+    "reaches": [
+     "the work built on it",
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [],
+    "level": "serious",
+    "because": [
+     "reaches: other goals, the work built on it"
+    ]
+   },
+   {
+    "misses": "a thing kept as gone wrong is not guarded against next time",
+    "reaches": [
+     "the work built on it",
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [],
+    "level": "serious",
+    "because": [
+     "reaches: other goals, the work built on it"
+    ]
+   }
+  ],
+  "goal_name": "Each thing that goes wrong is put right, along with the harm done."
+ },
+ {
+  "id": "UR-2",
+  "needs": "To report a problem with Clade in their own words.",
+  "true_when": "The person can report a problem with Clade in their own words.",
+  "goals": [
+   "G-65"
+  ],
+  "level": "serious",
+  "risks": [
+   {
+    "misses": "a person cannot report a problem with Clade in their own words",
+    "reaches": [
+     "the work built on it",
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [],
+    "level": "serious",
+    "because": [
+     "reaches: other goals, the work built on it"
+    ]
+   }
+  ],
+  "goal_name": "Each thing that goes wrong is noticed when it happens."
+ },
+ {
+  "id": "UR-139",
+  "needs": "To have each problem with Clade noticed when it happens, whether or not anyone reports it.",
+  "true_when": "Each problem with Clade is noticed when it happens, whether or not anyone reports it.",
+  "goals": [
+   "G-65"
+  ],
+  "level": "serious",
+  "risks": [
+   {
+    "misses": "a problem with Clade that no one reports goes unnoticed",
+    "reaches": [
+     "the work built on it",
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [],
+    "level": "serious",
+    "because": [
+     "reaches: other goals, the work built on it"
+    ]
+   }
+  ],
+  "goal_name": "Each thing that goes wrong is noticed when it happens."
+ },
+ {
+  "id": "UR-4",
+  "needs": "To see each problem reported with Clade, with where it stands on its way to a fix.",
+  "true_when": "A Maintainer can see each problem reported with Clade, with where it stands on its way to a fix.",
+  "goals": [
+   "G-34"
+  ],
+  "level": "serious",
+  "risks": [
+   {
+    "misses": "a reported problem drops out of the Maintainers' view",
+    "reaches": [
+     "the work built on it",
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [],
+    "level": "serious",
+    "because": [
+     "reaches: other goals, the work built on it"
+    ]
+   },
+   {
+    "misses": "a problem is shown at the wrong stage of its fix",
+    "reaches": [
+     "the work built on it",
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [],
+    "level": "serious",
+    "because": [
+     "reaches: other goals, the work built on it"
+    ]
+   }
+  ],
+  "goal_name": "Each thing that goes wrong in reaching a goal is caught, and put right along with the harm done."
+ },
+ {
+  "id": "UR-78",
+  "needs": "To see where each problem they reported with Clade stands on its way to a fix.",
+  "true_when": "The person can see where each problem they reported with Clade stands on its way to a fix.",
+  "goals": [
+   "G-34"
+  ],
+  "level": "minor",
+  "risks": [
+   {
+    "misses": "a reporter cannot see where their problem stands",
+    "reaches": [],
+    "harms_a_person": false,
+    "uses_up": [
+     "Evren's working time"
+    ],
+    "level": "minor",
+    "because": [
+     "kind drawn on: time"
+    ]
+   }
+  ],
+  "goal_name": "Each thing that goes wrong in reaching a goal is caught, and put right along with the harm done."
+ },
+ {
+  "id": "UR-73",
+  "needs": "To fix each problem with Clade so that it never happens again.",
+  "true_when": "A problem with Clade, once fixed, does not happen again.",
+  "goals": [
+   "G-34"
+  ],
+  "level": "serious",
+  "risks": [
+   {
+    "misses": "a fixed problem, or one like it, happens again",
+    "reaches": [
+     "the work built on it",
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [
+     "Claude Ultra plan on Evren's account (formerly Max 20x)",
+     "Evren's working time"
+    ],
+    "level": "serious",
+    "because": [
+     "kind drawn on: money",
+     "reaches: other goals, the work built on it"
+    ]
+   }
+  ],
+  "goal_name": "Each thing that goes wrong in reaching a goal is caught, and put right along with the harm done."
+ },
+ {
+  "id": "UR-140",
+  "needs": "To have whatever a problem with Clade made wrong put right, along with the problem.",
+  "true_when": "Whatever a problem with Clade made wrong is put right when the problem is fixed.",
+  "goals": [
+   "G-67"
+  ],
+  "level": "serious",
+  "risks": [
+   {
+    "misses": "what a problem with Clade made wrong is left wrong",
+    "reaches": [
+     "the work built on it",
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [],
+    "level": "serious",
+    "because": [
+     "reaches: other goals, the work built on it"
+    ]
+   }
+  ],
+  "goal_name": "Each thing that goes wrong is put right, along with the harm done."
+ },
+ {
+  "id": "UR-74",
+  "needs": "To see each change to Clade beside what it replaces, before approving it.",
+  "true_when": "Before approving a change to Clade, a Maintainer sees it beside what it replaces.",
+  "goals": [
+   "G-117"
+  ],
+  "level": "serious",
+  "risks": [
+   {
+    "misses": "a change to Clade is approved without being seen beside the old",
+    "reaches": [
+     "the work built on it",
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [],
+    "level": "serious",
+    "because": [
+     "reaches: other goals, the work built on it"
+    ]
+   },
+   {
+    "misses": "part of a change to Clade is left out of what is shown",
+    "reaches": [
+     "the work built on it",
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [],
+    "level": "serious",
+    "because": [
+     "reaches: other goals, the work built on it"
+    ]
+   }
+  ],
+  "goal_name": "Before each change made on purpose takes effect, that change is proven not to stop the goal being reached."
+ },
+ {
+  "id": "UR-75",
+  "needs": "To have each change to Clade proven not to stop it reaching its goals, before the change takes effect.",
+  "true_when": "Before a change to Clade takes effect, it is proven not to stop Clade reaching its goals.",
+  "goals": [
+   "G-117"
+  ],
+  "level": "serious",
+  "risks": [
+   {
+    "misses": "a change that stops Clade reaching its goals takes effect",
+    "reaches": [
+     "the work built on it",
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [],
+    "level": "serious",
+    "because": [
+     "reaches: other goals, the work built on it"
+    ]
+   }
+  ],
+  "goal_name": "Before each change made on purpose takes effect, that change is proven not to stop the goal being reached."
+ },
+ {
+  "id": "UR-76",
+  "needs": "To undo a change to Clade that made it worse.",
+  "true_when": "A Maintainer can undo a change to Clade that made it worse.",
+  "goals": [
+   "G-67"
+  ],
+  "level": "serious",
+  "risks": [
+   {
+    "misses": "a change that made Clade worse cannot be undone",
+    "reaches": [
+     "the work built on it",
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [],
+    "level": "serious",
+    "because": [
+     "reaches: other goals, the work built on it"
+    ]
+   },
+   {
+    "misses": "undoing a change also undoes later changes",
+    "reaches": [
+     "the work built on it",
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [
+     "Claude Ultra plan on Evren's account (formerly Max 20x)",
+     "Evren's working time"
+    ],
+    "level": "serious",
+    "because": [
+     "kind drawn on: money",
+     "reaches: other goals, the work built on it"
+    ]
+   }
+  ],
+  "goal_name": "Each thing that goes wrong is put right, along with the harm done."
+ },
+ {
+  "id": "UR-77",
+  "needs": "To be told when a problem they reported with Clade is fixed.",
+  "true_when": "The person is told when a problem they reported with Clade is fixed.",
+  "goals": [
+   "G-67"
+  ],
+  "level": "minor",
+  "risks": [
+   {
+    "misses": "a reporter is not told their problem is fixed",
+    "reaches": [],
+    "harms_a_person": false,
+    "uses_up": [
+     "Evren's working time"
+    ],
+    "level": "minor",
+    "because": [
+     "kind drawn on: time"
+    ]
+   }
+  ],
+  "goal_name": "Each thing that goes wrong is put right, along with the harm done."
+ },
+ {
+  "id": "UR-80",
+  "needs": "To have different ways of reaching each part of their goal keep being found, without asking for them.",
+  "true_when": "Different ways of reaching each part keep being found, without the person asking.",
+  "goals": [
+   "G-10"
+  ],
+  "level": "serious",
+  "risks": [
+   {
+    "misses": "different ways stop being found unless someone asks",
+    "reaches": [
+     "the work built on it",
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [],
+    "level": "serious",
+    "because": [
+     "reaches: other goals, the work built on it"
+    ]
+   }
+  ],
+  "goal_name": "For each part, different ways that could take the place of the way in use keep being found."
+ },
+ {
+  "id": "UR-142",
+  "needs": "To have better ways found even where more than one part of their goal must change, such as keeping something not kept before.",
+  "true_when": "Better ways are found even where more than one part must change, such as keeping something not kept before.",
+  "goals": [
+   "G-186"
+  ],
+  "level": "serious",
+  "risks": [
+   {
+    "misses": "a better way that needs several parts to change is not found",
+    "reaches": [
+     "the work built on it",
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [],
+    "level": "serious",
+    "because": [
+     "reaches: other goals, the work built on it"
+    ]
+   }
+  ],
+  "goal_name": "Where a better way needs more than one part to change, such as something kept that was not kept before, the goal is broken into parts again, and each part that changes is proven again before the change takes effect."
+ },
+ {
+  "id": "UR-81",
+  "needs": "To see each different way tried for a part of their goal, measured against the way in use on the same cases.",
+  "true_when": "The person can see each different way tried for a part, measured against the way in use on the same cases.",
+  "goals": [
+   "G-11"
+  ],
+  "level": "serious",
+  "risks": [
+   {
+    "misses": "a way tried is measured on other cases than the way in use",
+    "reaches": [
+     "the work built on it",
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [],
+    "level": "serious",
+    "because": [
+     "reaches: other goals, the work built on it"
+    ]
+   },
+   {
+    "misses": "a way tried is not shown",
+    "reaches": [],
+    "harms_a_person": false,
+    "uses_up": [],
+    "level": "negligible",
+    "because": []
+   }
+  ],
+  "goal_name": "For each part, whether each different way found is better than the way in use is known."
+ },
+ {
+  "id": "UR-82",
+  "needs": "To know whether a difference between two ways of reaching a part could be chance alone.",
+  "true_when": "The person can see whether a difference between two ways of reaching a part could be chance alone.",
+  "goals": [
+   "G-11"
+  ],
+  "level": "serious",
+  "risks": [
+   {
+    "misses": "a difference from chance alone is taken as a real gain",
+    "reaches": [
+     "the work built on it",
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [
+     "Claude Ultra plan on Evren's account (formerly Max 20x)"
+    ],
+    "level": "serious",
+    "because": [
+     "kind drawn on: money",
+     "reaches: other goals, the work built on it"
+    ]
+   },
+   {
+    "misses": "a real gain is taken for chance alone",
+    "reaches": [
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [],
+    "level": "serious",
+    "because": [
+     "reaches: other goals"
+    ]
+   }
+  ],
+  "goal_name": "For each part, whether each different way found is better than the way in use is known."
+ },
+ {
+  "id": "UR-83",
+  "needs": "To have a different way replace the way in use for a part of their goal only when it is better by as much as they set.",
+  "true_when": "A different way replaces the way in use for a part only when it is better by as much as the person set.",
+  "goals": [
+   "G-12"
+  ],
+  "level": "serious",
+  "risks": [
+   {
+    "misses": "a way replaces the one in use without being better by the gain set",
+    "reaches": [
+     "the work built on it",
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [
+     "Claude Ultra plan on Evren's account (formerly Max 20x)"
+    ],
+    "level": "serious",
+    "because": [
+     "kind drawn on: money",
+     "reaches: other goals, the work built on it"
+    ]
+   }
+  ],
+  "goal_name": "For each part, only a way known to be better takes the place of the way in use."
+ },
+ {
+  "id": "UR-84",
+  "needs": "To have what a part of their goal serves proven again whenever its way is replaced.",
+  "true_when": "Whenever the way of reaching a part is replaced, what the part serves is proven again.",
+  "goals": [
+   "G-12"
+  ],
+  "level": "serious",
+  "risks": [
+   {
+    "misses": "a new way that breaks what its part serves is kept",
+    "reaches": [
+     "the work built on it",
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [],
+    "level": "serious",
+    "because": [
+     "reaches: other goals, the work built on it"
+    ]
+   }
+  ],
+  "goal_name": "For each part, only a way known to be better takes the place of the way in use."
+ },
+ {
+  "id": "UR-141",
+  "needs": "To have a cheaper way take only the cases it is sure of, and hand the rest to an agent or a person.",
+  "true_when": "A cheaper way takes only the cases it is sure of, and hands the rest to an agent or a person.",
+  "goals": [
+   "G-12"
+  ],
+  "level": "serious",
+  "risks": [
+   {
+    "misses": "a cheaper way takes a case it is not sure of",
+    "reaches": [
+     "the work built on it",
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [],
+    "level": "serious",
+    "because": [
+     "reaches: other goals, the work built on it"
+    ]
+   },
+   {
+    "misses": "a cheaper way hands on cases it is sure of",
+    "reaches": [],
+    "harms_a_person": false,
+    "uses_up": [
+     "Claude Ultra plan on Evren's account (formerly Max 20x)",
+     "Evren's working time"
+    ],
+    "level": "serious",
+    "because": [
+     "kind drawn on: money"
+    ]
+   }
+  ],
+  "goal_name": "For each part, only a way known to be better takes the place of the way in use."
+ },
+ {
+  "id": "UR-85",
+  "needs": "To see what got better, and by how much, each time a way of reaching a part of their goal is replaced.",
+  "true_when": "Each time a way of reaching a part is replaced, the person can see what got better, and by how much.",
+  "goals": [
+   "G-12"
+  ],
+  "level": "negligible",
+  "risks": [
+   {
+    "misses": "what got better, and by how much, is not shown after a replacement",
+    "reaches": [],
+    "harms_a_person": false,
+    "uses_up": [],
+    "level": "negligible",
+    "because": []
+   }
+  ],
+  "goal_name": "For each part, only a way known to be better takes the place of the way in use."
+ },
+ {
+  "id": "UR-86",
+  "needs": "To see how well Clade's steps do on their own goals, on quality, speed and cost.",
+  "true_when": "The person can see how well Clade's steps do on their own goals, on quality, speed and cost.",
+  "goals": [
+   "G-11"
+  ],
+  "level": "serious",
+  "risks": [
+   {
+    "misses": "how well Clade's steps did on their goal is not shown",
+    "reaches": [
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [],
+    "level": "serious",
+    "because": [
+     "reaches: other goals"
+    ]
+   },
+   {
+    "misses": "Clade's steps are shown doing better than they did",
+    "reaches": [
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [],
+    "level": "serious",
+    "because": [
+     "reaches: other goals"
+    ]
+   }
+  ],
+  "goal_name": "For each part, whether each different way found is better than the way in use is known."
+ },
+ {
+  "id": "UR-87",
+  "needs": "To see how well each of Clade's own steps does across every goal it leads, on quality, speed and cost.",
+  "true_when": "A Maintainer can see how well each of Clade's steps does across every goal it leads, on quality, speed and cost.",
+  "goals": [
+   "G-11"
+  ],
+  "level": "serious",
+  "risks": [
+   {
+    "misses": "a weak step of Clade's goes unseen across the goals it leads",
+    "reaches": [
+     "the work built on it",
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [],
+    "level": "serious",
+    "because": [
+     "reaches: other goals, the work built on it"
+    ]
+   }
+  ],
+  "goal_name": "For each part, whether each different way found is better than the way in use is known."
+ },
+ {
+  "id": "UR-88",
+  "needs": "To see where Business users struggle with Clade.",
+  "true_when": "The person can see where Business users struggle with Clade.",
+  "goals": [
+   "G-10"
+  ],
+  "level": "minor",
+  "risks": [
+   {
+    "misses": "where Business users struggle with Clade goes unseen",
+    "reaches": [],
+    "harms_a_person": false,
+    "uses_up": [
+     "Evren's working time"
+    ],
+    "level": "minor",
+    "because": [
+     "kind drawn on: time"
+    ]
+   }
+  ],
+  "goal_name": "For each part, different ways that could take the place of the way in use keep being found."
+ },
+ {
+  "id": "UR-89",
+  "needs": "To be asked only what nothing they already gave, and nothing else available, can settle.",
+  "true_when": "The person is asked only what nothing they already gave, and nothing else available, can settle.",
+  "goals": [
+   "G-1"
+  ],
+  "level": "serious",
+  "risks": [
+   {
+    "misses": "Asked again what they already gave",
+    "reaches": [],
+    "harms_a_person": false,
+    "uses_up": [
+     "Evren's working time"
+    ],
+    "level": "minor",
+    "because": [
+     "kind drawn on: time"
+    ]
+   },
+   {
+    "misses": "Asked what the sources or other means settle",
+    "reaches": [
+     "the work built on it",
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [
+     "Evren's working time"
+    ],
+    "level": "serious",
+    "because": [
+     "reaches: other goals, the work built on it"
+    ]
+   }
+  ],
+  "goal_name": "Any goal a person states is reached, kept reached, and reached better each time."
+ },
+ {
+  "id": "UR-90",
+  "needs": "To be given, with each question, what they need to answer it.",
+  "true_when": "Each question comes with what the person needs to answer it.",
+  "goals": [
+   "G-1"
+  ],
+  "level": "serious",
+  "risks": [
+   {
+    "misses": "Asked a question without what is needed to answer it",
+    "reaches": [
+     "the work built on it",
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [
+     "Evren's working time"
+    ],
+    "level": "serious",
+    "because": [
+     "reaches: other goals, the work built on it"
+    ]
+   }
+  ],
+  "goal_name": "Any goal a person states is reached, kept reached, and reached better each time."
+ },
+ {
+  "id": "UR-91",
+  "needs": "To have each answer they give kept, so no one on their team is asked it again.",
+  "true_when": "Each answer is kept, so no one on the team is asked it again.",
+  "goals": [
+   "G-1"
+  ],
+  "level": "serious",
+  "risks": [
+   {
+    "misses": "An answer not kept, so someone is asked it again",
+    "reaches": [],
+    "harms_a_person": false,
+    "uses_up": [
+     "Evren's working time"
+    ],
+    "level": "minor",
+    "because": [
+     "kind drawn on: time"
+    ]
+   },
+   {
+    "misses": "An answer kept other than as it was given",
+    "reaches": [
+     "the work built on it",
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [
+     "Evren's working time",
+     "Claude Ultra plan on Evren's account (formerly Max 20x)"
+    ],
+    "level": "serious",
+    "because": [
+     "kind drawn on: money",
+     "reaches: other goals, the work built on it"
+    ]
+   }
+  ],
+  "goal_name": "Any goal a person states is reached, kept reached, and reached better each time."
+ },
+ {
+  "id": "UR-92",
+  "needs": "To be handed only the part of a task that needs a person, with what they need to do it.",
+  "true_when": "The person is handed only the part of a task that needs a person, with what they need to do it.",
+  "goals": [
+   "G-1"
+  ],
+  "level": "serious",
+  "risks": [
+   {
+    "misses": "Handed part of a task that Clade could do",
+    "reaches": [],
+    "harms_a_person": false,
+    "uses_up": [
+     "Evren's working time"
+    ],
+    "level": "minor",
+    "because": [
+     "kind drawn on: time"
+    ]
+   },
+   {
+    "misses": "Handed a part without what is needed to do it",
+    "reaches": [
+     "the work built on it",
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [
+     "Evren's working time"
+    ],
+    "level": "serious",
+    "because": [
+     "reaches: other goals, the work built on it"
+    ]
+   }
+  ],
+  "goal_name": "Any goal a person states is reached, kept reached, and reached better each time."
+ },
+ {
+  "id": "UR-93",
+  "needs": "To have each thing they do for Clade kept, with how they did it, so Clade can do it next time.",
+  "true_when": "Each thing the person does for Clade is kept, with how they did it, so Clade can do it next time.",
+  "goals": [
+   "G-1"
+  ],
+  "level": "serious",
+  "risks": [
+   {
+    "misses": "A thing a person did is not kept with how they did it",
+    "reaches": [],
+    "harms_a_person": false,
+    "uses_up": [
+     "Evren's working time"
+    ],
+    "level": "minor",
+    "because": [
+     "kind drawn on: time"
+    ]
+   },
+   {
+    "misses": "How a person did a thing is kept wrongly",
+    "reaches": [
+     "the work built on it",
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [
+     "Evren's working time",
+     "Claude Ultra plan on Evren's account (formerly Max 20x)"
+    ],
+    "level": "serious",
+    "because": [
+     "kind drawn on: money",
+     "reaches: other goals, the work built on it"
+    ]
+   }
+  ],
+  "goal_name": "Any goal a person states is reached, kept reached, and reached better each time."
+ },
+ {
+  "id": "UR-138",
+  "needs": "To have everything the agent learns from them kept in Clade or in one of the repositories named for their goal, never only in one agent's memory.",
+  "true_when": "Everything the agent learns from the person is kept in Clade or in one of the repositories named for the goal, never only in one agent's memory.",
+  "goals": [
+   "G-1"
+  ],
+  "level": "serious",
+  "risks": [
+   {
+    "misses": "What the agent learns is kept only in one agent's memory",
+    "reaches": [
+     "the work built on it",
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [
+     "Evren's working time",
+     "Claude Ultra plan on Evren's account (formerly Max 20x)"
+    ],
+    "level": "serious",
+    "because": [
+     "kind drawn on: money",
+     "reaches: other goals, the work built on it"
+    ]
+   }
+  ],
+  "goal_name": "Any goal a person states is reached, kept reached, and reached better each time."
+ },
+ {
+  "id": "UR-94",
+  "needs": "To see what Clade still needs a person for, and what it has learned to do alone.",
+  "true_when": "The person can see what Clade still needs a person for, and what it has learned to do alone.",
+  "goals": [
+   "G-1"
+  ],
+  "level": "minor",
+  "risks": [
+   {
+    "misses": "What still needs a person, and what no longer does, not shown",
+    "reaches": [],
+    "harms_a_person": false,
+    "uses_up": [
+     "Evren's working time"
+    ],
+    "level": "minor",
+    "because": [
+     "kind drawn on: time"
+    ]
+   }
+  ],
+  "goal_name": "Any goal a person states is reached, kept reached, and reached better each time."
+ },
+ {
+  "id": "UR-135",
+  "needs": "To be told when a part of their goal has shown what it must to run without a person checking it.",
+  "true_when": "The person is told when a part has shown what it must to run without a person checking it.",
+  "goals": [
+   "G-178"
+  ],
+  "level": "minor",
+  "risks": [
+   {
+    "misses": "the person is not told a part has earned running unchecked",
+    "reaches": [],
+    "harms_a_person": false,
+    "uses_up": [
+     "Evren's working time"
+    ],
+    "level": "minor",
+    "because": [
+     "kind drawn on: time"
+    ]
+   }
+  ],
+  "goal_name": "Each part is proven to do well enough to be used."
+ },
+ {
+  "id": "UR-5",
+  "needs": "To work on the same goal as others at the same time, without one undoing what another has approved.",
+  "true_when": "People can work on the same goal at the same time, and none undoes what another has approved.",
+  "goals": [
+   "G-1"
+  ],
+  "level": "serious",
+  "risks": [
+   {
+    "misses": "One person's change undoes what another approved",
+    "reaches": [
+     "the work built on it",
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [
+     "Evren's working time",
+     "Claude Ultra plan on Evren's account (formerly Max 20x)"
+    ],
+    "level": "serious",
+    "because": [
+     "kind drawn on: money",
+     "reaches: other goals, the work built on it"
+    ]
+   },
+   {
+    "misses": "People wait on each other to work on the same goal",
+    "reaches": [],
+    "harms_a_person": false,
+    "uses_up": [
+     "Evren's working time"
+    ],
+    "level": "minor",
+    "because": [
+     "kind drawn on: time"
+    ]
+   }
+  ],
+  "goal_name": "Any goal a person states is reached, kept reached, and reached better each time."
+ },
+ {
+  "id": "UR-95",
+  "needs": "To approve a change to Clade made by any Maintainer, their own included.",
+  "true_when": "A Maintainer can approve a change to Clade made by any Maintainer, their own included.",
+  "goals": [
+   "G-117"
+  ],
+  "level": "serious",
+  "risks": [
+   {
+    "misses": "a change to Clade waits on one particular Maintainer",
+    "reaches": [
+     "the work built on it",
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [],
+    "level": "serious",
+    "because": [
+     "reaches: other goals, the work built on it"
+    ]
+   }
+  ],
+  "goal_name": "Before each change made on purpose takes effect, that change is proven not to stop the goal being reached."
+ },
+ {
+  "id": "UR-96",
+  "needs": "To make any change a Developer can make, without reading or writing code.",
+  "true_when": "A Business user can make any change a Developer can make, without reading or writing code.",
+  "goals": [
+   "G-1"
+  ],
+  "level": "minor",
+  "risks": [
+   {
+    "misses": "A change only a Developer can make, by reading or writing code",
+    "reaches": [],
+    "harms_a_person": false,
+    "uses_up": [
+     "Evren's working time"
+    ],
+    "level": "minor",
+    "because": [
+     "kind drawn on: time"
+    ]
+   }
+  ],
+  "goal_name": "Any goal a person states is reached, kept reached, and reached better each time."
+ },
+ {
+  "id": "UR-97",
+  "needs": "To carry on with a goal where they or someone else left off, without having to remember where that was.",
+  "true_when": "The person can carry on with a goal where anyone left off, without having to remember where that was.",
+  "goals": [
+   "G-1"
+  ],
+  "level": "serious",
+  "risks": [
+   {
+    "misses": "Where work stopped is not found, so it starts over",
+    "reaches": [],
+    "harms_a_person": false,
+    "uses_up": [
+     "Evren's working time",
+     "Claude Ultra plan on Evren's account (formerly Max 20x)"
+    ],
+    "level": "serious",
+    "because": [
+     "kind drawn on: money"
+    ]
+   },
+   {
+    "misses": "Work picks up past a step that was not done",
+    "reaches": [
+     "the work built on it",
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [
+     "Evren's working time",
+     "Claude Ultra plan on Evren's account (formerly Max 20x)"
+    ],
+    "level": "serious",
+    "because": [
+     "kind drawn on: money",
+     "reaches: other goals, the work built on it"
+    ]
+   }
+  ],
+  "goal_name": "Any goal a person states is reached, kept reached, and reached better each time."
+ },
+ {
+  "id": "UR-98",
+  "needs": "To be guided through each step as much as they need.",
+  "true_when": "A Business user is guided through each step as much as they need.",
+  "goals": [
+   "G-1"
+  ],
+  "level": "serious",
+  "risks": [
+   {
+    "misses": "A Business user given less guidance than a step needs",
+    "reaches": [
+     "the work built on it",
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [
+     "Evren's working time"
+    ],
+    "level": "serious",
+    "because": [
+     "reaches: other goals, the work built on it"
+    ]
+   }
+  ],
+  "goal_name": "Any goal a person states is reached, kept reached, and reached better each time."
+ },
+ {
+  "id": "UR-99",
+  "needs": "To be led in their own way of working, kept so they need not say it twice.",
+  "true_when": "The person is led in their own way of working, and never has to say it twice.",
+  "goals": [
+   "G-1"
+  ],
+  "level": "minor",
+  "risks": [
+   {
+    "misses": "A way of working not kept, so it is said again",
+    "reaches": [],
+    "harms_a_person": false,
+    "uses_up": [
+     "Evren's working time"
+    ],
+    "level": "minor",
+    "because": [
+     "kind drawn on: time"
+    ]
+   },
+   {
+    "misses": "A person led against a way of working they stated",
+    "reaches": [],
+    "harms_a_person": false,
+    "uses_up": [
+     "Evren's working time"
+    ],
+    "level": "minor",
+    "because": [
+     "kind drawn on: time"
+    ]
+   }
+  ],
+  "goal_name": "Any goal a person states is reached, kept reached, and reached better each time."
+ },
+ {
+  "id": "UR-100",
+  "needs": "To understand everything Clade shows or asks them without first learning words only Clade uses.",
+  "true_when": "Nothing shown or asked uses words only Clade uses.",
+  "goals": [
+   "G-1"
+  ],
+  "level": "serious",
+  "risks": [
+   {
+    "misses": "Something shown or asked in words only Clade uses",
+    "reaches": [
+     "the work built on it",
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [
+     "Evren's working time"
+    ],
+    "level": "serious",
+    "because": [
+     "reaches: other goals, the work built on it"
+    ]
+   }
+  ],
+  "goal_name": "Any goal a person states is reached, kept reached, and reached better each time."
+ },
+ {
+  "id": "UR-101",
+  "needs": "To reach a first goal with Clade in their first session, without training beforehand.",
+  "true_when": "The person reaches a first goal with Clade in their first session, without training beforehand.",
+  "goals": [
+   "G-1"
+  ],
+  "level": "minor",
+  "risks": [
+   {
+    "misses": "No first goal reached in the first session without training",
+    "reaches": [],
+    "harms_a_person": false,
+    "uses_up": [
+     "Evren's working time"
+    ],
+    "level": "minor",
+    "because": [
+     "kind drawn on: time"
+    ]
+   }
+  ],
+  "goal_name": "Any goal a person states is reached, kept reached, and reached better each time."
+ },
+ {
+  "id": "UR-102",
+  "needs": "To use Clade as themselves, so everything they do in it is known to be theirs.",
+  "true_when": "Everything the person does in Clade is known to be theirs.",
+  "goals": [
+   "G-1"
+  ],
+  "level": "serious",
+  "risks": [
+   {
+    "misses": "An action recorded as someone's who did not do it",
+    "reaches": [
+     "the work built on it",
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [
+     "Evren's working time"
+    ],
+    "level": "serious",
+    "because": [
+     "reaches: other goals, the work built on it"
+    ]
+   }
+  ],
+  "goal_name": "Any goal a person states is reached, kept reached, and reached better each time."
+ },
+ {
+  "id": "UR-103",
+  "needs": "To keep their own accounts and credentials to themselves, never passed by Clade to anyone else.",
+  "true_when": "Clade passes no one's accounts or credentials to anyone else.",
+  "goals": [
+   "G-1"
+  ],
+  "level": "severe",
+  "risks": [
+   {
+    "misses": "A person's account or credentials passed to someone else",
+    "reaches": [
+     "the work built on it",
+     "other goals",
+     "people outside the team"
+    ],
+    "harms_a_person": true,
+    "uses_up": [
+     "Claude Ultra plan on Evren's account (formerly Max 20x)",
+     "Evren's working time"
+    ],
+    "level": "severe",
+    "because": [
+     "harms a person: True",
+     "reaches: people outside the team"
+    ]
+   }
+  ],
+  "goal_name": "Any goal a person states is reached, kept reached, and reached better each time."
+ },
+ {
+  "id": "UR-104",
+  "needs": "To be the only ones who can change Clade itself.",
+  "true_when": "Only Maintainers can change Clade itself.",
+  "goals": [
+   "G-1"
+  ],
+  "level": "serious",
+  "risks": [
+   {
+    "misses": "Clade changed by someone who is not a Maintainer",
+    "reaches": [
+     "the work built on it",
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [
+     "Evren's working time",
+     "Claude Ultra plan on Evren's account (formerly Max 20x)"
+    ],
+    "level": "serious",
+    "because": [
+     "kind drawn on: money",
+     "reaches: other goals, the work built on it"
+    ]
+   }
+  ],
+  "goal_name": "Any goal a person states is reached, kept reached, and reached better each time."
+ },
+ {
+  "id": "UR-105",
+  "needs": "To have Clade act with only the access they themselves have, never more.",
+  "true_when": "Clade acts with only the access of the person it acts for, never more.",
+  "goals": [
+   "G-1"
+  ],
+  "level": "serious",
+  "risks": [
+   {
+    "misses": "Clade acts with more access than the person it acts for",
+    "reaches": [
+     "the work built on it",
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [
+     "Evren's working time"
+    ],
+    "level": "serious",
+    "because": [
+     "reaches: other goals, the work built on it"
+    ]
+   }
+  ],
+  "goal_name": "Any goal a person states is reached, kept reached, and reached better each time."
+ },
+ {
+  "id": "UR-106",
+  "needs": "To know that no one outside the team can see their goals, their work, or what Clade keeps.",
+  "true_when": "No one outside the team can see the team's goals, its work, or what Clade keeps.",
+  "goals": [
+   "G-1"
+  ],
+  "level": "severe",
+  "risks": [
+   {
+    "misses": "The team's goals, work or records seen outside the team",
+    "reaches": [
+     "other goals",
+     "people outside the team"
+    ],
+    "harms_a_person": false,
+    "uses_up": [
+     "Evren's working time"
+    ],
+    "level": "severe",
+    "because": [
+     "reaches: people outside the team"
+    ]
+   }
+  ],
+  "goal_name": "Any goal a person states is reached, kept reached, and reached better each time."
+ },
+ {
+  "id": "UR-107",
+  "needs": "To have Clade send outside the team, such as to the model it runs on, only what the work needs.",
+  "true_when": "Each model is sent only what its step needs.",
+  "goals": [
+   "G-1"
+  ],
+  "level": "severe",
+  "risks": [
+   {
+    "misses": "A model sent more of the team's work than its step needs",
+    "reaches": [
+     "people outside the team"
+    ],
+    "harms_a_person": false,
+    "uses_up": [
+     "Claude Ultra plan on Evren's account (formerly Max 20x)",
+     "Graphics memory on the GPU server's NVIDIA RTX 3090 Ti"
+    ],
+    "level": "severe",
+    "because": [
+     "reaches: people outside the team"
+    ]
+   }
+  ],
+  "goal_name": "Any goal a person states is reached, kept reached, and reached better each time."
+ },
+ {
+  "id": "UR-150",
+  "needs": "To name the repositories their goal's information must stay within.",
+  "true_when": "Everything Clade keeps, reads or writes for a goal stays within the repositories named for it.",
+  "goals": [
+   "G-1"
+  ],
+  "level": "serious",
+  "risks": [
+   {
+    "misses": "A goal's information kept or written outside its named repositories",
+    "reaches": [
+     "the work built on it",
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [
+     "Evren's working time"
+    ],
+    "level": "serious",
+    "because": [
+     "reaches: other goals, the work built on it"
+    ]
+   },
+   {
+    "misses": "Information from outside a goal's named repositories read into it",
+    "reaches": [
+     "the work built on it",
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [
+     "Evren's working time",
+     "Claude Ultra plan on Evren's account (formerly Max 20x)"
+    ],
+    "level": "serious",
+    "because": [
+     "kind drawn on: money",
+     "reaches: other goals, the work built on it"
+    ]
+   }
+  ],
+  "goal_name": "Any goal a person states is reached, kept reached, and reached better each time."
+ },
+ {
+  "id": "UR-151",
+  "needs": "To have the agent work on their goal only when it is started in one of the repositories named for it.",
+  "true_when": "Started outside the repositories named for a goal, the agent says so and does no work on it.",
+  "goals": [
+   "G-1"
+  ],
+  "level": "serious",
+  "risks": [
+   {
+    "misses": "The agent works on a goal when started outside its named repositories",
+    "reaches": [
+     "the work built on it",
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [
+     "Evren's working time",
+     "Claude Ultra plan on Evren's account (formerly Max 20x)"
+    ],
+    "level": "serious",
+    "because": [
+     "kind drawn on: money",
+     "reaches: other goals, the work built on it"
+    ]
+   }
+  ],
+  "goal_name": "Any goal a person states is reached, kept reached, and reached better each time."
+ },
+ {
+  "id": "UR-108",
+  "needs": "To have everything Clade keeps about their goals kept in their own repositories, where they can read it.",
+  "true_when": "Everything Clade keeps about the team's goals is in the team's own repositories, where they can read it.",
+  "goals": [
+   "G-1"
+  ],
+  "level": "serious",
+  "risks": [
+   {
+    "misses": "Something kept about a goal not readable in the team's repositories",
+    "reaches": [
+     "the work built on it",
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [
+     "Evren's working time"
+    ],
+    "level": "serious",
+    "because": [
+     "reaches: other goals, the work built on it"
+    ]
+   }
+  ],
+  "goal_name": "Any goal a person states is reached, kept reached, and reached better each time."
+ },
+ {
+  "id": "UR-109",
+  "needs": "To see who changed each thing Clade keeps, and when.",
+  "true_when": "The person can see who changed each thing Clade keeps, and when.",
+  "goals": [
+   "G-1"
+  ],
+  "level": "minor",
+  "risks": [
+   {
+    "misses": "A change to a record has no trace of who made it or when",
+    "reaches": [],
+    "harms_a_person": false,
+    "uses_up": [
+     "Evren's working time"
+    ],
+    "level": "minor",
+    "because": [
+     "kind drawn on: time"
+    ]
+   }
+  ],
+  "goal_name": "Any goal a person states is reached, kept reached, and reached better each time."
+ },
+ {
+  "id": "UR-110",
+  "needs": "To get back any earlier version of what Clade keeps.",
+  "true_when": "The person can get back any earlier version of what Clade keeps.",
+  "goals": [
+   "G-1"
+  ],
+  "level": "serious",
+  "risks": [
+   {
+    "misses": "An earlier version of a record cannot be got back",
+    "reaches": [
+     "the work built on it",
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [
+     "Evren's working time",
+     "Claude Ultra plan on Evren's account (formerly Max 20x)"
+    ],
+    "level": "serious",
+    "because": [
+     "kind drawn on: money",
+     "reaches: other goals, the work built on it"
+    ]
+   }
+  ],
+  "goal_name": "Any goal a person states is reached, kept reached, and reached better each time."
+ },
+ {
+  "id": "UR-111",
+  "needs": "To have what Clade keeps never left half written or broken.",
+  "true_when": "Nothing kept is left half written or broken.",
+  "goals": [
+   "G-1"
+  ],
+  "level": "serious",
+  "risks": [
+   {
+    "misses": "A record left half written or broken",
+    "reaches": [
+     "the work built on it",
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [
+     "Evren's working time",
+     "Claude Ultra plan on Evren's account (formerly Max 20x)"
+    ],
+    "level": "serious",
+    "because": [
+     "kind drawn on: money",
+     "reaches: other goals, the work built on it"
+    ]
+   }
+  ],
+  "goal_name": "Any goal a person states is reached, kept reached, and reached better each time."
+ },
+ {
+  "id": "UR-112",
+  "needs": "To see and correct what Clade keeps about them as a person, such as their way of working.",
+  "true_when": "The person can see and correct what Clade keeps about them, such as their way of working.",
+  "goals": [
+   "G-1"
+  ],
+  "level": "minor",
+  "risks": [
+   {
+    "misses": "A person cannot see or correct what is kept about them",
+    "reaches": [],
+    "harms_a_person": false,
+    "uses_up": [
+     "Evren's working time"
+    ],
+    "level": "minor",
+    "because": [
+     "kind drawn on: time"
+    ]
+   }
+  ],
+  "goal_name": "Any goal a person states is reached, kept reached, and reached better each time."
+ },
+ {
+  "id": "UR-113",
+  "needs": "To remove what Clade keeps about a goal when the team decides it should go.",
+  "true_when": "When the team decides, what Clade keeps about a goal can be removed.",
+  "goals": [
+   "G-1"
+  ],
+  "level": "negligible",
+  "risks": [
+   {
+    "misses": "What the team decided to remove stays kept",
+    "reaches": [],
+    "harms_a_person": false,
+    "uses_up": [],
+    "level": "negligible",
+    "because": []
+   }
+  ],
+  "goal_name": "Any goal a person states is reached, kept reached, and reached better each time."
+ },
+ {
+  "id": "UR-114",
+  "needs": "To use Clade on a desktop or laptop computer, with a keyboard and mouse.",
+  "true_when": "The person can use Clade on a desktop or laptop computer, with a keyboard and mouse.",
+  "goals": [
+   "G-1"
+  ],
+  "level": "minor",
+  "risks": [
+   {
+    "misses": "Part of Clade unusable on a computer with keyboard and mouse",
+    "reaches": [],
+    "harms_a_person": false,
+    "uses_up": [
+     "Evren's working time"
+    ],
+    "level": "minor",
+    "because": [
+     "kind drawn on: time"
+    ]
+   }
+  ],
+  "goal_name": "Any goal a person states is reached, kept reached, and reached better each time."
+ },
+ {
+  "id": "UR-115",
+  "needs": "To use Clade on macOS or Windows.",
+  "true_when": "The person can use Clade on macOS or Windows.",
+  "goals": [
+   "G-1"
+  ],
+  "level": "minor",
+  "risks": [
+   {
+    "misses": "Clade does not run on the person's macOS or Windows machine",
+    "reaches": [],
+    "harms_a_person": false,
+    "uses_up": [
+     "Evren's working time"
+    ],
+    "level": "minor",
+    "because": [
+     "kind drawn on: time"
+    ]
+   }
+  ],
+  "goal_name": "Any goal a person states is reached, kept reached, and reached better each time."
+ },
+ {
+  "id": "UR-116",
+  "needs": "To use Clade with the Claude or ChatGPT account they already have.",
+  "true_when": "The person can use Clade with the Claude or ChatGPT account they already have.",
+  "goals": [
+   "G-1"
+  ],
+  "level": "minor",
+  "risks": [
+   {
+    "misses": "Clade needs an account the person does not already have",
+    "reaches": [],
+    "harms_a_person": false,
+    "uses_up": [
+     "Evren's working time"
+    ],
+    "level": "minor",
+    "because": [
+     "kind drawn on: time"
+    ]
+   }
+  ],
+  "goal_name": "Any goal a person states is reached, kept reached, and reached better each time."
+ },
+ {
+  "id": "UR-137",
+  "needs": "To have Clade work the same for them whichever coding agent or machine they start it from.",
+  "true_when": "Clade works the same whichever coding agent or machine the person starts it from.",
+  "goals": [
+   "G-1"
+  ],
+  "level": "serious",
+  "risks": [
+   {
+    "misses": "Clade works differently under another coding agent or machine",
+    "reaches": [
+     "the work built on it",
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [
+     "Evren's working time",
+     "Claude Ultra plan on Evren's account (formerly Max 20x)"
+    ],
+    "level": "serious",
+    "because": [
+     "kind drawn on: money",
+     "reaches: other goals, the work built on it"
+    ]
+   }
+  ],
+  "goal_name": "Any goal a person states is reached, kept reached, and reached better each time."
+ },
+ {
+  "id": "UR-117",
+  "needs": "To use Clade with the repositories where their applications already live, on GitHub.",
+  "true_when": "The person can use Clade with the repositories on GitHub where their applications already live.",
+  "goals": [
+   "G-1"
+  ],
+  "level": "serious",
+  "risks": [
+   {
+    "misses": "Clade cannot work in the GitHub repositories the apps live in",
+    "reaches": [
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [
+     "Evren's working time"
+    ],
+    "level": "serious",
+    "because": [
+     "reaches: other goals"
+    ]
+   }
+  ],
+  "goal_name": "Any goal a person states is reached, kept reached, and reached better each time."
+ },
+ {
+  "id": "UR-118",
+  "needs": "To follow Clade's view in the web browser they already use.",
+  "true_when": "The person can follow Clade's view in the web browser they already use.",
+  "goals": [
+   "G-1"
+  ],
+  "level": "minor",
+  "risks": [
+   {
+    "misses": "The view does not work in the person's browser",
+    "reaches": [],
+    "harms_a_person": false,
+    "uses_up": [
+     "Evren's working time"
+    ],
+    "level": "minor",
+    "because": [
+     "kind drawn on: time"
+    ]
+   }
+  ],
+  "goal_name": "Any goal a person states is reached, kept reached, and reached better each time."
+ },
+ {
+  "id": "UR-119",
+  "needs": "To read Clade's view on a laptop screen without scrolling sideways.",
+  "true_when": "Clade's view reads on a laptop screen without scrolling sideways.",
+  "goals": [
+   "G-1"
+  ],
+  "level": "minor",
+  "risks": [
+   {
+    "misses": "The view runs wider than a laptop screen",
+    "reaches": [],
+    "harms_a_person": false,
+    "uses_up": [
+     "Evren's working time"
+    ],
+    "level": "minor",
+    "because": [
+     "kind drawn on: time"
+    ]
+   }
+  ],
+  "goal_name": "Any goal a person states is reached, kept reached, and reached better each time."
+ },
+ {
+  "id": "UR-120",
+  "needs": "To see whatever they ask Clade's view to show within 2 seconds.",
+  "true_when": "Whatever the person asks Clade's view to show appears within 2 seconds.",
+  "goals": [
+   "G-1"
+  ],
+  "level": "minor",
+  "risks": [
+   {
+    "misses": "The view takes over 2 seconds to show what is asked",
+    "reaches": [],
+    "harms_a_person": false,
+    "uses_up": [
+     "Evren's working time"
+    ],
+    "level": "minor",
+    "because": [
+     "kind drawn on: time"
+    ]
+   }
+  ],
+  "goal_name": "Any goal a person states is reached, kept reached, and reached better each time."
+ },
+ {
+  "id": "UR-121",
+  "needs": "To see each change to what Clade keeps appear in the view within 5 seconds, without reloading it.",
+  "true_when": "Each change to what Clade keeps appears in the view within 5 seconds, without reloading it.",
+  "goals": [
+   "G-1"
+  ],
+  "level": "serious",
+  "risks": [
+   {
+    "misses": "A change shows in the view late, or only after reloading",
+    "reaches": [
+     "the work built on it",
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [
+     "Evren's working time"
+    ],
+    "level": "serious",
+    "because": [
+     "reaches: other goals, the work built on it"
+    ]
+   }
+  ],
+  "goal_name": "Any goal a person states is reached, kept reached, and reached better each time."
+ },
+ {
+  "id": "UR-122",
+  "needs": "To know within 1 minute when work running in the background needs something from them.",
+  "true_when": "Within 1 minute of work running in the background needing something from the person, they are told.",
+  "goals": [
+   "G-1"
+  ],
+  "level": "negligible",
+  "risks": [
+   {
+    "misses": "Not told within 1 minute that background work needs them",
+    "reaches": [],
+    "harms_a_person": false,
+    "uses_up": [],
+    "level": "negligible",
+    "because": []
+   }
+  ],
+  "goal_name": "Any goal a person states is reached, kept reached, and reached better each time."
+ },
+ {
+  "id": "UR-123",
+  "needs": "To have all 5 people on the team use Clade at the same time.",
+  "true_when": "All 5 people on the team can use Clade at the same time.",
+  "goals": [
+   "G-1"
+  ],
+  "level": "minor",
+  "risks": [
+   {
+    "misses": "Fewer than 5 people can use Clade at the same time",
+    "reaches": [],
+    "harms_a_person": false,
+    "uses_up": [
+     "Evren's working time"
+    ],
+    "level": "minor",
+    "because": [
+     "kind drawn on: time"
+    ]
+   }
+  ],
+  "goal_name": "Any goal a person states is reached, kept reached, and reached better each time."
+ },
+ {
+  "id": "UR-124",
+  "needs": "To have up to 5 goals worked on at once across the team.",
+  "true_when": "Up to 5 goals can be worked on at once across the team.",
+  "goals": [
+   "G-1"
+  ],
+  "level": "minor",
+  "risks": [
+   {
+    "misses": "Fewer than 5 goals can be worked on at once",
+    "reaches": [],
+    "harms_a_person": false,
+    "uses_up": [
+     "Evren's working time"
+    ],
+    "level": "minor",
+    "because": [
+     "kind drawn on: time"
+    ]
+   }
+  ],
+  "goal_name": "Any goal a person states is reached, kept reached, and reached better each time."
+ },
+ {
+  "id": "UR-125",
+  "needs": "To carry on with a goal from where it stopped when Clade is interrupted, such as by a lost connection or a closed laptop.",
+  "true_when": "When Clade is interrupted, such as by a lost connection or a closed laptop, the goal carries on from where it stopped.",
+  "goals": [
+   "G-1"
+  ],
+  "level": "serious",
+  "risks": [
+   {
+    "misses": "Work done before an interruption is lost",
+    "reaches": [],
+    "harms_a_person": false,
+    "uses_up": [
+     "Evren's working time",
+     "Claude Ultra plan on Evren's account (formerly Max 20x)"
+    ],
+    "level": "serious",
+    "because": [
+     "kind drawn on: money"
+    ]
+   },
+   {
+    "misses": "A step cut off partway is carried on as if finished",
+    "reaches": [
+     "the work built on it",
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [
+     "Evren's working time",
+     "Claude Ultra plan on Evren's account (formerly Max 20x)"
+    ],
+    "level": "serious",
+    "because": [
+     "kind drawn on: money",
+     "reaches: other goals, the work built on it"
+    ]
+   }
+  ],
+  "goal_name": "Any goal a person states is reached, kept reached, and reached better each time."
+ },
+ {
+  "id": "UR-126",
+  "needs": "To lose no answer, approval or record when something fails partway.",
+  "true_when": "No answer, approval or record is lost if something fails partway.",
+  "goals": [
+   "G-1"
+  ],
+  "level": "serious",
+  "risks": [
+   {
+    "misses": "An answer, approval or record lost when something fails partway",
+    "reaches": [
+     "the work built on it",
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [
+     "Evren's working time",
+     "Claude Ultra plan on Evren's account (formerly Max 20x)"
+    ],
+    "level": "serious",
+    "because": [
+     "kind drawn on: money",
+     "reaches: other goals, the work built on it"
+    ]
+   }
+  ],
+  "goal_name": "Any goal a person states is reached, kept reached, and reached better each time."
+ },
+ {
+  "id": "UR-127",
+  "needs": "To have each change Clade makes to their application either made in full or not at all.",
+  "true_when": "Each change Clade makes to an application is made in full or not at all.",
+  "goals": [
+   "G-6"
+  ],
+  "level": "serious",
+  "risks": [
+   {
+    "misses": "a change to an application is left half made",
+    "reaches": [
+     "the work built on it",
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [],
+    "level": "serious",
+    "because": [
+     "reaches: other goals, the work built on it"
+    ]
+   }
+  ],
+  "goal_name": "Each part is reached by the way chosen for it, with its guards in place."
+ },
+ {
+  "id": "UR-144",
+  "needs": "To have Clade run on a model they may use in any way, including commercially and in products they keep closed.",
+  "true_when": "Clade can run on a model that may be used in any way, including commercially and in products kept closed.",
+  "goals": [],
+  "level": "serious",
+  "risks": [
+   {
+    "misses": "Clade runs only on models whose terms limit commercial or closed use",
+    "reaches": [
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [],
+    "level": "serious",
+    "because": [
+     "reaches: other goals"
+    ]
+   }
+  ],
+  "goal_name": "Met in every stage"
+ },
+ {
+  "id": "UR-128",
+  "needs": "To set up Clade in a new repository within 10 minutes.",
+  "true_when": "A Developer can set up Clade in a new repository within 10 minutes.",
+  "goals": [
+   "G-1"
+  ],
+  "level": "serious",
+  "risks": [
+   {
+    "misses": "Setting up Clade in a new repository takes over 10 minutes",
+    "reaches": [],
+    "harms_a_person": false,
+    "uses_up": [
+     "Evren's working time"
+    ],
+    "level": "minor",
+    "because": [
+     "kind drawn on: time"
+    ]
+   },
+   {
+    "misses": "Set-up leaves a repository missing part of what Clade needs",
+    "reaches": [
+     "the work built on it",
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [
+     "Evren's working time",
+     "Claude Ultra plan on Evren's account (formerly Max 20x)"
+    ],
+    "level": "serious",
+    "because": [
+     "kind drawn on: money",
+     "reaches: other goals, the work built on it"
+    ]
+   }
+  ],
+  "goal_name": "Any goal a person states is reached, kept reached, and reached better each time."
+ },
+ {
+  "id": "UR-152",
+  "needs": "To have each repository named for their goal that they work in set up for them, with the settings it carries.",
+  "true_when": "Each person who works in a repository named for a goal finds it set up for them, with its settings in force, such as the agent's memory turned off.",
+  "goals": [
+   "G-1"
+  ],
+  "level": "serious",
+  "risks": [
+   {
+    "misses": "A person must set up a named repository by hand",
+    "reaches": [],
+    "harms_a_person": false,
+    "uses_up": [
+     "Evren's working time"
+    ],
+    "level": "minor",
+    "because": [
+     "kind drawn on: time"
+    ]
+   },
+   {
+    "misses": "A person works in a named repository with its settings missing",
+    "reaches": [
+     "the work built on it",
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [
+     "Evren's working time",
+     "Claude Ultra plan on Evren's account (formerly Max 20x)"
+    ],
+    "level": "serious",
+    "because": [
+     "kind drawn on: money",
+     "reaches: other goals, the work built on it"
+    ]
+   }
+  ],
+  "goal_name": "Any goal a person states is reached, kept reached, and reached better each time."
+ },
+ {
+  "id": "UR-129",
+  "needs": "To make each new version of Clade ready for every repository that uses it.",
+  "true_when": "A Maintainer can make each new version of Clade ready for every repository that uses it.",
+  "goals": [
+   "G-12"
+  ],
+  "level": "serious",
+  "risks": [
+   {
+    "misses": "a new Clade version is not ready for a repository that uses it",
+    "reaches": [
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [],
+    "level": "serious",
+    "because": [
+     "reaches: other goals"
+    ]
+   }
+  ],
+  "goal_name": "For each part, only a way known to be better takes the place of the way in use."
+ },
+ {
+  "id": "UR-130",
+  "needs": "To know when a newer version of Clade than the one their repository runs fixes a problem they have.",
+  "true_when": "A Developer is told when a newer version of Clade than the one their repository runs fixes a problem they have.",
+  "goals": [
+   "G-11"
+  ],
+  "level": "serious",
+  "risks": [
+   {
+    "misses": "a Developer is not told a newer Clade version fixes their problem",
+    "reaches": [
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [
+     "Evren's working time"
+    ],
+    "level": "serious",
+    "because": [
+     "reaches: other goals"
+    ]
+   }
+  ],
+  "goal_name": "For each part, whether each different way found is better than the way in use is known."
+ },
+ {
+  "id": "UR-131",
+  "needs": "To see what changed in a new version of Clade before taking it.",
+  "true_when": "Before taking a new version of Clade, a Developer can see what changed in it.",
+  "goals": [
+   "G-12"
+  ],
+  "level": "serious",
+  "risks": [
+   {
+    "misses": "what changed in a new Clade version is not shown before taking it",
+    "reaches": [
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [],
+    "level": "serious",
+    "because": [
+     "reaches: other goals"
+    ]
+   },
+   {
+    "misses": "what is shown leaves out something the new version changes",
+    "reaches": [
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [],
+    "level": "serious",
+    "because": [
+     "reaches: other goals"
+    ]
+   }
+  ],
+  "goal_name": "For each part, only a way known to be better takes the place of the way in use."
+ },
+ {
+  "id": "UR-1",
+  "needs": "To take a new version of Clade into a repository only when they choose.",
+  "true_when": "A repository takes a new version of Clade only when a Developer chooses.",
+  "goals": [
+   "G-12"
+  ],
+  "level": "serious",
+  "risks": [
+   {
+    "misses": "a repository takes a new Clade version no Developer chose",
+    "reaches": [
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [],
+    "level": "serious",
+    "because": [
+     "reaches: other goals"
+    ]
+   }
+  ],
+  "goal_name": "For each part, only a way known to be better takes the place of the way in use."
+ },
+ {
+  "id": "UR-132",
+  "needs": "To go back to the version of Clade a repository ran before, when a new one causes trouble.",
+  "true_when": "A Developer can put a repository back on the version of Clade it ran before, when a new one causes trouble.",
+  "goals": [
+   "G-67"
+  ],
+  "level": "serious",
+  "risks": [
+   {
+    "misses": "a repository cannot go back to the Clade version it ran before",
+    "reaches": [
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [],
+    "level": "serious",
+    "because": [
+     "reaches: other goals"
+    ]
+   },
+   {
+    "misses": "going back to an earlier Clade version loses work",
+    "reaches": [
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [
+     "Claude Ultra plan on Evren's account (formerly Max 20x)",
+     "Evren's working time"
+    ],
+    "level": "serious",
+    "because": [
+     "kind drawn on: money",
+     "reaches: other goals"
+    ]
+   }
+  ],
+  "goal_name": "Each thing that goes wrong is put right, along with the harm done."
+ },
+ {
+  "id": "UR-133",
+  "needs": "To get help from a Maintainer when Clade cannot settle something.",
+  "true_when": "When Clade cannot settle something, the person can get help from a Maintainer.",
+  "goals": [
+   "G-1"
+  ],
+  "level": "serious",
+  "risks": [
+   {
+    "misses": "No way to reach a Maintainer when Clade cannot settle something",
+    "reaches": [],
+    "harms_a_person": false,
+    "uses_up": [
+     "Evren's working time"
+    ],
+    "level": "minor",
+    "because": [
+     "kind drawn on: time"
+    ]
+   },
+   {
+    "misses": "Clade guesses what it cannot settle instead of seeking help",
+    "reaches": [
+     "the work built on it",
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [
+     "Evren's working time",
+     "Claude Ultra plan on Evren's account (formerly Max 20x)"
+    ],
+    "level": "serious",
+    "because": [
+     "kind drawn on: money",
+     "reaches: other goals, the work built on it"
+    ]
+   }
+  ],
+  "goal_name": "Any goal a person states is reached, kept reached, and reached better each time."
+ }
+]

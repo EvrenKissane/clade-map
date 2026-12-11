@@ -1,0 +1,2020 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>:root{color-scheme:light;box-sizing:border-box}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Clade Map</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Layout: one full-window map. A top bar picks the piece, the map zooms in and out, one caption line sits below.
+   Colour is kept for who does the work: a person (amber, only where a person is needed), the agent, a worker, a tool. Everything else is ink and grey. */
+:root {
+  --ground: #eef1ef; --band: #e4e9e6; --surface: #ffffff; --ink: #17211e; --muted: #5b6863; --faint: #8c9a94;
+  --line: #d3dbd7; --line-strong: #97a69f;
+  --accent: #17211e; --on-accent: #ffffff; --hl-soft: rgba(23, 33, 30, 0.06);
+  --person: #a35f00; --person-soft: #fcebcd;
+  --agent: #0b7a6c; --agent-soft: #d6efe9;
+  --worker: #6a4bc4; --worker-soft: #ebe5fb;
+  --tool: #2c5ea8; --tool-soft: #e0e9f8;
+  --flow: #3f4b47; --flow-soft: #f4f6f5;
+  --rec: #55625d; --rec-soft: #eef2f0;
+  --s0: #8c9894; --s0-soft: #eff2f1; --s1: #4f7d22; --s1-soft: #e4efd6; --s2: #c24a12; --s2-soft: #fbe2d4; --s3: #b4232a; --s3-soft: #f8d7d8;
+  --shadow: 0 8px 28px rgba(18, 32, 28, 0.16);
+  --disp: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --body: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ground: #0f1513; --band: #151d1a; --surface: #1a2320; --ink: #e3ebe8; --muted: #9aaaa4; --faint: #6e7d78;
+    --line: #2c3935; --line-strong: #536560;
+    --accent: #e3ebe8; --on-accent: #0f1513; --hl-soft: rgba(227, 235, 232, 0.07);
+    --person: #f2bd52; --person-soft: #3b2b0e; --agent: #4fcab9; --agent-soft: #12342f;
+    --worker: #a993f0; --worker-soft: #2a2346; --tool: #7fb0ef; --tool-soft: #1a2a42;
+    --flow: #b9c5c0; --flow-soft: #1d2623; --rec: #a5b3ae; --rec-soft: #212b28;
+    --s0: #83928d; --s0-soft: #1f2926; --s1: #9cc860; --s1-soft: #22301a; --s2: #f28a5c; --s2-soft: #3d2418; --s3: #f0727a; --s3-soft: #3e1c1f;
+    --shadow: 0 8px 28px rgba(0, 0, 0, 0.5);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --ground: #0f1513; --band: #151d1a; --surface: #1a2320; --ink: #e3ebe8; --muted: #9aaaa4; --faint: #6e7d78;
+  --line: #2c3935; --line-strong: #536560;
+  --accent: #e3ebe8; --on-accent: #0f1513; --hl-soft: rgba(227, 235, 232, 0.07);
+  --person: #f2bd52; --person-soft: #3b2b0e; --agent: #4fcab9; --agent-soft: #12342f;
+  --worker: #a993f0; --worker-soft: #2a2346; --tool: #7fb0ef; --tool-soft: #1a2a42;
+  --flow: #b9c5c0; --flow-soft: #1d2623; --rec: #a5b3ae; --rec-soft: #212b28;
+  --s0: #83928d; --s0-soft: #1f2926; --s1: #9cc860; --s1-soft: #22301a; --s2: #f28a5c; --s2-soft: #3d2418; --s3: #f0727a; --s3-soft: #3e1c1f;
+  --shadow: 0 8px 28px rgba(0, 0, 0, 0.5);
+  color-scheme: dark;
+}
+[hidden] { display: none !important; }
+html { height: 100%; box-sizing: border-box; }
+*, *::before, *::after { box-sizing: inherit; }
+body { height: 100%; margin: 0; background: var(--ground); color: var(--ink); font-family: var(--body); font-size: 14px; line-height: 1.45; overflow: hidden; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.app { height: 100%; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; grid-template-columns: minmax(0, 1fr); }
+.app > * { min-width: 0; }
+
+/* Top bar */
+.top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding-block: 8px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); background: var(--surface); border-bottom: 1px solid var(--line); position: relative; z-index: 5; }
+.brand { display: flex; align-items: center; gap: 8px; font-family: var(--disp); font-weight: 700; font-size: 17px; letter-spacing: -0.01em; white-space: nowrap; }
+.brand svg { width: 22px; height: 22px; flex: none; }
+.seg { display: flex; gap: 2px; padding: 2px; background: var(--ground); border: 1px solid var(--line); border-radius: 10px; overflow-x: auto; scrollbar-width: none; min-width: 0; max-width: 100%; }
+.seg::-webkit-scrollbar { display: none; }
+.seg button { flex: none; border: 0; background: transparent; color: var(--muted); font-weight: 500; font-size: 13px; padding: 6px 11px; border-radius: 8px; cursor: pointer; white-space: nowrap; }
+.seg button:hover { color: var(--ink); }
+.seg button[aria-selected="true"] { background: var(--surface); color: var(--ink); font-weight: 600; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12); }
+.seg .n { font-family: var(--mono); font-size: 11px; color: var(--faint); margin-right: 6px; }
+.seg .short { display: none; }
+.spacer { flex: 1 1 0; }
+.btn { display: inline-flex; align-items: center; gap: 7px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 8px; padding: 6px 12px; font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+.btn:hover { border-color: var(--line-strong); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.btn svg { width: 12px; height: 12px; }
+@media (max-width: 1080px) { .seg .long { display: none; } .seg .short { display: inline; } }
+@media (max-width: 640px) { .seg { order: 3; flex: 1 1 100%; } .spacer { display: none; } .brand { flex: 1 1 auto; } }
+
+/* Map */
+.canvas { position: relative; min-height: 0; overflow: hidden; }
+#map { width: 100%; height: 100%; display: block; touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab; }
+#map:active { cursor: grabbing; }
+.float { position: absolute; z-index: 3; }
+.crumbs { top: 10px; left: max(12px, env(safe-area-inset-left, 0px)); right: 64px; display: flex; align-items: center; gap: 8px; pointer-events: none; }
+.crumbs > * { pointer-events: auto; }
+.crumbs .path { background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; font-size: 12.5px; color: var(--muted); box-shadow: var(--shadow); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.crumbs .path b { color: var(--ink); font-weight: 600; }
+.crumbs .tag { background: var(--surface); border: 1.5px dashed var(--line-strong); border-radius: 999px; padding: 3px 10px; font-size: 12px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+.legend { left: max(12px, env(safe-area-inset-left, 0px)); bottom: 10px; right: 64px; display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; pointer-events: none; font-size: 12px; color: var(--muted); }
+.legend:empty { display: none; }
+.legend .item { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; background: color-mix(in srgb, var(--ground) 82%, transparent); border-radius: 6px; padding: 1px 4px; }
+.sw { display: inline-block; width: 14px; height: 10px; border-radius: 3px; border: 1.5px solid; flex: none; }
+.sw.person { background: var(--person-soft); border-color: var(--person); }
+.sw.agent { background: var(--agent-soft); border-color: var(--agent); }
+.sw.worker { background: var(--worker-soft); border-color: var(--worker); }
+.sw.tool { background: var(--tool-soft); border-color: var(--tool); }
+.sw.flow { background: var(--flow-soft); border-color: var(--flow); border-style: double; border-width: 3px; }
+.sw.rec { background: var(--rec-soft); border-color: var(--rec); }
+.sw.clade { background: var(--tool-soft); border-color: var(--tool); }
+.sw.dash { background: transparent; border-color: var(--line-strong); border-style: dashed; }
+.sw.out { background: var(--surface); border-color: var(--rec); }
+.tp-ic { width: 16px; height: 16px; flex: none; }
+.zoombar { right: max(12px, env(safe-area-inset-right, 0px)); bottom: 10px; display: grid; gap: 6px; }
+.zoombar button { width: 36px; height: 36px; border-radius: 9px; border: 1px solid var(--line); background: var(--surface); box-shadow: var(--shadow); cursor: pointer; display: grid; place-items: center; color: var(--ink); }
+.zoombar button:hover { border-color: var(--line-strong); }
+.zoombar svg { width: 16px; height: 16px; }
+.loading { inset: 0; display: grid; place-items: center; color: var(--muted); font-size: 15px; background: var(--ground); padding: 24px; text-align: center; }
+
+/* Caption bar */
+.capbar { display: flex; align-items: center; gap: 10px; min-height: 36px; padding-block: 7px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); background: var(--ink); color: var(--surface); font-weight: 500; font-size: 14px; }
+.capbar .num { flex: none; font-family: var(--mono); font-size: 11.5px; padding: 1px 7px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--surface) 40%, transparent); }
+.capbar .num:empty { display: none; }
+.capbar .txt { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Card on the map */
+.card { width: min(340px, calc(100% - 24px)); max-height: min(70%, 520px); overflow: auto; background: var(--surface); background: color-mix(in srgb, var(--surface) 90%, transparent); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); padding: 12px 14px 14px; font-size: 13px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; align-content: start; transition: opacity 0.18s ease; }
+@supports ((backdrop-filter: blur(4px)) or (-webkit-backdrop-filter: blur(4px))) { .card { -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); } }
+.card.faded { opacity: 0.35; }
+.card.docked { left: 8px !important; right: 8px; bottom: 50px; top: auto !important; width: auto; max-height: 55%; }
+.card .hd { display: flex; align-items: flex-start; gap: 8px; }
+.card h3 { margin: 0; flex: 1; font-family: var(--disp); font-size: 16px; line-height: 1.25; font-weight: 600; text-wrap: balance; }
+.card .x { flex: none; border: 0; background: none; color: var(--muted); cursor: pointer; font-size: 18px; line-height: 1; padding: 2px 6px; border-radius: 6px; }
+.card .x:hover { background: var(--ground); color: var(--ink); }
+.card p { margin: 0; }
+.card .lab { font-size: 10.5px; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); }
+.card .row { display: grid; gap: 4px; }
+.card code, .mono { font-family: var(--mono); font-size: 11.5px; }
+.card h3 .mono { font-size: 15px; font-weight: 500; }
+.card .muted { color: var(--muted); }
+.pills { display: flex; flex-wrap: wrap; gap: 5px; }
+.pill { display: inline-flex; align-items: center; gap: 5px; border-radius: 999px; padding: 1px 9px; font-size: 12px; font-weight: 600; border: 1.5px solid var(--line-strong); background: var(--surface); white-space: nowrap; }
+.pill.person { background: var(--person-soft); border-color: var(--person); }
+.pill.agent { background: var(--agent-soft); border-color: var(--agent); }
+.pill.worker { background: var(--worker-soft); border-color: var(--worker); }
+.pill.tool { background: var(--tool-soft); border-color: var(--tool); }
+.pill.flow { background: var(--flow-soft); border-color: var(--flow); }
+.pill.negligible { background: var(--s0-soft); border-color: var(--s0); }
+.pill.minor { background: var(--s1-soft); border-color: var(--s1); }
+.pill.serious { background: var(--s2-soft); border-color: var(--s2); }
+.pill.severe { background: var(--s3-soft); border-color: var(--s3); }
+.pill.warn { border-color: var(--s3); color: var(--s3); }
+.ids { display: flex; flex-wrap: wrap; gap: 3px 6px; font-family: var(--mono); font-size: 11px; color: var(--muted); }
+.go { display: flex; flex-wrap: wrap; gap: 5px; }
+.go button { border: 1px solid var(--line); background: var(--ground); color: var(--ink); border-radius: 7px; padding: 2px 8px; font-size: 12px; cursor: pointer; text-align: left; }
+.go button:hover, .go button:focus-visible { border-color: var(--line-strong); background: var(--surface); color: var(--ink); }
+.go button.primary, .go button.primary:hover, .go button.primary:focus-visible { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.go button.primary:hover { opacity: 0.86; }
+.go button.w, .go button.w:hover, .go button.w:focus-visible { background: var(--rec-soft); border-color: var(--rec); color: var(--ink); }
+.go button.r, .go button.r:hover, .go button.r:focus-visible { background: var(--surface); border-style: dashed; border-color: var(--rec); color: var(--ink); }
+.go button.w:hover, .go button.r:hover { border-color: var(--ink); }
+.card .x:focus-visible { background: var(--ground); color: var(--ink); }
+/* Needs: the need's own sentence on one line, its id small; click for the whole sentence and what is true once it is met */
+.needs { list-style: none; margin: 0; padding: 0 !important; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1px !important; }
+.needs > li, .need, .need summary { min-width: 0; }
+.need summary { display: flex; align-items: baseline; gap: 6px; list-style: none; cursor: pointer; padding: 2px 4px 2px 2px; border-radius: 6px; font-size: 12.5px; color: var(--ink); }
+.need summary::-webkit-details-marker { display: none; }
+.need summary::before { content: ""; flex: none; align-self: center; width: 0; height: 0; border-left: 4.5px solid var(--faint); border-top: 3.5px solid transparent; border-bottom: 3.5px solid transparent; transition: transform 0.12s; }
+.need[open] summary::before { transform: rotate(90deg); }
+.need summary:hover, .need summary:focus-visible { background: var(--hl-soft); }
+.need .nt { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.need[open] .nt { white-space: normal; }
+.need .nid { flex: none; font-family: var(--mono); font-size: 10px; color: var(--faint); }
+.need .met { margin: 2px 0 6px 12px; font-size: 12px; color: var(--muted); }
+.need .met b { font-weight: 600; color: var(--ink); }
+.needref { font-family: var(--mono); font-size: 0.86em; color: var(--muted); text-decoration: underline dotted; text-underline-offset: 2px; cursor: help; }
+.card ul { margin: 0; padding-left: 16px; display: grid; gap: 2px; }
+.fields { list-style: none; padding-left: 0 !important; gap: 1px !important; font-size: 12.5px; }
+.fields ul { list-style: none; padding-left: 14px; border-left: 1px solid var(--line); margin: 1px 0 2px 4px; }
+.fields .ty { color: var(--muted); font-size: 11.5px; margin-left: 6px; }
+.fields .opt { color: var(--faint); font-size: 11px; margin-left: 4px; }
+.refuses { list-style: none; padding-left: 0 !important; }
+.refuses li::before { content: "✕"; color: var(--s3); font-weight: 700; margin-right: 6px; font-size: 11px; }
+
+/* Decisions list */
+.list { position: absolute; inset: 0; overflow-y: auto; padding-block: 18px 24px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.list .inner { max-width: 900px; margin: 0 auto; display: grid; gap: 8px; }
+.list h2 { margin: 0 0 6px; font-family: var(--disp); font-size: 20px; font-weight: 600; }
+.dec { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+.dec > button { width: 100%; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 10px; border: 0; background: none; padding: 10px 12px; cursor: pointer; text-align: left; }
+.dec .no { font-family: var(--mono); font-size: 11.5px; color: var(--faint); }
+.dec .q { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dec.settled { opacity: 0.62; }
+.rlevel { margin: 22px 0 8px; font-size: 17px; }
+.mom > button { display: flex; gap: 10px; align-items: baseline; width: 100%; text-align: left; padding: 9px 12px; margin: 4px 0; border: 1px solid var(--line, #d5dcd8); border-radius: 10px; background: var(--surface); color: var(--ink); font: inherit; cursor: pointer; }
+.mom > button:hover { border-color: var(--ink); }
+.mom .no { color: var(--faint); font-family: ui-monospace, monospace; font-size: 12px; min-width: 22px; }
+.mom .q { flex: 1; }
+.mom .rec { color: var(--muted); font-size: 12px; white-space: nowrap; }
+#hovertip { position: fixed; z-index: 60; max-width: 380px; padding: 7px 10px; border-radius: 7px; background: var(--ink); color: var(--surface); font: 12.5px/1.4 var(--font-body, system-ui), system-ui, sans-serif; pointer-events: none; opacity: 0; transition: opacity 0.08s; box-shadow: 0 4px 14px rgba(0,0,0,0.18); }
+#hovertip.on { opacity: 1; }
+[data-full] { cursor: help; }
+#hovertip { white-space: pre-line; max-width: 320px; }
+.edgehit { fill: none; stroke: transparent; stroke-width: 12; pointer-events: stroke; }
+ul.rw { margin: 4px 0 0; padding-left: 16px; } ul.rw li { margin: 2px 0; } ul.rw ul.rw { margin-top: 2px; }
+.entrymark line { stroke: var(--ink); stroke-width: 1.6; }
+.entrymark circle { fill: var(--ink); }
+.step.entered .box { stroke-width: 3.2; }
+.entrynote { margin: 0 0 10px; padding: 7px 10px; border-radius: 8px; background: var(--band); font-weight: 600; }
+.recref { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; font-family: var(--font-mono, ui-monospace), ui-monospace, monospace; font-size: 0.95em; }
+.recref:hover, .recref:focus-visible { text-decoration-thickness: 2px; }
+.rgroup { margin: 6px 0; }
+.rgroup > summary { cursor: pointer; font-weight: 600; padding: 6px 0; }
+.dec.settled .rec { color: var(--muted); }
+.dec .rec { max-width: min(260px, 38vw); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 600; font-size: 12.5px; border: 1.5px solid var(--ink); border-radius: 999px; padding: 1px 10px; }
+.dec[open-state="1"] .q { white-space: normal; }
+.dec .more { padding: 0 14px 12px 40px; display: grid; gap: 8px; font-size: 13.5px; }
+.dec .more p { margin: 0; max-width: 68ch; }
+.card ol.rules { margin: 4px 0 0; padding-left: 20px; display: grid; gap: 5px; font-size: 13px; }
+.dec .more ul.opts { margin: 4px 0 0; padding-left: 18px; max-width: 68ch; display: grid; gap: 6px; }
+.dec .more .lab { font-size: 10.5px; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); }
+@media (max-width: 640px) { .dec > button { grid-template-columns: auto minmax(0, 1fr); } .dec .rec { grid-column: 2; justify-self: start; max-width: 100%; } }
+
+/* SVG */
+svg text { font-family: var(--body); }
+.t-ink { fill: var(--ink); }
+.t-muted { fill: var(--muted); }
+.t-faint { fill: var(--faint); }
+.t-title { fill: var(--ink); font-family: var(--disp); font-weight: 600; }
+.t-mono { font-family: var(--mono); }
+.t-link { fill: var(--tool); text-decoration: underline; }
+.cbox rect.b { fill: var(--surface); stroke: var(--line-strong); stroke-width: 1.5px; }
+.cbox.you rect.b { fill: var(--person-soft); stroke: var(--person); }
+.cbox:hover rect.b, .cbox:focus-visible rect.b { stroke: var(--tool); stroke-width: 2.5px; }
+.ckind rect { fill: var(--tool-soft); stroke: var(--tool); }
+.carrow { stroke: var(--line-strong); stroke-width: 1.6px; fill: none; }
+.t-cap { fill: var(--muted); font-weight: 600; letter-spacing: 0.08em; }
+.halo { paint-order: stroke; stroke: var(--ground); stroke-width: 5px; stroke-linejoin: round; }
+.hit { cursor: pointer; outline: none; }
+.hit:focus-visible > rect:first-child, .hit:focus-visible > circle:first-child { stroke: var(--ink); stroke-width: 3px; }
+.frame { fill: var(--surface); stroke: var(--line-strong); stroke-width: 1.2px; }
+.hit:hover > .frame { stroke: var(--ink); }
+.undesigned > .frame { stroke-dasharray: 5 4; fill: var(--flow-soft); }
+.sub > .frame { fill: var(--ground); stroke: var(--line); }
+.arrow { fill: none; stroke: var(--line-strong); stroke-width: 1.6px; }
+.arrow.dash { stroke-dasharray: 5 5; }
+.ah { fill: var(--line-strong); }
+.ah-ink { fill: var(--ink); }
+.recur { fill: none; stroke: var(--ink); stroke-width: 2px; stroke-dasharray: 7 5; }
+.recur-hit { fill: none; stroke: transparent; stroke-width: 18px; cursor: pointer; }
+.loopbox { fill: var(--band); stroke: var(--line-strong); stroke-width: 1.4px; stroke-dasharray: 8 6; }
+.bandbox { fill: var(--band); stroke: none; }
+.chip rect { fill: var(--rec-soft); stroke: var(--rec); stroke-width: 1px; }
+.chip.read rect { fill: var(--surface); stroke-dasharray: 3 2; }
+.chip text { fill: var(--ink); font-family: var(--mono); }
+.chip.more rect { fill: none; stroke: none; }
+.chip.more text { fill: var(--muted); }
+.chip.tool rect { fill: var(--tool-soft); stroke: var(--tool); }
+.chip.build rect { stroke-dasharray: 4 3; }
+.chip.flowchip rect { fill: var(--surface); stroke: var(--flow); stroke-width: 1.4px; }
+.chip.flowchip text { font-family: var(--body); font-weight: 500; }
+.hit.chip:hover rect { stroke: var(--ink); stroke-width: 1.6px; }
+.chip.on rect { stroke: var(--ink); stroke-width: 2.4px; }
+.tp circle { fill: var(--person); stroke: var(--surface); stroke-width: 1.5px; }
+.tp path { fill: none; stroke: var(--surface); stroke-width: 1.5px; stroke-linecap: round; stroke-linejoin: round; }
+.tp.hit:hover circle { stroke: var(--ink); }
+
+/* Steps */
+.step > rect.box { stroke-width: 1.4px; }
+.c-person > rect.box { fill: var(--person-soft); stroke: var(--person); stroke-width: 2px; }
+.c-agent > rect.box { fill: var(--agent-soft); stroke: var(--agent); }
+.c-worker > rect.box { fill: var(--worker-soft); stroke: var(--worker); }
+.c-tool > rect.box { fill: var(--tool-soft); stroke: var(--tool); }
+.c-flow > rect.box { fill: var(--flow-soft); stroke: var(--flow); }
+.c-flow > rect.inner { fill: none; stroke: var(--flow); stroke-width: 1px; }
+.step.hit:hover > rect.box { stroke-width: 2.6px; }
+.step.sel > rect.box { stroke: var(--ink); stroke-width: 3px; }
+.endnode circle { fill: var(--surface); stroke: var(--ink); stroke-width: 1.6px; }
+.edge { fill: none; stroke: var(--line-strong); stroke-width: 1.5px; }
+.edge.lane { stroke-opacity: 0.42; stroke-width: 1.1px; }
+.edge.on { stroke: var(--ink); stroke-width: 2.4px; stroke-opacity: 1; }
+.elabel { fill: var(--muted); font-size: 11px; }
+.elabel.on { fill: var(--ink); font-weight: 600; }
+.has-sel .step:not(.sel):not(.near), .has-sel .endnode:not(.near) { opacity: 0.32; }
+.has-sel .edge:not(.on), .has-sel .elabel:not(.on) { opacity: 0.18; }
+
+/* Session lanes */
+.col-bg { fill: transparent; stroke: none; }
+.col.hit:hover .col-bg { fill: var(--hl-soft); }
+.col.on .col-bg { fill: var(--hl-soft); stroke: var(--ink); stroke-width: 2px; }
+.cell { stroke-width: 1.2px; }
+.cell.you { fill: var(--person-soft); stroke: var(--person); }
+.cell.agent { fill: var(--agent-soft); stroke: var(--agent); }
+.cell.clade { fill: var(--tool-soft); stroke: var(--tool); }
+.cell.kept { fill: var(--rec-soft); stroke: var(--rec); }
+.cell.none { fill: var(--surface); stroke: var(--line); stroke-dasharray: 4 3; }
+.lane-pill rect { fill: var(--surface); stroke: var(--line); }
+.lane-pill text { font-weight: 600; font-size: 12px; }
+.lane-pill .dot { stroke: none; }
+.far .detail { display: none; }
+.far-only { display: none; }
+.far .far-only { display: inline; }
+.token .tok { fill: var(--ink); stroke: var(--surface); stroke-width: 3px; }
+.token .halo2 { fill: var(--ink); opacity: 0.16; }
+.touring .stage, .touring .bnode { opacity: 0.35; transition: opacity 0.25s; }
+.touring .stage.hl, .touring .bnode.hl { opacity: 1; }
+.stage.hl > .frame, .bnode.hl > circle:first-child { stroke: var(--ink); stroke-width: 3px; }
+
+/* Measures */
+.mcard > .frame { fill: var(--surface); }
+.rung > .frame { fill: var(--surface); }
+.gate line { stroke: var(--ink); stroke-width: 3px; }
+.gate text { fill: var(--ink); font-weight: 600; }
+.rail { stroke: var(--line-strong); stroke-width: 3px; }
+
+/* Repository */
+.trow-bg { fill: transparent; }
+.trow.hit:hover .trow-bg { fill: var(--hl-soft); }
+.trow.on .trow-bg { fill: var(--hl-soft); stroke: var(--ink); }
+.ficon { fill: none; stroke: var(--muted); stroke-width: 1.3px; stroke-linejoin: round; }
+.tline { stroke: var(--line); stroke-width: 1px; fill: none; }
+.bnode > circle:first-child { stroke-width: 2px; }
+.bnode.hand > circle:first-child { fill: var(--agent-soft); stroke: var(--agent); }
+.bnode.clade > circle:first-child { fill: var(--tool-soft); stroke: var(--tool); }
+.bnode text.n { font-family: var(--mono); font-weight: 500; fill: var(--ink); }
+.takeover rect { fill: var(--ink); }
+.takeover text { fill: var(--surface); font-weight: 600; }
+.newtag rect { fill: none; stroke: var(--line-strong); stroke-dasharray: 3 2; }
+.newtag text { fill: var(--muted); font-weight: 600; }
+@media (max-width: 640px) { .legend { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; pointer-events: auto; right: 58px; background: color-mix(in srgb, var(--ground) 90%, transparent); border-radius: 8px; padding: 2px; } .legend::-webkit-scrollbar { display: none; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+/* Which fields lead where: one step, its fields on the left, what it concludes on the right */
+.fieldmap { position: fixed; inset: 0; z-index: 40; background: var(--ground); display: grid; grid-template-rows: auto auto minmax(0, 1fr); }
+.fieldmap .fhd { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; padding: 10px max(16px, env(safe-area-inset-right, 0px)) 10px max(16px, env(safe-area-inset-left, 0px)); background: var(--surface); border-bottom: 1px solid var(--line); }
+.fieldmap .fhd h2 { margin: 0; font-family: var(--disp); font-size: 18px; font-weight: 600; line-height: 1.2; }
+.fieldmap .fhd .sub { color: var(--muted); font-size: 13px; }
+.fieldmap .fhd .spacer { flex: 1 1 0; }
+.fieldmap .flegend { display: flex; flex-wrap: wrap; gap: 6px 18px; padding: 8px 16px; font-size: 12.5px; color: var(--muted); border-bottom: 1px solid var(--line); background: var(--surface); }
+.fieldmap .flegend svg { width: 30px; height: 10px; vertical-align: middle; margin-right: 6px; overflow: visible; }
+.fieldmap .fbody { overflow: auto; overscroll-behavior: contain; }
+.fieldmap svg.fsvg { display: block; margin: 0 auto; }
+.fsvg .colhd { font: 600 10.5px var(--body); letter-spacing: 0.07em; text-transform: uppercase; fill: var(--muted); }
+.fsvg .grp rect.box { fill: var(--surface); stroke: var(--line); }
+.fsvg .grp .rname { font: 600 13px var(--mono); fill: var(--ink); }
+.fsvg .grp .rnote { font: 400 11.5px var(--body); fill: var(--muted); }
+.fsvg .frow rect.hit { fill: transparent; }
+.fsvg .frow:hover rect.hit, .fsvg .frow.on rect.hit { fill: var(--hl-soft); }
+.fsvg .frow .fname { font: 400 12.5px var(--mono); fill: var(--ink); }
+.fsvg .frow.idle .fname { fill: var(--faint); }
+.fsvg .frow .ftype { font: 400 10.5px var(--body); fill: var(--faint); }
+.fsvg .frow .port { fill: var(--ink); stroke: var(--surface); stroke-width: 1.5; }
+.fsvg .frow.idle .port { fill: var(--surface); stroke: var(--line-strong); }
+.fsvg .prow rect.hit { fill: transparent; }
+.fsvg .prow:hover rect.hit, .fsvg .prow:focus-visible rect.hit { fill: var(--hl-soft); }
+.fsvg .prow .ptext { font: 400 12.5px var(--body); fill: var(--ink); }
+.fsvg .frow .src { font: 400 10.5px var(--body); fill: var(--faint); }
+.fsvg .mid rect.box { fill: var(--surface); stroke: var(--line-strong); stroke-dasharray: 4 3; }
+.fsvg .mid { cursor: pointer; }
+.fsvg .mid .fname { font: 400 12.5px var(--mono); fill: var(--ink); }
+.fsvg .mid.special rect.box { stroke-dasharray: none; fill: var(--hl-soft); }
+.fsvg .mid .mlabel { font: 600 12.5px var(--body); fill: var(--ink); }
+.fsvg .mid .mnote { font: 400 11.5px var(--body); fill: var(--muted); }
+.fsvg .frow .otext { font: 400 12.5px var(--body); fill: var(--ink); }
+.fsvg .mid.on rect.box { stroke: var(--ink); stroke-width: 2; stroke-dasharray: none; }
+.fsvg .out rect.box { fill: var(--surface); stroke: var(--line-strong); }
+.fsvg .out .oto { font: 600 13px var(--body); fill: var(--ink); }
+.fsvg .out .owhen { font: 400 12px var(--body); fill: var(--muted); }
+.fsvg .out.on rect.box, .fsvg .frow.on .port { stroke: var(--ink); stroke-width: 2; }
+.fsvg .edge { fill: none; stroke: var(--ink); stroke-opacity: 0.42; stroke-width: 1.4; }
+.fsvg .edge.data { stroke-dasharray: 5 4; stroke-opacity: 0.38; }
+.fsvg .edge.wide { stroke-dasharray: 1.5 3.5; stroke-opacity: 0.32; }
+.fsvg.has-on .edge { stroke-opacity: 0.08; }
+.fsvg.has-on .edge.on { stroke-opacity: 0.95; stroke-width: 2.2; }
+.fsvg.has-on .frow:not(.on), .fsvg.has-on .out:not(.on) { opacity: 0.45; }
+.fsvg .stepnode rect { fill: var(--surface); stroke-width: 1.5; }
+.fsvg .stepnode text { font: 600 13px var(--body); fill: var(--ink); }
+.fsvg .stepnode .who { font: 400 11.5px var(--body); fill: var(--muted); }
+.fsvg .gapnote { font: 400 12px var(--body); fill: var(--muted); }
+</style>
+
+<div class="app" id="app">
+  <header class="top">
+    <div class="brand">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="5" r="2.4"/><circle cx="5" cy="18" r="2.4"/><circle cx="19" cy="18" r="2.4"/><path d="M12 7.4v4.1M12 11.5l-5.4 4.6M12 11.5l5.4 4.6"/></svg>
+      Clade Map
+    </div>
+    <nav class="seg" id="seg" role="tablist" aria-label="Pieces of the design"></nav>
+    <div class="spacer"></div>
+    <button class="btn primary" id="play" hidden><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1.2v9.6L10.4 6z" fill="currentColor"/></svg><span>Play</span></button>
+  </header>
+  <main class="canvas" id="canvas">
+    <svg id="map" aria-label="Clade's design. Drag to move, scroll or pinch to zoom, click to go in, Esc to come back out.">
+      <defs>
+        <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ah"/></marker>
+        <marker id="ah-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ah-ink"/></marker>
+      </defs>
+      <g id="world"></g>
+      <g id="pinned"></g>
+    </svg>
+    <div class="float crumbs" id="crumbs"></div>
+    <div class="float legend" id="legend"></div>
+    <div class="float zoombar">
+      <button id="z-in" aria-label="Zoom in"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 3v10M3 8h10"/></svg></button>
+      <button id="z-out" aria-label="Zoom out"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h10"/></svg></button>
+      <button id="z-fit" aria-label="See it all"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4"/></svg></button>
+    </div>
+    <div class="float card" id="card" hidden role="dialog" aria-label="Details"></div>
+    <div class="list" id="list" hidden></div>
+    <div class="float loading" id="loading">Loading the design…</div>
+  </main>
+  <footer class="capbar" aria-live="polite"><span class="num" id="cap-num"></span><span class="txt" id="cap-txt"></span></footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script>
+(() => {
+'use strict';
+
+/* ---------- constants ---------- */
+const VIEWS = [
+  { id: 'session', label: 'Building Clade with an agent', short: 'With an agent' },
+  { id: 'process', label: 'The process', short: 'Process' },
+  { id: 'shared', label: 'The shared layer', short: 'Shared layer' },
+  { id: 'measures', label: 'Measures', short: 'Measures' },
+  { id: 'repository', label: 'The new repositories', short: 'New repositories' },
+  { id: 'decisions', label: 'Waiting on you', short: 'Waiting on you' },
+  { id: 'risks', label: 'Needs and risks', short: 'Needs and risks' },
+  { id: 'moments', label: "Where you're met", short: "Where you're met" },
+];
+const WHO = {
+  person: { cls: 'c-person', pill: 'person', label: 'A person' },
+  agent: { cls: 'c-agent', pill: 'agent', label: 'The agent' },
+  worker: { cls: 'c-worker', pill: 'worker', label: 'A worker' },
+  tool: { cls: 'c-tool', pill: 'tool', label: 'A tool' },
+  'a workflow': { cls: 'c-flow', pill: 'flow', label: 'A workflow' },
+};
+const TP = {
+  'a conversation': { icon: 'chat', label: 'A conversation' },
+  'a decision on something made': { icon: 'check', label: 'A decision on something made' },
+  'seeing where things stand': { icon: 'eye', label: 'Seeing where things stand' },
+  'being called': { icon: 'bell', label: 'Being called' },
+};
+const TP_ORDER = Object.keys(TP);
+const ICON = {
+  chat: 'M-4.6 -3.6h9.2a1 1 0 0 1 1 1v4.4a1 1 0 0 1 -1 1h-4.4l-3 2.3v-2.3h-1.8a1 1 0 0 1 -1 -1v-4.4a1 1 0 0 1 1 -1z',
+  check: 'M-4.2 0.2l2.7 2.7L4.4 -3.2',
+  eye: 'M-5.6 0s2.2-3.8 5.6-3.8S5.6 0 5.6 0S3.4 3.8 0 3.8S-5.6 0-5.6 0zM0 -1.5a1.5 1.5 0 1 0 0.01 0z',
+  bell: 'M-3.6 2.3v-2.7a3.6 3.6 0 0 1 7.2 0v2.7l1.2 1.3h-9.6zM-1.3 5h2.6',
+  dot: 'M-1.5 0a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0',
+  person: 'M0 -4.6a2.2 2.2 0 1 0 0.01 0zM-4.2 4.6c0.4-3 2-4.2 4.2-4.2s3.8 1.2 4.2 4.2',
+};
+const LANES = [
+  { key: 'you', label: 'You', cls: 'you', sw: 'person' },
+  { key: 'agent', label: 'Your agent', cls: 'agent', sw: 'agent' },
+  { key: 'clade', label: 'Which part of Clade runs', cls: 'clade', sw: 'clade' },
+  { key: 'kept', label: "What's kept", cls: 'kept', sw: 'rec' },
+];
+const FAM = {
+  body: 'Inter, system-ui, -apple-system, "Segoe UI", sans-serif',
+  disp: '"Space Grotesk", "Helvetica Neue", Arial, sans-serif',
+  mono: '"JetBrains Mono", ui-monospace, Menlo, monospace',
+};
+const RES = { top: 52, bottom: 44, side: 16 };
+
+/* ---------- small helpers ---------- */
+const $ = (s) => document.querySelector(s);
+const reduceMQ = matchMedia('(prefers-reduced-motion: reduce)');
+const dur = (ms) => (reduceMQ.matches ? 0 : ms);
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const human = (id) => { const s = String(id ?? '').replace(/[-_]+/g, ' ').trim(); return s.charAt(0).toUpperCase() + s.slice(1); };
+const arr = (x) => (Array.isArray(x) ? x : x == null ? [] : [x]);
+const ctx = document.createElement('canvas').getContext('2d');
+function tw(t, size, fam = 'body', weight = 400) { ctx.font = `${weight} ${size}px ${FAM[fam]}`; return ctx.measureText(String(t)).width; }
+const CUT = new Map();
+function noteCut(cut, full) { if (cut !== full && /…$/.test(cut)) CUT.set(cut, String(full)); return cut; }
+function wrap(text, width, size, fam = 'body', weight = 400, maxLines = 99) {
+  const words = String(text ?? '').split(/\s+/).filter(Boolean);
+  const lines = []; let line = '';
+  for (const w of words) {
+    const t = line ? line + ' ' + w : w;
+    if (!line || tw(t, size, fam, weight) <= width) line = t; else { lines.push(line); line = w; }
+  }
+  if (line) lines.push(line);
+  for (let i = 0; i < lines.length; i++) if (tw(lines[i], size, fam, weight) > width) lines[i] = clip(lines[i], width, size, fam, weight);
+  if (lines.length > maxLines) { const kept = lines.slice(0, maxLines); kept[maxLines - 1] = noteCut(clip(kept[maxLines - 1] + ' …', width, size, fam, weight, true), text); return kept; }
+  return lines;
+}
+function clip(t, width, size, fam = 'body', weight = 400, forceEllipsis = false) {
+  t = String(t ?? ''); const full = t;
+  if (!forceEllipsis && tw(t, size, fam, weight) <= width) return t;
+  t = t.replace(/\s*…$/, '');
+  while (t.length > 1 && tw(t + '…', size, fam, weight) > width) t = t.slice(0, -1);
+  return noteCut(t.replace(/[\s,;:]+$/, '') + '…', full);
+}
+function words(t, n) { const w = String(t ?? '').split(/\s+/).filter(Boolean); return w.length <= n ? w.join(' ') : noteCut(w.slice(0, n).join(' ') + '…', t); }
+function firstClause(t) { const s = String(t ?? ''); const m = s.split(/[:;,]\s|\.\s|\s\(/)[0]; return m.replace(/\.$/, ''); }
+function textLines(g, lines, x, y, size, cls, lh = 1.3, anchor = 'start') {
+  const t = g.append('text').attr('class', cls).attr('x', x).attr('y', y).attr('font-size', size).attr('text-anchor', anchor);
+  lines.forEach((l, i) => t.append('tspan').attr('x', x).attr('dy', i ? size * lh : 0).text(l));
+  return t;
+}
+function roundedPath(pts, r = 9) {
+  let d = `M${pts[0][0]},${pts[0][1]}`;
+  for (let i = 1; i < pts.length - 1; i++) {
+    const [x0, y0] = pts[i - 1], [x1, y1] = pts[i], [x2, y2] = pts[i + 1];
+    const d1 = Math.hypot(x1 - x0, y1 - y0), d2 = Math.hypot(x2 - x1, y2 - y1);
+    const rr = Math.min(r, d1 / 2, d2 / 2);
+    const ax = x1 - ((x1 - x0) / (d1 || 1)) * rr, ay = y1 - ((y1 - y0) / (d1 || 1)) * rr;
+    const bx = x1 + ((x2 - x1) / (d2 || 1)) * rr, by = y1 + ((y2 - y1) / (d2 || 1)) * rr;
+    d += `L${ax},${ay}Q${x1},${y1} ${bx},${by}`;
+  }
+  const l = pts[pts.length - 1];
+  return d + `L${l[0]},${l[1]}`;
+}
+function tpIcon(kind) { return (TP[kind] && TP[kind].icon) || (ICON[kind] ? kind : 'dot'); }
+/* a need in plain words: its own sentence on one line, its id small; click (or hover) for the whole sentence and what is true once it is met */
+function needsHtml(ids) {
+  return `<ul class="needs">${arr(ids).map((id) => {
+    const n = S.needs.get(id);
+    if (!n) return `<li class="need"><span class="nid">${esc(id)}</span></li>`;
+    return `<li><details class="need"><summary title="${esc(`${n.needs}\nTrue once met: ${n.true_when} (${id})`)}"><span class="nt">${esc(n.needs)}</span><span class="nid">${esc(id)}</span></summary><p class="met"><b>True once met:</b> ${esc(n.true_when)}</p></details></li>`;
+  }).join('')}</ul>`;
+}
+const NEED_RE = /\bUR-\d+\b/g;
+function needIds(t) { return [...new Set(String(t ?? '').match(NEED_RE) || [])]; }
+/* prose that names a need by its id: the id stays small, with the need's sentence on hover */
+function prose(t) { return esc(t).replace(NEED_RE, (id) => { const n = S.needs.get(id); return n ? `<span class="needref" tabindex="0" title="${esc(`${n.needs}\nTrue once met: ${n.true_when}`)}">${id}</span>` : id; }); }
+function tpSvg(kind) { return `<svg class="tp-ic" viewBox="-9 -9 18 18" aria-hidden="true"><circle r="8.5" fill="var(--person)"/><path d="${ICON[tpIcon(kind)]}" fill="none" stroke="var(--surface)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`; }
+
+/* ---------- state ---------- */
+const S = { D: null, needs: new Map(), session: [], sample: false, view: 'session', stack: [], scene: null, t: d3.zoomIdentity, run: 0, playing: false, cardAnchor: null, sel: null, layoutKey: '' };
+
+/* ---------- elements, zoom ---------- */
+const svg = d3.select('#map'), world = d3.select('#world'), pinned = d3.select('#pinned');
+const canvas = $('#canvas'), card = $('#card'), list = $('#list'), playBtn = $('#play');
+const W = () => canvas.clientWidth, H = () => canvas.clientHeight;
+const narrow = () => W() < 640;
+let content = world.append('g');
+const zoom = d3.zoom().scaleExtent([0.05, 5]).clickDistance(6).on('zoom', onZoom);
+svg.call(zoom).on('dblclick.zoom', null);
+svg.on('click', () => { if (S.scene && S.scene.onBackground) S.scene.onBackground(); closeCard(); });
+function onZoom(e) {
+  S.t = e.transform; world.attr('transform', e.transform);
+  const far = S.scene && S.scene.far && e.transform.k < S.scene.far;
+  svg.classed('far', !!far);
+  if (S.scene && S.scene.onZoom) S.scene.onZoom(e.transform);
+  placeCard();
+}
+function fitT(b, mode, minK = 0.7, maxK = 1.25) {
+  const w = W() - 2 * RES.side, h = H() - RES.top - RES.bottom;
+  const kAll = Math.min(w / b.width, h / b.height, maxK);
+  if (mode === 'all' || kAll >= minK) {
+    return d3.zoomIdentity.translate(RES.side + (w - b.width * kAll) / 2 - b.x * kAll, RES.top + (h - b.height * kAll) / 2 - b.y * kAll).scale(kAll);
+  }
+  const k = Math.min(minK, maxK);
+  const x = b.width * k <= w ? RES.side + (w - b.width * k) / 2 - b.x * k : RES.side - b.x * k;
+  const y = b.height * k <= h ? RES.top + (h - b.height * k) / 2 - b.y * k : RES.top - b.y * k;
+  return d3.zoomIdentity.translate(x, y).scale(k);
+}
+function setT(t, ms = 0) { const d = dur(ms); return d ? svg.transition().duration(d).ease(d3.easeCubicInOut).call(zoom.transform, t).end().catch(() => {}) : (svg.call(zoom.transform, t), Promise.resolve()); }
+function boxT(b, fill = 0.9, maxK = 3) {
+  const w = W() - 2 * RES.side, h = H() - RES.top - RES.bottom;
+  const k = Math.min((w * fill) / b.w, (h * fill) / b.h, maxK);
+  return d3.zoomIdentity.translate(W() / 2 - k * (b.x + b.w / 2), RES.top + h / 2 - k * (b.y + b.h / 2)).scale(k);
+}
+function fitScene(ms = 0, mode) {
+  if (!S.scene || !S.scene.bounds) return Promise.resolve();
+  return setT(fitT(S.scene.bounds, mode || S.scene.fit, S.scene.minK, S.scene.maxK), ms);
+}
+function ensureVisible(x, y, ms = 500) {
+  const [sx, sy] = S.t.apply([x, y]);
+  const m = 70;
+  if (sx > m && sx < W() - m && sy > RES.top + 20 && sy < H() - RES.bottom - 20) return Promise.resolve();
+  const t = d3.zoomIdentity.translate(W() / 2 - S.t.k * x, (RES.top + H() - RES.bottom) / 2 - S.t.k * y).scale(S.t.k);
+  return setT(t, ms);
+}
+$('#z-in').onclick = () => svg.transition().duration(dur(250)).call(zoom.scaleBy, 1.5);
+$('#z-out').onclick = () => svg.transition().duration(dur(250)).call(zoom.scaleBy, 1 / 1.5);
+$('#z-fit').onclick = () => fitScene(400, 'all');
+
+/* ---------- caption, crumbs, legend ---------- */
+function say(text, num = '') { $('#cap-txt').textContent = text || ''; $('#cap-num').textContent = num || ''; }
+function sayDefault() { if (S.playing) return; const c = S.scene && S.scene.caption; say(typeof c === 'function' ? c() : c || ''); }
+function hover(text) { if (!S.playing) say(text); }
+function renderCrumbs() {
+  const el = $('#crumbs'); const v = VIEWS.find((x) => x.id === S.view);
+  if (S.view === 'decisions') { el.innerHTML = ''; return; }
+  let html = '';
+  if (S.stack.length) html += `<button class="btn" id="back" aria-label="Back out one level"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M7.5 2L3.5 6l4 4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>Back</button>`;
+  const parts = [v.label].concat(S.stack.map((s) => s.label));
+  html += `<span class="path">${parts.map((p, i) => (i === parts.length - 1 ? `<b>${esc(p)}</b>` : esc(p))).join(' › ')}</span>`;
+  if (S.view === 'session' && S.sample) html += `<span class="tag" title="The design has no session yet; these six moments only show the layout.">Sample moments</span>`;
+  el.innerHTML = html;
+  const b = $('#back'); if (b) b.onclick = () => back();
+}
+function sw(cls, label) { return `<span class="item"><span class="sw ${cls}"></span>${esc(label)}</span>`; }
+
+/* ---------- card on the map ---------- */
+// avoid: what the card keeps clear of where there is room, in map units: { pts: [{x, y, wt}], boxes: [{x, y, w, h}] }
+function openCard(html, anchor, avoid, keepBack) {
+  if (!keepBack) S.cardBack = []; S.cardHtml = html;
+  card.innerHTML = `<div class="hd">${html.title}<button class="x" aria-label="Close">×</button></div>${html.body}`;
+  card.hidden = false; card.classList.remove('faded'); S.cardAnchor = anchor || null; S.cardAvoid = avoid || null; S.cardSide = null; S.cardStill = S.ptr ? S.ptr.slice() : null; placeCard();
+  card.querySelector('.x').onclick = (e) => { e.stopPropagation(); closeCard(); };
+}
+function closeCard() { if (card.hidden) return false; card.hidden = true; card.classList.remove('faded'); S.cardAnchor = null; S.cardAvoid = null; if (S.scene && S.scene.onCardClose) S.scene.onCardClose(); return true; }
+function scrRect(r) { const [x0, y0] = S.t.apply([r.x, r.y]), [x1, y1] = S.t.apply([r.x + r.w, r.y + r.h]); return { x: x0, y: y0, w: x1 - x0, h: y1 - y0 }; }
+function overArea(a, b) { return Math.max(0, Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x)) * Math.max(0, Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y)); }
+function placeCard() {
+  if (card.hidden) return;
+  if (narrow() || !S.cardAnchor) { card.classList.add('docked'); return; }
+  card.classList.remove('docked');
+  const b = S.cardAnchor, cw = card.offsetWidth, ch = card.offsetHeight;
+  const [rx, ry] = S.t.apply([b.x + b.w, b.y]); const [lx] = S.t.apply([b.x, b.y]);
+  let x = rx + 14; if (x + cw > W() - 60) x = lx - cw - 14;
+  if (x < 12) x = Math.max(12, Math.min(W() - cw - 60, rx - cw / 2));
+  let y = Math.max(RES.top, Math.min(ry, H() - ch - RES.bottom));
+  if (S.cardAvoid) {
+    // the side that covers least of the step, the arrows leaving it and where they lead; the side it is on is kept unless another is clearly clearer
+    const a = scrRect(b), A = S.cardAvoid, pts = A.pts.map((p) => ({ xy: S.t.apply([p.x, p.y]), wt: p.wt })), boxes = A.boxes.map((q) => Object.assign(scrRect(q), { wt: q.wt }));
+    const x0 = 12, x1 = W() - cw - 60, y0 = RES.top, y1 = H() - ch - RES.bottom;
+    const cx = (v) => Math.max(x0, Math.min(x1, v)), cy = (v) => Math.max(y0, Math.min(y1, v));
+    const sides = {
+      left: { x: a.x - cw - 14, y: a.y + a.h / 2 - ch / 2 }, 'left-high': { x: a.x - cw - 14, y: a.y + a.h - ch }, 'left-low': { x: a.x - cw - 14, y: a.y },
+      right: { x: a.x + a.w + 14, y: a.y }, 'right-high': { x: a.x + a.w + 14, y: a.y + a.h - ch }, 'right-low': { x: a.x + a.w + 14, y: a.y + a.h + 24 },
+      below: { x: a.x + a.w / 2 - cw / 2, y: a.y + a.h + 24 }, 'below-left': { x: a.x + a.w - cw, y: a.y + a.h + 24 },
+      above: { x: a.x + a.w / 2 - cw / 2, y: a.y - ch - 24 }, 'above-left': { x: a.x + a.w - cw, y: a.y - ch - 24 },
+      'corner-tl': { x: x0, y: y0 }, 'corner-bl': { x: x0, y: y1 }, 'corner-tr': { x: x1, y: y0 }, 'corner-br': { x: x1, y: y1 },
+    };
+    let best = null; const got = {};
+    for (const [side, c] of Object.entries(sides)) {
+      const r = { x: cx(c.x), y: cy(c.y), w: cw, h: ch }; const m = { x: r.x - 8, y: r.y - 8, w: cw + 16, h: ch + 16 };
+      let cost = overArea(m, a) * 20 + boxes.reduce((t, q) => t + overArea(m, q) * 2 * q.wt, 0);
+      pts.forEach((p) => { if (p.xy[0] > m.x && p.xy[0] < m.x + m.w && p.xy[1] > m.y && p.xy[1] < m.y + m.h) cost += 400 * p.wt; });
+      // nearer the step is better, other things equal
+      const gx = Math.max(0, r.x - (a.x + a.w), a.x - (r.x + cw)), gy = Math.max(0, r.y - (a.y + a.h), a.y - (r.y + ch));
+      cost += Math.hypot(gx, gy) * 6;
+      got[side] = { side, cost, r }; if (!best || cost < best.cost) best = got[side];
+    }
+    const keep = S.cardSide && got[S.cardSide];
+    const pick = keep && keep.cost <= best.cost + 2500 ? keep : best;
+    S.cardSide = pick.side; x = pick.r.x; y = pick.r.y;
+  }
+  card.style.left = x + 'px'; card.style.top = y + 'px';
+}
+// on a narrow screen the card docks at the bottom: move the map, at the same zoom, so the step and where its arrows lead sit in the space above the card
+function clearOfCard() {
+  if (card.hidden || !narrow() || !S.cardAnchor || !S.cardAvoid) return;
+  const rs = [S.cardAnchor].concat(S.cardAvoid.boxes);
+  const u = { x: Math.min(...rs.map((r) => r.x)), y: Math.min(...rs.map((r) => r.y)) }; u.w = Math.max(...rs.map((r) => r.x + r.w)) - u.x; u.h = Math.max(...rs.map((r) => r.y + r.h)) - u.y;
+  const k = S.t.k, freeTop = RES.top, freeBot = card.offsetTop - 12, freeW = W() - 24;
+  const s0 = scrRect(u); if (s0.x >= 12 && s0.x + s0.w <= W() - 12 && s0.y >= freeTop && s0.y + s0.h <= freeBot) return;
+  const a = S.cardAnchor;
+  const tx = u.w * k <= freeW ? 12 + (freeW - u.w * k) / 2 - u.x * k : 12 + 8 - a.x * k;
+  const ty = u.h * k <= freeBot - freeTop ? freeTop + (freeBot - freeTop - u.h * k) / 2 - u.y * k : freeTop + 8 - a.y * k;
+  setT(d3.zoomIdentity.translate(tx, ty).scale(k), 350);
+}
+// the card fades while the pointer is over the map, so the lines under it show, and comes back when the pointer reaches it or it gets keyboard focus
+canvas.addEventListener('pointermove', (e) => {
+  S.ptr = [e.clientX, e.clientY];
+  if (card.hidden) return;
+  if (card.contains(e.target)) { card.classList.remove('faded'); return; }
+  if (!e.target.closest || !e.target.closest('#map')) return;
+  if (S.cardStill) { if (Math.hypot(e.clientX - S.cardStill[0], e.clientY - S.cardStill[1]) < 6) return; S.cardStill = null; }
+  if (card.querySelector(':focus-visible')) return;
+  card.classList.add('faded');
+});
+canvas.addEventListener('pointerleave', () => card.classList.remove('faded'));
+card.addEventListener('pointerenter', () => card.classList.remove('faded'));
+card.addEventListener('focusin', () => card.classList.remove('faded'));
+card.addEventListener('click', (e) => {
+  e.stopPropagation();
+  const b = e.target.closest('[data-go]'); if (!b) return;
+  const [kind, a, c] = b.dataset.go.split('|');
+  if (kind === 'wf') goWorkflow(a, c);
+  else if (kind === 'enter') enter({ id: a, label: wfName(a), from: S.stack.length && c ? { wf: S.stack[S.stack.length - 1].id, step: c } : null }, S.scene && S.scene.boxOf ? S.scene.boxOf(c) : null);
+  else if (kind === 'rec' || kind === 'tool') { if (S.view === 'shared') S.scene.open(kind, a); else openHere(kind, a, null, true); }
+  else if (kind === 'cardback') { const p = (S.cardBack || []).pop(); if (p) openCard(p.html, p.anchor, p.avoid, true); }
+  else if (kind === 'flow') openFlow(a, c);
+});
+card.addEventListener('pointerdown', (e) => e.stopPropagation());
+card.addEventListener('wheel', (e) => e.stopPropagation(), { passive: true });
+
+/* ---------- hover text: full text of a cut label, and what each level means ---------- */
+const LEVEL_MEANS = {
+  severe: 'Severe: a miss could harm a person, reach people outside the team, or break a duty a law or agreement says must be met. The strictest checks.',
+  serious: 'Serious: a miss would spend money or model use, spread into the work built on it or into other goals, or break a duty that says should.',
+  minor: 'Minor: a miss would only cost time, hardware or tools, and goes no further than its own step.',
+  negligible: 'Negligible: a miss draws on nothing that counts and reaches nothing beyond its own step.',
+};
+function levelTip(l) { return LEVEL_MEANS[String(l || '').toLowerCase()] || ''; }
+const htip = document.createElement('div'); htip.id = 'hovertip'; htip.setAttribute('role', 'tooltip'); document.body.appendChild(htip);
+function fullTextAt(el) {
+  for (let n = el; n && n !== document.body; n = n.parentNode) {
+    if (n.dataset && n.dataset.full) return n.dataset.full;
+    if (n.nodeType === 1 && (n.tagName === 'tspan' || n.tagName === 'text' || n.childNodes.length <= 3)) {
+      for (const c of n.childNodes) if (c.nodeType === 3) { const t = c.textContent.trim(); if (CUT.has(t)) return CUT.get(t); }
+      if (n.tagName === 'tspan' || n.tagName === 'text') { const t = n.textContent.trim(); if (CUT.has(t)) return CUT.get(t); }
+    }
+    if (n.tagName === 'g' || n.tagName === 'svg' || (n.classList && n.classList.contains('card'))) break;
+  }
+  return '';
+}
+function placeTip(e) { const pad = 14, r = htip.getBoundingClientRect(); let x = e.clientX + pad, y = e.clientY + pad; if (x + r.width > innerWidth - 8) x = e.clientX - r.width - pad; if (y + r.height > innerHeight - 8) y = e.clientY - r.height - pad; htip.style.left = Math.max(8, x) + 'px'; htip.style.top = Math.max(8, y) + 'px'; }
+document.addEventListener('mouseover', (e) => { const t = fullTextAt(e.target); if (t) { htip.textContent = t; htip.classList.add('on'); placeTip(e); } else htip.classList.remove('on'); });
+document.addEventListener('mousemove', (e) => { if (htip.classList.contains('on')) placeTip(e); });
+document.addEventListener('scroll', () => htip.classList.remove('on'), true);
+
+/* ---------- interactive group ---------- */
+function clickable(sel, label, act, tip) {
+  sel.classed('hit', true).attr('tabindex', 0).attr('role', 'button').attr('aria-label', label)
+    .on('click', (e) => { e.stopPropagation(); act(e); })
+    .on('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); act(e); } })
+    .on('mouseenter focus', () => tip && hover(tip))
+    .on('mouseleave blur', () => sayDefault());
+  return sel;
+}
+function chip(g, x, y, text, cls, size = 10.5, h = 18) {
+  const w = tw(text, size, 'mono', 400) + 12;
+  const c = g.append('g').attr('class', 'chip ' + (cls || ''));
+  c.append('rect').attr('x', x).attr('y', y).attr('width', w).attr('height', h).attr('rx', 5);
+  c.append('text').attr('x', x + 6).attr('y', y + h / 2 + size * 0.36).attr('font-size', size).text(text);
+  return { g: c, w };
+}
+function flowChips(items, width, size = 10.5, h = 18, gap = 5, first = 0, fam = 'mono') {
+  const pos = []; let x = first, y = 0;
+  items.forEach((t) => { const w = tw(t, size, fam, fam === 'mono' ? 400 : 500) + 12; if (x > 0 && x + w > width) { x = 0; y += h + gap; } pos.push({ t, x, y, w }); x += w + gap; });
+  return { pos, h: items.length ? y + h : 0 };
+}
+function tpMarker(g, kind, cx, cy, r, onAct) {
+  const m = g.append('g').attr('class', 'tp').attr('transform', `translate(${cx},${cy})`);
+  m.append('circle').attr('r', r);
+  m.append('path').attr('d', ICON[tpIcon(kind)]).attr('transform', `scale(${r / 9})`);
+  const lab = TP[kind] ? TP[kind].label : 'A person is met inside';
+  clickable(m, lab + ': where a person is met', onAct, TP[kind] ? `${lab}: where a person is met. Click for how.` : 'A person is met inside this. Click for the step.');
+  return m;
+}
+
+/* ---------- data ---------- */
+function wfName(id) { const w = S.wfs.get(id); if (w && w.name) return w.name; const st = S.stageOfWf.get(id); if (st) return st.name; return human(id); }
+/* where a workflow is entered: each line of its starts_when names the step it starts at, in brackets */
+function entriesOf(wf) {
+  const m = new Map(); const ids = new Set(arr(wf.steps).map((s) => s.id));
+  arr(wf.starts_when).forEach((line) => { const g = String(line).match(/\((?:at\s+)?([a-z0-9-]+)\)\s*\.?\s*$/); const sid = g && ids.has(g[1]) ? g[1] : null; if (sid) { if (!m.has(sid)) m.set(sid, []); m.get(sid).push(String(line).replace(/\s*\((?:at\s+)?[a-z0-9-]+\)\s*\.?\s*$/, '')); } });
+  return m;
+}
+const STOP = new Set('a an the and or of to in on for by its it is as at be with from each any one this that their them they what who where when which than then into only not no so its'.split(' '));
+function wordsOf(t) { return new Set(String(t || '').toLowerCase().replace(/[^a-z\s-]/g, ' ').split(/\s+/).filter((w) => w.length > 2 && !STOP.has(w)).map((w) => w.replace(/(ing|ed|es|s)$/, ''))); }
+function entryFor(wf, from) {
+  const ents = entriesOf(wf); if (!from || !ents.size) return null;
+  const cw = S.wfs.get(from.wf); const cs = cw && arr(cw.steps).find((x) => x.id === from.step); if (!cs) return null;
+  if (cs.enters_at && ents.has(cs.enters_at)) return cs.enters_at;
+  const tok = (t, id) => new RegExp('(^|[^a-z0-9-])' + id.replace(/[-]/g, '\\-') + '([^a-z0-9-]|$)').test(t);
+  const named = [...ents.entries()].filter(([, ls]) => ls.some((l) => tok(l, from.wf) || tok(l, from.step)));
+  if (named.length === 1) return named[0][0];
+  if (ents.size === 1) return [...ents.keys()][0];
+  const into = arr(cw.steps).flatMap((x) => arr(x.outcomes).filter((o) => o.to === cs.id).map((o) => o.when)).join(' ');
+  const mine = wordsOf(cs.true_once_done + ' ' + into);
+  const sc = [...ents.entries()].map(([sid, ls]) => [sid, [...wordsOf(ls.join(' '))].filter((w) => mine.has(w)).length]).sort((a, b) => b[1] - a[1]);
+  return sc[0][1] >= 3 && sc[0][1] >= 1.5 * ((sc[1] || [0, 0])[1] || 0.01) ? sc[0][0] : null;
+}
+/* what a step reads, and what it hands on along each way out, field by field */
+function writesOn(s, when) { return arr(s.writes).filter((r) => !arr(r.on).length || arr(r.on).includes(when)); }
+function shortFields(r) { const fs = arr(r.fields).map((f) => { const p = String(f).split('.'); return p.length > 1 ? p.slice(1).join('.') : p[0]; }); return !fs.length ? 'all' : fs.length > 3 ? fs.slice(0, 3).join(', ') + ' +' + (fs.length - 3) : fs.join(', '); }
+function wayOutText(s, o) {
+  // short and structured: when, then one line per record handed on; the full rule is in the step's card
+  const w = writesOn(s, o.when).map((r) => `• ${r.record}: ${shortFields(r)}`);
+  return [o.when ? 'When ' + words(o.when, 14) : 'Always next', ...(w.length ? ['Hands on:', ...w] : [])].join('\n');
+}
+function outsOf(s) { const r = []; if (s.next) r.push({ to: s.next, when: '' }); arr(s.outcomes).forEach((o) => o && o.to && r.push({ to: o.to, when: o.when || '' })); return r; }
+function index() {
+  const D = S.D;
+  S.wfs = new Map(arr(D.workflows).filter((w) => w && w.id).map((w) => [w.id, w]));
+  S.records = new Map(arr(D.records).map((r) => [r.id, r]));
+  S.tools = new Map(arr(D.tools).map((t) => [t.id, t]));
+  S.places = new Map(arr(D.places).map((p) => [p.id, p]));
+  S.stages = arr(D.process && D.process.stages);
+  S.stageOfWf = new Map(); S.stages.forEach((s) => { if (!S.stageOfWf.has(s.workflow)) S.stageOfWf.set(s.workflow, s); });
+  S.toolSteps = new Map(); S.recUse = new Map(); S.personWf = new Set();
+  const use = (rid) => { if (!S.recUse.has(rid)) S.recUse.set(rid, { writes: new Map(), reads: new Map() }); return S.recUse.get(rid); };
+  for (const w of S.wfs.values()) for (const s of arr(w.steps)) {
+    if (s.uses && S.tools.has(s.uses)) { if (!S.toolSteps.has(s.uses)) S.toolSteps.set(s.uses, []); S.toolSteps.get(s.uses).push({ wf: w.id, step: s.id }); }
+    for (const [k, l] of [['writes', s.writes], ['reads', s.reads]]) for (const rw of arr(l)) { if (!rw || !rw.record) continue; const m = use(rw.record)[k]; if (!m.has(w.id)) m.set(w.id, []); m.get(w.id).push(s.id); }
+    if (s.who === 'person') S.personWf.add(w.id);
+  }
+  S.model = processModel();
+}
+function processModel() {
+  const P = S.D.process || {}, stages = arr(P.stages), loops = arr(P.loops);
+  const passes = (w) => arr(w.steps).filter((s) => s.who === 'a workflow' && s.uses).map((s) => s.uses);
+  const stageWfs = new Set(stages.map((s) => s.workflow));
+  let root = null, best = 1.9;
+  for (const w of S.wfs.values()) {
+    if (stageWfs.has(w.id)) continue;
+    const u = new Set(passes(w)); const n = [...u].filter((x) => stageWfs.has(x)).length; const score = n + (u.has(w.id) ? 0.5 : 0);
+    if (n >= 2 && score > best) { best = score; root = w; }
+  }
+  const rootUses = root ? new Set(passes(root)) : null;
+  const chainLoop = Math.max(0, loops.findIndex((L) => arr(L.workflows).includes(stages[0] && stages[0].workflow)));
+  let prev = chainLoop; const loopOf = stages.map((s) => {
+    const ls = loops.map((L, j) => (arr(L.workflows).includes(s.workflow) ? j : -1)).filter((j) => j >= 0);
+    const L = ls.length ? (ls.includes(prev) ? prev : ls[0]) : prev; prev = L; return L;
+  });
+  const groups = []; const seen = new Set(); let cur = null;
+  stages.forEach((s, i) => {
+    let top = rootUses ? rootUses.has(s.workflow) && !seen.has(s.workflow) : true;
+    if (top) seen.add(s.workflow);
+    if (top || !cur || cur.loop !== loopOf[i]) { cur = { s, loop: loopOf[i], subs: [] }; groups.push(cur); } else cur.subs.push(s);
+  });
+  const groupOf = (stageId) => groups.find((g) => g.s.id === stageId || g.subs.some((x) => x.id === stageId));
+  const groupOfWf = (wf) => groups.find((g) => g.s.workflow === wf || g.subs.some((x) => x.workflow === wf));
+  const extras = loops.map((L) => arr(L.workflows).filter((w) => !stageWfs.has(w) && (!root || w !== root.id)));
+  const around = [...S.wfs.values()].filter((w) => w.section === 'around every step');
+  // recursion: a step of the root that passes through the root itself; it comes after the stage that hands a part down
+  let recFrom = null, recTo = null, recStep = null;
+  if (root) {
+    recStep = arr(root.steps).find((s) => s.who === 'a workflow' && s.uses === root.id);
+    if (recStep) { const pred = arr(root.steps).find((s) => s !== recStep && outsOf(s).some((o) => o.to === recStep.id) && s.uses && s.uses !== root.id); if (pred) { const g = groupOfWf(pred.uses); if (g) recFrom = g.s.id; } }
+  }
+  // where a part goes back in: the stage named after 'goes on from' in the recursion, else the first stage it names
+  const rtext = String(P.recursion || '').toLowerCase().replace(/[\u2019']/g, "'");
+  const from = (rtext.match(/(?:goes on|carries on|starts again|continues|goes back in)\s+(?:from|at)\s+([^,.;:]+)/) || [])[1] || '';
+  let at = Infinity; stages.forEach((s) => { const n = String(s.name || '').toLowerCase().replace(/[\u2019']/g, "'"); if (!n) return; if (from && from.trim().startsWith(n)) { at = -1; recTo = s.id; } const i = rtext.indexOf(n); if (i >= 0 && i < at) { at = i; recTo = s.id; } });
+  const chain = groups.filter((g) => g.loop === chainLoop);
+  if (!recFrom && chain.length) { const g = chain.slice().reverse().find((g) => arr(g.s.hands_on).includes('parts')); recFrom = g ? g.s.id : chain[chain.length - 1].s.id; }
+  if (!recTo && chain.length > 1) recTo = chain[1].s.id;
+  // touchpoints: where each one meets a person, by stage or by workflow
+  const tps = new Map();
+  arr(S.D.touchpoints).forEach((tp) => arr(tp.at).forEach((a) => {
+    const [wf, rest] = String(a).split('/'); const step = String(rest || '').replace(/\s*\(.*$/, '').trim(); const wfId = wf.trim();
+    const st = S.stageOfWf.get(wfId); const key = st ? 'stage:' + st.id : 'wf:' + wfId;
+    if (!tps.has(key)) tps.set(key, []); tps.get(key).push({ tp, wf: wfId, step, note: (String(rest || '').match(/\((.*)\)/) || [])[1] || '' });
+  }));
+  return { root, loops, chainLoop, groups, chain, groupOf, extras, around, recFrom, recTo, recStep, tps };
+}
+function designed(wf) { return S.wfs.has(wf); }
+function goalLabel(g) { const m = String(g || '').match(/^G-\d+/); return m ? m[0] : 'goal to add'; }
+
+/* ---------- top-level rendering ---------- */
+function buildSeg() {
+  const seg = $('#seg');
+  seg.innerHTML = VIEWS.map((v, i) => `<button role="tab" id="tab-${v.id}" aria-selected="false" data-v="${v.id}"><span class="n">${i + 1}</span><span class="long">${esc(v.label)}</span><span class="short">${esc(v.short)}</span></button>`).join('');
+  seg.onclick = (e) => { const b = e.target.closest('button[data-v]'); if (b) show(b.dataset.v); };
+  seg.onkeydown = (e) => {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    const i = VIEWS.findIndex((v) => v.id === S.view); const j = (i + (e.key === 'ArrowRight' ? 1 : VIEWS.length - 1)) % VIEWS.length;
+    show(VIEWS[j].id); $('#tab-' + VIEWS[j].id).focus();
+  };
+}
+function show(view, opts = {}) {
+  S.view = view; S.stack = opts.stack || [];
+  document.querySelectorAll('#seg button').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.v === view)));
+  const tab = $('#tab-' + view); if (tab && tab.scrollIntoView) tab.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  if (location.hash.slice(1) !== view && !opts.keepHash) { try { history.replaceState(null, '', '#' + view); } catch (e) { /* the frame may refuse */ } }
+  render();
+  if (!opts.noFit) fitScene(0);
+}
+function render() {
+  stopPlay(); closeCard();
+  world.selectAll('*').remove(); pinned.selectAll('*').remove(); content = world.append('g');
+  svg.classed('has-sel', false).classed('touring', false).classed('far', false);
+  const isList = S.view === 'decisions' || S.view === 'risks' || S.view === 'moments';
+  list.hidden = !isList; $('#map').style.display = isList ? 'none' : ''; document.querySelector('.zoombar').hidden = isList;
+  const top = S.stack[S.stack.length - 1];
+  let scene;
+  if (S.view === 'session') scene = buildSession();
+  else if (S.view === 'process') scene = top ? buildWorkflow(top.id) : buildProcess();
+  else if (S.view === 'shared') scene = buildShared();
+  else if (S.view === 'measures') scene = buildMeasures();
+  else if (S.view === 'repository') scene = buildRepository();
+  else if (S.view === 'risks') scene = buildRisks();
+  else if (S.view === 'moments') scene = buildMoments();
+  else scene = buildDecisions();
+  if (!isList && content.node()) { const bb = content.node().getBBox(); const p = 30; scene.bounds = { x: bb.x - p, y: bb.y - p, width: bb.width + 2 * p, height: bb.height + 2 * p }; }
+  S.scene = scene; S.layoutKey = layoutKey();
+  $('#legend').innerHTML = scene.legend || '';
+  playBtn.hidden = !scene.play; setPlayLabel(false);
+  renderCrumbs(); sayDefault();
+  if (scene.onZoom) scene.onZoom(S.t);
+}
+function layoutKey() { return S.view + ':' + (narrow() ? 'n' : 'w') + ':' + (W() > 1200 ? 'x' : 'm'); }
+
+/* ---------- levels: in and out ---------- */
+async function enter(item, box) {
+  if (box && !reduceMQ.matches) await setT(boxT(box, 0.95, 4), 380);
+  S.stack.push(item); render();
+  world.style('opacity', 0); await fitScene(0); world.transition().duration(dur(220)).style('opacity', 1);
+}
+async function back() {
+  if (closeCard()) return true;
+  if (!S.stack.length) return false;
+  const item = S.stack.pop(); S.backTo = item.from && S.stack.length && S.stack[S.stack.length - 1].id === item.from.wf ? item.from.step : null; render(); S.backTo = null;
+  const box = S.scene.boxOf ? S.scene.boxOf(item.id) : null;
+  if (box && !reduceMQ.matches) { svg.call(zoom.transform, boxT(box, 0.95, 4)); await fitScene(420); } else fitScene(0);
+  return true;
+}
+function goWorkflow(id, stepId) {
+  closeCard(); stopPlay();
+  if (!designed(id)) {
+    show('process');
+    const st = S.stageOfWf.get(id); const b = st && S.scene.boxOf ? S.scene.boxOf(st.id) : null;
+    openCard({ title: `<h3>${esc(wfName(id))}</h3>`, body: `<p class="muted">Its steps are not in the design yet.</p>` }, b);
+    return;
+  }
+  const stack = [{ id, label: wfName(id) }];
+  show('process', { stack });
+  if (stepId && S.scene.select) setTimeout(() => S.scene.select(stepId, true), 30);
+}
+// on the process, a record or tool opens in a card where you are; from inside a card, in its place, with a way back
+function openHere(kind, id, anchor, fromCard) {
+  const h = itemCard(kind, id); if (!h) return;
+  if (fromCard && !card.hidden && S.cardHtml) {
+    (S.cardBack = S.cardBack || []).push({ html: S.cardHtml, anchor: S.cardAnchor, avoid: S.cardAvoid });
+    const label = (S.cardHtml.title || '').replace(/<[^>]+>/g, '').trim();
+    h.body = `<div class="go"><button class="btn" data-go="cardback">‹ Back${label ? ' to ' + esc(label) : ''}</button></div>` + h.body;
+    openCard(h, S.cardAnchor, S.cardAvoid, true);
+  } else openCard(h, anchor);
+}
+function goShared(kind, id) { show('shared'); setTimeout(() => S.scene.open && S.scene.open(kind, id), 30); }
+
+/* ---------- play ---------- */
+function setPlayLabel(on) { playBtn.querySelector('span').textContent = on ? 'Stop' : 'Play'; playBtn.querySelector('path').setAttribute('d', on ? 'M2 2h8v8H2z' : 'M2 1.2v9.6L10.4 6z'); }
+playBtn.onclick = () => { if (S.playing) stopPlay(); else if (S.scene && S.scene.play) S.scene.play(); };
+function stopPlay() {
+  S.run++; if (!S.playing) return; S.playing = false; setPlayLabel(false);
+  content.selectAll('.token').remove(); svg.classed('touring', false); content.selectAll('.hl').classed('hl', false);
+  if (S.scene && S.scene.onStop) S.scene.onStop();
+  sayDefault();
+}
+async function tour(stops) {
+  closeCard(); S.playing = true; setPlayLabel(true); const run = ++S.run;
+  const tok = content.append('g').attr('class', 'token').attr('pointer-events', 'none');
+  tok.append('circle').attr('class', 'halo2').attr('r', 18); tok.append('circle').attr('class', 'tok').attr('r', 8);
+  let first = true;
+  for (let i = 0; i < stops.length; i++) {
+    if (run !== S.run) return;
+    const st = stops[i];
+    if (st.before) st.before();
+    say(st.caption, st.num || `${i + 1}/${stops.length}`);
+    await ensureVisible(st.x, st.y, 450);
+    if (run !== S.run) return;
+    if (first || reduceMQ.matches) tok.attr('transform', `translate(${st.x},${st.y})`);
+    else await tok.transition().duration(dur(st.move || 650)).ease(d3.easeCubicInOut).attr('transform', `translate(${st.x},${st.y})`).end().catch(() => {});
+    first = false;
+    if (run !== S.run) return;
+    await sleep(st.hold || 1500);
+  }
+  if (run !== S.run) return;
+  S.playing = false; setPlayLabel(false); tok.remove(); svg.classed('touring', false); content.selectAll('.hl').classed('hl', false);
+  if (S.scene && S.scene.onStop) S.scene.onStop();
+  say(S.scene && S.scene.endCaption ? S.scene.endCaption : 'Done. Click anything to go in.');
+}
+
+/* =========================================================
+   View 1: building Clade with an agent
+   ========================================================= */
+function namedTarget(m) {
+  const texts = [m.clade, m.agent, m.you, m.kept].map((t) => String(t || ''));
+  const ids = new Set([...S.wfs.keys(), ...S.stages.map((s) => s.workflow)]);
+  for (const t of texts) {
+    const re = /([a-z0-9]+(?:-[a-z0-9]+)+)\/([a-z0-9]+(?:-[a-z0-9]+)*)/g; let mm;
+    while ((mm = re.exec(t))) if (ids.has(mm[1])) return { wf: mm[1], step: mm[2] };
+  }
+  for (const t of texts) for (const id of ids) if (new RegExp('(^|[^a-z0-9-])' + id.replace(/[-]/g, '\\-') + '($|[^a-z0-9-])').test(t)) return { wf: id };
+  for (const t of texts) { const low = t.toLowerCase(); for (const id of ids) { const n = wfName(id).toLowerCase(); if (n.length > 6 && low.includes(n)) return { wf: id }; } }
+  return null;
+}
+function buildSession() {
+  const g = content, M = S.session;
+  const colW = 232, gap = 14, gutter = 330, headH = 104, laneH = 132, laneGap = 10, actHead = 70, actGap = 60;
+  const rowH = headH + LANES.length * (laneH + laneGap) - laneGap;
+  const ACTS = [
+    { n: '1', title: 'Act 1 · The first sessions, built by hand' },
+    { n: '2', title: 'Act 2 · Once Clade builds itself' },
+  ];
+  const actOf = (m) => (/^\s*2\b/.test(m.moment || '') ? 1 : 0);
+  const hasActs = M.some((m) => /^\s*[12]\s*·/.test(m.moment || ''));
+  const cols = [], idxInAct = [0, 0];
+  const rowY = (a) => (hasActs ? a * (actHead + rowH + actGap) + actHead : 0);
+  if (!M.length) g.append('text').attr('class', 't-muted').attr('x', 0).attr('y', 0).attr('font-size', 15).text('No moments in the design yet.');
+  const usedActs = hasActs ? [...new Set(M.map(actOf))] : [0];
+  usedActs.forEach((a) => {
+    const y0 = rowY(a);
+    if (hasActs) g.append('text').attr('class', 't-title').attr('x', 0).attr('y', y0 - 30).attr('font-size', 30).text(ACTS[a].title);
+    LANES.forEach((L, j) => {
+      const y = y0 + headH + j * (laneH + laneGap) + laneH / 2;
+      const lg = g.append('g').attr('class', 'lane-pill');
+      const w = tw(L.label, 22, 'body', 600) + 44;
+      lg.append('rect').attr('rx', 16).attr('height', 38).attr('x', 0).attr('y', y - 19).attr('width', w);
+      lg.append('circle').attr('class', 'dot').attr('r', 7).attr('cx', 18).attr('cy', y).attr('fill', `var(--${L.sw === 'rec' ? 'rec' : L.sw === 'clade' ? 'tool' : L.sw})`);
+      lg.append('text').attr('x', 32).attr('y', y + 8).attr('class', 't-ink').style('font-size', '22px').text(L.label);
+    });
+  });
+  const plainClade = (t) => String(t || '')
+    .replace(/([a-z0-9]+(?:-[a-z0-9]+)+)\/([a-z0-9]+(?:-[a-z0-9]+)*)/g, (all, w, st) => (S.wfs.has(w) ? `${wfName(w)} › ${human(st).toLowerCase()}` : all))
+    .replace(/\b([a-z0-9]+(?:-[a-z0-9]+)+)\b/g, (all, id) => (S.wfs.has(id) ? wfName(id) : (S.D.tools || []).some((x) => x.id === id) || (S.D.places || []).some((x) => x.id === id) ? human(id).toLowerCase() : all));
+  const firstWords = (t, n) => { const w = String(t || '').replace(/^nothing:.*$/i, '').split(/\s+/).filter(Boolean); return w.length ? (w.length > n ? noteCut(w.slice(0, n).join(' ') + '…', t) : w.join(' ')) : ''; };
+  const keptNames = (t) => { const v = String(t || '').trim(); if (!v || /^nothing\.?$/i.test(v)) return ''; return v.split(';').map((x) => x.split(':')[0].trim()).filter(Boolean).slice(0, 3).join(', '); };
+  const farText = (m, L, target) => {
+    const val = String(m[L.key] ?? '').trim();
+    if (L.key === 'you') return /^nothing/i.test(val) || !val ? 'Not needed' : firstWords(val, 6);
+    if (L.key === 'agent') return firstWords(val, 6);
+    if (L.key === 'clade') return target ? wfName(target.wf) : firstWords(val, 3);
+    return keptNames(val) || 'Nothing';
+  };
+  M.forEach((m, i) => {
+    const a = hasActs ? actOf(m) : 0, k = idxInAct[a]++;
+    const x = gutter + k * (colW + gap), y0 = rowY(a);
+    const col = g.append('g').attr('class', 'col').attr('data-i', i);
+    col.append('rect').attr('class', 'col-bg').attr('x', x - 7).attr('y', y0 - 8).attr('width', colW + 14).attr('height', rowH + 16).attr('rx', 14);
+    const target = namedTarget(m);
+    col.append('text').attr('class', 't-mono t-faint detail').attr('x', x + 2).attr('y', y0 + 14).attr('font-size', 12).text(String(i + 1).padStart(2, '0'));
+    if (target) col.append('text').attr('class', 't-mono t-muted detail').attr('x', x + colW - 2).attr('y', y0 + 14).attr('font-size', 11).attr('text-anchor', 'end').text('↗ ' + wfName(target.wf));
+    const title = String(m.moment || '').replace(/^\s*[12]\s*·\s*/, '');
+    textLines(col, wrap(title, colW - 4, 18, 'disp', 600, 3), x + 2, y0 + 40, 18, 't-title detail', 1.2);
+    const farT = wrap(title, colW - 4, 25, 'disp', 600, 3);
+    textLines(col, farT, x + 2, y0 + headH - 10 - (farT.length - 1) * 29, 25, 't-title far-only', 1.15);
+    LANES.forEach((L, j) => {
+      const y = y0 + headH + j * (laneH + laneGap);
+      const val = String(m[L.key] ?? '').trim();
+      const none = !val || /^nothing/i.test(val);
+      col.append('rect').attr('class', 'cell ' + (none ? 'none' : L.cls)).attr('x', x).attr('y', y).attr('width', colW).attr('height', laneH).attr('rx', 10);
+      const shown = L.key === 'clade' ? plainClade(val) : val;
+      textLines(col, wrap(none ? (L.key === 'you' ? 'Not needed' : 'Nothing') : shown, colW - 22, 13.5, 'body', 400, 7), x + 11, y + 22, 13.5, (none ? 't-muted' : 't-ink') + ' detail', 1.3);
+      const ft = farText(m, L, target);
+      textLines(col, wrap(ft, colW - 24, 23, 'body', 600, 3), x + 12, y + 40, 23, (none ? 't-muted' : 't-ink') + ' far-only', 1.2);
+    });
+    cols.push({ x, y0, m, target, col });
+    clickable(col, `Moment ${i + 1}: ${m.moment}`, () => selectMoment(i, true), 'Click to zoom into this moment.');
+  });
+  function selectMoment(i, zoomIn) {
+    content.selectAll('.col').classed('on', (d, k2, n) => +n[k2].dataset.i === i);
+    const c = cols[i]; if (!c) return;
+    say(c.m.you_see ? 'You see: ' + c.m.you_see : c.m.moment, `${i + 1}/${cols.length}`);
+    const box = { x: c.x - 8, y: c.y0 - 10, w: colW + 16, h: rowH + 20 };
+    if (zoomIn) setT(boxT(box, 0.92, 1.6), 450).then(() => openMomentCard(c, box)); else openMomentCard(c, box);
+  }
+  function openMomentCard(c, box) {
+    if (S.playing || !c.target) { closeCard(); return; }
+    const t = c.target; const label = t.step ? `${wfName(t.wf)} › ${human(t.step)}` : wfName(t.wf);
+    openCard({ title: `<h3>${esc(c.m.moment)}</h3>`, body: `<div class="go"><button class="btn primary" data-go="wf|${esc(t.wf)}|${esc(t.step || '')}">Open ${esc(label)} in the process</button></div>` }, box);
+  }
+  return {
+    fit: 'auto', minK: narrow() ? 0.2 : 0.28, maxK: 1.1, far: 0.62,
+    caption: () => (S.sample ? 'Sample moments, until the design has its own. Click one.' : 'Two acts, one column per moment. Where it says Not needed, you are not. Click a moment, or Play.'),
+    legend: LANES.map((L) => sw(L.sw, L.label)).join(''),
+    endCaption: 'That is how you and your agent build Clade. Click any moment to read it.',
+    onBackground: () => { content.selectAll('.col').classed('on', false); sayDefault(); },
+    play: M.length ? () => {
+      const stops = [];
+      cols.forEach((c, i) => LANES.forEach((L, j) => stops.push({
+        x: c.x + colW, y: c.y0 + headH + j * (laneH + laneGap) + laneH / 2, move: j ? 420 : 750, hold: j === LANES.length - 1 ? 1500 : 520,
+        num: `${i + 1}/${cols.length}`, caption: c.m.you_see ? 'You see: ' + c.m.you_see : c.m.moment,
+        before: j ? null : () => { content.selectAll('.col').classed('on', (d, k2, n) => +n[k2].dataset.i === i); },
+      })));
+      tour(stops);
+    } : null,
+    onStop: () => content.selectAll('.col').classed('on', false),
+  };
+}
+
+/* =========================================================
+   View 2: the process, and each workflow inside it
+   ========================================================= */
+function handsOnLayout(ids, w) { const lw = tw('HANDS ON', 9.5, 'body', 600) + 8; const f = flowChips(arr(ids), w, 10.5, 18, 5, lw); return { f, lw, h: arr(ids).length ? f.h : 0 }; }
+function measureGroup(gr, w) {
+  const titleLines = wrap(gr.s.name, w - 24, 15, 'disp', 600, 3);
+  const subH = gr.subs.length ? 6 + gr.subs.length * 34 - 4 : 0;
+  const h = 12 + titleLines.length * 19 + 6 + 16 + subH + 12;
+  return { titleLines, h, chipsH: handsOnLayout(gr.s.hands_on, w).h };
+}
+function tpKinds(key) { const l = S.model.tps.get(key) || []; return TP_ORDER.filter((k) => l.some((x) => x.tp.kind === k)).concat([...new Set(l.map((x) => x.tp.kind))].filter((k) => !TP_ORDER.includes(k))); }
+function tpCard(key, kind, anchor, title) {
+  const l = (S.model.tps.get(key) || []).filter((x) => x.tp.kind === kind); if (!l.length) return;
+  const tp = l[0].tp; const ur = arr(tp.protected_by);
+  openCard({
+    title: `<h3>${tpSvg(kind)} ${esc(TP[kind] ? TP[kind].label : kind)}</h3>`,
+    body: `<div class="row"><span class="lab">Where</span><div class="go">${l.map((x) => `<button data-go="wf|${esc(x.wf)}|${esc(x.step)}">${esc(title || wfName(x.wf))} › ${esc(human(x.step))}${x.note ? ' (' + esc(x.note) + ')' : ''}</button>`).join('')}</div></div>
+      <div class="row"><span class="lab">How</span><p>${esc(tp.medium)}</p></div>
+      <div class="row"><span class="lab">Protected by ${ur.length} need${ur.length === 1 ? '' : 's'}</span>${needsHtml(ur)}</div>`,
+  }, anchor);
+}
+function drawMarkers(g, key, xRight, y, r, title) {
+  const kinds = tpKinds(key);
+  kinds.forEach((k, i) => { const cx = xRight - i * (r * 2 + 3); tpMarker(g, k, cx, y, r, () => tpCard(key, k, { x: cx - r, y: y - r, w: 2 * r, h: 2 * r }, title)); });
+  return kinds.length;
+}
+function stageCard(s, box) {
+  const des = designed(s.workflow);
+  openCard({ title: `<h3>${esc(s.name)}</h3>`, body: `<p class="muted">${des ? '' : 'Its steps are not in the design yet.'}</p><div class="row"><span class="lab">Hands on</span><div class="go">${arr(s.hands_on).map((r) => `<button class="w" data-go="rec|${esc(r)}">${esc(r)}</button>`).join('')}</div></div>` }, box);
+}
+function openStage(s, box) { if (designed(s.workflow)) enter({ id: s.workflow, label: wfName(s.workflow) }, box); else stageCard(s, box); }
+function loopCard(L, anchor) {
+  const parts = String(L.starts_when || '').split(/;\s*|\.\s+/).map((x) => x.trim().replace(/\.$/, '')).filter(Boolean);
+  openCard({ title: `<h3>${esc(L.name)}</h3>`, body: `<div class="row"><span class="lab">Starts when</span><ul>${parts.map((p) => `<li>${esc(p)}</li>`).join('')}</ul></div><div class="row"><span class="lab">Workflows</span><div class="go">${arr(L.workflows).map((w) => `<button data-go="wf|${esc(w)}|">${esc(wfName(w))}</button>`).join('')}</div></div>` }, anchor);
+}
+function buildProcess() {
+  const g = content, M = S.model, vert = narrow();
+  const BW = vert ? 300 : 196, GAP = vert ? 40 : 38;
+  const boxes = new Map();
+  const chain = M.chain;
+  const perRow = vert ? 1 : chain.length <= 9 ? Math.max(1, chain.length) : 7;
+  const meas = chain.map((gr) => measureGroup(gr, BW));
+  const rows = []; let y = 0;
+  for (let r = 0; r * perRow < chain.length; r++) {
+    const items = chain.slice(r * perRow, (r + 1) * perRow), ms = meas.slice(r * perRow, (r + 1) * perRow);
+    const rowH = Math.max(...ms.map((m) => m.h)), chipsH = Math.max(...ms.map((m) => m.chipsH));
+    rows.push({ items, ms, y, rowH, chipsH }); y += rowH + chipsH + (vert ? 42 : 70);
+  }
+  const chainBottom = y - (vert ? 42 : 70) + 10;
+  const chainW = Math.min(perRow, chain.length) * (BW + GAP) - GAP;
+  const lArrows = g.append('g'), lBoxes = g.append('g'), lTop = g.append('g');
+  // title and the chain's own loop
+  if (M.root) {
+    const tg = lBoxes.append('g');
+    tg.append('rect').attr('class', 'frame').attr('x', -10).attr('y', vert ? -92 : -150).attr('width', tw(M.root.name, 22, 'disp', 700) + 50).attr('height', 40).attr('rx', 10).style('fill', 'var(--flow-soft)');
+    tg.append('text').attr('class', 't-title').attr('x', 6).attr('y', (vert ? -92 : -150) + 27).attr('font-size', 22).text(M.root.name + '  ›');
+    clickable(tg, `${M.root.name}: open its steps`, () => enter({ id: M.root.id, label: M.root.name }, { x: -10, y: vert ? -92 : -150, w: 300, h: 40 }), 'The whole process as one workflow. Click to open it.');
+  }
+  const L0 = M.loops[M.chainLoop];
+  if (L0) {
+    const lg = lBoxes.append('g');
+    lg.append('rect').attr('class', 'frame').attr('x', -4).attr('y', -40).attr('width', tw(L0.name, 12, 'body', 600) * 1.15 + 40).attr('height', 26).attr('rx', 13);
+    lg.append('text').attr('class', 't-cap').attr('x', 10).attr('y', -22.5).attr('font-size', 12).text(String(L0.name).toUpperCase() + '  →');
+    clickable(lg, `${L0.name}: when it starts`, () => loopCard(L0, { x: -4, y: -40, w: 120, h: 26 }), 'Click to see when this starts.');
+  }
+  // chain arrows
+  rows.forEach((row, r) => row.items.forEach((gr, i) => {
+    const x = i * (BW + GAP);
+    if (i < row.items.length - 1) lArrows.append('path').attr('class', 'arrow').attr('marker-end', 'url(#ah)').attr('d', `M${x + BW + 3},${row.y + 26}L${x + BW + GAP - 4},${row.y + 26}`);
+    else if (r < rows.length - 1) {
+      const ny = rows[r + 1].y;
+      if (vert) lArrows.append('path').attr('class', 'arrow').attr('marker-end', 'url(#ah)').attr('d', `M${x + BW / 2},${row.y + row.ms[i].h + row.chipsH + 12}L${x + BW / 2},${ny - 4}`);
+      else { const yb = row.y + row.rowH + row.chipsH + 30; lArrows.append('path').attr('class', 'arrow').attr('marker-end', 'url(#ah)').attr('d', roundedPath([[x + BW + 3, row.y + 26], [x + BW + 20, row.y + 26], [x + BW + 20, yb], [-22, yb], [-22, ny + 26], [-4, ny + 26]], 12)); }
+    }
+  }));
+  // chain boxes
+  rows.forEach((row) => row.items.forEach((gr, i) => drawGroup(lBoxes, lTop, gr, i * (BW + GAP), row.y, BW, row.ms[i], boxes)));
+  // recursion arc
+  const rf = M.recFrom && boxes.get(M.recFrom), rt = M.recTo && boxes.get(M.recTo);
+  if (rf && rt && rf !== rt) {
+    let d, lx, ly, rot = 0;
+    if (vert) { const bx = Math.max(rf.x + rf.w, rt.x + rt.w) + 46; d = `M${rf.x + rf.w + 2},${rf.y + 26}C${bx},${rf.y + 26} ${bx},${rt.y + 26} ${rt.x + rt.w + 6},${rt.y + 26}`; lx = bx - 6; ly = (rf.y + rt.y) / 2 + 26; rot = 90; }
+    else { const sx = rf.x + rf.w / 2, ex = rt.x + rt.w / 2, top = Math.min(rf.y, rt.y); const hh = 78 + Math.abs(sx - ex) * 0.04; d = `M${sx},${rf.y - 2}C${sx},${top - hh} ${ex},${top - hh} ${ex},${rt.y - 6}`; lx = (sx + ex) / 2; ly = top - hh * 0.75 - 8; }
+    const rg = lTop.append('g').attr('class', 'recur-g');
+    rg.append('path').attr('class', 'recur').attr('d', d).attr('marker-end', 'url(#ah-ink)');
+    rg.append('path').attr('class', 'recur-hit').attr('d', d);
+    rg.append('text').attr('class', 't-ink halo').attr('font-size', 13).attr('font-weight', 600).attr('text-anchor', 'middle').attr('transform', `translate(${lx},${ly}) rotate(${rot})`).text('a part goes back in as a goal of its own');
+    clickable(rg, 'A part goes back in as a goal of its own', () => {
+      const sentences = String(S.D.process.recursion || '').split(/(?<=\.)\s+|:\s+/).filter(Boolean);
+      openCard({ title: '<h3>A part becomes a goal of its own</h3>', body: `<ul>${sentences.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` }, { x: lx - 60, y: ly - 10, w: 120, h: 20 });
+    }, 'The recursion. Click to see when a part goes back in.');
+    S._rec = { d, rf, rt };
+  } else S._rec = null;
+  // around every step
+  let yb = chainBottom + (vert ? 34 : 48);
+  const around = M.around;
+  const bandW = Math.max(chainW, vert ? BW : 600);
+  if (around.length) {
+    const lw = tw('AROUND EVERY STEP', 11, 'body', 600) * 1.12 + 16;
+    const items = around.map((w) => w.name || human(w.id));
+    const sizes = items.map((t, i) => tw(t, 12.5, 'body', 500) + 22 + tpKinds('wf:' + around[i].id).length * 19);
+    const pos = []; let cx = vert ? 0 : lw, cy = vert ? 22 : 0;
+    sizes.forEach((w) => { if (cx > 0 && cx + w > bandW - 24) { cx = 0; cy += 34; } pos.push({ x: cx, y: cy, w }); cx += w + 8; });
+    const bh = cy + 26 + 24;
+    lBoxes.append('rect').attr('class', 'bandbox').attr('x', -12).attr('y', yb - 12).attr('width', bandW + 24).attr('height', bh).attr('rx', 12);
+    lBoxes.append('text').attr('class', 't-cap').attr('x', 0).attr('y', yb + 12).attr('font-size', 11).text('AROUND EVERY STEP');
+    around.forEach((w, i) => {
+      const p = pos[i]; const cg = lBoxes.append('g').attr('class', 'chip flowchip' + (designed(w.id) ? '' : ' build'));
+      cg.append('rect').attr('x', p.x).attr('y', yb + p.y).attr('width', p.w).attr('height', 26).attr('rx', 13);
+      cg.append('text').attr('x', p.x + 11).attr('y', yb + p.y + 17).attr('font-size', 12.5).text(items[i]);
+      const b = { x: p.x, y: yb + p.y, w: p.w, h: 26 }; boxes.set('wf:' + w.id, b);
+      clickable(cg, `${items[i]}: open its steps`, () => enter({ id: w.id, label: items[i] }, b), 'Runs around every step. Click to see its steps.');
+      drawMarkers(lTop, 'wf:' + w.id, p.x + p.w - 13, yb + p.y + 13, 8, items[i]);
+    });
+    yb += bh + (vert ? 30 : 46);
+  }
+  // the other loops
+  const others = M.loops.map((L, j) => ({ L, j })).filter((o) => o.j !== M.chainLoop && (M.groups.some((g2) => g2.loop === o.j) || M.extras[o.j].length));
+  let lx = 0;
+  others.forEach(({ L, j }) => {
+    const gs = M.groups.filter((g2) => g2.loop === j); const ms = gs.map((gr) => measureGroup(gr, BW));
+    const ex = M.extras[j]; const exW = 170;
+    const innerW = vert ? BW : gs.length * (BW + GAP) - (gs.length ? GAP : 0) + (ex.length ? (gs.length ? GAP : 0) + exW : 0);
+    const gsH = vert ? ms.reduce((a, m) => a + m.h + m.chipsH + 26, 0) : Math.max(0, ...ms.map((m) => m.h + m.chipsH + 10));
+    const exH = ex.length * 40;
+    const innerH = vert ? gsH + exH : Math.max(gsH, exH);
+    const cw = innerW + 36, chh = innerH + 64;
+    const cx0 = vert ? -18 : lx, cy0 = yb;
+    lArrows.append('path').attr('class', 'arrow dash').attr('marker-end', 'url(#ah)').attr('d', `M${cx0 + 40},${chainBottom}L${cx0 + 40},${cy0 - 4}`);
+    lBoxes.append('rect').attr('class', 'loopbox').attr('x', cx0).attr('y', cy0).attr('width', cw).attr('height', chh).attr('rx', 18);
+    const hg = lBoxes.append('g');
+    hg.append('rect').attr('class', 'frame').attr('x', cx0 + 14).attr('y', cy0 + 12).attr('width', tw(L.name, 15, 'disp', 600) + 46).attr('height', 28).attr('rx', 14);
+    hg.append('path').attr('d', `M${cx0 + 34},${cy0 + 20}a6 6 0 1 1 -5.6 3.8`).attr('class', 'arrow').style('stroke', 'var(--ink)').attr('marker-end', 'url(#ah-ink)');
+    hg.append('text').attr('class', 't-title').attr('x', cx0 + 44).attr('y', cy0 + 31).attr('font-size', 15).text(L.name);
+    clickable(hg, `${L.name}: when it starts`, () => loopCard(L, { x: cx0 + 14, y: cy0 + 12, w: 140, h: 28 }), 'Click to see when this loop starts.');
+    let ix = cx0 + 18, iy = cy0 + 52;
+    gs.forEach((gr, i) => { drawGroup(lBoxes, lTop, gr, ix, iy, BW, ms[i], boxes); if (vert) iy += ms[i].h + ms[i].chipsH + 26; else ix += BW + GAP; });
+    ex.forEach((wid, i) => {
+      const bx = vert ? ix : ix, by = vert ? iy + i * 40 : iy + i * 40; const name = wfName(wid);
+      const eg = lBoxes.append('g').attr('class', 'chip flowchip' + (designed(wid) ? '' : ' build'));
+      eg.append('rect').attr('x', bx).attr('y', by).attr('width', exW).attr('height', 30).attr('rx', 15);
+      eg.append('text').attr('x', bx + 12).attr('y', by + 19.5).attr('font-size', 12.5).text(clip(name, exW - 24, 12.5, 'body', 500));
+      const b = { x: bx, y: by, w: exW, h: 30 }; boxes.set('wf:' + wid, b);
+      clickable(eg, `${name}: open its steps`, () => (designed(wid) ? enter({ id: wid, label: name }, b) : openCard({ title: `<h3>${esc(name)}</h3>`, body: '<p class="muted">Its steps are not in the design yet.</p>' }, b)), 'A workflow in this loop. Click to see its steps.');
+      drawMarkers(lTop, 'wf:' + wid, bx + exW - 14, by + 15, 8, name);
+    });
+    if (vert) yb += chh + 30; else lx += cw + 40;
+  });
+  const legend = `<span class="item">Where you're met:</span>` + TP_ORDER.map((k) => `<span class="item">${tpSvg(k)}${esc(TP[k].label.replace(' on something made', ''))}</span>`).join('') + (S.wfs.size ? sw('dash', 'not designed yet') : sw('dash', 'no workflows in the design yet'));
+  return {
+    fit: 'auto', minK: vert ? 0.75 : 0.55, maxK: 1.1, legend,
+    caption: S.wfs.size ? 'The process. Click a stage to see its steps.' : 'The process. Its workflows are not in the design yet.',
+    boxOf: (id) => boxes.get(id) || boxes.get('wf:' + id) || (S.stageOfWf.get(id) && boxes.get(S.stageOfWf.get(id).id)) || null,
+    endCaption: 'Reached, kept reached, reached better. Click a stage.',
+    play: () => {
+      svg.classed('touring', true);
+      const stops = [];
+      const hl = (id) => () => { content.selectAll('.hl').classed('hl', false); content.selectAll(`[data-stage="${id}"]`).classed('hl', true); };
+      const add = (s) => { const b = boxes.get(s.id); if (b) stops.push({ x: b.x + b.w - 16, y: b.y + (b.h > 40 ? 26 : b.h / 2), caption: `${s.name}${arr(s.hands_on).length ? ' · hands on ' + arr(s.hands_on).slice(0, 3).join(', ') : ''}`, before: hl(s.id), hold: 1300 }); };
+      chain.forEach((gr) => { add(gr.s); gr.subs.forEach(add); });
+      if (S._rec) stops.push({ x: S._rec.rt.x + S._rec.rt.w / 2, y: S._rec.rt.y - 4, caption: 'A part that needs finer needs goes back in as a goal.', before: () => { content.selectAll('.hl').classed('hl', false); content.selectAll(`[data-stage="${M.recTo}"]`).classed('hl', true); }, move: 1100, hold: 2000 });
+      M.groups.filter((g2) => g2.loop !== M.chainLoop).forEach((gr) => { add(gr.s); gr.subs.forEach(add); });
+      tour(stops);
+    },
+  };
+}
+function drawGroup(gL, topL, gr, x, y, w, m, boxes) {
+  const s = gr.s, des = designed(s.workflow);
+  const box = gL.append('g').attr('class', 'stage' + (des ? '' : ' undesigned')).attr('data-stage', s.id);
+  box.append('rect').attr('class', 'frame').attr('x', x).attr('y', y).attr('width', w).attr('height', m.h).attr('rx', 12);
+  textLines(box, m.titleLines, x + 12, y + 12 + 14, 15, 't-title', 1.27);
+  const gy = y + 12 + m.titleLines.length * 19 + 6;
+  box.append('text').attr('class', 't-mono t-muted').attr('x', x + 12).attr('y', gy + 9).attr('font-size', 10.5).text(goalLabel(s.goal));
+  const b = { x, y, w, h: m.h }; boxes.set(s.id, b);
+  clickable(box, `${s.name}: ${des ? 'open its steps' : 'not designed yet'}`, () => openStage(s, b), des ? `${s.name}. Click to see its steps.` : `${s.name}. Its steps are not designed yet.`);
+  let sy = gy + 16 + 6;
+  gr.subs.forEach((sub) => {
+    const sdes = designed(sub.workflow);
+    const sg = gL.append('g').attr('class', 'stage sub' + (sdes ? '' : ' undesigned')).attr('data-stage', sub.id);
+    const nk = tpKinds('stage:' + sub.id).length;
+    sg.append('rect').attr('class', 'frame').attr('x', x + 10).attr('y', sy).attr('width', w - 20).attr('height', 30).attr('rx', 7);
+    sg.append('text').attr('class', 't-ink').attr('x', x + 20).attr('y', sy + 19.5).attr('font-size', 12.5).text(clip(sub.name, w - 40 - nk * 19, 12.5));
+    const sb = { x: x + 10, y: sy, w: w - 20, h: 30 }; boxes.set(sub.id, sb);
+    clickable(sg, `${sub.name}: ${sdes ? 'open its steps' : 'not designed yet'}`, () => openStage(sub, sb), sdes ? `${sub.name}. Click to see its steps.` : `${sub.name}. Its steps are not designed yet.`);
+    drawMarkers(topL, 'stage:' + sub.id, x + w - 22, sy + 15, 8, sub.name);
+    sy += 34;
+  });
+  drawMarkers(topL, 'stage:' + s.id, x + w - 16, y, 10, s.name);
+  const ho = handsOnLayout(s.hands_on, w);
+  if (arr(s.hands_on).length) {
+    gL.append('text').attr('class', 't-cap').attr('x', x).attr('y', y + m.h + 8 + 12.5).attr('font-size', 9.5).text('HANDS ON');
+    ho.f.pos.forEach((p) => { const c = chip(gL, x + p.x, y + m.h + 8 + p.y, p.t, ''); clickable(c.g, `Record ${p.t}`, () => openHere('rec', p.t, { x: x + p.x, y: y + m.h + 8 + p.y, w: c.w, h: 20 }), `${p.t}: click to open the record.`); });
+  }
+}
+
+/* ---------- a workflow's steps ---------- */
+function buildWorkflow(id) {
+  const g = content, wf = S.wfs.get(id);
+  if (!wf) { g.append('text').attr('class', 't-muted').attr('font-size', 16).text('Not in the design yet.'); return { caption: 'Not in the design yet.' }; }
+  const steps = arr(wf.steps); const idx = new Map(steps.map((s, i) => [s.id, i]));
+  const rank = steps.map(() => -1);
+  steps.forEach((s, i) => { if (rank[i] < 0) rank[i] = i ? rank[i - 1] : 0; outsOf(s).forEach((o) => { const j = idx.get(o.to); if (j != null && j > i) rank[j] = Math.max(rank[j], rank[i] + 1); }); });
+  const uniq = [...new Set(rank)].sort((a, b) => a - b); const rmap = new Map(uniq.map((r, i) => [r, i]));
+  const R = steps.map((s, i) => rmap.get(rank[i]));
+  const hasEnd = steps.some((s) => outsOf(s).some((o) => o.to === 'end'));
+  const BW = 160, BH = 58, CG = 104, GAP0 = 62;
+  const cols = []; steps.forEach((s, i) => { (cols[R[i]] = cols[R[i]] || []).push(i); });
+  const P = steps.map(() => null);
+  cols.forEach((c, r) => {
+    const gaps = c.slice(1).map(() => GAP0);
+    let y = -(c.length * BH + gaps.reduce((a, b) => a + b, 0)) / 2;
+    c.forEach((i, k) => { P[i] = { x: r * (BW + CG), y, w: BW, h: BH, i }; y += BH + (gaps[k] || 0); });
+  });
+  const endP = hasEnd ? { x: cols.length * (BW + CG) + 10, y: -BH / 2, w: 52, h: BH, end: true } : null;
+  const top = Math.min(...P.map((p) => p.y - 21)) - 13;
+  const bottom = Math.max(...P.map((p) => p.y + p.h + 21)) + 13;
+  const lE = g.append('g'), lN = g.append('g'), lL = g.append('g');
+  // title
+  const tLines = wrap(wf.name || human(wf.id), 520, 22, 'disp', 700, 2);
+  textLines(g, tLines, 0, top - 70, 22, 't-title', 1.2);
+  g.append('text').attr('class', 't-muted').attr('x', 0).attr('y', top - 70 + tLines.length * 26).attr('font-size', 12.5).text(`${steps.length} steps · ${wf.section || ''}`);
+  // edges: where several leave one step or reach one target, each leaves and arrives at its own point, in the order of where it goes, so their ends do not lie on each other
+  const E = [];
+  steps.forEach((s, i) => outsOf(s).forEach((o, k) => {
+    const j = o.to === 'end' ? -1 : idx.get(o.to); if (j == null) return;
+    const a = P[i], b = j === -1 ? endP : P[j]; if (!b) return;
+    const ra = R[i], rb = j === -1 ? cols.length : R[j];
+    E.push({ s, o, i, j, k, a, b, ra, rb, kind: rb === ra + 1 ? 'next' : rb > ra ? 'over' : 'under', dy1: 0, dy2: 0 });
+  }));
+  const startE = P[0] ? { start: true, j: 0, dy2: 0, kind: 'start' } : null;
+  const spreadBy = (list, key, prop, room) => { list.sort((p, q) => key(p) - key(q)); const n = list.length, st = n > 1 ? Math.min(10, room / (n - 1)) : 0; list.forEach((e, m) => { e[prop] = (m - (n - 1) / 2) * st; }); };
+  d3.group(E, (e) => e.i).forEach((l) => spreadBy(l, (e) => (e.kind === 'over' ? -1e6 + e.k : e.kind === 'under' ? 1e6 + e.k : e.b.y + e.b.h / 2 + e.k * 0.01), 'dy1', BH - 18));
+  d3.group(startE ? E.concat([startE]) : E, (e) => e.j).forEach((l, j) => spreadBy(l, (e) => (e.kind === 'start' ? 0 : e.kind === 'over' ? -1e6 - e.a.x : e.kind === 'under' ? 1e6 - e.a.x : e.a.y + e.a.h / 2 + e.dy1 * 0.01), 'dy2', j === -1 ? 30 : BH - 18));
+  // arrows from one step to the same next step bow apart in the middle, far enough for each to carry its own label
+  d3.group(E.filter((e) => e.kind === 'next'), (e) => e.i + '>' + e.j).forEach((l) => { l.sort((p, q) => p.dy1 - q.dy1); l.forEach((e, m) => { e.bow = (m - (l.length - 1) / 2) * 26; }); });
+  // start
+  if (P[0]) { const sx = P[0].x - 46, sy = P[0].y + BH / 2 + startE.dy2; const sg = lN.append('g').attr('class', 'endnode near'); sg.append('circle').attr('cx', sx).attr('cy', sy).attr('r', 7).style('fill', 'var(--ink)'); lE.append('path').attr('class', 'edge').attr('marker-end', 'url(#ah)').attr('d', `M${sx + 8},${sy}L${P[0].x - 4},${sy}`); }
+  const edges = []; let upLane = 0, downLane = 0;
+  E.forEach((e) => {
+    const { s, o, a, b, k } = e;
+    const x1 = a.x + a.w, y1 = a.y + a.h / 2 + e.dy1, y2 = b.y + b.h / 2 + e.dy2;
+    const x2 = b.end ? b.x + 26 - Math.sqrt(Math.max(0, 24 * 24 - e.dy2 * e.dy2)) : b.x;
+    let d, lx, ly;
+    if (e.kind === 'next' && e.bow) { const mx = (x1 + x2) / 2, my = (y1 + y2) / 2 + e.bow, q1 = (x1 + mx) / 2, q2 = (mx + x2) / 2; d = `M${x1},${y1}C${q1},${y1} ${q1},${my} ${mx},${my}C${q2},${my} ${q2},${y2} ${x2 - 3},${y2}`; lx = mx; ly = my; }
+    else if (e.kind === 'next') { const mx = (x1 + x2) / 2; d = `M${x1},${y1}C${mx},${y1} ${mx},${y2} ${x2 - 3},${y2}`; lx = mx; ly = (y1 + y2) / 2; }
+    else if (e.kind === 'over') { const ly2 = top - 6 - (upLane++ % 8) * 14; const ex = 14 + (k % 3) * 6; d = roundedPath([[x1, y1], [x1 + ex, y1], [x1 + ex, ly2], [x2 - 18, ly2], [x2 - 18, y2], [x2 - 3, y2]]); lx = (x1 + x2) / 2; ly = ly2; }
+    else { const ly2 = bottom + 6 + (downLane++ % 8) * 14; const ex = 14 + (k % 3) * 6; d = roundedPath([[x1, y1], [x1 + ex, y1], [x1 + ex, ly2], [x2 - 18 - (k % 3) * 4, ly2], [x2 - 18 - (k % 3) * 4, y2], [x2 - 3, y2]]); lx = (x1 + ex + x2 - 18) / 2; ly = ly2; }
+    const path = lE.append('path').attr('class', 'edge' + (e.kind === 'next' ? '' : ' lane')).attr('marker-end', 'url(#ah)').attr('d', d).attr('data-from', s.id).attr('data-to', o.to);
+    lE.append('path').attr('class', 'edgehit').attr('d', d).attr('data-full', wayOutText(s, o));
+    let label = null;
+    if (o.when) {
+      const short = clip(o.when, 150, 11, 'body', 500);
+      label = lL.append('text').attr('class', 'elabel halo').attr('x', lx).attr('y', ly - 4).attr('text-anchor', 'middle').attr('font-size', 11).text(short).attr('data-from', s.id).attr('data-to', o.to);
+      { const tool = s.who === 'tool' && S.tools.get(s.uses); label.attr('data-full', /refus/i.test(o.when) && tool && arr(tool.refuses).length ? ['Refused when:', ...arr(tool.refuses).map((x) => '• ' + words(String(x).split(',')[0], 10))].join('\n') : wayOutText(s, o)); }
+      if (!(e.kind === 'next' && o.when.length <= 16)) label.classed('detail', true).style('display', 'none');
+    }
+    edges.push({ from: s.id, to: o.to, kind: e.kind, path, label, lx, ly, w: o.when ? tw(clip(o.when, 150, 11, 'body', 500), 11, 'body', 500) : 0, always: !!label && !label.classed('detail') });
+  });
+  // labels: each sits on its own arrow where it covers no other label, step or record, as near the arrow's middle as that allows
+  const keepOff = P.map((p) => ({ x: p.x - 3, y: p.y - 3, w: p.w + 6, h: p.h + 6 }));
+  if (endP) keepOff.push({ x: endP.x + 1, y: -25, w: 50, h: 50 });
+  const overlap = (r, list) => list.reduce((t, q) => t + Math.max(0, Math.min(r.x + r.w, q.x + q.w) - Math.max(r.x, q.x)) * Math.max(0, Math.min(r.y + r.h, q.y + q.h) - Math.max(r.y, q.y)), 0);
+  const placed = [];
+  edges.filter((e) => e.label).sort((p, q) => q.always - p.always).forEach((e) => {
+    const node = e.path.node(), len = node.getTotalLength(); let best = null;
+    for (let at = 8; at <= len - 16; at += 5) {
+      const pt = node.getPointAtLength(at), nx = node.getPointAtLength(Math.min(len, at + 4));
+      const r = { x: pt.x - e.w / 2 - 3, y: pt.y - 15, w: e.w + 6, h: 14 };
+      const steep = Math.abs(nx.y - pt.y) > Math.abs(nx.x - pt.x) * 1.2;
+      const cost = overlap(r, placed) * 40 + overlap(r, keepOff) * 3 + Math.hypot(pt.x - e.lx, pt.y - e.ly) + (steep ? 30 : 0);
+      if (!best || cost < best.cost) best = { cost, x: pt.x, y: pt.y, r };
+    }
+    if (!best) return;
+    e.label.attr('x', best.x).attr('y', best.y - 4); placed.push(best.r);
+  });
+  if (endP) { const eg = lN.append('g').attr('class', 'endnode'); eg.append('circle').attr('cx', endP.x + 26).attr('cy', 0).attr('r', 24); eg.append('text').attr('class', 't-ink').attr('x', endP.x + 26).attr('y', 4.5).attr('text-anchor', 'middle').attr('font-size', 13).attr('font-weight', 600).text('done'); }
+  // nodes
+  const nodeById = new Map(); let metPerson = 0;
+  const tpKey = S.stageOfWf.has(id) ? 'stage:' + S.stageOfWf.get(id).id : 'wf:' + id;
+  const tpHere = (S.model.tps.get(tpKey) || []).filter((x) => x.wf === id);
+  steps.forEach((s, i) => {
+    const p = P[i], who = WHO[s.who] || WHO.tool;
+    const n = lN.append('g').attr('class', `step ${who.cls}`).attr('data-id', s.id);
+    n.append('rect').attr('class', 'box').attr('x', p.x).attr('y', p.y).attr('width', p.w).attr('height', p.h).attr('rx', 9);
+    if (s.who === 'a workflow') n.append('rect').attr('class', 'inner').attr('x', p.x + 3.5).attr('y', p.y + 3.5).attr('width', p.w - 7).attr('height', p.h - 7).attr('rx', 6);
+    const sub = s.who === 'a workflow' && s.uses ? '↳ ' + wfName(s.uses) : s.who === 'tool' && s.uses ? s.uses : '';
+    const lines = wrap(human(s.id), p.w - 20, 13, 'body', 600, sub ? 2 : 3);
+    const ty = p.y + p.h / 2 - ((lines.length - 1) * 16 + (sub ? 14 : 0)) / 2 + 4.5;
+    textLines(n, lines, p.x + 10, ty, 13, 't-ink', 1.23).attr('font-weight', 600);
+    if (sub) n.append('text').attr('class', s.who === 'tool' ? 't-mono t-muted' : 't-muted').attr('x', p.x + 10).attr('y', ty + lines.length * 16 + 1).attr('font-size', s.who === 'tool' ? 10 : 10.5).text(clip(sub, p.w - 20, 10.5));
+    const kinds = TP_ORDER.filter((k) => tpHere.some((x) => x.step === s.id && x.tp.kind === k));
+    const meets = s.who === 'person' || kinds.length || (s.who === 'a workflow' && S.personWf.has(s.uses));
+    if (meets) { metPerson++; if (kinds.length) kinds.forEach((k, ki) => tpMarker(lL, k, p.x + p.w - 12 - ki * 21, p.y, 9.5, () => tpCard(tpKey, k, { x: p.x + p.w - 20, y: p.y - 10, w: 20, h: 20 }, wf.name))); else if (s.who !== 'person') tpMarker(lL, 'person', p.x + p.w - 12, p.y, 9.5, () => select(s.id)); }
+    nodeById.set(s.id, { n, p, s });
+    clickable(n, `${human(s.id)}, done by ${who.label}`, () => select(s.id), s.who === 'a workflow' ? 'A workflow inside. Click to see it.' : 'Click to see what is true once it is done.');
+  });
+  // what a step's card keeps clear of: the arrows leaving it and the steps they lead to, then the arrows reaching it
+  function avoidOf(stepId) {
+    const pts = [], boxes = [];
+    edges.forEach((e) => {
+      const out = e.from === stepId; if (!out && e.to !== stepId) return;
+      const wt = out ? (e.kind === 'under' ? 0.4 : 1) : 0.25;
+      const node = e.path.node(), len = node.getTotalLength();
+      for (let at = 0; at <= len; at += 14) { const pt = node.getPointAtLength(at); pts.push({ x: pt.x, y: pt.y, wt }); }
+      if (out) { const t = e.to === 'end' ? endP : (nodeById.get(e.to) || {}).p; if (t) boxes.push({ x: t.x, y: t.y, w: t.w, h: t.h, wt }); }
+      if (out && e.label && e.label.style('display') !== 'none') { const bb = e.label.node().getBBox(); boxes.push({ x: bb.x, y: bb.y, w: bb.width, h: bb.height, wt }); }
+    });
+    return { pts, boxes };
+  }
+  function select(stepId, zoomTo) {
+    const it = nodeById.get(stepId); if (!it) return;
+    S.sel = stepId; svg.classed('has-sel', true);
+    const near = new Set([stepId]);
+    lE.selectAll('.edge').classed('on', function () { const on = this.dataset.from === stepId || this.dataset.to === stepId; if (on) { near.add(this.dataset.from); near.add(this.dataset.to); } return on; });
+    lL.selectAll('.elabel').classed('on', function () { return this.dataset.from === stepId || this.dataset.to === stepId; }).style('display', function () { return this.dataset.from === stepId ? null : d3.select(this).classed('detail') ? 'none' : null; });
+    lN.selectAll('.step').classed('sel', function () { return this.dataset.id === stepId; }).classed('near', function () { return near.has(this.dataset.id); });
+    lN.selectAll('.endnode').classed('near', near.has('end'));
+    const s = it.s, who = WHO[s.who] || WHO.tool; const serves = arr(s.serves);
+    const usesShort = (t) => clip(String(t).split(/\.\s/)[0], 520, 13);
+    const usesHtml = s.uses ? (S.tools.has(s.uses) ? `<div class="go"><button data-go="tool|${esc(s.uses)}">${esc(s.uses)}</button></div>` : `<p>${esc(s.who === 'a workflow' ? wfName(s.uses) : usesShort(s.uses))}</p>`) : '';
+    openCard({
+      title: `<h3>${esc(human(s.id))}</h3>`,
+      body: `${S.entryNote && S.entryNote.step === s.id ? `<p class="entrynote">You came in here: ${esc(S.entryNote.lines.join(' · '))}.</p>` : ''}<div class="pills"><span class="pill ${who.pill}">${esc(who.label)}</span>${s.level ? `<span class="pill ${esc(s.level)}" data-full="${esc(levelTip(s.level))}">${esc(s.level)}</span>` : ''}</div>
+        <div class="row"><span class="lab">True once done</span><p>${prose(s.true_once_done)}</p></div>
+        ${usesHtml ? `<div class="row"><span class="lab">Uses</span>${usesHtml}${s.how_run ? `<p class="muted" data-full="${esc(s.how_run)}">${esc(words(s.how_run, 24))}</p>` : ''}</div>` : ''}
+        ${arr(s.reads).length || arr(s.writes).length ? `<div class="go"><button class="btn" data-go="flow|${esc(wf.id)}|${esc(s.id)}">Which fields lead where</button></div>` : ''}
+        ${serves.length ? `<div class="row"><span class="lab">Serves ${serves.length} need${serves.length === 1 ? '' : 's'}</span>${needsHtml(serves)}</div>` : ''}
+        ${s.who === 'a workflow' && designed(s.uses) ? `<div class="go"><button class="btn primary" data-go="enter|${esc(s.uses)}|${esc(s.id)}">Go into ${esc(wfName(s.uses))}</button></div>` : ''}`,
+    }, it.p, avoidOf(stepId));
+    if (zoomTo) setT(boxT({ x: it.p.x - 120, y: it.p.y - 80, w: it.p.w + 240, h: it.p.h + 160 }, 0.9, 1.3), 400).then(() => { placeCard(); clearOfCard(); });
+    else clearOfCard();
+  }
+  // every way in: a mark at each step a starts_when line names, other than the first, which the start dot shows
+  const ents = entriesOf(wf);
+  ents.forEach((lines, sid) => {
+    const it = nodeById.get(sid); if (!it) return; const p = it.p;
+    if (it.s === steps[0]) { lN.select(`.step[data-id="${sid}"]`).attr('data-full', ['Starts here when:', ...lines.map((l) => '• ' + words(l, 14))].join('\n')); return; }
+    const mg = lN.append('g').attr('class', 'entrymark').attr('data-full', ['Starts here when:', ...lines.map((l) => '• ' + words(l, 14))].join('\n'));
+    mg.append('line').attr('x1', p.x - 30).attr('y1', p.y + p.h / 2).attr('x2', p.x - 3).attr('y2', p.y + p.h / 2).attr('marker-end', 'url(#ah)');
+    mg.append('circle').attr('cx', p.x - 33).attr('cy', p.y + p.h / 2).attr('r', 5.5);
+  });
+  const top0 = S.stack[S.stack.length - 1]; const entered = top0 && top0.id === id ? entryFor(wf, top0.from) : null;
+  S.entryNote = entered ? { step: entered, lines: ents.get(entered) || [] } : null;
+  if (entered) lN.select(`.step[data-id="${entered}"]`).classed('entered', true);
+  const focusOn = S.backTo && nodeById.has(S.backTo) ? S.backTo : entered;
+  if (focusOn) setTimeout(() => select(focusOn), 420);
+  function clearSel() { S.sel = null; svg.classed('has-sel', false); lN.selectAll('.sel,.near').classed('sel', false).classed('near', false); lE.selectAll('.on').classed('on', false); lL.selectAll('.elabel').classed('on', false).style('display', function () { return d3.select(this).classed('detail') ? 'none' : null; }); }
+  const legend = sw('person', 'A person') + sw('agent', 'The agent') + sw('worker', 'A worker') + sw('tool', 'A tool') + sw('flow', 'A workflow');
+  return {
+    fit: 'auto', minK: narrow() ? 0.7 : 0.85, maxK: 1.15, far: 0.42, legend,
+    caption: `${wf.name || human(wf.id)} · ${steps.length} steps · ${metPerson ? metPerson + ' meet' + (metPerson === 1 ? 's' : '') + ' a person' : 'no person met'}`,
+    select, onBackground: clearSel, onCardClose: clearSel,
+    boxOf: (sid) => { const it = [...nodeById.values()].find((v) => v.s.id === sid || v.s.uses === sid); return it ? it.p : null; },
+    endCaption: 'The end of one way through. Click a step.',
+    play: () => {
+      clearSel();
+      const seen = new Set(); const stops = []; let i = 0;
+      while (i != null && i >= 0 && !seen.has(i) && stops.length < 40) {
+        seen.add(i); const s = steps[i], p = P[i], who = WHO[s.who] || WHO.tool;
+        stops.push({ x: p.x + p.w - 14, y: p.y + 14, caption: `${human(s.id)} · ${who.label.toLowerCase()}`, before: () => { lN.selectAll('.step').classed('sel', function () { return this.dataset.id === s.id; }); }, hold: 1200 });
+        const outs = outsOf(s); const nxt = outs.map((o) => (o.to === 'end' ? -1 : idx.get(o.to))).find((j) => j != null && (j === -1 || !seen.has(j)));
+        if (nxt === -1 && endP) { stops.push({ x: endP.x + 26, y: 0, caption: 'Done: ' + words(wf.outcome, 10), hold: 1800 }); break; }
+        i = nxt;
+      }
+      tour(stops);
+    },
+    onStop: () => lN.selectAll('.step').classed('sel', false),
+  };
+}
+
+/* =========================================================
+   View 3: the shared layer
+   ========================================================= */
+function splitName(n) { const s = String(n || ''); const m = s.match(/^(.*?)(?::\s|,\s)(.*)$/); return m ? [m[1], m[2]] : [s, '']; }
+function pointsHtml(f) {
+  if (f.type !== 'pointer' || !f.points_to) return `<span class="ty">${esc(f.type)}</span>`;
+  const ts = String(f.points_to).split(', ').map((t) => { const i = t.indexOf(':'); if (i < 0) return `<span class="mono">${esc(t.split('.')[0])}</span> in this record`; const rec = t.slice(0, i); return S.records.has(rec) ? `<a class="recref" role="button" tabindex="0" data-go="rec|${esc(rec)}">${esc(rec)}</a>` : `<span class="mono">${esc(rec)}</span>`; });
+  return `<span class="ty">pointer to</span> ${ts.length > 1 ? ts.slice(0, -1).join(', ') + ' or ' + ts[ts.length - 1] : ts[0]}`;
+}
+// a record's or a tool's card, the same wherever it opens
+function itemCard(kind, id) {
+  if (kind === 'rec') {
+    const r = S.records.get(id); if (!r) return null;
+    const place = S.places.get(r.lives_in); const pl = r.lives_in === 'within-a-run' ? 'passed within one run, never kept' : place ? splitName(place.name)[0] : r.lives_in;
+    const u = S.recUse.get(id) || { writes: new Map(), reads: new Map() };
+    const useRow = (label, cls, m, old) => { const ent = m.size ? [...m.entries()] : arr(old).map((w) => [w, []]); return `<div class="row"><span class="lab">${label} ${ent.length} workflow${ent.length === 1 ? '' : 's'}</span><div class="go">${ent.map(([w, st]) => `<button class="${cls}" data-go="wf|${esc(w)}|${esc(st[0] || '')}">${esc(wfName(w))}${st.length > 1 ? ' · ' + st.length : ''}</button>`).join('') || '<span class="muted">None yet</span>'}</div></div>`; };
+    return { title: `<h3><span class="mono">${esc(r.id)}</span></h3>`, body: `<p>${esc(r.holds)}</p><div class="pills"><span class="pill">lasts ${esc(r.lasts)}</span><span class="pill">${esc(pl)}</span></div>
+      ${useRow('Written in', 'w', u.writes, r.written_by)}${useRow('Read in', 'r', u.reads, r.read_by)}
+      <div class="row"><span class="lab">${arr(r.fields).length} fields</span>${fieldsHtml(r.fields)}</div>` };
+  } else {
+    const t = S.tools.get(id); if (!t) return null;
+    const used = S.toolSteps.get(id) || [];
+    const usedHtml = used.length ? used.map((u) => `<button data-go="wf|${esc(u.wf)}|${esc(u.step)}">${esc(wfName(u.wf))} › ${esc(human(u.step))}</button>`).join('') : arr(t.used_by).map((w) => `<button data-go="wf|${esc(w)}|">${esc(wfName(w))}</button>`).join('');
+    return { title: `<h3><span class="mono">${esc(t.id)}</span></h3>`, body: `<p>${esc(t.does)}</p>
+      ${arr(t.acts_outside).length || t.exists == null ? `<div class="pills">${arr(t.acts_outside).map((a) => `<span class="pill warn">${esc(a)}</span>`).join('')}${t.exists == null ? '<span class="pill">to build</span>' : ''}</div>` : ''}
+      ${arr(t.refuses).length ? `<div class="row"><span class="lab">Refuses</span><ul class="refuses">${arr(t.refuses).map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
+      ${arr(t.rules).length ? `<div class="row"><span class="lab">Decides by, in order</span><ol class="rules">${arr(t.rules).map((x) => `<li>${esc(x)}</li>`).join('')}</ol></div>` : ''}
+      <div class="row"><span class="lab">${used.length ? `Used in ${used.length} step${used.length === 1 ? '' : 's'}` : 'Used by'}</span><div class="go">${usedHtml || '<span class="muted">No step yet</span>'}</div></div>` };
+  }
+}
+function fieldsHtml(fs) { return `<ul class="fields">${arr(fs).map((f) => `<li><code${f.holds ? ` data-full="${esc(f.holds)}"` : ''}>${esc(f.name)}</code>${pointsHtml(f)}${f.required === false ? '<span class="opt">optional</span>' : ''}${arr(f.fields).length ? fieldsHtml(f.fields) : ''}</li>`).join('')}</ul>`; }
+function buildShared() {
+  const g = content, D = S.D, vert = narrow();
+  const ncol = vert ? 1 : W() > 1200 ? 3 : 2; const CW = vert ? 340 : 400, GAP = 26;
+  const colY = new Array(ncol).fill(0); const where = new Map();
+  arr(D.places).forEach((p) => {
+    const recs = arr(D.records).filter((r) => r.lives_in === p.id), tools = arr(D.tools).filter((t) => t.place === p.id);
+    const [title, subt] = splitName(p.name); const toBuild = p.exists == null;
+    const tl = wrap(title, CW - 28 - (toBuild ? 70 : 0), 17, 'disp', 600, 2); const sl = subt ? wrap(subt, CW - 28, 12, 'body', 400, 2) : [];
+    const rf = flowChips(recs.map((r) => r.id), CW - 28, 11, 20, 6), tf = flowChips(tools.map((t) => t.id), CW - 28, 11, 20, 6);
+    let h = 16 + tl.length * 21 + sl.length * 16 + 10; if (recs.length) h += 22 + rf.h + 10; if (tools.length) h += 22 + tf.h + 10; if (p.id === 'clade-repository') h += 22; h += 6;
+    let c = 0; colY.forEach((v, i) => { if (v < colY[c]) c = i; });
+    const x = c * (CW + GAP), y = colY[c]; colY[c] += h + GAP;
+    const pg = g.append('g').attr('class', 'place' + (toBuild ? ' undesigned' : ''));
+    pg.append('rect').attr('class', 'frame').attr('x', x).attr('y', y).attr('width', CW).attr('height', h).attr('rx', 16).style('stroke-width', 1.6);
+    textLines(pg, tl, x + 14, y + 16 + 15, 17, 't-title', 1.24);
+    if (toBuild) { const tg = pg.append('g').attr('class', 'newtag'); tg.append('rect').attr('x', x + CW - 78).attr('y', y + 14).attr('width', 64).attr('height', 20).attr('rx', 10); tg.append('text').attr('x', x + CW - 46).attr('y', y + 28).attr('text-anchor', 'middle').attr('font-size', 11).text('to build'); }
+    let yy = y + 16 + tl.length * 21; if (sl.length) { textLines(pg, sl, x + 14, yy + 10, 12, 't-muted', 1.3); yy += sl.length * 16; } yy += 10;
+    const hb = { x, y, w: CW, h: 44 };
+    clickable(pg, `${title}: what it reaches and holds`, () => openCard({ title: `<h3>${esc(title)}</h3>`, body: `${subt ? `<p class="muted">${esc(subt)}</p>` : ''}${arr(p.reaches).length ? `<div class="row"><span class="lab">Reaches</span><ul>${arr(p.reaches).map((r) => `<li>${esc(r)}</li>`).join('')}</ul></div>` : ''}${arr(p.holds).length ? `<div class="row"><span class="lab">Holds</span><ul>${arr(p.holds).map((r) => `<li>${esc(r)}</li>`).join('')}</ul></div>` : ''}<div class="row"><span class="lab">Today</span><p>${esc(p.exists == null ? 'To build.' : p.exists)}</p></div>` }, hb), 'A place. Click for what it reaches and holds.');
+    const section = (label, f, items, kind) => {
+      pg.append('text').attr('class', 't-cap').attr('x', x + 14).attr('y', yy + 13).attr('font-size', 10.5).text(`${label} · ${items.length}`);
+      yy += 22;
+      f.pos.forEach((q, k) => {
+        const it = items[k]; const cls = kind === 'tool' ? 'tool' + (it.exists == null ? ' build' : '') : '';
+        const c = chip(g, x + 14 + q.x, yy + q.y, q.t, cls, 11, 20); c.g.attr('data-k', kind + ':' + q.t);
+        const b = { x: x + 14 + q.x, y: yy + q.y, w: c.w, h: 20 }; where.set(kind + ':' + q.t, b);
+        clickable(c.g, `${kind === 'tool' ? 'Tool' : 'Record'} ${q.t}`, () => openItem(kind, q.t), kind === 'tool' ? `${q.t}: a tool. Click for what it does.` : `${q.t}: a record. Click to open its fields.`);
+      });
+      yy += f.h + 10;
+    };
+    if (recs.length) section('RECORDS', rf, recs, 'rec');
+    if (tools.length) section(p.id === 'persons-machine' ? 'TOOLS THAT RUN ONLY HERE, ACTING AS YOU' : 'TOOLS', tf, tools, 'tool');
+    if (p.id === 'clade-repository') { pg.append('text').attr('class', 't-cap').attr('x', x + 14).attr('y', yy + 13).attr('font-size', 10.5).text(`EVERY TOOL'S CODE IS KEPT HERE · ${arr(D.tools).length}`); yy += 22; }
+  });
+  // records passed within one run, never kept
+  const inRun = arr(D.records).filter((r) => r.lives_in === 'within-a-run');
+  if (inRun.length) {
+    let c = 0; colY.forEach((v, i) => { if (v < colY[c]) c = i; }); const x = c * (CW + GAP), y = colY[c];
+    const tl = wrap('Passed within one run, never kept', CW - 28, 17, 'disp', 600, 2); const sl = wrap('Hand-offs between the steps of one run; what they say is written into the shared records as the run goes', CW - 28, 12, 'body', 400, 3);
+    const rf = flowChips(inRun.map((r) => r.id), CW - 28, 11, 20, 6);
+    const h = 16 + tl.length * 21 + sl.length * 16 + 10 + 22 + rf.h + 16; colY[c] += h + GAP;
+    const pg = g.append('g').attr('class', 'place inrun');
+    pg.append('rect').attr('class', 'frame').attr('x', x).attr('y', y).attr('width', CW).attr('height', h).attr('rx', 16).style('stroke-width', 1.2).style('stroke-dasharray', '5 4');
+    textLines(pg, tl, x + 14, y + 16 + 15, 17, 't-title', 1.24);
+    let yy = y + 16 + tl.length * 21; textLines(pg, sl, x + 14, yy + 10, 12, 't-muted', 1.3); yy += sl.length * 16 + 10;
+    pg.append('text').attr('class', 't-cap').attr('x', x + 14).attr('y', yy + 13).attr('font-size', 10.5).text(`RECORDS · ${inRun.length}`); yy += 22;
+    rf.pos.forEach((q) => { const cc = chip(g, x + 14 + q.x, yy + q.y, q.t, '', 11, 20); cc.g.attr('data-k', 'rec:' + q.t); where.set('rec:' + q.t, { x: x + 14 + q.x, y: yy + q.y, w: cc.w, h: 20 }); clickable(cc.g, `Record ${q.t}`, () => openItem('rec', q.t), `${q.t}: a record. Click to open its fields.`); });
+  }
+  // records or tools in no known place
+  const placeIds = new Set([...arr(D.places).map((p) => p.id), 'within-a-run']);
+  const stray = [...arr(D.records).filter((r) => !placeIds.has(r.lives_in)).map((r) => ['rec', r.id]), ...arr(D.tools).filter((t) => !placeIds.has(t.place)).map((t) => ['tool', t.id])];
+  if (stray.length) {
+    let c = 0; colY.forEach((v, i) => { if (v < colY[c]) c = i; }); const x = c * (CW + GAP); let y = colY[c];
+    g.append('text').attr('class', 't-cap').attr('x', x).attr('y', y + 14).attr('font-size', 10.5).text(stray.every((x) => x[0] === 'tool' && !(S.D.tools.find((t) => t.id === x[1]) || {}).place) ? 'TOOLS THAT RUN WHEREVER THEIR WORKFLOW RUNS' : 'NO PLACE NAMED');
+    const f = flowChips(stray.map((s) => s[1]), CW, 11, 20, 6);
+    f.pos.forEach((q, k) => { const kind = stray[k][0]; const c2 = chip(g, x + q.x, y + 24 + q.y, q.t, kind === 'tool' ? 'tool' : '', 11, 20); c2.g.attr('data-k', kind + ':' + q.t); where.set(kind + ':' + q.t, { x: x + q.x, y: y + 24 + q.y, w: c2.w, h: 20 }); clickable(c2.g, q.t, () => openItem(kind, q.t), 'Click to open.'); });
+  }
+  function openItem(kind, id) {
+    content.selectAll('.chip.on').classed('on', false); content.selectAll(`[data-k="${kind}:${id}"]`).classed('on', true);
+    const b = where.get(kind + ':' + id);
+    const h = itemCard(kind, id); if (!h) return;
+    openCard(h, b);
+    if (b) ensureVisible(b.x + b.w / 2, b.y, 350).then(placeCard);
+  }
+  return {
+    fit: 'auto', minK: vert ? 0.85 : 0.6, maxK: 1.15, far: 0, open: openItem,
+    caption: 'Where things run and records live. Click any to open.',
+    legend: sw('rec', 'a record') + sw('tool', 'a tool') + sw('dash', 'to build'),
+    onCardClose: () => content.selectAll('.chip.on').classed('on', false),
+  };
+}
+
+/* =========================================================
+   View 4: measures
+   ========================================================= */
+const SCALE = ['each goal', 'each part', 'each way of a part', 'each piece', 'each run'];
+function measureGroupOf(m) {
+  if (/^readiness-\d+$/.test(m.id) || /^Readiness \d+/i.test(m.name || '')) return 'ladder';
+  const t = (m.id + ' ' + m.name).toLowerCase();
+  if (/trust/.test(t)) return 'trusted';
+  if (/better/.test(t) || m.applies_to === 'each way of a part') return 'better';
+  return 'good';
+}
+function measureCard(m, b) {
+  openCard({ title: `<h3>${esc(m.name)}</h3>`, body: `<div class="pills"><span class="pill">${esc(m.applies_to)}</span><span class="pill">kept in <span class="mono">&nbsp;${esc(m.kept_in)}</span></span></div><p>${prose(m.means)}</p>${needIds(m.means).length ? `<div class="row"><span class="lab">The need it names</span>${needsHtml(needIds(m.means))}</div>` : ''}<div class="row"><span class="lab">Set in</span><p>${esc(wfName(m.set_in))}</p></div><div class="row"><span class="lab">Read by</span><div class="go">${arr(m.read_by).map((r) => S.tools.has(r) ? `<button data-go="tool|${esc(r)}">${esc(r)}</button>` : `<button data-go="wf|${esc(r)}|">${esc(wfName(r))}</button>`).join('')}</div></div>` }, b);
+}
+function buildMeasures() {
+  const g = content, vert = narrow(); const ms = arr(S.D.measures);
+  const groups = { good: [], better: [], trusted: [], ladder: [] };
+  ms.forEach((m) => groups[measureGroupOf(m)].push(m));
+  ['good', 'better', 'trusted'].forEach((k) => groups[k].sort((a, b) => SCALE.indexOf(a.applies_to) - SCALE.indexOf(b.applies_to)));
+  groups.ladder.sort((a, b) => (parseInt((a.id.match(/\d+/) || [0])[0]) - parseInt((b.id.match(/\d+/) || [0])[0])));
+  const CW = vert ? 340 : 250, GAP = vert ? 0 : 34;
+  const cols = [['good', 'Good enough?'], ['better', 'Better?'], ['trusted', 'Trusted?']];
+  const pos = new Map(); let x = 0, y = 0;
+  cols.forEach(([k, label]) => {
+    let cy = vert ? y : 0;
+    g.append('text').attr('class', 't-title').attr('x', x).attr('y', cy + 20).attr('font-size', 20).text(label);
+    cy += 38;
+    groups[k].forEach((m) => {
+      const lines = wrap(m.name, CW - 26, 14.5, 'disp', 600, 3); const h = 14 + lines.length * 18 + 30;
+      const mg = g.append('g').attr('class', 'mcard').attr('data-m', m.id);
+      mg.append('rect').attr('class', 'frame').attr('x', x).attr('y', cy).attr('width', CW).attr('height', h).attr('rx', 10);
+      textLines(mg, lines, x + 13, cy + 14 + 13, 14.5, 't-title', 1.24);
+      chip(mg, x + 13, cy + 14 + lines.length * 18 + 4, m.applies_to, 'read', 10, 17);
+      const b = { x, y: cy, w: CW, h }; pos.set(m.id, b);
+      clickable(mg, m.name, () => measureCard(m, b), `${m.name}. Click for what it means.`);
+      cy += h + 10;
+    });
+    if (vert) y = cy + 26; else x += CW + GAP;
+  });
+  // the ladder
+  const L = groups.ladder; const RH = 46, LW = vert ? 340 : 320; const lx = vert ? 0 : x + 20; let ly0 = vert ? y : 0;
+  g.append('text').attr('class', 't-title').attr('x', lx).attr('y', ly0 + 20).attr('font-size', 20).text(`Readiness, 1 to ${L.length || 9}`);
+  const gates = L.map((m) => { const sent = String(m.means || '').split(/(?<=\.)\s+/).find((s) => /\bmay\b/i.test(s)); if (sent) return sent.replace(/\.$/, '').replace(/,.*$/, ''); if (/without the person/i.test(m.name)) return 'From here it runs without the person'; return null; });
+  const nG = gates.filter(Boolean).length; const top = ly0 + 40;
+  const ladderH = L.length * RH + nG * 30;
+  const railX1 = lx + 22, railX2 = lx + LW - 22;
+  g.append('line').attr('class', 'rail').attr('x1', railX1).attr('x2', railX1).attr('y1', top).attr('y2', top + ladderH);
+  g.append('line').attr('class', 'rail').attr('x1', railX2).attr('x2', railX2).attr('y1', top).attr('y2', top + ladderH);
+  let yy = top + ladderH; const rungPos = [];
+  L.forEach((m, i) => {
+    if (gates[i]) {
+      yy -= 30; const gg = g.append('g').attr('class', 'gate');
+      gg.append('line').attr('x1', lx).attr('x2', lx + LW).attr('y1', yy + 15).attr('y2', yy + 15);
+      const gl = clip(gates[i], LW - 20, 11.5, 'body', 600);
+      gg.append('rect').attr('x', lx + LW / 2 - tw(gl, 11.5, 'body', 600) / 2 - 8).attr('y', yy - 1).attr('width', tw(gl, 11.5, 'body', 600) + 16).attr('height', 16).attr('rx', 8).style('fill', 'var(--ground)');
+      gg.append('text').attr('x', lx + LW / 2).attr('y', yy + 11).attr('text-anchor', 'middle').attr('font-size', 11.5).text(gl);
+    }
+    yy -= RH; const name = String(m.name || '').replace(/^Readiness \d+:\s*/i, '');
+    const rg = g.append('g').attr('class', 'rung');
+    rg.append('rect').attr('class', 'frame').attr('x', lx + 8).attr('y', yy + 5).attr('width', LW - 16).attr('height', RH - 10).attr('rx', 8);
+    rg.append('text').attr('class', 't-mono t-ink').attr('x', lx + 24).attr('y', yy + RH / 2 + 5).attr('font-size', 14).attr('font-weight', 500).text(String(i + 1));
+    rg.append('text').attr('class', 't-ink').attr('x', lx + 46).attr('y', yy + RH / 2 + 4.5).attr('font-size', 13.5).attr('font-weight', 600).text(clip(name, LW - 70, 13.5, 'body', 600));
+    const b = { x: lx + 8, y: yy + 5, w: LW - 16, h: RH - 10 }; rungPos.push(b);
+    clickable(rg, m.name, () => measureCard(m, b), `${name}. Click for what it takes.`);
+  });
+  // trusted measures point at the rung that is trusted
+  const ti = L.findIndex((m) => /trust|without the person/i.test(m.name || ''));
+  if (!vert && ti >= 0) groups.trusted.forEach((m) => { const a = pos.get(m.id), b = rungPos[ti]; if (a && b) g.insert('path', ':first-child').attr('class', 'arrow dash').attr('marker-end', 'url(#ah)').attr('d', `M${a.x + a.w + 2},${a.y + a.h / 2}C${a.x + a.w + 40},${a.y + a.h / 2} ${b.x - 40},${b.y + b.h / 2} ${b.x - 3},${b.y + b.h / 2}`); });
+  return {
+    fit: 'auto', minK: vert ? 0.85 : 0.6, maxK: 1.15,
+    caption: 'Good enough, better, trusted, and how ready each piece is.',
+    legend: `<span class="item"><span class="sw" style="border-color:var(--ink);background:var(--ink);height:3px;border-width:0"></span>a gate: what a level allows</span>`,
+  };
+}
+
+/* =========================================================
+   View 5: the new repository
+   ========================================================= */
+function howKind(h) { const s = String(h || '').trim(); if (/^by hand/i.test(s)) return 'hand'; if (/^by clade/i.test(s)) return 'clade'; return /by hand/i.test(s) ? 'hand' : 'clade'; }
+function buildRepository() {
+  const g = content, D = S.D, vert = narrow(); const repo = D.repository || {};
+  const TW = vert ? 340 : 440, RH = 27;
+  // each repository's folders, as a tree
+  function drawTree(folders, ty0) {
+    const root = { children: new Map() };
+    arr(folders).forEach((f) => {
+      const parts = String(f.path).split('/').filter(Boolean); const isDir = String(f.path).endsWith('/'); let node = root;
+      parts.forEach((p, i) => { if (!node.children.has(p)) node.children.set(p, { name: p, children: new Map(), data: null, dir: i < parts.length - 1 || isDir }); node = node.children.get(p); });
+      node.data = f;
+    });
+    const rows = []; (function walk(n, d) { for (const c of n.children.values()) { rows.push({ n: c, d }); walk(c, d + 1); } })(root, 0);
+    const lT = g.append('g');
+    rows.forEach((r, i) => {
+      const y = ty0 + i * RH, x = r.d * 18; const f = r.n.data;
+      const rg = lT.append('g').attr('class', 'trow');
+      rg.append('rect').attr('class', 'trow-bg').attr('x', -6).attr('y', y).attr('width', TW + 12).attr('height', RH - 2).attr('rx', 6);
+      if (r.d) lT.append('path').attr('class', 'tline').attr('d', `M${x - 11},${y - 4}V${y + RH / 2 - 1}H${x - 3}`);
+      if (r.n.dir) rg.append('path').attr('class', 'ficon').attr('d', `M${x},${y + 8}h5l2 2h7v9h-14z`);
+      else rg.append('path').attr('class', 'ficon').attr('d', `M${x + 2},${y + 6}h7l3 3v10h-10z`);
+      const name = r.n.name + (r.n.dir ? '/' : '');
+      rg.append('text').attr('class', f ? 't-mono t-ink' : 't-mono t-faint').attr('x', x + 21).attr('y', y + 17).attr('font-size', 12).text(clip(name, TW - x - 120, 12, 'mono'));
+      let tx = x + 21 + Math.min(tw(name, 12, 'mono'), TW - x - 120) + 8;
+      if (f && /^new\b/i.test(String(f.from_today || ''))) { const tg = rg.append('g').attr('class', 'newtag'); tg.append('rect').attr('x', tx).attr('y', y + 5).attr('width', 34).attr('height', 16).attr('rx', 8); tg.append('text').attr('x', tx + 17).attr('y', y + 16.5).attr('text-anchor', 'middle').attr('font-size', 10).text('new'); }
+      const gid = f && String(f.holds || '').match(/^G-\d+/);
+      if (gid) rg.append('text').attr('class', 't-mono t-muted').attr('x', TW).attr('y', y + 17).attr('text-anchor', 'end').attr('font-size', 10.5).text(gid[0]);
+      if (f) { const b = { x: -6, y, w: TW + 12, h: RH }; clickable(rg, `${f.path}: what it holds`, () => { lT.selectAll('.trow.on').classed('on', false); rg.classed('on', true); openCard({ title: `<h3><span class="mono">${esc(f.path)}</span></h3>`, body: `<p>${esc(f.holds)}</p><div class="row"><span class="lab">From today</span><p>${esc(f.from_today)}</p></div>` }, b); }, `${f.path}. Click for what it holds.`); }
+    });
+    return ty0 + rows.length * RH;
+  }
+  const others = arr(repo.other_repositories);
+  const apps = others.filter((o) => !arr(o.folders).length && /goal starts/i.test(o.made || ''));
+  const repos = [{ title: 'clade', sub: 'Clade itself: private to its maintainers; teams receive only its releases. Made at build step 1.', folders: repo.folders }]
+    .concat(others.filter((o) => arr(o.folders).length).map((o) => ({ title: o.name, sub: (/^Each application/.test(o.name) && apps.length ? 'For each application: ' + apps.map((x) => x.name).join(' and ') + ' when their goals start. ' : '') + (o.made || ''), folders: o.folders })));
+  let ty = 0;
+  repos.forEach((r) => {
+    g.append('text').attr('class', 't-title').attr('x', 0).attr('y', ty + 20).attr('font-size', 20).text(r.title);
+    const sl = wrap(r.sub, TW, 12.5, 'body', 400, 3); textLines(g, sl, 0, ty + 42, 12.5, 't-muted', 1.3);
+    ty = drawTree(r.folders, ty + 42 + sl.length * 16 + 4) + 46;
+  });
+  const treeBottom = ty;
+  // build timeline
+  const B = arr(D.build).slice().sort((a, b) => (a.order || 0) - (b.order || 0));
+  const kinds = B.map((b) => howKind(b.how));
+  const clauses = B.map((b) => { const m = String(b.how || '').match(/from here,?\s*([^.;:]+)/i); return m ? 'From here ' + m[1].trim() : null; });
+  // the switch: after the last step built by hand, Clade builds itself and the agent only runs its workflows
+  let take = kinds.lastIndexOf('hand'); if (take >= B.length - 1) take = -1;
+  const bx = vert ? 0 : TW + 90, by0 = vert ? treeBottom + 60 : 0, LW = vert ? 300 : 440;
+  g.append('text').attr('class', 't-title').attr('x', bx).attr('y', by0 + 20).attr('font-size', 20).text('Built in this order');
+  let yy = by0 + 50;
+  if (S.wfs && S.wfs.has('building-clade-by-hand')) {
+    const lk = g.append('g');
+    lk.append('text').attr('class', 't-link').attr('x', bx).attr('y', by0 + 44).attr('font-size', 13).attr('font-weight', 600).text('How each step is built by hand ›');
+    lk.append('rect').attr('x', bx - 4).attr('y', by0 + 28).attr('width', 260).attr('height', 22).attr('fill', 'transparent');
+    clickable(lk, 'How each step is built by hand: open its steps', () => goWorkflow('building-clade-by-hand'), 'The agent builds each step from the design, until Clade builds itself.');
+    yy = by0 + 66;
+  } const nodes = [];
+  const lLine = g.append('g'), lNodes = g.append('g');
+  B.forEach((b, i) => {
+    const lines = wrap(firstClause(b.builds), LW - 40, 14, 'body', 600, 2);
+    const flag = clauses[i] && i !== take ? clauses[i] : null;
+    const h = Math.max(40, lines.length * 18 + 14 + (flag ? 18 : 0));
+    const ng = lNodes.append('g').attr('class', 'bnode ' + kinds[i]);
+    ng.append('circle').attr('cx', bx + 16).attr('cy', yy + 14).attr('r', 15);
+    ng.append('text').attr('class', 'n').attr('x', bx + 16).attr('y', yy + 18.5).attr('text-anchor', 'middle').attr('font-size', 12.5).text(String(b.order ?? i + 1));
+    textLines(ng, lines, bx + 42, yy + 19, 14, 't-ink', 1.28).attr('font-weight', 600);
+    if (flag) ng.append('text').attr('class', 't-muted').attr('x', bx + 42).attr('y', yy + 19 + lines.length * 18).attr('font-size', 11.5).text('↳ ' + clip(flag, LW - 50, 11.5));
+    const box = { x: bx, y: yy - 2, w: LW, h: h };
+    nodes.push({ x: bx + 16, y: yy + 14, box, b, i });
+    clickable(ng, `Build step ${b.order}`, () => openCard({ title: `<h3>${esc(b.order)}. ${esc(firstClause(b.builds))}</h3>`, body: `<div class="pills"><span class="pill ${kinds[i] === 'hand' ? 'agent' : 'tool'}">${kinds[i] === 'hand' ? 'By hand, with your agent' : "By Clade's own workflows"}</span></div><div class="row"><span class="lab">Builds</span><p>${esc(b.builds)}</p></div><div class="row"><span class="lab">How</span><p>${esc(b.how)}</p></div><div class="row"><span class="lab">Proves</span><p>${esc(b.proves)}</p></div>${arr(b.uses).length ? `<div class="row"><span class="lab">Uses</span><div class="go">${arr(b.uses).map((u) => S.tools.has(u) ? `<button data-go="tool|${esc(u)}">${esc(u)}</button>` : `<button data-go="wf|${esc(u)}|">${esc(u)}</button>`).join('')}</div></div>` : ''}` }, box), `Step ${b.order}. Click for what it builds and proves.`);
+    yy += h + 12;
+    if (i === take) {
+      const label = 'From here Clade builds itself: your agent is locked to running its workflows';
+      const tg = lNodes.append('g').attr('class', 'takeover');
+      const tl = wrap(label, LW - 30, 13, 'body', 600, 2);
+      tg.append('rect').attr('x', bx - 8).attr('y', yy - 2).attr('width', LW + 16).attr('height', tl.length * 17 + 14).attr('rx', 8);
+      textLines(tg, tl, bx + 8, yy + 15, 13, '', 1.3);
+      yy += tl.length * 17 + 26;
+    }
+  });
+  if (nodes.length > 1) lLine.append('line').attr('class', 'rail').attr('x1', bx + 16).attr('x2', bx + 16).attr('y1', nodes[0].y).attr('y2', nodes[nodes.length - 1].y);
+  return {
+    fit: 'auto', minK: vert ? 0.85 : 0.85, maxK: 1.1,
+    caption: `The new repositories, and the ${B.length} steps that build them.`,
+    legend: sw('agent', 'By hand, with your agent') + sw('clade', "By Clade's own workflows") + sw('dash', 'new folder'),
+    endCaption: 'Built. Clade then reaches, keeps and improves itself.',
+    play: () => {
+      svg.classed('touring', true);
+      tour(nodes.map((n) => ({ x: n.x, y: n.y, caption: `${kinds[n.i] === 'hand' ? 'By hand' : 'By Clade'} · ${words(firstClause(n.b.builds), 9)}`, before: () => { lNodes.selectAll('.bnode').classed('hl', (d, k) => k === n.i); }, hold: 1300 })));
+    },
+  };
+}
+
+/* =========================================================
+   View 6: waiting on you
+   ========================================================= */
+function buildMoments() {
+  const D = S.D; const W = new Map(arr(D.workflows).map((w) => [w.id, w]));
+  // workflows in the order a goal meets them: from reaching a goal down through each step's workflow, then the rest
+  const order = []; const seen = new Set();
+  const visit = (id) => { const w = W.get(id); if (!w || seen.has(id)) return; seen.add(id); order.push(w); arr(w.steps).forEach((st) => { if (st.who === 'a workflow' && st.uses && st.uses !== 'the-persons-part') visit(st.uses); }); };
+  visit('reaching-a-goal'); arr(D.workflows).filter((w) => w.section === 'around every step').forEach((w) => visit(w.id)); arr(D.workflows).forEach((w) => visit(w.id));
+  const tpAt = new Map(); arr(D.touchpoints).forEach((tp) => arr(tp.at).forEach((a) => { const k = String(a).split(' ')[0]; if (!tpAt.has(k)) tpAt.set(k, []); tpAt.get(k).push(tp.kind); }));
+  const firstSentence = (t) => { const x = String(t || ''); const m = x.match(/^(.*?[.;])(\s|$)/); return (m ? m[1] : x).replace(/[;.]$/, '.'); };
+  const KIND = { 'a conversation': 'In the chat', 'a decision on something made': 'A decision', 'seeing where things stand': 'On the page', 'being called': 'Called' };
+  let n = 0;
+  const groups = order.map((w) => {
+    const rows = arr(w.steps).filter((st) => st.who === 'person' || tpAt.has(w.id + '/' + st.id) || (st.who === 'a workflow' && st.uses === 'the-persons-part')).map((st) => {
+      n++;
+      const kinds = [...new Set(tpAt.get(w.id + '/' + st.id) || (st.who === 'a workflow' ? [st.enters_at === 'who-takes-it' ? 'a decision on something made' : 'a conversation'] : ['a conversation']))];
+      return `<div class="mom"><button data-wf="${esc(w.id)}" data-step="${esc(st.id)}"><span class="no">${n}</span><span class="q"><b>${esc(human(st.id))}</b> · ${esc(st.meets_person || firstSentence(st.true_once_done))}</span><span class="rec">${kinds.map((k) => esc(KIND[k] || k)).join(' · ')}</span></button></div>`;
+    });
+    return rows.length ? `<h3 class="rlevel">${esc(w.name || human(w.id))}</h3>${rows.join('')}` : '';
+  }).join('');
+  list.innerHTML = `<div class="inner"><h2>${n} moments you're met</h2><p class="muted">Each moment a person is asked, shown or told something, in the order a goal meets them. Read each line; open a step only where one looks wrong.</p>${groups}</div>`;
+  list.onclick = (e) => { const b = e.target.closest('[data-step]'); if (b) goWorkflow(b.dataset.wf, b.dataset.step); };
+  return { caption: 'Click a moment to open its step in its workflow.' };
+}
+function buildRisks() {
+  const ns = [...S.needs.values()];
+  const LV = [['severe', 'Severe'], ['serious', 'Serious'], ['minor', 'Minor'], ['negligible', 'Negligible']];
+  const row = (n) => `<div class="dec"><button aria-expanded="false"><span class="no">${esc(n.id)}</span><span class="q">${esc(n.needs)}</span><span class="rec" data-full="${esc(levelTip(n.level))}">${esc(n.level || '')}</span></button><div class="more" hidden>
+    <div><div class="lab">True once met</div><p>${esc(n.true_when || '')}</p></div>
+    ${(n.risks || []).map((r) => `<div><div class="lab" data-full="${esc(levelTip(r.level))}">Could be missed: ${esc(r.level)}</div><p><b>${esc(r.misses)}</b></p><p class="muted">${(r.because || []).map(esc).join(' · ')}${r.harms_a_person ? ' · harms a person' : ''}</p></div>`).join('') || '<div><p class="muted">No risks drafted.</p></div>'}
+  </div></div>`;
+  const byGoal = (list) => { const m = new Map(); list.forEach((n) => { const g = ((n.goals && n.goals[0]) || '') + '|' + (n.goal_name || 'Met in every stage'); if (!m.has(g)) m.set(g, []); m.get(g).push(n); }); return [...m.entries()].sort((a, b) => (parseInt((a[0].match(/\d+/) || [9999])[0]) - parseInt((b[0].match(/\d+/) || [9999])[0]))); };
+  list.innerHTML = `<div class="inner"><h2>${ns.length} needs, by how bad a miss would be</h2><p class="muted">Each need's risks are facts; a written rule turns them into its level, and its level sets the checks around every step that serves it. Look at the severe ones, then a sample of the rest, and say where the reading is off.</p>${LV.map(([k, label]) => { const list2 = ns.filter((n) => n.level === k); if (!list2.length) return ''; const groups = k === 'serious' ? byGoal(list2).map(([g, items]) => `<details class="rgroup"><summary>${esc(g.split('|')[1])} · ${items.length}</summary>${items.map(row).join('')}</details>`).join('') : list2.map(row).join(''); return `<h3 class="rlevel" data-full="${esc(levelTip(k))}">${label} · ${list2.length}</h3><p class="muted">${esc(levelTip(k).replace(/^[A-Za-z]+: (.)/, (m, c) => c.toUpperCase()))}</p>${groups}`; }).join('')}</div>`;
+  list.onclick = (e) => {
+    const b = e.target.closest('.dec > button'); if (!b) return;
+    const open = b.getAttribute('aria-expanded') !== 'true'; b.setAttribute('aria-expanded', String(open));
+    b.parentElement.setAttribute('open-state', open ? '1' : '0'); b.nextElementSibling.hidden = !open;
+  };
+  return { caption: 'Click a need to see what could miss it, and why that makes its level.' };
+}
+function buildDecisions() {
+  const ds = arr(S.D.decisions);
+  const recOf = (d) => arr(d.options).find((o) => o.startsWith(d.recommendation)) || d.recommendation;
+  list.innerHTML = `<div class="inner"><h2>${ds.filter((d) => !d.settled).length} waiting on you · ${ds.filter((d) => d.settled).length} settled</h2>${ds.map((d, i) => `<div class="dec${d.settled ? ' settled' : ''}" id="dec-${i}"><button aria-expanded="false" aria-controls="dec-more-${i}"><span class="no">${String(i + 1).padStart(2, '0')}</span><span class="q">${esc(d.question)}</span><span class="rec">${d.settled ? 'Settled: ' + esc(d.settled.answer) : 'Recommended: ' + esc(recOf(d))}</span></button><div class="more" id="dec-more-${i}" hidden>${d.settled ? `<div><div class="lab">Your answer</div><p>${prose(d.settled.answer)}</p></div>` : ''}${arr(d.options).length ? `<div><div class="lab">Options</div><ul class="opts">${arr(d.options).map((o) => `<li>${o === recOf(d) ? '<b>Recommended.</b> ' : ''}${esc(o)}</li>`).join('')}</ul></div>` : `<div><div class="lab">Recommended</div><p>${prose(d.recommendation)}</p></div>`}<div><div class="lab">Why</div><p>${prose(d.why)}</p></div>${arr(d.blocks).length ? `<div><div class="lab">Waiting on it</div><div class="go" style="margin-top:4px">${arr(d.blocks).map((b) => designed(b) || S.stageOfWf.has(b) ? `<button data-wf="${esc(b)}">${esc(wfName(b))}</button>` : `<button disabled>${esc(human(b))}</button>`).join('')}</div></div>` : ''}</div></div>`).join('')}</div>`;
+  list.onclick = (e) => {
+    const w = e.target.closest('[data-wf]'); if (w) { goWorkflow(w.dataset.wf); return; }
+    const b = e.target.closest('.dec > button'); if (!b) return;
+    const open = b.getAttribute('aria-expanded') !== 'true'; b.setAttribute('aria-expanded', String(open));
+    b.parentElement.setAttribute('open-state', open ? '1' : '0'); b.nextElementSibling.hidden = !open;
+  };
+  return { caption: 'Click a question to see why it is recommended.' };
+}
+
+/* ---------- which fields lead where: one step, each field it reads drawn to what it concludes ---------- */
+const flowEl = document.createElement('div'); flowEl.className = 'fieldmap'; flowEl.hidden = true;
+flowEl.setAttribute('role', 'dialog'); flowEl.setAttribute('aria-modal', 'true'); flowEl.setAttribute('aria-label', 'Which fields lead where');
+document.body.appendChild(flowEl);
+const FL = { wf: null, step: null, back: null, pin: null };
+function fieldAt(rid, path) {
+  const r = S.records.get(rid); if (!r) return null;
+  let fs = arr(r.fields), f = null;
+  for (const n of String(path).split('.')) { f = fs.find((x) => x.name === n); if (!f) return null; fs = arr(f.fields); }
+  return f;
+}
+const keyUnder = (a, b) => a === b || (b.endsWith(':') ? a.startsWith(b) : a.endsWith(':') ? b.startsWith(a) : a.startsWith(b + '.') || b.startsWith(a + '.'));
+function shownPath(rid, path) { const p = String(path).split('.'); return p.length > 1 && p[0] === rid ? p.slice(1).join('.') : String(path); }
+function typeShort(f) { if (!f) return ''; if (arr(f.choices).length) return 'one of ' + f.choices.length; const t = String(f.type || ''); return t === 'list of records' ? 'list' : t; }
+function fieldTip(rid, path, more) {
+  const f = fieldAt(rid, path); const L = [`${rid} · ${shownPath(rid, path)}`];
+  if (f) {
+    if (f.holds) L.push('Holds: ' + words(f.holds, 25));
+    L.push('Type: ' + f.type + (f.points_to ? ', pointing to ' + f.points_to : ''));
+    if (arr(f.choices).length) L.push('One of: ' + f.choices.join(' · '));
+  }
+  return L.concat(arr(more)).join('\n');
+}
+function recTip(rid) {
+  const r = S.records.get(rid); if (!r) return rid;
+  return [rid, 'Holds: ' + words(r.holds, 25), r.lives_in === 'within-a-run' ? 'Passed within one run, never kept' : S.places.get(r.lives_in) ? 'Kept in: ' + splitName(S.places.get(r.lives_in).name)[0] : ''].filter(Boolean).join('\n');
+}
+function outsideName(o) { return o === 'person' ? 'The person, in the chat' : o === 'clock' ? 'The clock' : S.places.has(o) ? splitName(S.places.get(o).name)[0] : o; }
+function flowRows(rid, fields) {
+  let paths = arr(fields).map(String);
+  if (!paths.length) { const rec = S.records.get(rid); paths = rec ? arr(rec.fields).map((f) => f.name) : []; }
+  return paths;
+}
+function openFlow(wfId, stepId) {
+  const w = S.wfs.get(wfId), s = w && arr(w.steps).find((x) => x.id === stepId); if (!s) return;
+  FL.wf = wfId; FL.step = stepId; FL.pin = null; FL.back = document.activeElement;
+  flowEl.hidden = false; drawFlow();
+  const b = flowEl.querySelector('.fback'); if (b) b.focus({ preventScroll: true });
+}
+function closeFlow() { if (flowEl.hidden) return false; flowEl.hidden = true; htip.classList.remove('on'); if (FL.back && FL.back.focus) FL.back.focus(); return true; }
+function drawFlow() {
+  const w = S.wfs.get(FL.wf), s = arr(w.steps).find((x) => x.id === FL.step), who = WHO[s.who] || WHO.tool;
+  const usesName = !s.uses ? '' : s.who === 'a workflow' ? wfName(s.uses) : S.tools.has(s.uses) ? s.uses : clip(firstClause(s.uses), 360, 13);
+  // what goes in: each record read, its fields
+  const ins = [];
+  arr(s.reads).forEach((r) => {
+    let g = ins.find((x) => x.rid === r.record); if (!g) { g = { rid: r.record, rows: [] }; ins.push(g); }
+    flowRows(r.record, r.fields).forEach((p) => { if (!g.rows.some((x) => x.path === p)) g.rows.push({ path: p, key: r.record + ':' + p }); });
+  });
+  // what comes out: each way on, with the fields that pick it, then each record written
+  const multi = arr(s.outcomes).length > 1, stepWide = arr(s.decides_on);
+  const outs = [];
+  if (s.next) outs.push({ to: s.next, when: '', refs: [] });
+  arr(s.outcomes).forEach((o) => { if (!o || !o.to) return; const own = arr(o.decides_on); outs.push({ to: o.to, when: o.when || '', refs: multi ? (own.length ? own : stepWide) : [], wide: multi && !own.length && stepWide.length > 0 }); });
+  const wgs = [], viaWf = s.who === 'a workflow';
+  arr(s.writes).forEach((r) => {
+    const on = arr(r.on).join(' or '); let g = wgs.find((x) => x.rid === r.record && x.on === on); if (!g) { g = { rid: r.record, on, rows: [] }; wgs.push(g); }
+    const map = r.fields && !Array.isArray(r.fields) ? r.fields : null, paths = map ? Object.keys(map) : flowRows(r.record, r.fields);
+    if (r.record === 'run' && paths.length > 4) { g.rows.push({ path: '', key: 'run:*', all: paths, from: map ? [...new Set(paths.flatMap((q) => arr(map[q]).map(String)))] : [] }); return; }
+    paths.forEach((q) => { if (!g.rows.some((x) => x.path === q)) g.rows.push({ path: q, key: r.record + ':' + q, from: map ? arr(map[q]).map(String) : [] }); });
+  });
+  // what comes from no record: the person in the chat, the clock, or an answer read from a place
+  const outsideIds = [...new Set(wgs.flatMap((g) => g.rows.flatMap((r) => r.from.filter((df) => df.startsWith('outside:')))))];
+  if (outsideIds.length) ins.unshift({ rid: 'outside', outside: true, rows: outsideIds.map((k) => ({ path: k.slice(8), key: k })) });
+  // the lines
+  const inRows = ins.flatMap((g) => g.rows), edges = [];
+  outs.forEach((o, i) => o.refs.forEach((ref) => inRows.filter((r) => keyUnder(r.key, String(ref))).forEach((r) => { if (!edges.some((e) => e.a === r.key && e.b === 'o' + i)) edges.push({ a: r.key, b: 'o' + i, cls: o.wide ? 'wide' : 'route', ref }); })));
+  wgs.forEach((g) => g.rows.forEach((wr) => wr.from.forEach((df) => inRows.filter((r) => keyUnder(r.key, df)).forEach((r) => { if (!edges.some((e) => e.a === r.key && e.b === wr.key)) edges.push({ a: r.key, b: wr.key, cls: 'data', ref: df }); }))));
+  // in the middle: a field this step writes and then works another field of the same record out of, where nothing read here holds it
+  const wKeys = wgs.flatMap((g) => g.rows.filter((r) => r.path).map((r) => r.key)), mids = new Map();
+  wgs.forEach((g) => g.rows.forEach((wr) => wr.from.forEach((df) => {
+    if (df.startsWith('outside:') || inRows.some((r) => keyUnder(r.key, df))) return;
+    wKeys.filter((k) => k !== wr.key && keyUnder(k, df) && !keyUnder(k, wr.key)).forEach((k) => { if (!mids.has(k)) mids.set(k, new Set()); mids.get(k).add(wr.key); });
+  })));
+  mids.forEach((deps, k) => {
+    edges.forEach((e) => { if (e.b === k && e.cls === 'data') { e.b = 'm:' + k; e.pb = 'mi:' + k; } });
+    edges.push({ a: 'm:' + k, pa: 'mo:' + k, b: k, cls: 'data' });
+    deps.forEach((t) => edges.push({ a: 'm:' + k, pa: 'mo:' + k, b: t, cls: 'data' }));
+  });
+  const extra = [], routeUsed = new Set(edges.filter((e) => e.cls !== 'data').map((e) => e.a));
+  const shownRows = s.who === 'person' ? inRows.filter((r) => !r.key.startsWith('outside:')) : inRows.filter((r) => arr(s.shows).some((x) => keyUnder(r.key, String(x))));
+  if (shownRows.length) {
+    const keepers = s.who !== 'person' || arr(s.writes).length ? [] : outs.map((o) => arr(w.steps).find((x) => x.id === o.to)).filter((x) => x && arr(x.writes).some((r) => r.fields && !Array.isArray(r.fields) && Object.values(r.fields).some((v) => arr(v).includes('outside:person'))));
+    const note = keepers.length ? 'They answer in the chat; ' + keepers.map((x) => human(x.id)).join(' or ') + ' keeps it.' : '';
+    extra.push({ key: 'n:shown', label: s.who === 'person' ? 'Shown to the person' : 'Shown to a person', note, tip: [s.who === 'person' ? 'What the person is shown' : 'What this step shows a person', note].filter(Boolean).join('\n') });
+    shownRows.forEach((r) => edges.push({ a: r.key, b: 'n:shown', pb: 'mi:n:shown', cls: 'data' }));
+    if (s.who === 'person' && !arr(s.writes).length) outs.forEach((o, i) => edges.push({ a: 'n:shown', pa: 'mo:n:shown', b: 'o' + i, cls: 'data' }));
+  }
+  if (viaWf && s.uses) {
+    const inner = wfName(s.uses);
+    extra.push({ key: 'n:into', label: 'Inside ' + inner, note: 'takes these in, writes these out', tip: `${inner} takes in what this step hands it, and writes what is on the right; its own steps say how.` });
+    inRows.filter((r) => !routeUsed.has(r.key)).forEach((r) => edges.push({ a: r.key, b: 'n:into', pb: 'mi:n:into', cls: 'data' }));
+    wgs.forEach((g) => g.rows.forEach((wr) => edges.push({ a: 'n:into', pa: 'mo:n:into', b: wr.key, cls: 'data' })));
+  }
+  const used = new Set(edges.map((e) => e.a)), fed = new Set(edges.map((e) => e.b));
+  const anyWide = edges.some((e) => e.cls === 'wide'), anyData = edges.some((e) => e.cls === 'data'), anyIdle = inRows.some((r) => !used.has(r.key));
+  const line = (cls) => `<svg viewBox="0 0 30 10" aria-hidden="true"><path class="edge ${cls}" d="M0,5H30" style="stroke-opacity:.9"/></svg>`;
+  flowEl.innerHTML = `<div class="fhd"><button class="btn fback">← Back to the step</button><div><h2>${esc(human(s.id))}</h2><div class="sub">${esc(who.label)}${usesName ? ' · ' + esc(usesName) : ''} · in ${esc(wfName(FL.wf))}</div></div><span class="spacer"></span></div>
+    <div class="flegend"><span>${line('route')}picks this way on</span>${anyData ? `<span>${line('data')}worked into what it writes</span>` : ''}${anyWide ? `<span>${line('wide')}read to pick its way on; which way, not named yet</span>` : ''}${anyIdle ? `<span><svg viewBox="0 0 30 10" aria-hidden="true"><circle cx="15" cy="5" r="3.5" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1.5"/></svg>read, but leads to nothing shown here</span>` : ''}<span>Hover a field or a way on to follow its lines; hover for what a field holds.</span></div>
+    <div class="fbody"></div>`;
+  flowEl.querySelector('.fback').onclick = () => closeFlow();
+  const body = flowEl.querySelector('.fbody');
+  const W = Math.max(780, Math.min(1500, body.clientWidth - 16));
+  const wL = Math.min(400, Math.max(260, W * 0.32)), wR = Math.min(460, Math.max(280, W * 0.37));
+  const xL = 16, xR = W - 16 - wR, ROW = 24, HDR = 30, GAP = 12, TOP = 34;
+  const svgEl = d3.select(body).append('svg').attr('class', 'fsvg').attr('width', W);
+  const lE = svgEl.append('g'), lN = svgEl.append('g');
+  const pos = new Map();
+  // left column
+  lN.append('text').attr('class', 'colhd').attr('x', xL).attr('y', 20).text(ins.length || s.page ? 'Goes in' : 'Goes in: nothing');
+  let y = TOP;
+  // the page a worker or the agent follows, with what it must hold
+  if (s.page && s.page.path) {
+    const pg = s.page, items = arr(pg.must_hold), withs = arr(pg.with).map((x) => 'with ' + x).concat(arr(pg.instead).map((x) => 'or instead ' + x)), hdr = HDR + (withs.length ? 14 : 0);
+    const G = lN.append('g').attr('class', 'grp'); const h = hdr + items.length * ROW + 6;
+    G.append('rect').attr('class', 'box').attr('x', xL).attr('y', y).attr('width', wL).attr('height', h).attr('rx', 8);
+    G.append('text').attr('class', 'rname').attr('x', xL + 12).attr('y', y + 19).attr('data-full', `${pg.path}\nThe page ${who.label.toLowerCase()} follows. It must hold each line below.`).text(clip(pg.path, wL - 24, 13, 'mono', 600));
+    if (withs.length) G.append('text').attr('class', 'rnote').attr('x', xL + 12).attr('y', y + 34).attr('data-full', withs.join('\n')).text(clip(withs.join('; '), wL - 24, 11.5));
+    let ry = y + hdr;
+    items.forEach((t) => {
+      const R = lN.append('g').attr('class', 'prow').attr('tabindex', 0).attr('data-full', t);
+      R.append('rect').attr('class', 'hit').attr('x', xL + 4).attr('y', ry).attr('width', wL - 8).attr('height', ROW).attr('rx', 5);
+      R.append('text').attr('class', 'ptext').attr('x', xL + 14).attr('y', ry + 16).text(clip(t, wL - 28, 12.5));
+      ry += ROW;
+    });
+    y += h + GAP;
+  }
+  ins.forEach((g) => {
+    const G = lN.append('g').attr('class', 'grp'); const h = HDR + g.rows.length * ROW + 6;
+    G.append('rect').attr('class', 'box').attr('x', xL).attr('y', y).attr('width', wL).attr('height', h).attr('rx', 8);
+    const rn = G.append('text').attr('class', 'rname').attr('x', xL + 12).attr('y', y + 19).text(g.outside ? 'From outside' : g.rid);
+    rn.attr('data-full', g.outside ? 'What comes from no record: a person in the chat, the clock, or an answer read from a place.' : recTip(g.rid));
+    let ry = y + HDR;
+    g.rows.forEach((r) => {
+      const f = g.outside ? null : fieldAt(g.rid, r.path), t = typeShort(f), tW = t ? tw(t, 10.5) + 10 : 0;
+      const label = g.outside ? outsideName(r.path) : shownPath(g.rid, r.path);
+      const R = lN.append('g').attr('class', 'frow' + (used.has(r.key) ? '' : ' idle')).attr('data-k', r.key).attr('tabindex', 0)
+        .attr('data-full', g.outside ? label : fieldTip(g.rid, r.path, used.has(r.key) ? [] : ['Leads to nothing shown here.']));
+      R.append('rect').attr('class', 'hit').attr('x', xL + 4).attr('y', ry).attr('width', wL - 8).attr('height', ROW).attr('rx', 5);
+      R.append('text').attr('class', g.outside ? 'otext' : 'fname').attr('x', xL + 14).attr('y', ry + 16).text(clip(label, wL - 34 - tW, 12.5, g.outside ? 'body' : 'mono'));
+      if (t) R.append('text').attr('class', 'ftype').attr('x', xL + wL - 14).attr('y', ry + 16).attr('text-anchor', 'end').text(t);
+      R.append('circle').attr('class', 'port').attr('cx', xL + wL).attr('cy', ry + ROW / 2).attr('r', 3.6);
+      pos.set(r.key, { x: xL + wL, y: ry + ROW / 2 }); ry += ROW;
+    });
+    y += h + GAP;
+  });
+  const hL = y;
+  // right column: each way on
+  lN.append('text').attr('class', 'colhd').attr('x', xR).attr('y', 20).text(outs.length > 1 ? 'Picks one way on' : 'Goes on');
+  y = TOP;
+  outs.forEach((o, i) => {
+    const lines = o.when ? wrap('when ' + o.when, wR - 26, 12, 'body', 400, 3) : [o.to === 'end' ? '' : 'always'];
+    const h = 14 + 16 + lines.filter(Boolean).length * 16 + 6;
+    const O = lN.append('g').attr('class', 'out').attr('data-k', 'o' + i).attr('tabindex', 0)
+      .attr('data-full', [o.to === 'end' ? 'Done' : '→ ' + human(o.to), o.when ? 'When ' + o.when : 'Always next', o.refs.length ? 'Read to pick it: ' + o.refs.map((x) => { const [rid, p] = String(x).split(':'); return rid + ' · ' + shownPath(rid, p); }).join(', ') : ''].filter(Boolean).join('\n'));
+    O.append('rect').attr('class', 'box').attr('x', xR).attr('y', y).attr('width', wR).attr('height', h).attr('rx', 8);
+    O.append('text').attr('class', 'oto').attr('x', xR + 12).attr('y', y + 20).text(o.to === 'end' ? 'Done' : '→ ' + clip(human(o.to), wR - 40, 13));
+    textLines(O, lines.filter(Boolean), xR + 12, y + 37, 12, 'owhen', 1.33);
+    pos.set('o' + i, { x: xR, y: y + h / 2 }); y += h + 8;
+  });
+  // right column: each record written
+  if (wgs.length) {
+    y += 14; lN.append('text').attr('class', 'colhd').attr('x', xR).attr('y', y).text('Writes'); y += 14;
+    wgs.forEach((g) => {
+      const note = g.on ? clip('only when ' + g.on, wR - 24, 11.5) : '';
+      const hdr = HDR + (note ? 14 : 0);
+      const G = lN.append('g').attr('class', 'grp'); const h = hdr + g.rows.length * ROW + 6;
+      G.append('rect').attr('class', 'box').attr('x', xR).attr('y', y).attr('width', wR).attr('height', h).attr('rx', 8);
+      const rn = G.append('text').attr('class', 'rname').attr('x', xR + 12).attr('y', y + 19).text(g.rid);
+      rn.attr('data-full', recTip(g.rid));
+      if (note) G.append('text').attr('class', 'rnote').attr('x', xR + 12).attr('y', y + 34).attr('data-full', 'Only when ' + g.on).text(note);
+      let ry = y + hdr;
+      g.rows.forEach((r) => {
+        const f = r.path ? fieldAt(g.rid, r.path) : null, t = typeShort(f), tW = t ? tw(t, 10.5) + 10 : 0;
+        const some = (a, n) => (a.length <= n ? a.join(', ') : a.slice(0, n).join(', ') + ` and ${a.length - n} more`);
+        const tip = r.all ? `run · what happened in this run\n${r.all.length} fields: ${some(r.all.map((p) => shownPath('run', p)), 6)}`
+          : fieldTip(g.rid, r.path, viaWf ? ['Written inside ' + wfName(s.uses) + '.'] : r.from.length ? [] : ['Made up by the tool itself, such as a new id.']);
+        const R = lN.append('g').attr('class', 'frow' + (fed.has(r.key) ? '' : ' idle')).attr('data-k', r.key).attr('tabindex', 0).attr('data-full', tip);
+        R.append('rect').attr('class', 'hit').attr('x', xR + 4).attr('y', ry).attr('width', wR - 8).attr('height', ROW).attr('rx', 5);
+        R.append('text').attr('class', 'fname').attr('x', xR + 14).attr('y', ry + 16).text(r.all ? `${r.all.length} fields of this run` : clip(shownPath(g.rid, r.path), wR - 34 - tW, 12.5, 'mono'));
+        if (t) R.append('text').attr('class', 'ftype').attr('x', xR + wR - 14).attr('y', ry + 16).attr('text-anchor', 'end').text(t);
+        R.append('circle').attr('class', 'port').attr('cx', xR).attr('cy', ry + ROW / 2).attr('r', 3.6);
+        pos.set(r.key, { x: xR, y: ry + ROW / 2 }); ry += ROW;
+      });
+      y += h + GAP;
+    });
+  }
+  if (mids.size || extra.length) {
+    const gapW = xR - (xL + wL), wM = Math.min(230, gapW - 70), xM = xL + wL + (gapW - wM) / 2, MH = 26;
+    if (mids.size) lN.append('text').attr('class', 'colhd').attr('x', xM).attr('y', 20).text('Worked out here');
+    let my = TOP;
+    extra.forEach((n) => {
+      const nl = n.note ? wrap(n.note, wM - 24, 11.5, 'body', 400, 3) : [], h = MH + nl.length * 15 + (nl.length ? 4 : 0), cy = my + h / 2;
+      const M = lN.append('g').attr('class', 'mid special').attr('data-k', n.key).attr('tabindex', 0).attr('data-full', n.tip);
+      M.append('rect').attr('class', 'box').attr('x', xM).attr('y', my).attr('width', wM).attr('height', h).attr('rx', 10);
+      M.append('text').attr('class', 'mlabel').attr('x', xM + 12).attr('y', my + 17).text(clip(n.label, wM - 24, 12.5, 'body', 600));
+      if (nl.length) textLines(M, nl, xM + 12, my + 33, 11.5, 'mnote', 1.3);
+      pos.set('mi:' + n.key, { x: xM, y: cy }); pos.set('mo:' + n.key, { x: xM + wM, y: cy }); my += h + 12;
+    });
+    [...mids.keys()].sort((a, b) => pos.get(a).y - pos.get(b).y).forEach((k) => {
+      const [rid, p] = [k.split(':')[0], k.slice(k.indexOf(':') + 1)]; const cy = Math.max(my + MH / 2, pos.get(k).y);
+      const M = lN.append('g').attr('class', 'mid').attr('data-k', 'm:' + k).attr('tabindex', 0)
+        .attr('data-full', fieldTip(rid, p, ['Worked out here, then used to work out ' + [...mids.get(k)].map((t) => { const tr = t.split(':')[0]; return tr + '.' + shownPath(tr, t.slice(t.indexOf(':') + 1)); }).join(', ')]));
+      M.append('rect').attr('class', 'box').attr('x', xM).attr('y', cy - MH / 2).attr('width', wM).attr('height', MH).attr('rx', MH / 2);
+      M.append('text').attr('class', 'fname').attr('x', xM + 12).attr('y', cy + 4.5).text(clip(rid + '.' + shownPath(rid, p), wM - 24, 12.5, 'mono'));
+      pos.set('mi:' + k, { x: xM, y: cy }); pos.set('mo:' + k, { x: xM + wM, y: cy }); my = cy + MH / 2 + 8;
+    });
+  }
+  svgEl.attr('height', Math.max(hL, y) + 24).attr('viewBox', `0 0 ${W} ${Math.max(hL, y) + 24}`);
+  // draw the lines
+  edges.forEach((e) => {
+    const a = pos.get(e.pa || e.a), b = pos.get(e.pb || e.b); if (!a || !b) return;
+    const dx = (b.x - a.x) * 0.45;
+    lE.append('path').attr('class', 'edge ' + e.cls).attr('data-a', e.a).attr('data-b', e.b).attr('d', `M${a.x},${a.y}C${a.x + dx},${a.y} ${b.x - dx},${b.y} ${b.x},${b.y}`);
+  });
+  if (!edges.length && (ins.length || outs.length > 1)) lN.append('text').attr('class', 'gapnote').attr('x', (xL + wL + xR) / 2).attr('y', 40).attr('text-anchor', 'middle').text(outs.length > 1 ? 'No field is named yet for any way on.' : 'One way on, so no field picks it.');
+  // follow a field or a way on
+  const reach = (k, from, to) => { const got = new Set([k]), todo = [k]; while (todo.length) { const x = todo.pop(); edges.forEach((e) => { if (e[from] === x && !got.has(e[to])) { got.add(e[to]); todo.push(e[to]); } }); } return got; };
+  const light = (k) => {
+    svgEl.classed('has-on', !!k);
+    const F = k ? reach(k, 'a', 'b') : new Set(), B = k ? reach(k, 'b', 'a') : new Set();
+    lE.selectAll('.edge').classed('on', function () { const a = this.dataset.a, b = this.dataset.b; return !!k && ((F.has(a) && F.has(b)) || (B.has(a) && B.has(b))); });
+    lN.selectAll('[data-k]').classed('on', function () { return F.has(this.dataset.k) || B.has(this.dataset.k); });
+  };
+  lN.selectAll('[data-k]')
+    .on('mouseenter focus', function () { if (!FL.pin) light(this.dataset.k); })
+    .on('mouseleave blur', () => { if (!FL.pin) light(null); else light(FL.pin); })
+    .on('click', function (ev) { ev.stopPropagation(); FL.pin = FL.pin === this.dataset.k ? null : this.dataset.k; light(FL.pin || this.dataset.k); });
+  svgEl.on('click', () => { FL.pin = null; light(null); });
+}
+window.addEventListener('resize', () => { if (!flowEl.hidden) drawFlow(); });
+
+/* ---------- keys, resize, routing ---------- */
+document.addEventListener('keydown', (e) => {
+  if (!flowEl.hidden) { if (e.key === 'Escape') closeFlow(); return; }
+  if (e.key === 'Escape') { if (S.playing) { stopPlay(); return; } if (closeCard()) return; if (S.view === 'process' && S.stack.length) { back(); return; } if (S.scene && S.scene.onBackground) S.scene.onBackground(); fitScene(300); }
+  if (e.target && /INPUT|TEXTAREA/.test(e.target.tagName)) return;
+  if (e.key === '+' || e.key === '=') svg.transition().duration(dur(250)).call(zoom.scaleBy, 1.4);
+  if (e.key === '-') svg.transition().duration(dur(250)).call(zoom.scaleBy, 1 / 1.4);
+});
+let rz = 0;
+window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (!S.D) return; if (layoutKey() !== S.layoutKey) { render(); fitScene(0); } else placeCard(); }, 160); });
+function route() {
+  const h = decodeURIComponent(location.hash.slice(1));
+  if (VIEWS.some((v) => v.id === h)) { show(h, { keepHash: true }); return; }
+  if (h.startsWith('wf-')) { const [wf, step] = h.slice(3).split('--'); goWorkflow(wf, step); return; }
+  if (h.startsWith('flow-')) { const [wf, step] = h.slice(5).split('--'); goWorkflow(wf, step); setTimeout(() => openFlow(wf, step), 120); return; }
+  if (h.startsWith('rec-')) { goShared('rec', h.slice(4)); return; }
+  if (h.startsWith('tool-')) { goShared('tool', h.slice(5)); return; }
+  if (h.startsWith('moment-')) { show('session', { keepHash: true }); const i = parseInt(h.slice(7), 10) - 1; setTimeout(() => content.selectAll('.col').filter((d, k, n) => +n[k].dataset.i === i).dispatch('click'), 30); return; }
+  if (h.startsWith('play-')) { show(h.slice(5), { keepHash: true }); setTimeout(() => S.scene && S.scene.play && S.scene.play(), 60); return; }
+  show('session', { keepHash: !!h ? false : true });
+}
+window.addEventListener('hashchange', () => route());
+
+/* ---------- load ---------- */
+async function load() {
+  try {
+    const r = await fetch('design.json', { cache: 'no-store' }); if (!r.ok) throw new Error(r.status); S.D = await r.json();
+  } catch (e) { $('#loading').textContent = 'Could not read design.json beside this page.'; return; }
+  S.session = arr(S.D.session).filter(Boolean);
+  if (!S.session.length) { try { const r = await fetch('session.json', { cache: 'no-store' }); if (r.ok) { const j = await r.json(); S.session = arr(Array.isArray(j) ? j : j.session).filter(Boolean); } } catch (e) { S.session = []; } }
+  if (!S.session.length) { try { const r = await fetch('sample-session.json', { cache: 'no-store' }); const j = await r.json(); S.session = arr(j.session || j); S.sample = S.session.length > 0; } catch (e) { S.session = []; } }
+  try { const r = await fetch('needs.json', { cache: 'no-store' }); if (r.ok) { const j = await r.json(); arr(Array.isArray(j) ? j : j.needs).forEach((n) => n && n.id && S.needs.set(n.id, n)); } } catch (e) { /* the ids alone are shown */ }
+  index(); buildSeg(); $('#loading').hidden = true; route();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (S.view !== 'decisions' && !S.playing) { const t = S.t; const card0 = !card.hidden; if (!card0) { render(); svg.call(zoom.transform, t); } } });
+}
+load();
+})();
+</script>
