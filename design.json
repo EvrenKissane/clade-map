@@ -51855,7 +51855,7 @@
    "recommendation": "Keep everything under EvrenKissane until a teammate needs a role",
    "why": "It keeps the 9 Dec decision to start under his own account, and the design already falls back safely; the move comes with the first teammate who needs a role.",
    "settled": {
-    "answer": "Make a free GitHub organization now, owned by Evren's company, its name to be given; every new repository (clade, altio-team, clade-library, altio-legal, altio-platform, open-altio) is made in it, and each role Clade reads is one of its teams. Today's repositories stay under EvrenKissane, clade renamed clade-v1, read only. Replaces 9 Dec's 'under Evren's personal GitHub first'. To build into the design.",
+    "answer": "Two organizations: clade-ai ('Clade AI', new, free, made by Evren by hand) holds Clade's own repositories, clade and clade-library, for Clade's maintainers; Altio-AI, the team's existing organization (GitHub Team plan, Evren its admin), holds the team's: altio-team, altio-legal, altio-platform and later Open Altio's; each role Clade reads (Legal and compliance, Developers, Administrators) is one of the team's organization's teams. Today's repositories stay where they are, EvrenKissane/clade renamed clade-v1, read only; today's Altio Platform is Altio-AI/platform, read only as the reference for the new altio-platform. Replaces 9 Dec's 'under Evren's personal GitHub first'. To build into the design.",
     "on": "11 Dec"
    }
   },
@@ -51912,6 +51912,16 @@
     "answer": "At each session's start, walk-a-goal sends through who-takes-it again each open request or decision whose taker no longer holds the role it needs or can no longer reach its repository. To build into the design.",
     "on": "11 Dec"
    }
+  },
+  {
+   "question": "Every member of Altio-AI can read every repository in it (its base permission is read), so a contract kept in altio-legal for Legal and compliance alone (UR-159) would be read by all four members. How is it closed?",
+   "options": [
+    "Before altio-legal is made, set the organization's base permission to none and give a team of every member read on today's repositories, so no one loses what they reach today and only altio-legal is closed, given to Legal and compliance alone",
+    "Keep contracts in another organization",
+    "Accept that every member of Altio-AI reads contracts"
+   ],
+   "recommendation": "Base permission none, a team of every member keeping today's reach",
+   "why": "It is GitHub's own way to close one repository in an organization, changes nothing anyone reaches today, and keeps every team repository in one organization."
   }
  ],
  "repository": {
