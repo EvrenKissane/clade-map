@@ -52208,7 +52208,7 @@
    {
     "name": "altio-legal",
     "holds": "What the team keeps from all but Legal and compliance: each contract's draft and signed copy, the library its signed copies are read into, with their parts and duties, and any document Legal and compliance chose to keep here. Private to those GitHub lets reach it, meant for Legal and compliance, whom the team chooses in GitHub (decision 76); Clade keeps no list of who may see it. Like the team's repository, it carries the agent's settings and Clade's hooks.",
-    "made": "By an Administrator, private, when the team's first contract is drafted, told who GitHub lets read it, closing it further being the team's to do (decision 76); named for each goal keeping a contract there, like any place a step needs.",
+    "made": "By an Administrator, private, when the team's first contract is drafted, told who GitHub lets read it (decision 76); named for each goal keeping a contract there, like any place a step needs.",
     "folders": [
      {
       "path": "contracts/<contract>/",
