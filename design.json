@@ -52068,6 +52068,20 @@
     "answer": "Yes, as recommended: the hosted API keeps a list of GitHub organizations Clade's maintainers approved and refuses sign-ins and background work for any other installation of Clade's app, saying who to ask. Needs UR-170, proposed. To build.",
     "on": "11 Dec"
    }
+  },
+  {
+   "question": "Session 1: should Clade work with any Git host, such as GitLab, not only GitHub? Git alone keeps only commits and history; Clade also uses GitHub for sign-in, roles as teams, who reaches what, issues, checks, deploys and scheduled jobs, and protecting main.",
+   "options": [
+    "GitHub for now, with what Clade needs from its code host listed in one place, so another host such as GitLab is one more connection to those needs, built when a team on it asks",
+    "Build for every host now",
+    "GitHub only, never listed apart"
+   ],
+   "recommendation": "GitHub for now, what Clade needs from its host listed in one place, another host added when a team asks",
+   "why": "Every team so far is on GitHub; listing the needs once keeps a second host an addition, not a redesign, and costs nothing until a team asks.",
+   "settled": {
+    "answer": "Yes, as recommended: GitHub for now; what Clade needs from its code host (sign-in, roles, access, issues, checks, deploys, scheduled jobs, protecting main) is listed in one place, so another host such as GitLab is one more connection to those needs, built when a team on it asks. No new need until such a team. To build.",
+    "on": "11 Dec"
+   }
   }
  ],
  "repository": {
