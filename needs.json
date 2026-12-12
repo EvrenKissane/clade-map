@@ -5540,5 +5540,45 @@
    }
   ],
   "goal_name": "Each person is asked only what other means have not yet shown they can settle, with each thing a person settles kept so that other means can settle that thing next time."
+ },
+ {
+  "id": "UR-176",
+  "needs": "To be served by Clade whenever they use it.",
+  "true_when": "Nothing a person uses Clade for stops because part of Clade is broken, being fixed or being changed.",
+  "goals": [
+   "G-34"
+  ],
+  "level": "serious",
+  "risks": [
+   {
+    "misses": "Work stops while part of Clade is broken",
+    "reaches": [
+     "the work built on it",
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [
+     "Evren's working time"
+    ],
+    "level": "serious",
+    "because": [
+     "kind drawn on: time",
+     "reaches: the work built on it, other goals"
+    ]
+   },
+   {
+    "misses": "Work goes on through a version with the same problem",
+    "reaches": [
+     "the work built on it"
+    ],
+    "harms_a_person": false,
+    "uses_up": [],
+    "level": "serious",
+    "because": [
+     "reaches: the work built on it"
+    ]
+   }
+  ],
+  "goal_name": "Each thing that goes wrong in reaching a goal is caught, and put right along with the harm done."
  }
 ]

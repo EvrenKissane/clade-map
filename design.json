@@ -55909,7 +55909,11 @@
     "Keep the test deploy at setup, deploying a placeholder app first"
    ],
    "recommendation": "Prove the setup at the first realistic run of the part that deploys there, keep it in a field, and stop on failure",
-   "why": "It reuses steps the design already has, adds no placeholder to build and keep, and the setup is proven on the app that will really run there. (W1-03, W1-11)"
+   "why": "It reuses steps the design already has, adds no placeholder to build and keep, and the setup is proven on the app that will really run there. (W1-03, W1-11)",
+   "settled": {
+    "answer": "Both (Evren, 12 Dec, setting the game, question 5): a tiny test app is deployed at setup through the repository's own deploy, so a wrong key or permission is caught while the person is setting up; the place's setup is proven for real at the first realistic run of the part that deploys there, kept in a field; no real run happens at a place not proven; a failure at either leaves the place not set up and says what to fix, only work that needs that place waiting. The same for every kind of place (a cloud such as AWS or Hetzner, Vercel's own GitHub connection, a home server through a key kept in GitHub or a runner on it); a goal that deploys nowhere adds no place and has nothing to prove.",
+    "on": "12 Dec"
+   }
   },
   {
    "question": "Walk 1: what does Clade watch once an app is deployed? Today nothing reads whether a deploy worked, so a failed one is reported as put right; outages and new releases of data the app depends on, such as Open Altio's, go unnoticed; and a paid place's monthly cost is never estimated or counted.",
@@ -55918,7 +55922,11 @@
     "Only the deploy's result now, the rest later"
    ],
    "recommendation": "All three, through the repository's own jobs on GitHub",
-   "why": "A goal is not kept reached if it can be down, out of date or over budget unseen; reading through GitHub keeps every provider credential out of Clade, as the design requires. (W1-08, W1-09, W1-13)"
+   "why": "A goal is not kept reached if it can be down, out of date or over budget unseen; reading through GitHub keeps every provider credential out of Clade, as the design requires. (W1-08, W1-09, W1-13)",
+   "settled": {
+    "answer": "All three, through the repository's own jobs on GitHub, never cloud credentials in Clade (Evren, 12 Dec, setting the game, question 4).",
+    "on": "12 Dec"
+   }
   },
   {
    "question": "Walk 1: when a person gives a contract with the goal, such as a signed customer agreement, where is it kept and how are its duties read? Today its copy goes into the goal's folder, which every member can read; the steps that name sources never read it, so it is asked for again; and a contract with no public source is filed as broken.",
@@ -55928,7 +55936,11 @@
     "Keep it in the goal's folder"
    ],
    "recommendation": "The person sorts each file in one question; contracts and governance documents go to altio-legal and are read from there",
-   "why": "Who may read a contract is the team's choice (decision 76), which a copy readable by every member defeats; keeping the words happens before any model runs, so the person, not a guess, says what each file is. (W1-05, W1-06)"
+   "why": "Who may read a contract is the team's choice (decision 76), which a copy readable by every member defeats; keeping the words happens before any model runs, so the person, not a guess, says what each file is. (W1-05, W1-06)",
+   "settled": {
+    "answer": "Simpler than recommended (Evren, 12 Dec, setting the game, question 7): contracts are put in the team's legal folder by Legal and compliance; one that comes with a goal is moved there by Clade, which tells Legal and compliance, and is never kept in the goal's folder; the steps finding duties read contracts from the legal folder. Contracts Clade drafts come from the team's template (UR-162). No new need (UR-159, UR-160).",
+    "on": "12 Dec"
+   }
   },
   {
    "question": "Walk 1: a settled rule says that while a fault in Clade itself waits for its maintainers, severe work resting on it stops and the rest is marked; no tool reads that rule today. Build it, and should a record the person has corrected and approved since be exempt?",
@@ -55937,7 +55949,11 @@
     "Build it with no exemption"
    ],
    "recommendation": "Build it, with a record the person has corrected and approved since exempt",
-   "why": "A rule no tool reads is not kept. The person's approved correction replaces what the fault made, so stopping work on it would wait for nothing. The exemption narrows decisions 6 and 60. (W1-15)"
+   "why": "A rule no tool reads is not kept. The person's approved correction replaces what the fault made, so stopping work on it would wait for nothing. The exemption narrows decisions 6 and 60. (W1-15)",
+   "settled": {
+    "answer": "No downtime (Evren, 12 Dec, setting the game, question 2), replacing 'severe work stops': each run names the item it read through; a step resting on a part of Clade with a problem open or paused for Clade runs on the last version of Clade without it, or comes to a person where none exists; what the broken part made is checked again once it is put right. Needs UR-176, approved.",
+    "on": "12 Dec"
+   }
   },
   {
    "question": "Walk 1: should a provider's setup guide, such as the cloud's, go through the full checks a law's text gets: a judging model, a person's sample and a count?",
@@ -55946,7 +55962,11 @@
     "Yes, every source the same"
    ],
    "recommendation": "No, a guide is parsed with the tool's own proof only",
-   "why": "The full checks protect duties; a guide carries none, so they cost the person's minutes for nothing. (W1-10)"
+   "why": "The full checks protect duties; a guide carries none, so they cost the person's minutes for nothing. (W1-10)",
+   "settled": {
+    "answer": "As recommended (Evren, 12 Dec, setting the game, question 3): a guide states no duty, so it is parsed with the parse tool's own proof and goes on; laws, standards, agreements and advisories keep the full checks.",
+    "on": "12 Dec"
+   }
   },
   {
    "question": "The sweep: two fields are used without the steps that use them saying so: the API's exchange address (deployment.exchange) and how each telling was given (told.how). Declare those reads?",
@@ -56215,6 +56235,19 @@
    "why": "When only the goal has proof, a failure does not say which part or step broke, and finding it spends the person's time (A-14); cases from rules ask the person nothing new; a build step without cases is done by judgment and reviewed by reading code; a field nothing uses, or a question answered in words, hides gaps as the GitHub routes did; and a lesson kept for its kind proves every later thing of that kind against it, which is reaching goals better each time (G-1). Rewords UR-72.",
    "settled": {
     "answer": "Yes, as recommended (Evren, 12 Dec): every field used both ways; the nine questions from fields, cost per step; proof and bars at every level of every goal, the person agreeing only the goal's proof and severe steps; Clade's own proof set before the build, carried in at build step 4, each build step done when its cases pass; the nine-step session; good and bad things kept per kind with how each is checked, what makes it more or less likely once runs show it, and where it was learned. UR-72 reworded, approved. To build with session 3: the proof contract gains parts and steps (build step 3), setting the proof sets every level (build step 10), and the design's contract gains each step's cost, rules and proof.",
+    "on": "12 Dec"
+   }
+  },
+  {
+   "question": "Setting the game (12 Dec): the weights and rules that settle what follows from them. What comes first; what Clade asks at a goal's start; whether every situation has a group and every group a situation.",
+   "options": [
+    "Clade's default order is quality, then the person's time, then cost, then speed; at a goal's start, Clade works out what it must know to answer the nine questions for the goal (data, logic, decisions, why, who and where, when, how sure, cost, what people see), answers what it can from the code, records and past answers, and asks the rest once, in one short list with its guesses filled in, anything missed asked when it comes up; knowing each group's needs checks that everyone in a real-life situation the goal meets is in a group and every group has a situation, adding what is missing for the person to see",
+    "Each asked as it comes up"
+   ],
+   "recommendation": "As written",
+   "why": "Weights said once settle every later choice they decide (106); facts only the person knows, asked late, make parts be redone; a group with no situation, or a situation with no group, is a need missed.",
+   "settled": {
+    "answer": "Yes (Evren, 12 Dec): question 1, quality, the person's time, cost, speed; question 6, what is asked up front is what the nine questions need that Clade cannot find itself; question 8, groups match situations. Questions 2, 3, 4 and 7 settled 85, 86, 83 and 84; question 5 is 82.",
     "on": "12 Dec"
    }
   }
