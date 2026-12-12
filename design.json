@@ -56204,6 +56204,19 @@
     "answer": "Yes, the simple version (Evren, 12 Dec): weights and rules at four levels, each over the one above (Clade, team, goal, person); a choice below severe they decide is settled by Clade, naming which, shown with undo, an undo counted against it; a person asked only what they leave open, a missing piece or clash, or a severe step; each answer kept at its level. Needs UR-175, approved. To build tonight.",
     "on": "12 Dec"
    }
+  },
+  {
+   "question": "How each session is designed and proven (12 Dec): should every field a record holds be used, every step answer the nine questions from fields, proof and bars reach every level of every goal, Clade's own proof be set before the build, and the good and bad things learned for each kind of thing be kept and proven against?",
+   "options": [
+    "A check that every field a record holds is written by some step and read or shown by some step, the design's own hand-written fields named as the exception; every step answers the nine questions (data, logic, decisions, why, who and where, when, how sure, cost, what people see) from fields, the check refusing a step until it does, a step's cost naming what it uses up (a person's time, model time, money) by what is available; proof at every level of every goal (the goal, each part, shared or not, and each step), the person agreeing only the goal's proof and severe steps, each part's and step's cases drawn from its rules, one per row, and checked by tools; a bar at every level, a step's bar being its cost; Clade's own proof set by hand before the build in the same form as any goal's and carried in with its goal records, each build step done when its cases pass, tests written from the cases first; each session designed as goal and who with its proof, story, steps, shared data, rules, each step's proof, one step read together, the check, the build; and the good and bad things known for each kind of thing at every level (goal, part, step, and code by language and purpose), each with how it is checked (proof where it must always or never happen, a bar where more or less is better), what makes it more or less likely once runs show it, and where it was learned (a cause, a source, a person), every cause the problem path finds added to its kind's list, as the parsing problems are for parsers today",
+    "As now: proof for the goal only, bars for goals and parts, Clade's proof set by Clade at build step 10, lessons kept per goal"
+   ],
+   "recommendation": "All of it",
+   "why": "When only the goal has proof, a failure does not say which part or step broke, and finding it spends the person's time (A-14); cases from rules ask the person nothing new; a build step without cases is done by judgment and reviewed by reading code; a field nothing uses, or a question answered in words, hides gaps as the GitHub routes did; and a lesson kept for its kind proves every later thing of that kind against it, which is reaching goals better each time (G-1). Rewords UR-72.",
+   "settled": {
+    "answer": "Yes, as recommended (Evren, 12 Dec): every field used both ways; the nine questions from fields, cost per step; proof and bars at every level of every goal, the person agreeing only the goal's proof and severe steps; Clade's own proof set before the build, carried in at build step 4, each build step done when its cases pass; the nine-step session; good and bad things kept per kind with how each is checked, what makes it more or less likely once runs show it, and where it was learned. UR-72 reworded, approved. To build with session 3: the proof contract gains parts and steps (build step 3), setting the proof sets every level (build step 10), and the design's contract gains each step's cost, rules and proof.",
+    "on": "12 Dec"
+   }
   }
  ],
  "repository": {

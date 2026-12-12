@@ -2184,8 +2184,8 @@
  },
  {
   "id": "UR-72",
-  "needs": "To have each thing that went wrong with their goal kept, so it is guarded against next time.",
-  "true_when": "Each thing that went wrong with the goal is kept, and is guarded against next time.",
+  "needs": "To have each thing that went wrong with their goal kept, so it is guarded against in every later thing of its kind.",
+  "true_when": "Each thing that went wrong is kept with the kind of thing it happened to, such as a step, or code by language and purpose; every later thing of that kind on the team is proven against it before it is used.",
   "goals": [
    "G-67"
   ],
@@ -2201,11 +2201,11 @@
     "uses_up": [],
     "level": "serious",
     "because": [
-     "reaches: other goals, the work built on it"
+     "reaches: the work built on it, other goals"
     ]
    },
    {
-    "misses": "a thing kept as gone wrong is not guarded against next time",
+    "misses": "a later thing of the same kind is used without being proven against it",
     "reaches": [
      "the work built on it",
      "other goals"
@@ -2214,7 +2214,7 @@
     "uses_up": [],
     "level": "serious",
     "because": [
-     "reaches: other goals, the work built on it"
+     "reaches: the work built on it, other goals"
     ]
    }
   ],
