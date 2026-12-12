@@ -52082,6 +52082,19 @@
     "answer": "Yes, as recommended: GitHub for now; what Clade needs from its code host (sign-in, roles, access, issues, checks, deploys, scheduled jobs, protecting main) is listed in one place, so another host such as GitLab is one more connection to those needs, built when a team on it asks. No new need until such a team. To build.",
     "on": "11 Dec"
    }
+  },
+  {
+   "question": "Session 1: should the sign-in renew itself? As designed, the pass expires within an hour and GitHub's sign-in page opens again; UR-105 asks only that Clade act with the person's own access.",
+   "options": [
+    "Renew silently: the connector keeps GitHub's renewal key sealed on the person's machine with the pass, and gets a fresh pass before the old one runs out; GitHub's page opens again only after six months unused or when access is taken back",
+    "Sign in again each hour, as now"
+   ],
+   "recommendation": "Renew silently with GitHub's renewal key",
+   "why": "GitHub checks the person's access on every request, so a renewed pass never gives more than they have; signing in each hour only interrupts. Needs UR-171.",
+   "settled": {
+    "answer": "Renew silently, as recommended: the connector keeps GitHub's pass and renewal key sealed on the person's machine and gets a fresh pass before the old one runs out; GitHub's sign-in page opens again only after six months unused or when access is taken back; each request acts with only the person's current access. Needs UR-171, proposed. To build at the end of session 1.",
+    "on": "11 Dec"
+   }
   }
  ],
  "repository": {
