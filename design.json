@@ -53561,6 +53561,19 @@
     "answer": "Yes, as recommended, with Evren's addition: Clade asks the team's Administrators itself, in a request in the team's repository naming them, saying which group to fill, what its person does, GitHub's page for it, and who is waiting; the person is told where it was asked, with its link, and given a short message, ready to copy, for wherever their team talks; Clade checks again when the request is closed and at each session's start; an Administrator is given the page alone. Posting to Slack or email is one more connection, built when a team asks. Serves UR-154, UR-128.",
     "on": "11 Dec"
    }
+  },
+  {
+   "question": "Session 1: setting-up-an-apps-repository starts when 'a Developer asks', but no step checks the person is in Developers, and in an organization new to Clade the groups may not exist, so no one could be one.",
+   "options": [
+    "Clade makes the groups (Developers, Legal and compliance, Business users) in the organization when Clade's app is installed there; setup checks first that the person is in Developers; a business user who asks is told it is a developer's job and offered a message, ready to send, to a developer by name; where Developers holds no one, Clade asks the Administrators as decision 96 does; in an organization new to Clade, only an Administrator can begin, since only one can install the app, and is asked to add the developers, themselves too if one",
+    "Anyone with access to the repository may set it up"
+   ],
+   "recommendation": "Developers only, checked first, with the groups made at install",
+   "why": "Setup changes how everyone works in the repository (only Clade lands work on main) and needs admin access to it; it happens once, so asking a developer costs little. UR-128 is the Developers' need already.",
+   "settled": {
+    "answer": "Yes, as recommended (Evren: setup sets it up for everything, so a developer does it): Clade makes the groups when its app is installed in an organization; setup checks first that the person is in Developers; a business user who asks is told it is a developer's job and given a message, ready to send, to a developer by name; where Developers holds no one, Clade asks the Administrators as in 96; in an organization new to Clade only an Administrator can begin, and is asked to add the developers. During setup only Legal and compliance can then be empty. Serves UR-128, UR-133, UR-154. To build at the end of session 1.",
+    "on": "11 Dec"
+   }
   }
  ],
  "repository": {
