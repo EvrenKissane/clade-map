@@ -53587,6 +53587,32 @@
     "answer": "Yes, as recommended: VS Code is the one place Clade recommends; the person talks in their agent's own chat panel there, the terminal still working; Clade's view opens inside VS Code, beside the chat, when they open the project, and updates itself; outside VS Code it opens in their own browser; the place is worked out, never asked, and a person who asks for the other has it from then on, kept as their way of working. UR-118 reworded, approved. To build at the end of session 1.",
     "on": "11 Dec"
    }
+  },
+  {
+   "question": "Session 2: a goal names an app Clade has the code for, such as today's Altio Platform at preview.altioai.com behind its own sign-in. As designed, the link cannot be opened and the person is asked for a copy, though Clade could start the app itself.",
+   "options": [
+    "Clade runs a copy of the named app from its code in a closed room on test data and drives each screen, as drive-the-screens already does for a part, keeping what each screen shows for the goal; where something stops it starting, such as a sign-in service, it says what in plain words and suggests a way round, such as a test user; it never signs in to the live app; the goal writer uses what it saw to suggest what the goal covers, each confirmed by the person, and later steps use it to match what the app does",
+    "Ask the person for screenshots"
+   ],
+   "recommendation": "Run a copy from the code on test data",
+   "why": "Clade has the code and already starts apps in closed rooms; asking a person to show what Clade can see itself wastes their time, and the live app may hold real people's data. Needs UR-173.",
+   "settled": {
+    "answer": "Yes, as recommended: Clade runs a copy of a named app whose code it can read in a closed room on test data, driving each screen as drive-the-screens does and keeping what each shows for the goal; it says in plain words what stops it starting and suggests a way round; it never signs in to the live app; the goal writer suggests from it what the goal covers, each confirmed by the person, and later steps match the app against it. Needs UR-173, proposed. To build at the end of session 2.",
+    "on": "11 Dec"
+   }
+  },
+  {
+   "question": "Session 2: a link the person gives that Clade cannot open and has no code for, such as a page behind their own sign-in. As designed, they are asked to share a copy.",
+   "options": [
+    "With the person's yes, page by page, their helper reads the page in their own browser, where they are signed in, and passes a copy through the connector, kept with their words like a given file; Clade never asks for a password or holds a login to their accounts; a direct connection to a place a team uses often, such as a shared drive, is one more connection, built when a team asks",
+    "Ask for a file only"
+   ],
+   "recommendation": "The helper reads it in the person's own browser, with their yes",
+   "why": "The person can already see the page; reading it where they are signed in shares only what they see, needs no password, and keeps every model of Clade's off the internet. Needs UR-173.",
+   "settled": {
+    "answer": "Yes, as recommended: with the person's yes, page by page, their helper reads a page they can open in their own browser and passes a copy through the connector, kept with their words like a given file; Clade never asks for a password or holds a login to their accounts; a direct connection to a place a team uses often is one more connection, built when a team asks. Needs UR-173, proposed. To build at the end of session 2.",
+    "on": "11 Dec"
+   }
   }
  ],
  "repository": {
