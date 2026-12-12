@@ -53636,7 +53636,7 @@
    "recommendation": "All at once, answered in any order",
    "why": "The questions exist together already; showing them together lets a person answer in one sitting and see what is left, with no model run between answers. Needs UR-174.",
    "settled": {
-    "answer": "Changed by Evren: before a step's questions, the person sees how many there are and what each is about; they are asked one at a time, with every suggested answer acceptable at once, or all at once where they ask, kept as their way of working; each answer is checked by tools within 2 seconds; a question an answer settles is crossed off; questions for others go to them at the same time; the step's worker runs again once all are answered. For every step that asks, through the-persons-part. Needs UR-174, approved. To build at the end of session 2.",
+    "answer": "Changed by Evren: before a step's questions, the person sees how many there are and what each is about; they are asked one at a time, with every suggested answer acceptable at once, or all at once where they ask, kept as their way of working; the next question shows within 2 seconds of an answer, anything slower, such as the judge finding a question an answer settles, running behind; a question an answer settles is crossed off; questions for others go to them at the same time; the step's worker runs again once all are answered. For every step that asks, through the-persons-part. Needs UR-174, approved. To build at the end of session 2.",
     "on": "11 Dec"
    }
   },

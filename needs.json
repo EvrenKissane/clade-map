@@ -5457,7 +5457,7 @@
  {
   "id": "UR-174",
   "needs": "To know up front what a step will ask them, and answer it without waiting in between.",
-  "true_when": "Before a step's questions, the person sees how many there are and what each is about; they are asked one at a time, or all at once if they ask, kept as their way; each answer is checked within 2 seconds, and a question an answer settles is crossed off.",
+  "true_when": "Before a step's questions, the person sees how many there are and what each is about; they are asked one at a time, or all at once if they ask, kept as their way; the next question shows within 2 seconds of an answer, anything slower running behind, and a question an answer settles is crossed off.",
   "goals": [
    "G-1"
   ],
