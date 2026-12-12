@@ -53584,7 +53584,7 @@
    "recommendation": "VS Code recommended, the view beside the chat, the place worked out",
    "why": "One window holds the conversation, the view and the code; the chat panel is friendlier than a terminal; where the person works is known without asking (UR-137 keeps every other place working). UR-118 reworded.",
    "settled": {
-    "answer": "Yes, as recommended: VS Code is the one place Clade recommends; the person talks in their agent's own chat panel there, the terminal still working; Clade's view opens inside VS Code, beside the chat, when they open the project, and updates itself; outside VS Code it opens in their own browser; the place is worked out, never asked, and a person who asks for the other has it from then on, kept as their way of working. UR-118 reworded, proposed. To build at the end of session 1.",
+    "answer": "Yes, as recommended: VS Code is the one place Clade recommends; the person talks in their agent's own chat panel there, the terminal still working; Clade's view opens inside VS Code, beside the chat, when they open the project, and updates itself; outside VS Code it opens in their own browser; the place is worked out, never asked, and a person who asks for the other has it from then on, kept as their way of working. UR-118 reworded, approved. To build at the end of session 1.",
     "on": "11 Dec"
    }
   }

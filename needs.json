@@ -3548,8 +3548,8 @@
  },
  {
   "id": "UR-118",
-  "needs": "To follow Clade's view in the web browser they already use.",
-  "true_when": "The person can follow Clade's view in the web browser they already use.",
+  "needs": "To follow Clade's view beside their conversation with their agent.",
+  "true_when": "Where the person works in VS Code, Clade's view opens inside it, beside their agent's chat, when they open the project; anywhere else, in the web browser they already use; a person who asks for the other place has it from then on.",
   "goals": [
    "G-1"
   ],
