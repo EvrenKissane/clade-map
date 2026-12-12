@@ -51954,7 +51954,11 @@
     "The switch as one more part of the goal"
    ],
    "recommendation": "A switch after the proof, built from existing steps, the rebuilt app in a new repository and never deployed over the live one before the switch",
-   "why": "Decision 69 orders it: the old app runs until the proof, then the switch, with the data proven. By hand, the riskiest step is unproven and unrecorded and loses data written after the copy; as a part, it would need trust before the proof, which inverts that order. (W1-01, W1-02, W1-14)"
+   "why": "Decision 69 orders it: the old app runs until the proof, then the switch, with the data proven. By hand, the riskiest step is unproven and unrecorded and loses data written after the copy; as a part, it would need trust before the proof, which inverts that order. (W1-01, W1-02, W1-14)",
+   "settled": {
+    "answer": "A switch after the proof, built from existing steps, once, when a rebuilt app takes over from the old one: the goal names the app it replaces; the rebuilt app gets a new repository, as altio-platform does, and never deploys to the old app's live place before the switch; once the verdict says reached, the person freezes the old app, the data written since the last carry-over is carried over and proven, the live place moves to the new app through its repository's deploy with a way back kept, and the old repository is archived. After that, every change is proven and deployed from the new repository; no new repository and no switch. To build into the design.",
+    "on": "11 Dec"
+   }
   },
   {
    "question": "Walk 1: what counts as a real use of a part of a deployed app, and where does it happen before the switch? A part earns trust from real runs, but the design never says what one is for an app, and nothing records real use.",
