@@ -358,6 +358,9 @@ svg text { font-family: var(--body); }
 .fsvg .edge { fill: none; stroke: var(--ink); stroke-opacity: 0.42; stroke-width: 1.4; }
 .fsvg .edge.data { stroke-dasharray: 5 4; stroke-opacity: 0.38; }
 .fsvg .edge.wide { stroke-dasharray: 1.5 3.5; stroke-opacity: 0.32; }
+.flegend .edge { stroke: var(--ink); stroke-width: 1.6; }
+.flegend .edge.data { stroke-dasharray: 5 4; }
+.flegend .edge.wide { stroke-dasharray: 1.5 3.5; }
 .fsvg.has-on .edge { stroke-opacity: 0.08; }
 .fsvg.has-on .edge.on { stroke-opacity: 0.95; stroke-width: 2.2; }
 .fsvg.has-on .frow:not(.on), .fsvg.has-on .out:not(.on) { opacity: 0.45; }
@@ -1843,10 +1846,10 @@ function drawFlow() {
     wgs.forEach((g) => g.rows.forEach((wr) => edges.push({ a: 'n:into', pa: 'mo:n:into', b: wr.key, cls: 'data' })));
   }
   const used = new Set(edges.map((e) => e.a)), fed = new Set(edges.map((e) => e.b));
-  const anyWide = edges.some((e) => e.cls === 'wide'), anyData = edges.some((e) => e.cls === 'data'), anyIdle = inRows.some((r) => !used.has(r.key));
+  const anyWide = edges.some((e) => e.cls === 'wide'), anyData = edges.some((e) => e.cls === 'data'), anyIdle = inRows.some((r) => !used.has(r.key)), anySelf = !viaWf && wgs.some((g) => g.rows.some((r) => r.path && !fed.has(r.key)));
   const line = (cls) => `<svg viewBox="0 0 30 10" aria-hidden="true"><path class="edge ${cls}" d="M0,5H30" style="stroke-opacity:.9"/></svg>`;
   flowEl.innerHTML = `<div class="fhd"><button class="btn fback">← Back to the step</button><div><h2>${esc(human(s.id))}</h2><div class="sub">${esc(who.label)}${usesName ? ' · ' + esc(usesName) : ''} · in ${esc(wfName(FL.wf))}</div></div><span class="spacer"></span></div>
-    <div class="flegend"><span>${line('route')}picks this way on</span>${anyData ? `<span>${line('data')}worked into what it writes</span>` : ''}${anyWide ? `<span>${line('wide')}read to pick its way on; which way, not named yet</span>` : ''}${anyIdle ? `<span><svg viewBox="0 0 30 10" aria-hidden="true"><circle cx="15" cy="5" r="3.5" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1.5"/></svg>read, but leads to nothing shown here</span>` : ''}<span>Hover a field or a way on to follow its lines; hover for what a field holds.</span></div>
+    <div class="flegend"><span>${line('route')}picks this way on</span>${anyData ? `<span>${line('data')}worked into what it writes</span>` : ''}${anyWide ? `<span>${line('wide')}read to pick its way on; which way, not named yet</span>` : ''}${anyIdle ? `<span><svg viewBox="0 0 30 10" aria-hidden="true"><circle cx="15" cy="5" r="3.5" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1.5"/></svg>on the left: read, but leads to nothing shown here</span>` : ''}${anySelf ? `<span><svg viewBox="0 0 30 10" aria-hidden="true"><circle cx="15" cy="5" r="3.5" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1.5"/></svg>on the right: filled in by the step itself, from nothing read here</span>` : ''}<span>Hover a field or a way on to follow its lines; hover for what a field holds.</span></div>
     <div class="fbody"></div>`;
   flowEl.querySelector('.fback').onclick = () => closeFlow();
   const body = flowEl.querySelector('.fbody');
