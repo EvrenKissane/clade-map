@@ -5453,5 +5453,41 @@
    }
   ],
   "goal_name": "The right goal for the problem is clearly stated."
+ },
+ {
+  "id": "UR-174",
+  "needs": "To know up front what a step will ask them, and answer it without waiting in between.",
+  "true_when": "Before a step's questions, the person sees how many there are and what each is about; they are asked one at a time, or all at once if they ask, kept as their way; each answer is checked within 2 seconds, and a question an answer settles is crossed off.",
+  "goals": [
+   "G-1"
+  ],
+  "level": "minor",
+  "risks": [
+   {
+    "misses": "A person waits between questions, or cannot see what is left to answer",
+    "reaches": [],
+    "harms_a_person": false,
+    "uses_up": [
+     "Evren's working time"
+    ],
+    "level": "minor",
+    "because": [
+     "kind drawn on: time"
+    ]
+   },
+   {
+    "misses": "A question asked that an earlier answer already settled",
+    "reaches": [],
+    "harms_a_person": false,
+    "uses_up": [
+     "Evren's working time"
+    ],
+    "level": "minor",
+    "because": [
+     "kind drawn on: time"
+    ]
+   }
+  ],
+  "goal_name": "Any goal a person states is reached, kept reached, and reached better each time."
  }
 ]
