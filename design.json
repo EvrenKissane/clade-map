@@ -51790,7 +51790,7 @@
    "recommendation": "All rights reserved, for the first team's internal use only, until the licence is picked.",
    "why": "Step 1 needs some text in the file. A reserved notice promises nothing to anyone before the licence and business model are decided.",
    "settled": {
-    "answer": "All rights reserved; for the first team's internal use only, until a licence is chosen; owned by Evren's company, its exact legal name to be given.",
+    "answer": "All rights reserved; for the first team's internal use only, until a licence is chosen; owned by Altio AI Platform LLC, Evren's company.",
     "on": "11 Dec"
    }
   },
@@ -51847,7 +51847,7 @@
    "recommendation": "Keep everything under EvrenKissane until a teammate needs a role",
    "why": "It keeps the 9 Dec decision to start under his own account, and the design already falls back safely; the move comes with the first teammate who needs a role.",
    "settled": {
-    "answer": "Two organizations: clade-ai ('Clade AI', new, free, made by Evren by hand) holds Clade's own repositories, clade and clade-library, for Clade's maintainers; Altio-AI, the team's existing organization (GitHub Team plan, Evren its admin), holds the team's: altio-team, altio-legal, altio-platform and later Open Altio's; each role Clade reads (Legal and compliance, Developers, Administrators) is one of the team's organization's teams. Today's repositories stay where they are, EvrenKissane/clade renamed clade-v1, read only; today's Altio Platform is Altio-AI/platform, read only as the reference for the new altio-platform. Replaces 9 Dec's 'under Evren's personal GitHub first'. To build into the design.",
+    "answer": "Two organizations: clade-ai ('Clade AI', new, free, made by Evren by hand) holds Clade's own repositories, clade and clade-library, for Clade's maintainers; Altio-AI, the team's existing organization (GitHub Team plan, Evren its admin), holds the team's: altio-team, altio-legal, altio-platform and later Open Altio's; each role Clade reads (Legal and compliance, Developers, Administrators) is one of the team's organization's teams. Today's repositories stay where they are, EvrenKissane/clade renamed clade-v1, read only; today's Altio Platform is Altio-AI/platform (Evren confirmed), read only as the reference for the new altio-platform. Replaces 9 Dec's 'under Evren's personal GitHub first'. To build into the design.",
     "on": "11 Dec"
    }
   },
@@ -51956,8 +51956,8 @@
    },
    {
     "path": "LICENSE",
-    "holds": "The licence Clade is installed under. Until one is chosen: all rights reserved, for the first team's internal use only, owned by Evren's company, named at build step 1; once chosen, with a clause forbidding using Clade to build a competing product, use being for the team's own work only.",
-    "from_today": "New, at build step 1, Evren giving his company's exact legal name."
+    "holds": "The licence Clade is installed under. Until one is chosen: all rights reserved, for the first team's internal use only, owned by Altio AI Platform LLC; once chosen, with a clause forbidding using Clade to build a competing product, use being for the team's own work only.",
+    "from_today": "New, at build step 1, owned by Altio AI Platform LLC."
    },
    {
     "path": ".claude/",
@@ -52311,7 +52311,7 @@
    "order": 1,
    "builds": "clade-v1, today's repository renamed; clade and clade-library in clade-ai, a new organization, and altio-team in Altio-AI, all private; LICENSE; the foundation carried over (guides, checks, hook, severity, rules, rooms, model server, review tool, machine list); a contract for each record it commits.",
    "how": "By hand: Evren makes clade-ai, which no tool can, and Altio-AI's teams Developers, Legal and compliance and Administrators, himself in each for now; the agent renames EvrenKissane/clade clade-v1, points today's clone at it, makes the new ones and carries each piece where the design puts it.",
-   "proves": "run-the-checks passes in clade, each check catching its case, the commit check refusing a change with no review; today's folder links to clade-v1; LICENSE names Evren's company; Evren's answers are in kept and team-kept; the server answers; each room builds.",
+   "proves": "run-the-checks passes in clade, each check catching its case, the commit check refusing a change with no review; today's folder links to clade-v1; LICENSE names Altio AI Platform LLC; Evren's answers are in kept and team-kept; the server answers; each room builds.",
    "uses": [
     "run-the-checks",
     "open-model",
