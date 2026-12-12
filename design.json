@@ -53535,6 +53535,19 @@
     "answer": "Yes, both: if the team has no team repository, Clade offers to create it, private, by name, on one yes, with the person's access, or asks an Administrator once where the person cannot create repositories; one found from another application's repository is named once as it is linked, so the person can say no and name theirs. No new need (UR-128, UR-154, UR-166). To build at the end of session 1.",
     "on": "11 Dec"
    }
+  },
+  {
+   "question": "Session 1: how plainly does Clade's agent speak to a person? UR-100 today only keeps out words Clade alone uses; technical words such as repository, commit or GitHub App still reach people who know none of them.",
+   "options": [
+    "As plainly as to a five-year-old: everyday words only, any thing it must name explained in a few plain words the first time, technical detail only when asked; for every person, Developers too",
+    "Plain for Business users, technical for Developers"
+   ],
+   "recommendation": "As plainly as to a five-year-old, for everyone",
+   "why": "A person cannot be expected to know anything technical, or the knowledge built while designing Clade; a person who agrees to what they did not understand has not agreed. UR-100 reworded.",
+   "settled": {
+    "answer": "Evren, 11 Dec: everything Clade's agent says, shows or asks is said as plainly as to a five-year-old: everyday words only, any thing it must name explained in a few plain words the first time, technical detail only when asked; for every person. UR-100 reworded, proposed. To build at the end of session 1, in every page an agent follows.",
+    "on": "11 Dec"
+   }
   }
  ],
  "repository": {
