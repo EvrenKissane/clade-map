@@ -5080,7 +5080,7 @@
  {
   "id": "UR-166",
   "needs": "To be asked only what is new to them, each step they do passing to a model once it decides as they would.",
-  "true_when": "Each step a person does is kept with what it was given, their answer and why; a model learned from those runs beside them and takes the step once it agrees K times in a row at the step's level; anything unlike what it learned still comes to them; a severe step stays theirs.",
+  "true_when": "Each step a person does keeps its inputs, answer and why; a model learned from those runs beside them and takes each kind of question, such as code by language and purpose, after K agreements in a row on it; a new kind still comes to them; a severe step, and any approval one waits on, stays theirs.",
   "goals": [
    "G-8"
   ],

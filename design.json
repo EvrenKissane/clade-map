@@ -56165,6 +56165,32 @@
     "answer": "Yes, as recommended: for every try a check fails, the run keeps its breaks (where, what is wrong, what would fix it), what the try made, as its difference from the try before (for code, the lines taken out and put in), and the worker's full transcript; the next try's difference shows the fix made; a clean first-try pass keeps no transcript; the final version is committed as now. Serves UR-50; no new need. To build at the end of session 2.",
     "on": "11 Dec"
    }
+  },
+  {
+   "question": "Session 1's review: may a model learned from a person's answers ever take an approval that a severe step waits on, such as agreeing to swap in the new app? Decision 88 kept severe steps a person's; session 1's build also kept every approval a severe step waits on a person's (settings.learned, settings.from_today).",
+   "options": [
+    "Keep them a person's, always, as built",
+    "Let a model take them once it earns it, like any step below severe"
+   ],
+   "recommendation": "Keep them a person's, always, as built",
+   "why": "An approval a severe step waits on decides the severe step itself; a model taking it would take the severe step from the person by the back door, against UR-166.",
+   "settled": {
+    "answer": "Yes, as built: a severe step, and any approval one waits on, stays a person's, never taken by a model learned from their answers. Already in session 1's build; UR-166's wording to say so is proposed with decision 105.",
+    "on": "12 Dec"
+   }
+  },
+  {
+   "question": "Session 1's review: as built, a Developer's review of code (doing-each-part/review-the-code, below severe) passes to a model once it agrees K times in a row on the step as a whole. Should trust be earned by the kind of code instead, and how is a change with files of several kinds shown?",
+   "options": [
+    "Trust earned per kind: a kind is the file's language (from its ending: .py, .sql) and the change's purpose (new, a fix, better, from which of Clade's workflows made it); risk stays the step's level, which sets K and keeps severe a person's; a change with any file of a kind not yet earned goes to a Developer whole, unearned files first and open, earned ones folded with the model's one-line answer and why; a Developer correcting a folded file resets that kind's count. The same rule, one kind at a time, for every step a model learns",
+    "As built: trust per step as a whole"
+   ],
+   "recommendation": "Trust earned per kind of code, language and purpose, with the whole change shown, unearned files first",
+   "why": "A model good at one kind of code is not proven at another; a file's role guessed from its folder would be a guess, while its language, the workflow that made it and its step's level are all in records; showing the whole change keeps the Developer's view of it, and their corrections to folded files are the sample that catches a model drifting (session 1's gap 9).",
+   "settled": {
+    "answer": "Yes, as recommended (Evren, 12 Dec): trust per kind, a kind being the file's language and the change's purpose, risk staying the step's level; a change with any unearned file goes to a Developer whole, unearned files first and open, earned ones folded with the model's answer and why; correcting a folded file resets that kind's count; one kind at a time for every learned step. UR-166 reworded, approved. To build with session 3.",
+    "on": "12 Dec"
+   }
   }
  ],
  "repository": {
