@@ -53639,6 +53639,19 @@
     "answer": "Yes, as recommended: every question a step has for a person is shown at once, each with its suggested answer; they answer all at once, in any order, or one by one; each answer is checked by tools within 2 seconds; a question an answer settles is crossed off; questions for others go to them at the same time; the step's worker runs again once all are answered. For every step that asks, through the-persons-part. Needs UR-174, proposed. To build at the end of session 2.",
     "on": "11 Dec"
    }
+  },
+  {
+   "question": "Session 2: when a check finds a break, what is kept? As designed, each run keeps what ran, versions, time, cost, the names of what it was given, whether checks passed, its try and how it ended; but the breaks (where, what is wrong, what would fix it) live only within the run, the failed version goes with the step's copy, and a worker's transcript is kept only when the step ends still broken.",
+   "options": [
+    "For every try a check fails, the run keeps its breaks (where, what is wrong, what would fix it), what the try made, as its difference from the try before (for code, the lines taken out and put in), and the worker's full transcript; the next try's difference shows the fix made; a clean first-try pass keeps no transcript; the final version is committed as now",
+    "As now"
+   ],
+   "recommendation": "Keep each failed try's breaks, what it made as a difference, and its transcript",
+   "why": "From what Clade shows, a person must reach what actually ran (UR-50); without the breaks and the failed tries, 'try 3' says nothing of why, or what was fixed, and decision 88 and the search for better ways lose what they learn from.",
+   "settled": {
+    "answer": "Yes, as recommended: for every try a check fails, the run keeps its breaks (where, what is wrong, what would fix it), what the try made, as its difference from the try before (for code, the lines taken out and put in), and the worker's full transcript; the next try's difference shows the fix made; a clean first-try pass keeps no transcript; the final version is committed as now. Serves UR-50; no new need. To build at the end of session 2.",
+    "on": "11 Dec"
+   }
   }
  ],
  "repository": {
