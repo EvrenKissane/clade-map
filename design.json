@@ -52034,6 +52034,19 @@
    ],
    "recommendation": "Yes, declare both reads",
    "why": "A use not declared is invisible to the check, so a change to either field would be traced to nothing. (S-A1, S-A2)"
+  },
+  {
+   "question": "Trusted, as Evren means it: should the steps a person does themselves move to a model over time, so the person is on the loop, not in it? Today trust only stops a person checking a model's work; nothing moves a person's own step to a model, nothing trains on what is collected, and moving off the loop has no measure.",
+   "options": [
+    "Yes: each time a person does a step, what it was given, their answer and why are kept; once there are enough, a model is trained or prompted on them on the team's GPU server, on the team's own data, and runs beside the person, proposing while they decide, its agreement measured; once it agrees enough times in a row at the step's level it takes the step, and anything new or unlike what it learned still comes to the person the first time; a trained model is a way like any other, found, proven and adopted by the same workflows; a step at severe stays the person's",
+    "No: trust only lifts the person's check of a model's work, as now"
+   ],
+   "recommendation": "Yes, through shadow runs beside the person and the same workflows that find and prove any way, severe steps staying the person's",
+   "why": "Clade exists so a person gives only what a person needs to give (G-35, G-8); collected answers are the data to learn from, and a model proven beside the person earns the step the way any way earns its place. Needs UR-166.",
+   "settled": {
+    "answer": "Yes, as recommended: each step a person does keeps what it was given, their answer and why; a model learned from those runs beside them, its agreement measured, and takes the step once it agrees enough times in a row at the step's level; anything new or unlike what it learned still comes to them the first time; a trained model is a way like any other; a step at severe stays the person's. Needs UR-166, proposed for approval. To build with walk 1's rulings.",
+    "on": "11 Dec"
+   }
   }
  ],
  "repository": {
