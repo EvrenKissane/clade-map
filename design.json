@@ -320,7 +320,8 @@
     "Clade's API, only through the connector, over the team's private network",
     "GitHub, with the person's own account, to sign in once through the connector and for any clone they choose",
     "the model provider, with the person's own account, for their coding agent's model only: no workflow step runs there",
-    "clade-v1, today's Clade repository renamed at build step 1, read only while build step 1 carries the foundation over; once step 1 is committed, its clone sits at ~/repos/clade-v1 and the new clade's at ~/repos/clade"
+    "clade-v1, today's Clade repository renamed at build step 1, read only while build step 1 carries the foundation over; once step 1 is committed, its clone sits at ~/repos/clade-v1 and the new clade's at ~/repos/clade",
+    "with the person's yes, page by page, a page only they can open, in their own browser where they are signed in, for their coding agent to read and pass a copy in through the connector; never a password, nor a login kept (decision 100)"
    ],
    "holds": [
     "the coding agent's session, which reads, explains, asks and runs Clade's workflows only through the connector, and from the end of building by hand changes no file itself (decision 18)",
@@ -381,7 +382,8 @@
     "only the records and fields its step reads, copied in for one run",
     "a meter of what the run has used",
     "on the API's machine, every room, for a session's work and scheduled work alike",
-    "for a run whose case is used through screens, the application started from the run's copy and a headless browser driving it, reaching nothing else, or, at an application's realistic setting, the browser alone, reaching only the change's own preview address (run.preview), no model in the room"
+    "for a run whose case is used through screens, the application started from the run's copy and a headless browser driving it, reaching nothing else, or, at an application's realistic setting, the browser alone, reaching only the change's own preview address (run.preview), no model in the room",
+    "for the application a goal replaces, looked at when the goal is stated, a copy started from its code on test data and a headless browser driving it, reaching nothing else, never its live place (decision 99)"
    ],
    "exists": "environments/environments.json, E-3",
    "why": "Every worker runs here: the open model, or the second open model when judging, runs each command in a room with no network, so nothing it is given can leave (UR-106, UR-107); rooms propose ways here (decisions 12 and 17). No model reaches the internet: a document a reference cites is named here by its identifier, and a resolver tool builds its address.",
@@ -512,10 +514,10 @@
   },
   {
    "id": "start-a-goal",
-   "does": "Makes the folder of a goal a person states in the application's repository and keeps their words as the agent passes them in through the connector, word for word, with a copy of each file and link and who gave them and when.",
+   "does": "Makes the folder of a goal a person states in the application's repository and keeps their words as the agent passes them in through the connector, word for word, with a copy of each file and link, a page the person's helper read in their own browser with their yes among them, and who gave them and when; what it cannot open, it names in plain words with every way in.",
    "refuses": [
     "empty words, asking for the goal instead",
-    "a file or link it cannot read with the person's own access, asking for it",
+    "a file or link it cannot open, such as a page behind the person's own sign-in, a locked zip or a file it cannot read, naming it in plain words with every way in: for a page, their helper reading it in their own browser, with their yes, page by page, and passing a copy in through the connector; for anything, the files dropped in themselves, such as a page saved as a PDF or a zip unzipped; never asking for a password",
     "a folder outside the application's repository"
    ],
    "acts_outside": [],
@@ -625,7 +627,7 @@
   },
   {
    "id": "run-a-worker",
-   "does": "Hands one step to fresh models, only ever the team's own: gathers only the records and fields it reads into to-send, with only what people answered or said unasked that is filed under those fields, and the documents handed over with it, whole (for a step building a piece or proposing ways, the application's files and a reference's, at the commit its copy starts from, only at the paths the part's way and the shared design name; for a first session's draft, the README and list of files at main's newest commit), in a fresh folder outside every repository; checks nothing sent holds a credential (each key value the API's place holds, the signed-in person's pass, each credential pattern) and its room is approved; starts it on the team's open model, on the server its server record names, in one room or, for a proposing step, several fresh rooms on the same brief; each writes its answer in pieces, its conversation trimmed between them, until it says done; checks its answer's form with check-a-record, each break sent back, and keeps the run, the folder dropped once its answer and its transcript (its brief, what it did in its room, what it handed back, each retry) are in the step's copy, which the transcript goes with unless the run came back wrong. A judge gets the second open model, of another family than the one that did the work, swapped in by open-model. How many times an answer off its form is sent back is settings' tries.",
+   "does": "Hands one step to fresh models, only ever the team's own: gathers only the records and fields it reads into to-send, with only the answers and words people gave filed under those fields, and the documents handed over, whole (for a step building a piece or proposing ways, the application's files and a reference's, at its copy's starting commit, only at the paths the part's way and the shared design name; for a first session's draft, the README and list of files at main's newest commit), in a fresh folder outside every repository; checks nothing sent holds a credential (each key the API's place holds, the person's pass, each credential pattern) and its room is approved; starts it on the team's open model, on its server record's server, in one room or, for a proposing step, several fresh rooms on the same brief; each writes its answer in pieces, its conversation trimmed between them, until it says done; checks its answer's form with check-a-record, each break sent back, and keeps the run, the folder dropped once its answer, its difference from the try before (for code, lines out and in) and its transcript (its brief, what it did and handed back, each retry) are in the step's copy: both kept with its run for a try a check fails, the next try's difference showing the fix, else going with the copy unless the run came back wrong. A judge gets the second open model, of another family, swapped in by open-model. How many times an answer off its form is sent back is settings' tries.",
    "refuses": [
     "a read outside the goal's places, handing back a question about the goal's places carrying the place in its fields",
     "a credential in what would be sent, kept as something broken",
@@ -710,12 +712,13 @@
   },
   {
    "id": "drive-the-screens",
-   "does": "A headless browser, run inside the closed room where the application is started from the run's copy, reaching nothing but that application, or, at an application's realistic setting, nothing but the change's own preview address (run.preview), on test data: drives each case a person uses through the application's screens (proof.cases.through_screens) as a person would, from what its case is tried as, and keeps each screen it reaches, its picture and its structure (each element with its role, name and state, as the browser gives it), in the run's copy, as the run's evidence (run.screens). Each screen's proof is then decided where a rule can by a tool, its command reading the kept structure; where only the look can tell, by the second open model, which reads images, from the picture; else by the person, shown the pictures. Runs only in a copy or at a preview address, never on a real run.",
+   "does": "A headless browser, run inside the closed room where the application is started from the run's copy, reaching nothing but that application, or, at an application's realistic setting, nothing but the change's own preview address (run.preview), on test data: drives each case a person uses through the application's screens (proof.cases.through_screens) as a person would, from what its case is tried as, and keeps each screen it reaches, its picture and its structure (each element with its role, name and state, as the browser gives it), in the run's copy, as the run's evidence (run.screens). Each screen's proof is then decided where a rule can by a tool, its command reading the kept structure; where only the look can tell, by the second open model, which reads images, from the picture; else by the person, shown the pictures. Runs only in a copy or at a preview address, never on a real run. It also looks at the application a goal replaces (goal.replaces), whose code Clade can read, when the goal is stated: started from its repository's newest commit in the room, on test data, reaching nothing else and never its live place, it drives each screen it reaches from the first and keeps each for the goal; where something it needs to start is missing, such as a sign-in service, it hands back what, in plain words, with a way round, such as a test user.",
    "refuses": [
     "a room that reaches anything but the application started in it, or the preview address it drives, stopping it and keeping it as something broken",
     "an application that does not start in the room, kept as something broken with what it printed",
     "a real run, since a person uses the real application themselves",
-    "a preview address that does not answer, kept as something broken with what the deploy printed"
+    "a preview address that does not answer, kept as something broken with what the deploy printed",
+    "for the application a goal replaces, its live place or any address outside the room, so no real person's data is reached, and a repository the signed-in person cannot reach"
    ],
    "acts_outside": [],
    "exists": null,
@@ -834,7 +837,7 @@
   },
   {
    "id": "ask-the-person",
-   "does": "Keeps a step's questions or task as requests, a goal's in its folder, one of no goal in the team's repository; closes each question a worker or tool handed back that the judge is sure a kept answer settles, the goal's or the team's, keeping that answer as its own, naming the earlier one and no one's login, and asks only whether one the judge was unsure of still holds; marks each holding for every goal with the newest team answer the judge set it beside; routes each to who takes it; asks in the chat one at a time, as plainly as to a five-year-old, with what is needed and a recommended answer, checks the answer is allowed and the signed-in person's, keeps it with the option picked and how they replied, and hands it back; an answer holding for every goal is kept in team-kept, so the team is asked once, and one a tool reads exactly also in its own field. Passes a request on to the teammate who knows or, knowing no one, to whoever stated the goal (any Maintainer for Clade's, an Administrator with no goal), never back to anyone who passed it, keeping the teammate in team-kept as first for its kind. For a task, keeps how they did it in their own words. Keeps each way a person wants to be led, in their own words, one line per way. Keeps what a person says unasked as theirs, dated, with what they hand over, checking the label it is filed under is a real field. Keeps a changed answer in a copy, the old in Git's history, proven like any change.",
+   "does": "Keeps a step's questions or task as requests, in the goal's folder or, of no goal, the team's repository; closes each handed back that the judge is sure a kept answer settles, naming it, by no one's login, crossing it off where the judge looked behind a person, and asks only whether one it was unsure of still holds; marks each for every goal with the newest team answer the judge set it beside; routes each to who takes it; says first how many questions a step has and what each is about, then asks in the chat one at a time, or all at once if their way of working asks, as plainly as to a five-year-old, with what is needed and a recommended answer, any or all of which they may take at once, the next within 2 seconds of an answer, checks the answer is allowed and the signed-in person's, keeps it with the option picked and how they replied, and hands it back; an answer holding for every goal is kept in team-kept, so the team is asked once, and one a tool reads exactly also in its own field. Passes a request on to the teammate who knows or, knowing no one, to whoever its rules give, never back to anyone who passed it, keeping the teammate in team-kept as first for its kind. For a task, keeps how they did it in their own words. Keeps each way a person wants to be led, in their own words. Keeps what a person says unasked as theirs, dated, with what they hand over, checking its label is a real field. Keeps a changed answer in a copy, the old in Git's history, proven like any change.",
    "refuses": [
     "a request without why only a person can settle it or what they need",
     "a question a worker or tool handed back naming no record and top-level field a contract holds as what it is about",
@@ -846,7 +849,7 @@
     "a task to get a contract signed done without its signed copy handed over, asking again",
     "a way of working that is not the signed-in person's, or holds anything shaped like a credential, saying why",
     "a label naming no record and top-level field a contract holds, back to the filing worker",
-    "a file or link the person's own access cannot open, saying why"
+    "a file or link it cannot open, such as a page behind the person's sign-in, a locked zip or a file it cannot read, naming it in plain words with every way in: their helper reading a page in their own browser, with their yes, page by page, or the files dropped in themselves; never asking for a password"
    ],
    "rules": [
     "Each taker is only someone GitHub lets reach the repository the request is for, and each repository what it shows was drawn from.",
@@ -1035,7 +1038,7 @@
     {
      "name": "given",
      "type": "list of records",
-     "holds": "Each file or link the person gave with the goal, each copied into the goal's folder. Empty where they gave none.",
+     "holds": "Each file, link or page the person gave with the goal, a page their helper read in their own browser with their yes among them, each copied into the goal's folder. Empty where they gave none.",
      "required": true,
      "fields": [
       {
@@ -1066,7 +1069,7 @@
      "required": true
     }
    ],
-   "from_today": "New: the person's words and who stated the goal were kept nowhere (audit of 9 Dec). Required by: words UR-7; given UR-7's risk that files go unread, UR-150; by UR-102 and who is asked, approves and told; on UR-139."
+   "from_today": "New: the person's words and who stated the goal were kept nowhere (audit of 9 Dec). Required by: words UR-7; given UR-7's risk that files go unread, UR-150; by UR-102 and who is asked, approves and told; on UR-139. given, widened: what Clade cannot open is named with every way in, a page their helper read in their own browser with their yes kept here like any given file; never a password (decision 100)."
   },
   {
    "id": "goal",
@@ -1263,11 +1266,19 @@
        "required": true,
        "points_to": "kept:kept.id",
        "holds": "words, where the person said it; otherwise the kept answer that confirmed it, so nothing unsaid is guessed."
+      },
+      {
+       "name": "seen",
+       "type": "pointer",
+       "holds": "The run in which Clade started the application from its code in a closed room on test data and looked at each screen when the goal was stated, or which says why it could not: what the goal writer suggested from, and what later judging matches the new one against.",
+       "required": false,
+       "absent_means": "Not looked at yet, or its repository changed since: it is looked at before the goal is agreed.",
+       "points_to": "run:id"
       }
      ]
     }
    ],
-   "from_today": "state-the-goal/goal.schema.json, changed: adds solves (UR-8), intended.from in place of said (UR-28), intended.measure (UR-29), meanings.from (UR-27). Required by: goal, problem, solved_when G-2; kind UR-30; intended G-59; cases_in_use G-62 and the watch (UR-69). replaces, new: the application in use a rebuilt one takes over from, its repository and live place, so nothing of the new one deploys there before switching over (decision 79, UR-167)."
+   "from_today": "state-the-goal/goal.schema.json, changed: adds solves (UR-8), intended.from in place of said (UR-28), intended.measure (UR-29), meanings.from (UR-27). Required by: goal, problem, solved_when G-2; kind UR-30; intended G-59; cases_in_use G-62 and the watch (UR-69). replaces, new: the application in use a rebuilt one takes over from, its repository and live place, so nothing of the new one deploys there before switching over (decision 79, UR-167). replaces.seen, new: the run in which Clade looked at the application the goal replaces, screen by screen, in a closed room on test data, never its live place (decision 99)."
   },
   {
    "id": "available",
@@ -3038,7 +3049,7 @@
       {
        "name": "transcript",
        "type": "text",
-       "holds": "For a worker, where its transcript is (its brief, what it did in its room, what it handed back, each retry): in its step's copy, which it goes with unless the run came back wrong, when notice keeps it with the noticed item. Null for a tool or the person.",
+       "holds": "For a worker, where its transcript is (its brief, what it did in its room and handed back, each retry): with its run in the goal's folder for a try a check failed; else in its step's copy, going with it unless the run came back wrong, when notice keeps it with its item. Null for a tool or a person.",
        "required": true
       },
       {
@@ -3091,6 +3102,13 @@
      "required": true
     },
     {
+     "name": "breaks",
+     "type": "list of text",
+     "holds": "For a try a check failed, each break it found in what the try made, saying where, what is wrong and what would fix it, as the check handed them on, so the try is traced to why it was sent back.",
+     "required": false,
+     "absent_means": "Every check of this try passed, or nothing checked it."
+    },
+    {
      "name": "ended",
      "type": "text",
      "holds": "How the step or workflow that ran ended: done, handing on what it made; questions or a task handed back in its place; refused by its tool; still broken, which keeping-watch keeps; or waiting on a person or a limit. A route is read from it, never from words.",
@@ -3116,9 +3134,16 @@
      "required": true
     },
     {
+     "name": "difference",
+     "type": "text",
+     "holds": "Where what this try made is kept as its difference from the try before, or from what stood before its step for the first: for code, the lines taken out and put in. In the goal's folder for a try a check failed and the try after it, whose difference is the fix; else in the step's copy.",
+     "required": false,
+     "absent_means": "No worker made anything on this run, such as a tool's run or a person's."
+    },
+    {
      "name": "screens",
      "type": "list of records",
-     "holds": "Each screen drive-the-screens reached on this run, in order, kept as its evidence.",
+     "holds": "Each screen drive-the-screens reached on this run, in order, kept as its evidence; for the application a goal replaces, looked at when the goal is stated, what each screen shows, kept for the goal.",
      "required": false,
      "absent_means": "The run went through no screen.",
      "fields": [
@@ -3131,13 +3156,13 @@
       {
        "name": "picture",
        "type": "text",
-       "holds": "Where its picture is kept, as a path in the run's copy, which goes with the copy.",
+       "holds": "Where its picture is kept, as a path in the run's copy or, for the application a goal replaces, in the goal's folder, which goes with the copy.",
        "required": true
       },
       {
        "name": "structure",
        "type": "text",
-       "holds": "Where its structure is kept, each element with its role, name and state as the browser gives it, as a path in the run's copy.",
+       "holds": "Where its structure is kept, each element with its role, name and state as the browser gives it, as a path in the run's copy or, for the application a goal replaces, in the goal's folder.",
        "required": true
       }
      ]
@@ -3159,9 +3184,9 @@
     {
      "name": "open",
      "type": "list of pointers",
-     "holds": "What is open for the next step, worked out by rule, by id: a source's parts, the duties resting on them and citations not held yet; duties and commitments needing a commitment; parts, or a person's step, to search; the next build step; or items whose taker lost role or reach. Empty where none is.",
+     "holds": "What is open for the next step, worked out by rule, by id: a source's parts, duties resting on them and citations not held yet; duties and commitments needing one; parts or a person's step to search; the next build step; items whose taker lost role or reach; or a step's requests open for the person.",
      "required": false,
-     "absent_means": "Its step works out nothing open for a step after it.",
+     "absent_means": "Its step works out nothing open for a step after it, or none is.",
      "points_to": "source-parts:parts.id, duties:duties.id, source-parts:parts.refers_to.document, commitments:commitments.id, parts:parts.id, design:build.order, requests:requests.id, run:takers.file, design:workflows.steps.id"
     },
     {
@@ -3238,7 +3263,7 @@
      ]
     }
    ],
-   "from_today": "tools/runs.schema.json, now one file per run and committed in the goal's folder (runs of Clade's workflows around every step that belong to no goal go in the team's repository). Merges do-each-step/done.schema.json, improving.schema.json's runs and middle's results: adds way, part, kind, case, change, pieces with versions and sent, values, checks_passed, output, item, from_commit, clade; most_held and written go, and what the person did with it is the review of its output in reviews, since nothing reads them and cost carries what a run used. Required by: UR-57 (cost, minutes), UR-107 (sent), UR-58/59 and decision 5 (kind, version), UR-61 (output), UR-66/UR-139 (values), UR-86/87 (Clade's stages measured on every goal), UR-123 (one file per run never clashes). clade goes: the Clade version a run used is the pin at its from_commit, kept by Git. pieces.transcript, new: a worker's transcript goes with its step's copy, kept in the goal's folder only for a run that came back wrong, as evidence for its cause; no session's or right run's transcript is kept (Transcripts of runs that went wrong, 10 Dec). ended and try, new: every route is read from a field with set values, never from words; way and step point into the design (Conclusions come only from structured fields, 10 Dec). case_sure, new: the judge matches each real run to the case in use it stands for, or none, saying whether it is sure (map decision 42). open, takers and picked, new: what a step works out by rule for the step after it (what is open, who takes each request or decision, the one thing picked for a person) is written in its run, so the step after reads it instead of being told in words or working it out again (decision 70). screens, new: each screen a case used through screens reached, its picture and structure, as the run's evidence (decision 74)."
+   "from_today": "tools/runs.schema.json, now one file per run and committed in the goal's folder (runs of Clade's workflows around every step that belong to no goal go in the team's repository). Merges do-each-step/done.schema.json, improving.schema.json's runs and middle's results: adds way, part, kind, case, change, pieces with versions and sent, values, checks_passed, output, item, from_commit, clade; most_held and written go, and what the person did with it is the review of its output in reviews, since nothing reads them and cost carries what a run used. Required by: UR-57 (cost, minutes), UR-107 (sent), UR-58/59 and decision 5 (kind, version), UR-61 (output), UR-66/UR-139 (values), UR-86/87 (Clade's stages measured on every goal), UR-123 (one file per run never clashes). clade goes: the Clade version a run used is the pin at its from_commit, kept by Git. pieces.transcript, new: a worker's transcript goes with its step's copy, kept in the goal's folder only for a run that came back wrong, as evidence for its cause; no session's or right run's transcript is kept (Transcripts of runs that went wrong, 10 Dec). ended and try, new: every route is read from a field with set values, never from words; way and step point into the design (Conclusions come only from structured fields, 10 Dec). case_sure, new: the judge matches each real run to the case in use it stands for, or none, saying whether it is sure (map decision 42). open, takers and picked, new: what a step works out by rule for the step after it (what is open, who takes each request or decision, the one thing picked for a person) is written in its run, so the step after reads it instead of being told in words or working it out again (decision 70). open also holds the requests of the step that asked still open for the person, so they see first how many there are and what each is about (decision 102). breaks and difference, new, and pieces.transcript, changed: for every try a check fails, the run keeps the check's breaks, what the try made as its difference from the try before (for code, the lines taken out and put in) and the worker's transcript; the next try's difference shows the fix; a clean first-try pass keeps no transcript (decision 103). screens, new: each screen a case used through screens reached, its picture and structure, as the run's evidence (decision 74); also, for the application a goal replaces, what each screen showed when the goal was stated, kept in the goal's folder for the goal writer to suggest from and later judging to match against (decision 99)."
   },
   {
    "id": "evidence",
@@ -4437,7 +4462,7 @@
       {
        "name": "preferences",
        "type": "list of text",
-       "holds": "Each way they want to be led, in their own words, in the order they stated them, such as a word they already know, wanting fewer explained, or seeing Clade's view in their browser rather than in VS Code.",
+       "holds": "Each way they want to be led, in their own words, in the order they stated them, such as a word they already know, wanting fewer explained, a step's questions all at once, or seeing Clade's view in their browser rather than in VS Code.",
        "required": true
       }
      ]
@@ -5224,7 +5249,7 @@
   },
   {
    "id": "breaks",
-   "holds": "Each break a check found in what a step made, or each check the rules require that cannot be placed, handed to the step that goes on from it.",
+   "holds": "Each break a check found in what a step made, or each check the rules require that cannot be placed, handed to the step that goes on from it, and kept in the run of the try it was found in (run.breaks).",
    "lives_in": "within-a-run",
    "lasts": "a run",
    "fields": [
@@ -5257,7 +5282,7 @@
      ]
     }
    ],
-   "from_today": "New: one form for every tool check's breaks, from reaching-middle's parts-check and guards-check gaps. Required by: R-1 (each refusal has a way out), R-5 (a model's record sent back with its breaks), UR-53 (a risk unguarded told). over, new: parts that cannot fit the limits are shown with how far over each limit they go, to raise a limit or change the parts (map decision 33)."
+   "from_today": "New: one form for every tool check's breaks, from reaching-middle's parts-check and guards-check gaps. Required by: R-1 (each refusal has a way out), R-5 (a model's record sent back with its breaks), UR-53 (a risk unguarded told). over, new: parts that cannot fit the limits are shown with how far over each limit they go, to raise a limit or change the parts (map decision 33). Kept also in the run of the try it was found in, for every try a check fails, so a try is traced to why it was sent back (decision 103)."
   },
   {
    "id": "levels",
@@ -6073,14 +6098,14 @@
   },
   {
    "id": "answered-before",
-   "holds": "What the judge of another family found for each question a worker or tool handed back on this pass: which earlier answer, the goal's or the team's, settles it, or none, and whether it is sure.",
+   "holds": "What the judge of another family found for each question a worker or tool handed back on this pass, or, behind a person's answers, each still open of their step: which earlier answer, the goal's or the team's, settles it, or none, and whether it is sure.",
    "lives_in": "within-a-run",
    "lasts": "a run",
    "fields": [
     {
      "name": "judged",
      "type": "list of records",
-     "holds": "Each question a worker or tool handed back on this pass, once each, at least one.",
+     "holds": "Each question judged, once each, at least one.",
      "required": true,
      "fields": [
       {
@@ -6104,9 +6129,15 @@
        "required": true
       }
      ]
+    },
+    {
+     "name": "behind",
+     "type": "true or false",
+     "holds": "Whether the judge looked behind a person's answers while they went on to their next question, so each it closes is crossed off where they see the step's questions and nothing is routed again; false where it judged a pass's questions before they were routed.",
+     "required": true
     }
    ],
-   "from_today": "New. Today take-the-questions matches a question's words alone, so a reworded one is asked again; the judge finds it, and words are no longer matched, since a model writes each question afresh and an exact repeat almost never happens (No word-for-word match, 10 Dec). Required by: UR-89, UR-91; the independent judge (map decision 15)."
+   "from_today": "New. Today take-the-questions matches a question's words alone, so a reworded one is asked again; the judge finds it, and words are no longer matched, since a model writes each question afresh and an exact repeat almost never happens (No word-for-word match, 10 Dec). Required by: UR-89, UR-91; the independent judge (map decision 15). behind, new: the judge looks behind a person's answers, never between them, so their next question shows within 2 seconds, and a question an answer settles is crossed off (decision 102, UR-174)."
   },
   {
    "id": "place-kinds",
@@ -6711,7 +6742,8 @@
    "id": "UR-50",
    "met": "around every step",
    "by": [
-    "seeing-where-things-stand"
+    "seeing-where-things-stand",
+    "starting-a-worker"
    ]
   },
   {
@@ -7653,6 +7685,21 @@
     "starting-a-session",
     "setting-up-an-apps-repository"
    ]
+  },
+  {
+   "id": "UR-173",
+   "met": "in one stage",
+   "by": [
+    "stating-the-goal",
+    "the-persons-part"
+   ]
+  },
+  {
+   "id": "UR-174",
+   "met": "around every step",
+   "by": [
+    "the-persons-part"
+   ]
   }
  ],
  "measures": [
@@ -7903,12 +7950,13 @@
  "touchpoints": [
   {
    "kind": "a conversation",
-   "medium": "The coding agent's chat, in its chat panel in VS Code where they work there, the terminal still working, on the person's own account and agent, reaching Clade only through its connector: one question or task at a time, with what they need to answer it and a recommended answer, guided as much as their way of working asks, and said to every person, Developers too, as plainly as to a five-year-old: everyday words, a word it must use explained in a few plain words the first time unless their way of working says they know it or want less, technical detail only when asked; and what they are told, in this session and first at their next.",
+   "medium": "The coding agent's chat, in its chat panel in VS Code where they work there, the terminal still working, on the person's own account and agent, reaching Clade only through its connector: first how many questions a step has for them and what each is about, then one question or task at a time, or all at once where their way of working asks, each with what they need to answer it and a recommended answer, any or all of which they may take at once, the next within 2 seconds of an answer, guided as much as their way of working asks, and said to every person, Developers too, as plainly as to a five-year-old: everyday words, a word it must use explained in a few plain words the first time unless their way of working says they know it or want less, technical detail only when asked; and what they are told, in this session and first at their next.",
    "at": [
     "starting-a-session/where-each-goal-stands",
     "starting-a-session/a-first-session",
     "stating-the-goal/keep-the-words",
     "stating-the-goal/give-the-words",
+    "stating-the-goal/see-the-app (told it is looking at the old app, and what stops it starting)",
     "the-persons-part/meet-them (questions and tasks)",
     "the-persons-part/does-it-still-hold (whether an earlier answer still holds)",
     "the-persons-part/keep-their-way",
@@ -7950,7 +7998,9 @@
     "UR-135",
     "UR-138",
     "UR-154",
-    "UR-155"
+    "UR-155",
+    "UR-173",
+    "UR-174"
    ]
   },
   {
@@ -10229,6 +10279,24 @@
        "on": [
         "it fails"
        ]
+      },
+      {
+       "record": "run",
+       "fields": {
+        "breaks": [
+         "outside:github",
+         "available:places.id",
+         "available:places.kind",
+         "available:places.provider",
+         "available:places.identifier",
+         "available:places.region",
+         "available:places.fields",
+         "available:places.copy_of"
+        ]
+       },
+       "on": [
+        "it fails"
+       ]
       }
      ],
      "outcomes": [
@@ -10688,7 +10756,7 @@
     },
     {
      "id": "draft-a-first-goal",
-     "true_once_done": "A worker on the open model has drafted, from the repository's own files at main's newest commit, two sentences on what Clade does for this person and one first goal it suggests; or, where it holds no file but Clade's own, nothing is suggested and the person is asked for theirs.",
+     "true_once_done": "A worker on the open model has drafted, from the repository's own files at main's newest commit, one first goal it suggests; or, where it holds no file but Clade's own, nothing is suggested and the person is asked for theirs.",
      "who": "worker",
      "uses": "run-a-worker",
      "place": "room-shell",
@@ -10795,7 +10863,7 @@
       "must_hold": [
        "The repository's own files at main's newest commit, gathered and checked like any read: its README and its list of files, since no way or design names paths yet, copied in like files given with a goal",
        "No word only Clade uses",
-       "Two sentences on what Clade does for them, and one first goal, as a question whose recommended answer it is"
+       "One first goal, as a question whose recommended answer it is"
       ]
      }
     },
@@ -11276,12 +11344,13 @@
    "name": "The person's part",
    "goal": null,
    "section": "around every step",
-   "outcome": "Each person is asked only what no record settles, once, by the right person, in plain words with a recommended answer, called within a minute when away, and decides in the decision pane or passes it on; each answer is theirs, kept where the team reuses it, and changeable.",
+   "outcome": "Each person is asked only what no record settles, once, by the right person, plainly with a recommended answer, told first how many and what about, never waiting between answers, called within a minute when away, deciding in the pane or passing on; each answer theirs, kept for the team, changeable.",
    "starts_when": [
     "A worker or a tool hands back questions or a task instead of its record, or a step asks the person what its own person part names (at take-the-questions)",
+    "A person answers a question while others of the same step are still open, or a question picked for them holds for every goal with a team answer kept since its set_beside: the judge looks, behind them, for an answer that settles one, while they go on, never waiting on it (at judge-the-questions)",
     "A step of any workflow passes through here for a person's decision: the record it decides on is written and reviews holds no review of it at its mark, or keeping-a-record passes in a clash, a version to bring back or a removal, with no review of that file made since (at who-takes-it)",
     "The person starts on what waits for them, from starting-a-session or the view (at whats-next)",
-    "The person says in the chat how they want to be led, such as a word they know, wanting fewer explained, or seeing Clade's view in the other place, or corrects something kept about them, and the agent passes their words in (at keep-their-way)",
+    "The person says in the chat how they want to be led, such as a word they know, wanting fewer explained, a step's questions all at once, or seeing Clade's view in the other place, or corrects something kept about them, and the agent passes their words in (at keep-their-way)",
     "The person tells the agent something unasked, at any time, about a goal, their team or how Clade should work for them, such as a part's bar or which of quality, cost and speed comes first, or hands over a document or link, and the agent passes it in (at keep-what-they-said)",
     "The person changes an answer they gave, in the view or by telling the agent, and the agent passes the new one in (at change-an-answer)",
     "At a session's start, starting-a-session finds open requests or decisions whose taker lost the role they need or the repository, named in its run's open (at who-takes-it)"
@@ -11418,6 +11487,28 @@
       {
        "record": "run",
        "fields": {
+        "breaks": [
+         "handed-back-question:questions.why_a_person",
+         "handed-back-question:questions.given",
+         "handed-back-question:questions.about",
+         "handed-back-question:questions.question",
+         "handed-back-question:questions.options",
+         "handed-back-question:questions.recommended",
+         "design:records.id",
+         "design:records.fields",
+         "plain-words:words.word",
+         "plain-words:words.say",
+         "run:way",
+         "run:step"
+        ]
+       },
+       "on": [
+        "a question without why a person or what they need, a worker's or tool's question about no field a contract holds, or a word only Clade uses"
+       ]
+      },
+      {
+       "record": "run",
+       "fields": {
         "ended": [
          "handed-back-question:questions.about",
          "handed-back-question:questions.kind",
@@ -11479,7 +11570,7 @@
     },
     {
      "id": "judge-the-questions",
-     "true_once_done": "For each question a worker or tool handed back on this pass, or the one whats-next picked and sent back, a model of another family than the workers that asked has said which earlier answer, the goal's or the team's, settles it, or none, and whether it is sure; or it gave no verdict.",
+     "true_once_done": "For each question handed back on this pass, or, behind a person, each still open of the step they answer or the one picked for them, a model of another family than the workers that asked has said which earlier answer, the goal's or the team's, settles it, or none, and if it is sure; or no verdict.",
      "who": "worker",
      "uses": "run-a-worker",
      "place": "room-shell",
@@ -11571,6 +11662,11 @@
          "team-kept:kept.answer",
          "team-kept:kept.about",
          "team-kept:kept.given"
+        ],
+        "behind": [
+         "kept:kept.on",
+         "team-kept:kept.on",
+         "run:picked"
         ]
        }
       }
@@ -11578,7 +11674,8 @@
      "next": "settle-the-answered",
      "serves": [
       "UR-89",
-      "UR-91"
+      "UR-91",
+      "UR-174"
      ],
      "level": "severe",
      "checks": [
@@ -11589,7 +11686,8 @@
      "page": {
       "path": "prove-the-goal/",
       "must_hold": [
-       "For each question a worker or tool handed back on this pass, from its words and what it gives, beside each kept answer of the goal and the team with the question it answered, and each thing said unasked filed under the question's about, as said (for one whats-next sent back, only the team's kept since its set_beside), which one settles it, or none, and whether it is sure",
+       "For each question a worker or tool handed back on this pass, from its words and what it gives, beside each kept answer of the goal and the team with the question it answered, and each thing said unasked filed under the question's about, as said, which one settles it, or none, and whether it is sure",
+       "Behind a person's answers, which never wait on it: for each question still open of the step they answer, only answers kept since it was asked; for one picked for them holding for every goal, only the team's kept since its set_beside",
        "Sure only where that answer answers what is asked now, for the same thing, so asking again could change nothing",
        "Unsure where it may",
        "A team-kept answer only for a request holding for every goal",
@@ -11599,7 +11697,7 @@
     },
     {
      "id": "settle-the-answered",
-     "true_once_done": "Each question of this pass the judge is sure a kept answer settles is closed by it, kept as its answer in kept, or team-kept where it holds for every goal, naming it, by no one's login; each it was unsure of names that answer; each holding for every goal names the newest team answer set beside it.",
+     "true_once_done": "Each question the judge is sure a kept answer settles is closed by it, kept as its answer in kept, or team-kept if for every goal, naming it, by no one's login, crossed off if judged behind a person; each unsure names that answer; each for every goal names the newest team answer set beside it.",
      "who": "tool",
      "uses": "ask-the-person",
      "reads": [
@@ -11608,7 +11706,8 @@
        "fields": [
         "judged.request",
         "judged.settled_by",
-        "judged.sure"
+        "judged.sure",
+        "behind"
        ]
       },
       {
@@ -11763,6 +11862,23 @@
       {
        "record": "run",
        "fields": {
+        "breaks": [
+         "answered-before:judged.request",
+         "answered-before:judged.settled_by",
+         "answered-before:judged.sure",
+         "requests:requests.id",
+         "requests:requests.holds_for",
+         "kept:kept.id",
+         "team-kept:kept.id"
+        ]
+       },
+       "on": [
+        "a verdict off, the first, second or third time in a row"
+       ]
+      },
+      {
+       "record": "run",
+       "fields": {
         "try": [
          "run:try"
         ]
@@ -11783,14 +11899,23 @@
      ],
      "outcomes": [
       {
-       "when": "any closed by an earlier answer: each reported as asked again unless whats-next sent it back for an answer kept after it was asked, the rest routed after; each closed one's answer goes back to the step that asked",
+       "when": "behind a person, its verdict in form: each still open that it closed is crossed off where they see the step's questions, each unsure one marked for a yes or no, and nothing is routed again, the person already going on",
+       "to": "end",
+       "decides_on": [
+        "answered-before:behind",
+        "answered-before:judged.sure"
+       ]
+      },
+      {
+       "when": "any closed by an earlier answer: each reported as asked again, the rest routed after; each closed one's answer goes back to the step that asked",
        "to": "report-it",
        "decides_on": [
         "answered-before:judged.request",
         "answered-before:judged.settled_by",
         "answered-before:judged.sure",
         "kept:kept.id",
-        "team-kept:kept.id"
+        "team-kept:kept.id",
+        "answered-before:behind"
        ]
       },
       {
@@ -11800,7 +11925,8 @@
         "answered-before:judged.settled_by",
         "answered-before:judged.sure",
         "run:try",
-        "settings:tries"
+        "settings:tries",
+        "answered-before:behind"
        ]
       },
       {
@@ -11820,7 +11946,8 @@
      ],
      "serves": [
       "UR-89",
-      "UR-91"
+      "UR-91",
+      "UR-174"
      ],
      "level": "severe",
      "checks": [
@@ -12669,7 +12796,7 @@
     },
     {
      "id": "whats-next",
-     "true_once_done": "The next thing for the person in this session is picked and kept in its run, oldest first of what who-takes-it's newest run on each gives them: a request or decision, one holding for every goal back to the judge if the team kept an answer since; or nothing.",
+     "true_once_done": "Within 2 seconds of the answer before, no model waited on, the next thing for the person in this session is picked and kept in its run, oldest first of what who-takes-it's newest run gives them, with its step's other requests still open for them; or nothing.",
      "who": "tool",
      "uses": "walk-a-goal",
      "place": "clade-api",
@@ -12680,15 +12807,14 @@
         "requests.id",
         "requests.kind",
         "requests.may_be_settled_by",
-        "requests.about",
-        "requests.holds_for",
-        "requests.set_beside"
+        "requests.for"
        ]
       },
       {
        "record": "kept",
        "fields": [
-        "kept.for"
+        "kept.for",
+        "kept.on"
        ]
       },
       {
@@ -12703,7 +12829,7 @@
        "record": "team-kept",
        "fields": [
         "kept.for",
-        "kept.id"
+        "kept.on"
        ]
       },
       {
@@ -12779,7 +12905,10 @@
          "design:workflows.steps.serves"
         ],
         "values.value": [
-         "run:pieces.minutes"
+         "run:pieces.minutes",
+         "kept:kept.on",
+         "team-kept:kept.on",
+         "outside:clock"
         ],
         "checks_passed": [
          "design:workflows.steps.checks",
@@ -12823,22 +12952,20 @@
          "reviews:reviews.shown",
          "reviews:reviews.outcome",
          "outside:person"
+        ],
+        "open": [
+         "requests:requests.id",
+         "requests:requests.for",
+         "run:takers.request",
+         "run:takers.who",
+         "run:signed_in",
+         "kept:kept.for",
+         "team-kept:kept.for"
         ]
        }
       }
      ],
      "outcomes": [
-      {
-       "when": "a question a worker or tool handed back, holding for every goal of the team, with a team-kept answer kept since its set_beside, or any where it has none",
-       "to": "judge-the-questions",
-       "decides_on": [
-        "run:picked.kind",
-        "requests:requests.about",
-        "requests:requests.holds_for",
-        "requests:requests.set_beside",
-        "team-kept:kept.id"
-       ]
-      },
       {
        "when": "a question an earlier answer may settle",
        "to": "does-it-still-hold",
@@ -12863,7 +12990,7 @@
        ]
       },
       {
-       "when": "nothing waits for them: each step that asked runs again with its answers, as its own workflow leads",
+       "when": "nothing waits for them: once every request of the step that asked is answered, by them or the others asked at the same time, it runs again with its answers, as its own workflow leads",
        "to": "end",
        "decides_on": [
         "run:picked.kind"
@@ -12872,7 +12999,8 @@
      ],
      "serves": [
       "UR-97",
-      "UR-149"
+      "UR-149",
+      "UR-174"
      ],
      "level": "serious",
      "checks": [
@@ -13137,7 +13265,7 @@
     },
     {
      "id": "meet-them",
-     "true_once_done": "In the chat, shown the one thing picked, alone, with what they need, why only they can, its options and a recommended answer, guided as their way of working asks, the person has answered it, done it and said how, or passed it on; what they gave, with why where they said, kept as theirs.",
+     "true_once_done": "In the chat, told first how many questions its step has and what each is about, then shown the one picked, or all where their way asks, each with what they need and a recommended answer, which they may take for all, the person has answered, done it and said how, or passed it on; kept as theirs.",
      "who": "person",
      "uses": "ask-the-person",
      "place": "persons-machine",
@@ -13154,7 +13282,8 @@
         "requests.about",
         "requests.passed",
         "requests.reply",
-        "requests.id"
+        "requests.id",
+        "requests.for"
        ]
       },
       {
@@ -13172,7 +13301,22 @@
       {
        "record": "run",
        "fields": [
-        "picked"
+        "picked",
+        "open"
+       ]
+      },
+      {
+       "record": "kept",
+       "fields": [
+        "kept.for",
+        "kept.settled_by"
+       ]
+      },
+      {
+       "record": "team-kept",
+       "fields": [
+        "kept.for",
+        "kept.settled_by"
        ]
       }
      ],
@@ -13183,14 +13327,17 @@
         "kept.id": [],
         "kept.for": [
          "requests:requests.id",
-         "run:picked.request"
+         "run:picked.request",
+         "run:open"
         ],
         "kept.answer": [
-         "outside:person"
+         "outside:person",
+         "requests:requests.recommended"
         ],
         "kept.option": [
          "outside:person",
-         "requests:requests.options"
+         "requests:requests.options",
+         "requests:requests.recommended"
         ],
         "kept.by": [
          "run:signed_in"
@@ -13206,7 +13353,7 @@
         ]
        },
        "on": [
-        "an answer given, or a task done, holding for this goal"
+        "an answer given, every suggested answer taken, or a task done, holding for this goal"
        ]
       },
       {
@@ -13215,17 +13362,20 @@
         "kept.id": [],
         "kept.for": [
          "requests:requests.id",
-         "run:picked.request"
+         "run:picked.request",
+         "run:open"
         ],
         "kept.asks": [
          "requests:requests.asks"
         ],
         "kept.answer": [
-         "outside:person"
+         "outside:person",
+         "requests:requests.recommended"
         ],
         "kept.option": [
          "outside:person",
-         "requests:requests.options"
+         "requests:requests.options",
+         "requests:requests.recommended"
         ],
         "kept.by": [
          "run:signed_in"
@@ -13241,7 +13391,7 @@
         ]
        },
        "on": [
-        "an answer given, or a task done, holding for every goal of the team"
+        "an answer given, every suggested answer taken, or a task done, holding for every goal of the team"
        ]
       },
       {
@@ -13353,7 +13503,7 @@
      ],
      "outcomes": [
       {
-       "when": "an answer given, a task done, or passed on to the teammate who knows or, with 'I can't settle this', to whoever who-takes-it's rule gives",
+       "when": "an answer given, every suggested answer taken at once, a task done, or passed on to the teammate who knows or, with 'I can't settle this', to whoever who-takes-it's rule gives",
        "to": "check-the-answer",
        "decides_on": [
         "requests:requests.reply",
@@ -13382,27 +13532,30 @@
       "UR-133",
       "UR-138",
       "UR-149",
-      "UR-166"
+      "UR-166",
+      "UR-174"
      ],
      "level": "severe",
      "checks": [
       "R-8: check-the-answer, the step after it"
      ],
      "person": {
-      "asks": "requests.asks, in one sentence, alone",
+      "asks": "requests.asks, in one sentence: alone, or with the rest of its step's open requests where their way of working asks for all at once",
       "shown": [
+       "first, before a step's questions: how many it has for them and what each is about, a few plain words each (run.open, requests.asks), and that they may take every suggested answer at once, or say once that they want them all at once",
        "requests.asks",
        "requests.given",
        "requests.why_a_person",
        "requests.options",
        "requests.recommended, with why",
+       "each of the step's questions an answer settled since, crossed off, with the answer that settled it (kept.settled_by)",
        "the goal it is for, in one line of its words",
        "requests.passed: who passed it on, to whom",
        "a place to say why, in a few words, if they want to, so Clade learns how they decide"
       ],
       "kept_in": "kept, beside the request in the goal's folder, or team-kept, in the team's repository, where it holds for every goal; passed on, in requests.passed, a teammate named also in team-kept's ask_first for its kind; a team answer a tool reads exactly, such as whether Clade may learn from the team's misses, also in its field (app-repositories.learn_from_misses)"
      },
-     "meets_person": "In the chat, one question or task alone, with what they need, why only they can and a recommended answer; they answer or do it, say they were asked before, or name the teammate who knows."
+     "meets_person": "Told first how many questions there are and what each is about, then asked one at a time, or all at once if they like, each with a suggested answer; they can take every suggestion in one go."
     },
     {
      "id": "check-the-answer",
@@ -14141,7 +14294,7 @@
        ]
       },
       {
-       "when": "refused: not the signed-in person's words, holding anything shaped like a credential, or a file or link their own access cannot open",
+       "when": "refused: not the signed-in person's words, or holding anything shaped like a credential; or a file or link it cannot open, such as a page behind their sign-in or a locked zip: named in plain words with every way in, their helper reading a page in their own browser with their yes, or the files dropped in themselves, what they give coming back in here",
        "to": "end",
        "decides_on": [
         "run:signed_in"
@@ -14152,14 +14305,15 @@
       "UR-7",
       "UR-102",
       "UR-138",
-      "UR-150"
+      "UR-150",
+      "UR-173"
      ],
      "level": "severe",
      "checks": [
-      "R-1: ask-the-person refuses words not the signed-in person's, holding a credential, or a file or link their own access cannot open → end, the person told why",
+      "R-1: ask-the-person refuses words not the signed-in person's, holding a credential, → end, the person told why; a file or link it cannot open → end, named with every way in, what they give coming back in here",
       "keeping-a-record/keep-it checks the entry against its contract as it is kept, before it is committed"
      ],
-     "meets_person": "Nothing is asked; only where the words are not theirs, hold something like a password, or a file or link cannot be opened with their own access are they told why nothing was kept."
+     "meets_person": "Nothing is asked. If Clade can't open a file or link they gave, they're told what and every way in; if the words aren't theirs or hold a password, they're told why nothing was kept."
     },
     {
      "id": "file-what-they-said",
@@ -14396,6 +14550,23 @@
       },
       {
        "record": "breaks",
+       "fields": {
+        "breaks": [
+         "kept:kept.about",
+         "team-kept:kept.about",
+         "design:records.id",
+         "design:records.fields",
+         "kept:kept.id",
+         "team-kept:kept.id"
+        ]
+       },
+       "on": [
+        "a label naming no field a contract holds, the first, second or third time",
+        "a label naming no field a contract holds a fourth time: kept unfiled, as broken, for keeping-watch"
+       ]
+      },
+      {
+       "record": "run",
        "fields": {
         "breaks": [
          "kept:kept.about",
@@ -14989,6 +15160,35 @@
      "writes": [
       {
        "record": "breaks",
+       "fields": {
+        "breaks": [
+         "settings:order",
+         "settings:bars",
+         "settings:tries",
+         "settings:versions",
+         "settings:rounds",
+         "settings:brief",
+         "settings:simplest",
+         "settings:proven_by",
+         "settings:one_in",
+         "settings:said",
+         "severity:levels",
+         "severity:otherwise",
+         "rules:kinds",
+         "rules:rules",
+         "bars:bars.part",
+         "bars:bars.measures",
+         "needs:user_requirements.id",
+         "needs:user_requirements.measure"
+        ]
+       },
+       "on": [
+        "breaks, the first, second or third time in a row",
+        "breaks a fourth time in a row: kept unstructured, as broken"
+       ]
+      },
+      {
+       "record": "run",
        "fields": {
         "breaks": [
          "settings:order",
@@ -16359,7 +16559,7 @@
     },
     {
      "id": "check-what-came-back",
-     "true_once_done": "What the worker handed back meets its form, its record or its questions, or was sent back with its breaks, at most three times; and the run is kept as one file: what ran, each piece's version, minutes, cost, what was sent, the commit it started from, its transcript in the step's copy.",
+     "true_once_done": "What the worker handed back meets its form, its record or questions, or was sent back with its breaks, at most three times; its run is one file: what ran, each piece's version, minutes, cost, what was sent, its starting commit, what it made as its difference from the try before, and its transcript.",
      "who": "tool",
      "uses": "run-a-worker",
      "reads": [
@@ -16482,11 +16682,34 @@
         ],
         "try": [
          "run:try"
+        ],
+        "difference": [
+         "run:output",
+         "run:try"
         ]
        }
       },
       {
        "record": "breaks",
+       "fields": {
+        "breaks": [
+         "handed-back-question:questions.kind",
+         "handed-back-question:questions.question",
+         "handed-back-question:questions.why_a_person",
+         "handed-back-question:questions.given",
+         "handed-back-question:questions.options",
+         "handed-back-question:questions.recommended",
+         "handed-back-question:questions.holds_for",
+         "handed-back-question:questions.about",
+         "design:workflows.steps.writes.record"
+        ]
+       },
+       "on": [
+        "off its form, the first, second or third time"
+       ]
+      },
+      {
+       "record": "run",
        "fields": {
         "breaks": [
          "handed-back-question:questions.kind",
@@ -16550,7 +16773,8 @@
      "serves": [
       "UR-107",
       "UR-123",
-      "UR-124"
+      "UR-124",
+      "UR-50"
      ],
      "level": "severe",
      "checks": [
@@ -16630,6 +16854,24 @@
      "writes": [
       {
        "record": "breaks",
+       "fields": {
+        "breaks": [
+         "design:records.id",
+         "checks:checks.file",
+         "requests:requests.options",
+         "team-link:repository",
+         "outside:github",
+         "available:places.read_only"
+        ]
+       },
+       "on": [
+        "it breaks its contract or a rule across records, or its contract cannot be found",
+        "its goal folder is outside the repository the session is in, or the hook fails",
+        "refused: its path is in a place only read, such as a repository named as a reference: still broken, which keeping-watch keeps"
+       ]
+      },
+      {
+       "record": "run",
        "fields": {
         "breaks": [
          "design:records.id",
@@ -17616,7 +17858,7 @@
     },
     {
      "id": "go-deeper",
-     "true_once_done": "From any goal here, a Business user's too, its parts; from a part, its steps: who acts at each, what goes in and comes out in words, what is true once done; from a step, its tool's chapters, its command, code at the commit that runs (to Developers), its runs.",
+     "true_once_done": "From any goal, a Business user's too, its parts; from a part, its steps: who acts at each, what goes in and out in words, what is true once done; from a step, its tool's chapters, command, code at the commit that runs (to Developers) and runs, each failed try's breaks, difference and transcript.",
      "who": "tool",
      "uses": "view",
      "place": "clade-api",
@@ -17640,7 +17882,10 @@
        "fields": [
         "pieces",
         "from_commit",
-        "step"
+        "step",
+        "breaks",
+        "difference",
+        "try"
        ]
       }
      ],
@@ -17698,13 +17943,16 @@
      "checks": [
       "R-1: view refuses nothing at this step"
      ],
-     "meets_person": "From a goal the person opens its parts, from a part its steps with who acts and what goes in and comes out, and from a step its tool, command, runs and, to a Developer, its code.",
+     "meets_person": "From a goal they open its parts; from a part, its steps, who acts and what goes in and out; from a step, its tool, runs and each failed try: what was wrong and what changed. Code only to Developers.",
      "shows": [
       "design:tools",
       "design:records",
       "parts:parts",
       "run:pieces",
-      "run:from_commit"
+      "run:from_commit",
+      "run:breaks",
+      "run:difference",
+      "run:try"
      ]
     },
     {
@@ -21113,7 +21361,7 @@
     },
     {
      "id": "keep-the-words",
-     "true_once_done": "The person's words are kept as given, passed in through the connector word for word, with a copy of each file and the text of each link, who gave them (their signed-in GitHub login) and when, before any model runs.",
+     "true_once_done": "The person's words are kept as given, passed in through the connector word for word, with a copy of each file, the text of each link and each page their helper read in their own browser with their yes, who gave them (their signed-in GitHub login) and when, before any model runs.",
      "who": "tool",
      "uses": "start-a-goal",
      "place": "clade-api",
@@ -21211,17 +21459,18 @@
       }
      ],
      "serves": [
-      "UR-7"
+      "UR-7",
+      "UR-173"
      ],
      "level": "serious",
      "checks": [
-      "R-1 (during, by start-a-goal): it refuses empty words, a file or link the person's own access cannot read, and a folder outside the application's repository; each refusal leads to give-the-words, which asks for the goal or the file."
+      "R-1 (during, by start-a-goal): it refuses empty words, a file or link it cannot open (a page behind their sign-in, a locked zip, a file it cannot read), and a folder outside the application's repository; each refusal leads to give-the-words, which names it in plain words and offers every way in."
      ],
-     "meets_person": "The person tells the agent their goal in their own words in the chat, with any files or links that explain it; nothing is asked of them yet."
+     "meets_person": "They say their goal in their own words. Clade keeps their words exactly as they said them, with a copy of each file and each link, who said them and when. Nothing is asked yet."
     },
     {
      "id": "give-the-words",
-     "true_once_done": "The person said their goal again in the chat, shared a copy of the file or link start-a-goal could not read, or opened their agent in the application's repository.",
+     "true_once_done": "The person said their goal again, let their helper read in their own browser a page Clade could not open and keep a copy, dropped in the files themselves, left it out, or opened their agent in the application's repository.",
      "who": "person",
      "place": "persons-machine",
      "reads": [
@@ -21237,21 +21486,24 @@
      "writes": [],
      "next": "keep-the-words",
      "serves": [
-      "UR-7"
+      "UR-7",
+      "UR-173"
      ],
      "level": "serious",
      "checks": [
       "R-8: keep-the-words checks what they give again after"
      ],
      "person": {
-      "asks": "Your goal could not be kept as given: say it again, or share a copy of the file or link?",
+      "asks": "I can't open <it>: <why, in a few plain words, such as 'it needs its own sign-in' or 'the zip has a password'>. <For a page: You're signed in in your browser; can I read it there and keep a copy?> Can you drop it into the chat as a file, like a screenshot or a PDF? <For a zip: Can you unzip it and drop in the files?> Or just leave it out.",
       "shown": [
-       "what could not be done, in one sentence: the words were empty, a named file or link cannot be opened with your own access, or the agent is not in the application's repository",
-       "that nothing is kept until it can be read"
+       "what Clade couldn't keep, and why, in plain words: a page that needs their sign-in, a zip with a password, a file it can't read, words that came through empty, or their helper open in the wrong project folder",
+       "every way in: their helper reading a page in their own browser, with their yes, one page at a time; dropping the files in themselves, like a page saved as a PDF or a zip unzipped; saying their goal again; or leaving it out",
+       "where it is the app the goal replaces, whose code Clade can read, that Clade runs its own copy and looks at every screen instead, so it can be left out",
+       "that Clade never asks for a password, and keeps nothing until it can read it"
       ],
-      "kept_in": "nothing: keep-the-words keeps the words, files and links they give"
+      "kept_in": "nothing: keep-the-words keeps the words, files, links and pages they or their helper give"
      },
-     "meets_person": "Told in one sentence why their goal could not be kept (empty words, a file or link their access cannot open, or the wrong repository), the person says it again or shares a copy."
+     "meets_person": "Told in plain words what Clade couldn't open and why, they pick a way in: their helper reads the page in their own browser, they drop the file in themselves, or they leave it out."
     },
     {
      "id": "state-it",
@@ -21320,7 +21572,15 @@
       {
        "record": "run",
        "fields": [
-        "ended"
+        "ended",
+        "id",
+        "screens"
+       ]
+      },
+      {
+       "record": "goal",
+       "fields": [
+        "replaces.seen"
        ]
       }
      ],
@@ -21394,7 +21654,8 @@
          "reviews:reviews.why",
          "breaks:breaks",
          "kept:kept.id",
-         "team-kept:kept.id"
+         "team-kept:kept.id",
+         "run:screens"
         ],
         "meanings": [
          "words:words",
@@ -21421,7 +21682,8 @@
          "kept:kept.answer",
          "team-kept:kept.answer",
          "reviews:reviews.why",
-         "breaks:breaks"
+         "breaks:breaks",
+         "run:screens"
         ],
         "replaces": [
          "words:words",
@@ -21433,6 +21695,11 @@
          "requests:requests.asks",
          "reviews:reviews.why",
          "breaks:breaks"
+        ],
+        "replaces.seen": [
+         "goal:replaces.seen",
+         "run:id",
+         "run:screens"
         ]
        },
        "on": [
@@ -21498,7 +21765,8 @@
          "goal:solves",
          "goal:intended",
          "goal:meanings",
-         "goal:cases_in_use"
+         "goal:cases_in_use",
+         "run:screens"
         ],
         "questions.why_a_person": [
          "words:words",
@@ -21527,7 +21795,8 @@
          "goal:solves",
          "goal:intended",
          "goal:meanings",
-         "goal:cases_in_use"
+         "goal:cases_in_use",
+         "run:screens"
         ],
         "questions.given": [
          "words:words",
@@ -21556,7 +21825,8 @@
          "goal:solves",
          "goal:intended",
          "goal:meanings",
-         "goal:cases_in_use"
+         "goal:cases_in_use",
+         "run:screens"
         ],
         "questions.options": [
          "words:words",
@@ -21585,7 +21855,8 @@
          "goal:solves",
          "goal:intended",
          "goal:meanings",
-         "goal:cases_in_use"
+         "goal:cases_in_use",
+         "run:screens"
         ],
         "questions.recommended": [
          "words:words",
@@ -21614,7 +21885,8 @@
          "goal:solves",
          "goal:intended",
          "goal:meanings",
-         "goal:cases_in_use"
+         "goal:cases_in_use",
+         "run:screens"
         ],
         "questions.holds_for": [
          "words:words",
@@ -21732,7 +22004,8 @@
       "UR-28",
       "UR-29",
       "UR-30",
-      "UR-167"
+      "UR-167",
+      "UR-173"
      ],
      "level": "serious",
      "checks": [
@@ -21755,13 +22028,14 @@
        "For an application that already exists, the goal stated fresh from the person's words, with its needs and proof, never read off its code, which shows only what it does today",
        "For an application rebuilt to take over from one in use, what it replaces (goal.replaces), from the person's words, asked where they do not say: the old repository, never the one the goal lives in, and the live place its users reach; nothing where it replaces nothing",
        "That it hands back goal or questions",
-       "Its page lists what only a person can know at this stage: what problem the goal solves for them and who it is for, where their words and files do not say"
+       "Its page lists what only a person can know at this stage: what problem the goal solves for them and who it is for, where their words and files do not say",
+       "Where the goal replaces an application Clade looked at (the run goal.replaces.seen names), what each screen shows is what it does today: suggest from it what the goal covers, each as a question with a recommended answer for the person to confirm, never put in unconfirmed; replaces.seen names that run, left out where the repository changed since"
       ]
      }
     },
     {
      "id": "ask-about-the-goal",
-     "true_once_done": "Each question or task only a person can settle or do is asked once, one at a time, with what they need and a recommended answer, and the answer is kept as theirs for the step that asked.",
+     "true_once_done": "Each question or task only a person can settle or do is asked once, how many and what each is about told first, one at a time or all at once as they prefer, each with a recommended answer; once all are answered, by whoever was asked, each kept as theirs, the step that asked runs again.",
      "who": "a workflow",
      "uses": "the-persons-part",
      "reads": [
@@ -21776,6 +22050,12 @@
         "questions.recommended",
         "questions.holds_for",
         "questions.about"
+       ]
+      },
+      {
+       "record": "requests",
+       "fields": [
+        "requests.for"
        ]
       }
      ],
@@ -21828,7 +22108,22 @@
        ]
       }
      ],
-     "next": "state-it",
+     "outcomes": [
+      {
+       "when": "every answer kept, to questions see-the-app asked: it tries again the way round they chose",
+       "to": "see-the-app",
+       "decides_on": [
+        "requests:requests.for"
+       ]
+      },
+      {
+       "when": "every answer kept, to questions state-it asked: it writes the goal again with them",
+       "to": "state-it",
+       "decides_on": [
+        "requests:requests.for"
+       ]
+      }
+     ],
      "serves": [
       "UR-8",
       "UR-27",
@@ -21839,7 +22134,7 @@
      ],
      "level": "serious",
      "enters_at": "take-the-questions",
-     "meets_person": "Asked one at a time, with a recommended answer: the problem the goal solves and for whom, where their words do not say; what an unclear word means; what they intend but never said; or a better goal."
+     "meets_person": "Told first how many questions there are and what each is about, such as who uses the app; then asked one at a time, each with a suggested answer, or all at once if they like."
     },
     {
      "id": "check-the-goal",
@@ -21944,6 +22239,36 @@
       {
        "record": "run",
        "fields": {
+        "breaks": [
+         "goal:goal",
+         "goal:kind",
+         "goal:problem",
+         "goal:solved_when",
+         "goal:solves",
+         "goal:intended",
+         "goal:meanings",
+         "goal:cases_in_use",
+         "words:words",
+         "words:given",
+         "kept:kept.id",
+         "kept:kept.for",
+         "kept:kept.answer",
+         "team-kept:kept.id",
+         "team-kept:kept.answer",
+         "requests:requests.id",
+         "requests:requests.about",
+         "plain-words:vague",
+         "goal:replaces"
+        ]
+       },
+       "on": [
+        "breaks, the first, second or third time in a row",
+        "breaks a fourth time in a row, or refused: the stage ends still broken"
+       ]
+      },
+      {
+       "record": "run",
+       "fields": {
         "checks_passed": [
          "goal:goal",
          "goal:kind",
@@ -21983,14 +22308,23 @@
          "run:try",
          "settings:tries",
          "run:checks_passed",
-         "goal:replaces.from"
+         "goal:replaces.from",
+         "goal:replaces.seen"
         ]
        }
       }
      ],
      "outcomes": [
       {
-       "when": "passes",
+       "when": "passes, replacing an application not looked at yet (goal.replaces.seen absent)",
+       "to": "see-the-app",
+       "decides_on": [
+        "goal:replaces.from",
+        "goal:replaces.seen"
+       ]
+      },
+      {
+       "when": "passes, and the application it replaces looked at, or none replaced",
        "to": "agree-the-goal",
        "decides_on": [
         "goal:kind",
@@ -22004,7 +22338,8 @@
         "kept:kept.for",
         "team-kept:kept.id",
         "requests:requests.about",
-        "goal:replaces.from"
+        "goal:replaces.from",
+        "goal:replaces.seen"
        ]
       },
       {
@@ -22060,6 +22395,155 @@
       "R-1 (during, by check-a-record): it refuses a record whose contract it cannot find; each refusal leads to the stage ending still broken.",
       "It is R-4 and R-5 for state-it."
      ]
+    },
+    {
+     "id": "see-the-app",
+     "true_once_done": "The application the goal replaces was started from its code in a closed room on test data, never its live place, and each screen it reaches kept for the goal; or what stopped it was said in plain words with a way round, such as a test user; or it was left unseen.",
+     "who": "tool",
+     "uses": "drive-the-screens",
+     "place": "room-shell",
+     "reads": [
+      {
+       "record": "goal",
+       "fields": [
+        "replaces.repository",
+        "replaces.place",
+        "replaces.from"
+       ]
+      },
+      {
+       "record": "requests",
+       "fields": [
+        "requests.id",
+        "requests.for"
+       ]
+      },
+      {
+       "record": "kept",
+       "fields": [
+        "kept.for",
+        "kept.answer",
+        "kept.option"
+       ]
+      },
+      {
+       "record": "run",
+       "fields": [
+        "ended"
+       ]
+      }
+     ],
+     "writes": [
+      {
+       "record": "run",
+       "fields": {
+        "id": [
+         "outside:clock"
+        ],
+        "way": [],
+        "step": [],
+        "kind": [],
+        "pieces": [
+         "outside:room-shell",
+         "outside:clock"
+        ],
+        "screens.step": [
+         "outside:room-shell",
+         "goal:replaces.repository",
+         "kept:kept.answer",
+         "kept:kept.option"
+        ],
+        "screens.picture": [
+         "outside:room-shell"
+        ],
+        "screens.structure": [
+         "outside:room-shell"
+        ],
+        "output": [
+         "outside:room-shell"
+        ],
+        "checks_passed": [
+         "outside:room-shell",
+         "goal:replaces.place"
+        ],
+        "from_commit": [
+         "outside:github",
+         "goal:replaces.repository"
+        ],
+        "ended": [
+         "outside:room-shell",
+         "goal:replaces.place",
+         "goal:replaces.from",
+         "requests:requests.id",
+         "requests:requests.for",
+         "kept:kept.for",
+         "kept:kept.option",
+         "run:ended"
+        ]
+       }
+      },
+      {
+       "record": "handed-back-question",
+       "fields": {
+        "questions.kind": [],
+        "questions.question": [
+         "outside:room-shell",
+         "goal:replaces.repository"
+        ],
+        "questions.why_a_person": [
+         "outside:room-shell"
+        ],
+        "questions.given": [
+         "outside:room-shell",
+         "goal:replaces.repository"
+        ],
+        "questions.options": [
+         "outside:room-shell"
+        ],
+        "questions.recommended": [
+         "outside:room-shell"
+        ],
+        "questions.holds_for": [],
+        "questions.about": []
+       },
+       "on": [
+        "stopped"
+       ]
+      }
+     ],
+     "outcomes": [
+      {
+       "when": "screens kept: each screen it reached, for the goal",
+       "to": "state-it",
+       "decides_on": [
+        "run:ended"
+       ]
+      },
+      {
+       "when": "stopped: something it needs to start, such as a sign-in service, is missing in the room, and no way round is answered yet: what, handed back in plain words, with a way round recommended, such as a test user",
+       "to": "ask-about-the-goal",
+       "decides_on": [
+        "run:ended",
+        "kept:kept.for"
+       ]
+      },
+      {
+       "when": "left unseen: it did not start even the way round, the person chose to go on without it, or the room reached outside it, stopped and kept as something broken: the goal goes on without its screens",
+       "to": "state-it",
+       "decides_on": [
+        "run:ended",
+        "kept:kept.option"
+       ]
+      }
+     ],
+     "serves": [
+      "UR-173"
+     ],
+     "level": "serious",
+     "checks": [
+      "R-1 (during, by drive-the-screens): a room reaching anything but the application started in it, its live place above all, stops and is kept as broken; something missing to start it is handed back with a way round, never a sign-in to the live one, and the goal goes on without its screens where none works."
+     ],
+     "meets_person": "Nothing is asked. For the app the goal replaces, Clade runs a copy itself, with made-up test data, and looks at every screen. It never signs in to the real site. If it can't start, they hear why."
     },
     {
      "id": "agree-the-goal",
@@ -22137,22 +22621,20 @@
      "person": {
       "asks": "Does this say what you mean?",
       "shown": [
-       "goal.goal",
-       "goal.problem",
-       "goal.solved_when",
-       "goal.solves",
-       "goal.intended (says, from, measure)",
-       "goal.meanings",
-       "goal.cases_in_use",
-       "goal.replaces: the application in use it replaces, its repository and live place, or that it replaces none",
-       "goal.kind, in plain words, such as 'a software goal', or that Clade holds nothing for its kind",
-       "words.words",
-       "words.given"
+       "the goal in one clear sentence (goal.goal)",
+       "the problem it fixes, and how they'd know it's fixed (goal.problem, goal.solved_when)",
+       "whether reaching it really fixes the problem, and why (goal.solves)",
+       "each thing they mean it to do, where each came from, with a number beside any vague word like 'fast' (goal.intended: says, from, measure)",
+       "what each unclear word of theirs means (goal.meanings)",
+       "the real situations it must handle (goal.cases_in_use)",
+       "the app it replaces, where its code is and its live address, with the screens Clade saw of it, or that it replaces none (goal.replaces)",
+       "what kind of goal it is, in plain words, such as 'a software goal', or that Clade has nothing for its kind yet (goal.kind)",
+       "their own words, and each file and link they gave (words.words, words.given)"
       ],
       "kept_in": "reviews (outcome, why, by, on, shown), in clade/reviews.json"
      },
      "enters_at": "who-takes-it",
-     "meets_person": "Shown the goal in one sentence beside their words, with its problem, what shows it solved, what they intend, each word's meaning, its cases and its kind, and asked if it says what they mean."
+     "meets_person": "Shown their goal in one clear sentence beside their own words, with everything that goes with it, and asked: does this say what you mean? They say yes, or correct it until it does."
     }
    ]
   },
@@ -23739,6 +24221,24 @@
       {
        "record": "run",
        "fields": {
+        "breaks": [
+         "needs:parties",
+         "needs:user_requirements",
+         "available:available.id",
+         "team-available:amounts.id",
+         "parts:parts.id",
+         "parts:parts.needs_finer",
+         "plain-words:vague"
+        ]
+       },
+       "on": [
+        "breaks, the first, second or third time in a row",
+        "breaks a fourth time in a row, or refused: the stage ends still broken"
+       ]
+      },
+      {
+       "record": "run",
+       "fields": {
         "checks_passed": [
          "needs:parties",
          "needs:user_requirements",
@@ -24478,6 +24978,28 @@
      "writes": [
       {
        "record": "breaks",
+       "fields": {
+        "breaks": [
+         "sources-to-read:known.source",
+         "sources-to-read:known.why",
+         "sources-to-read:new.name",
+         "sources-to-read:new.kind",
+         "sources-to-read:new.identifier.kind",
+         "sources-to-read:new.identifier.values.name",
+         "sources-to-read:new.identifier.values.value",
+         "sources-to-read:new.why",
+         "sources-to-read:considered.name",
+         "sources-to-read:considered.why_not",
+         "sources:sources.id"
+        ]
+       },
+       "on": [
+        "breaks, the first, second or third time in a row",
+        "breaks a fourth time in a row, or refused: the stage ends still broken"
+       ]
+      },
+      {
+       "record": "run",
        "fields": {
         "breaks": [
          "sources-to-read:known.source",
@@ -25596,6 +26118,40 @@
       {
        "record": "run",
        "fields": {
+        "breaks": [
+         "complies-with:sources.source",
+         "complies-with:sources.why",
+         "complies-with:sources.roles.role",
+         "complies-with:sources.roles.held_by",
+         "complies-with:sources.roles.from",
+         "complies-with:sources.categories.category",
+         "complies-with:sources.categories.holds",
+         "complies-with:sources.categories.from",
+         "complies-with:considered.name",
+         "complies-with:considered.why_not",
+         "sources-to-read:known.source",
+         "sources-to-read:known.why",
+         "sources-to-read:new.name",
+         "sources-to-read:new.why",
+         "sources-to-read:considered.name",
+         "sources-to-read:considered.why_not",
+         "duties:roles.id",
+         "duties:categories.id",
+         "duties:duties.addressees",
+         "duties:duties.applies_if",
+         "needs:parties.id",
+         "kept:kept.id",
+         "team-kept:kept.id"
+        ]
+       },
+       "on": [
+        "breaks, the first, second or third time in a row",
+        "breaks a fourth time in a row, or refused: the stage ends still broken"
+       ]
+      },
+      {
+       "record": "run",
+       "fields": {
         "checks_passed": [
          "complies-with:sources.source",
          "complies-with:sources.why",
@@ -26368,6 +26924,47 @@
      "writes": [
       {
        "record": "breaks",
+       "fields": {
+        "breaks": [
+         "commitments:commitments.id",
+         "commitments:commitments.kind",
+         "commitments:commitments.answers.duty",
+         "commitments:commitments.answers.stamp",
+         "commitments:commitments.answers.role",
+         "commitments:commitments.true_when",
+         "commitments:commitments.measure.amount",
+         "commitments:commitments.measure.unit",
+         "commitments:commitments.measure.bound",
+         "commitments:commitments.document.path",
+         "commitments:commitments.document.sections.heading",
+         "commitments:commitments.document.sections.answers",
+         "commitments:commitments.document.signed",
+         "complies-with:sources.source",
+         "complies-with:sources.roles.role",
+         "complies-with:sources.roles.held_by",
+         "complies-with:sources.categories.category",
+         "complies-with:sources.categories.holds",
+         "duties:duties.id",
+         "duties:duties.addressees",
+         "duties:duties.applies_if",
+         "duties:roles.id",
+         "needs:parties.id",
+         "sources:sources.id",
+         "sources:sources.kind",
+         "sources:sources.versions.read_on",
+         "outside:github",
+         "commitments:commitments.document.sections.states",
+         "commitments:commitments.document.template",
+         "run:open"
+        ]
+       },
+       "on": [
+        "breaks, the first, second or third time in a row",
+        "breaks a fourth time in a row, or refused: the stage ends still broken"
+       ]
+      },
+      {
+       "record": "run",
        "fields": {
         "breaks": [
          "commitments:commitments.id",
@@ -27393,6 +27990,25 @@
      "writes": [
       {
        "record": "breaks",
+       "fields": {
+        "breaks": [
+         "proof:cases",
+         "proof:proofs",
+         "goal:intended",
+         "goal:cases_in_use",
+         "needs:user_requirements.id",
+         "needs:user_requirements.measure",
+         "duties:duties.id",
+         "commitments:commitments.id"
+        ]
+       },
+       "on": [
+        "breaks, the first, second or third time in a row",
+        "breaks a fourth time in a row, or refused: the stage ends still broken"
+       ]
+      },
+      {
+       "record": "run",
        "fields": {
         "breaks": [
          "proof:cases",
@@ -28504,6 +29120,33 @@
      "writes": [
       {
        "record": "breaks",
+       "fields": {
+        "breaks": [
+         "parts:parts",
+         "parts:across_parts",
+         "goal:intended",
+         "needs:user_requirements.id",
+         "commitments:commitments.id",
+         "duties:duties.id",
+         "available:available",
+         "available:cost_limit",
+         "team-available:amounts",
+         "outside:github",
+         "run:part",
+         "run:kind",
+         "run:checks_passed",
+         "run:values.value",
+         "goal:replaces.from"
+        ]
+       },
+       "on": [
+        "breaks, the first, second or third time in a row",
+        "breaks a fourth time in a row, every break left a limit passed: shown how far over each",
+        "breaks a fourth time in a row, a break other than a limit passed left, or refused: the stage ends still broken"
+       ]
+      },
+      {
+       "record": "run",
        "fields": {
         "breaks": [
          "parts:parts",
@@ -29958,6 +30601,26 @@
        ]
       },
       {
+       "record": "run",
+       "fields": {
+        "breaks": [
+         "design:places",
+         "design:tools",
+         "design:records",
+         "design:needs",
+         "parts:parts.serves",
+         "parts:across_parts",
+         "available:places",
+         "outside:github"
+        ]
+       },
+       "on": [
+        "breaks, the first, second or third time in a row",
+        "breaks a fourth time in a row, or refused: the stage ends still broken",
+        "a place it uses is not among the goal's"
+       ]
+      },
+      {
        "record": "handed-back-question",
        "fields": {
         "questions.kind": [
@@ -30899,6 +31562,19 @@
      "writes": [
       {
        "record": "breaks",
+       "fields": {
+        "breaks": [
+         "sources:sources.id",
+         "sources:sources.at",
+         "sources:sources.edition_at"
+        ]
+       },
+       "on": [
+        "breaks: each source whose address broke is left out of this look, for look-outside to keep as broken"
+       ]
+      },
+      {
+       "record": "run",
        "fields": {
         "breaks": [
          "sources:sources.id",
@@ -33348,6 +34024,33 @@
        ]
       },
       {
+       "record": "run",
+       "fields": {
+        "breaks": [
+         "cause:what",
+         "cause:why",
+         "cause:cause_in",
+         "cause:case.does",
+         "cause:case.shows_fixed",
+         "cause:like_it",
+         "cause:transcripts",
+         "cause:fixes.form",
+         "cause:fixes.files.path",
+         "cause:fixes.change",
+         "cause:for_clade.what",
+         "cause:for_clade.step",
+         "cause:for_clade.case",
+         "cause:gone",
+         "cause:happens",
+         "outside:github"
+        ]
+       },
+       "on": [
+        "breaks",
+        "breaks, a fourth time on this item"
+       ]
+      },
+      {
        "record": "handed-back-question",
        "fields": {
         "questions.kind": [
@@ -34465,6 +35168,22 @@
      "writes": [
       {
        "record": "breaks",
+       "fields": {
+        "breaks": [
+         "cause:fixes",
+         "change:id",
+         "change:reason",
+         "change:for",
+         "outside:github"
+        ]
+       },
+       "on": [
+        "breaks",
+        "breaks, a fourth time on this item"
+       ]
+      },
+      {
+       "record": "run",
        "fields": {
         "breaks": [
          "cause:fixes",
@@ -36275,6 +36994,20 @@
        ]
       },
       {
+       "record": "run",
+       "fields": {
+        "breaks": [
+         "outside:person",
+         "kept:kept.answer",
+         "team-kept:kept.answer",
+         "settings:said"
+        ]
+       },
+       "on": [
+        "breaks"
+       ]
+      },
+      {
        "record": "handed-back-question",
        "fields": {
         "questions.kind": [
@@ -36775,6 +37508,28 @@
      "writes": [
       {
        "record": "breaks",
+       "fields": {
+        "breaks": [
+         "proven:touches.parts",
+         "parts:parts.id",
+         "parts:parts.serves",
+         "parts:parts.expected",
+         "proof:proofs.proves",
+         "proof:proofs.covers",
+         "proof:cases",
+         "run:part",
+         "run:step",
+         "run:pieces.cost",
+         "available:cost_limit"
+        ]
+       },
+       "on": [
+        "a touched part has no cases",
+        "the runs would pass what is left of the cost limit"
+       ]
+      },
+      {
+       "record": "run",
        "fields": {
         "breaks": [
          "proven:touches.parts",
@@ -39458,6 +40213,28 @@
       {
        "record": "run",
        "fields": {
+        "breaks": [
+         "proposal:for",
+         "proposal:way",
+         "proposal:hands_on_when",
+         "proposal:design",
+         "available:places",
+         "available:available",
+         "available:cost_limit",
+         "team-available:amounts",
+         "ways:ways.part",
+         "ways:ways.found",
+         "ways:ways.chosen"
+        ]
+       },
+       "on": [
+        "none passes, with a round left (settings.rounds)",
+        "none passes, its rounds used up"
+       ]
+      },
+      {
+       "record": "run",
+       "fields": {
         "checks_passed": [
          "breaks:breaks"
         ],
@@ -41467,6 +42244,39 @@
       {
        "record": "run",
        "fields": {
+        "breaks": [
+         "parts:parts.id",
+         "parts:parts.after",
+         "parts:parts.expected",
+         "run:part",
+         "run:kind",
+         "run:case",
+         "run:values",
+         "run:checks_passed",
+         "run:pieces",
+         "reviews:reviews.file",
+         "reviews:reviews.outcome",
+         "reviews:reviews.shown",
+         "bars:bars.part",
+         "ways:ways.part",
+         "ways:ways.chosen",
+         "design:workflows.goal",
+         "design:workflows.steps.level",
+         "available:available",
+         "available:cost_limit",
+         "team-available:amounts",
+         "team-available:amounts.draws",
+         "settings:versions",
+         "proof:cases"
+        ]
+       },
+       "on": [
+        "still broken: a record outside its form"
+       ]
+      },
+      {
+       "record": "run",
+       "fields": {
         "checks_passed": [
          "breaks:breaks"
         ],
@@ -42202,6 +43012,31 @@
       },
       {
        "record": "breaks",
+       "fields": {
+        "breaks": [
+         "parts:parts.id",
+         "parts:parts.serves",
+         "parts:across_parts",
+         "settings:order",
+         "settings:bars.part",
+         "settings:bars.measure",
+         "settings:bars.bar",
+         "settings:bars.rank",
+         "needs:user_requirements.measure.amount",
+         "needs:user_requirements.measure.bound",
+         "goal:intended.measure.amount",
+         "goal:intended.measure.bound",
+         "commitments:commitments.measure.amount",
+         "commitments:commitments.measure.bound"
+        ]
+       },
+       "on": [
+        "a part serves nothing",
+        "a setting out of its range"
+       ]
+      },
+      {
+       "record": "run",
        "fields": {
         "breaks": [
          "parts:parts.id",
@@ -43379,6 +44214,27 @@
      "writes": [
       {
        "record": "breaks",
+       "fields": {
+        "breaks": [
+         "proposal:for",
+         "proposal:way",
+         "proposal:hands_on_when",
+         "proposal:design",
+         "design:places",
+         "design:tools",
+         "design:records",
+         "design:needs",
+         "parts:parts.id",
+         "parts:parts.serves",
+         "parts:across_parts"
+        ]
+       },
+       "on": [
+        "a proposal breaks"
+       ]
+      },
+      {
+       "record": "run",
        "fields": {
         "breaks": [
          "proposal:for",
@@ -44944,6 +45800,26 @@
       {
        "record": "run",
        "fields": {
+        "breaks": [
+         "design:workflows",
+         "rules:rules.id",
+         "rules:rules.kind",
+         "rules:rules.from_level",
+         "rules:rules.placed",
+         "rules:rules.by",
+         "rules:kinds.name",
+         "rules:kinds.who",
+         "design:workflows.steps.level"
+        ]
+       },
+       "on": [
+        "a check cannot be placed",
+        "a way outside its form"
+       ]
+      },
+      {
+       "record": "run",
+       "fields": {
         "ended": [
          "rules:rules.id",
          "rules:rules.kind",
@@ -45199,6 +46075,21 @@
      "writes": [
       {
        "record": "breaks",
+       "fields": {
+        "breaks": [
+         "run:kind",
+         "reviews:reviews.outcome",
+         "ways:ways.chosen",
+         "parts:parts.after",
+         "bars:bars.measures.better"
+        ]
+       },
+       "on": [
+        "a record outside its form"
+       ]
+      },
+      {
+       "record": "run",
        "fields": {
         "breaks": [
          "run:kind",
@@ -46636,6 +47527,12 @@
         "kept.answer",
         "kept.about"
        ]
+      },
+      {
+       "record": "goal",
+       "fields": [
+        "replaces.seen"
+       ]
       }
      ],
      "writes": [
@@ -46656,7 +47553,8 @@
          "bars:bars.measures.requirement",
          "kept:kept.answer",
          "team-kept:kept.answer",
-         "run:screens"
+         "run:screens",
+         "goal:replaces.seen"
         ],
         "values.judged_by": [
          "run:values.judged_by",
@@ -46676,7 +47574,8 @@
          "bars:bars.measures.requirement",
          "kept:kept.answer",
          "team-kept:kept.answer",
-         "run:screens"
+         "run:screens",
+         "goal:replaces.seen"
         ]
        },
        "on": [
@@ -46802,7 +47701,8 @@
        "1 where the output shows every part of it, else 0",
        "Say in one sentence what shows it or is missing",
        "Never told who made it: run-a-worker reads run.pieces.by itself to pick the judge's model, and never sends it",
-       "Where only the look can tell, judge a screen from its picture in run.screens, read as an image; where a rule could, its tool has decided already"
+       "Where only the look can tell, judge a screen from its picture in run.screens, read as an image; where a rule could, its tool has decided already",
+       "Where the goal replaces an application Clade looked at when stating it (goal.replaces.seen), set each screen beside what the old one showed for the same thing, so the new one is matched against what the old one did"
       ]
      },
      "how_run": "A model of another family than every piece that did the runs, and that did none of them (the second open model, where the work ran on the first), reading each picture where a screen's look is judged."
@@ -47103,6 +48003,21 @@
       },
       {
        "record": "breaks",
+       "fields": {
+        "breaks": [
+         "run:kind",
+         "reviews:reviews.outcome",
+         "evidence:entries.verdict",
+         "design:workflows.steps.level",
+         "ways:ways.chosen"
+        ]
+       },
+       "on": [
+        "a record outside its form"
+       ]
+      },
+      {
+       "record": "run",
        "fields": {
         "breaks": [
          "run:kind",
@@ -48869,6 +49784,48 @@
       },
       {
        "record": "breaks",
+       "fields": {
+        "breaks": [
+         "evidence:entries.proof",
+         "evidence:entries.case",
+         "evidence:entries.rests_on",
+         "evidence:entries.verdict",
+         "run:id",
+         "run:case",
+         "run:pieces.version",
+         "proof:proofs.id",
+         "proof:proofs.proves",
+         "proof:proofs.covers",
+         "proof:proofs.checked_by",
+         "parts:parts.id",
+         "parts:parts.serves",
+         "duties:duties.id",
+         "reviews:reviews.file",
+         "reviews:reviews.picked",
+         "reviews:reviews.by",
+         "commitments:commitments.id",
+         "commitments:commitments.answers.duty",
+         "commitments:commitments.answers.role",
+         "complies-with:sources.source",
+         "complies-with:sources.roles.role",
+         "complies-with:sources.roles.held_by",
+         "complies-with:sources.categories.category",
+         "complies-with:sources.categories.holds",
+         "outside:app-repository",
+         "reviews:reviews.outcome",
+         "reviews:reviews.shown",
+         "commitments:commitments.kind",
+         "commitments:commitments.document.path",
+         "outside:github"
+        ]
+       },
+       "on": [
+        "a model's verdict breaks",
+        "a person's verdict breaks"
+       ]
+      },
+      {
+       "record": "run",
        "fields": {
         "breaks": [
          "evidence:entries.proof",
@@ -50800,6 +51757,21 @@
       {
        "record": "run",
        "fields": {
+        "breaks": [
+         "sources-to-read:new.name",
+         "sources-to-read:new.identifier.kind",
+         "sources-to-read:new.identifier.values.name",
+         "sources-to-read:new.identifier.values.value"
+        ]
+       },
+       "on": [
+        "no resolver fits",
+        "refused: an identifier missing a value its resolver takes"
+       ]
+      },
+      {
+       "record": "run",
+       "fields": {
         "ended": [
          "sources-to-read:new.kind",
          "sources-to-read:new.identifier",
@@ -50877,6 +51849,21 @@
      "writes": [
       {
        "record": "breaks",
+       "fields": {
+        "breaks": [
+         "sources-to-read:new.at",
+         "sources-to-read:new.edition_at",
+         "sources:sources.at",
+         "sources:sources.edition_at",
+         "kept:kept.given"
+        ]
+       },
+       "on": [
+        "breaks"
+       ]
+      },
+      {
+       "record": "run",
        "fields": {
         "breaks": [
          "sources-to-read:new.at",
@@ -51127,6 +52114,19 @@
       },
       {
        "record": "breaks",
+       "fields": {
+        "breaks": [
+         "sources-to-read:new.at",
+         "sources:sources.at",
+         "outside:publishers"
+        ]
+       },
+       "on": [
+        "refused: no answer"
+       ]
+      },
+      {
+       "record": "run",
        "fields": {
         "breaks": [
          "sources-to-read:new.at",
@@ -51564,6 +52564,21 @@
       },
       {
        "record": "breaks",
+       "fields": {
+        "breaks": [
+         "sources:sources.id",
+         "sources:sources.name",
+         "sources:sources.versions.file",
+         "parsing-problems:problems.id",
+         "parsing-problems:problems.meets"
+        ]
+       },
+       "on": [
+        "refused: no parser proves itself, a scan, or not the named source"
+       ]
+      },
+      {
+       "record": "run",
        "fields": {
         "breaks": [
          "sources:sources.id",
@@ -52884,6 +53899,54 @@
       {
        "record": "run",
        "fields": {
+        "breaks": [
+         "duties:source",
+         "duties:roles.id",
+         "duties:roles.name",
+         "duties:roles.in",
+         "duties:roles.stamp",
+         "duties:categories.id",
+         "duties:categories.name",
+         "duties:categories.in",
+         "duties:categories.stamp",
+         "duties:duties.id",
+         "duties:duties.parts.part",
+         "duties:duties.parts.source",
+         "duties:duties.parts.stamp",
+         "duties:duties.parts.how",
+         "duties:duties.words",
+         "duties:duties.action",
+         "duties:duties.conditions",
+         "duties:duties.exceptions",
+         "duties:duties.force",
+         "duties:duties.addressees",
+         "duties:duties.applies_if",
+         "duties:no_duty.part",
+         "duties:no_duty.stamp",
+         "duties:no_duty.why",
+         "source-parts:source",
+         "source-parts:version",
+         "source-parts:parts.id",
+         "source-parts:parts.kind",
+         "source-parts:parts.text",
+         "source-parts:parts.stamp",
+         "source-parts:parts.cues",
+         "source-parts:parts.defines",
+         "source-parts:parts.refers_to.document",
+         "source-parts:parts.refers_to.part",
+         "sources:sources.versions",
+         "sources:sources.cited_as",
+         "run:open"
+        ]
+       },
+       "on": [
+        "breaks, the first, second or third time in a row",
+        "breaks a fourth time in a row, or refused: the stage ends still broken"
+       ]
+      },
+      {
+       "record": "run",
+       "fields": {
         "checks_passed": [
          "duties:source",
          "duties:roles.id",
@@ -53425,6 +54488,30 @@
      "writes": [
       {
        "record": "breaks",
+       "fields": {
+        "breaks": [
+         "sources-to-read:new.name",
+         "sources-to-read:new.kind",
+         "sources-to-read:new.identifier.kind",
+         "sources-to-read:new.identifier.values.name",
+         "sources-to-read:new.identifier.values.value",
+         "sources-to-read:new.why",
+         "sources-to-read:new.cited_as",
+         "sources-to-read:considered.name",
+         "sources-to-read:considered.why_not",
+         "sources-to-read:considered.cited_as",
+         "source-parts:parts.refers_to",
+         "sources:sources.cited_as",
+         "sources:ruled_out"
+        ]
+       },
+       "on": [
+        "breaks, the first, second or third time in a row",
+        "breaks a fourth time in a row, or refused: the stage ends still broken"
+       ]
+      },
+      {
+       "record": "run",
        "fields": {
         "breaks": [
          "sources-to-read:new.name",
@@ -55255,7 +56342,7 @@
    {
     "path": ".gitignore",
     "holds": "Keeps what tools leave behind as they run, such as caches, out of every commit; every copy work is made in lies outside the repository, never here.",
-    "from_today": ".gitignore; runs are now committed, and workers' copies no longer sit inside the repository; a worker's transcript is kept only where its run came back wrong, with its noticed item in the goal's folder."
+    "from_today": ".gitignore; runs are now committed, and workers' copies no longer sit inside the repository; a worker's transcript is kept in the goal's folder only where its run came back wrong, with its noticed item, or a check failed its try, with its run (decision 103)."
    }
   ],
   "other_repositories": [
@@ -55420,7 +56507,7 @@
      },
      {
       "path": "clade/<goal>/runs/",
-      "holds": "Each run for the goal."
+      "holds": "Each run for the goal, with, for each try a check failed, what it made as its difference from the try before and its worker's transcript (decision 103)."
      },
      {
       "path": "clade/<goal>/noticed/",
@@ -55534,14 +56621,15 @@
   },
   {
    "order": 8,
-   "builds": "Stating the goal: start-a-goal's words, the stating page with the software kind's page, and the goal's rules in check-a-record.",
+   "builds": "Stating the goal: start-a-goal's words, the stating page with the software kind's page, the goal's rules in check-a-record, and drive-the-screens looking at the application a goal replaces.",
    "how": "By hand from stating the goal in this design; Evren decides each change in the pane.",
-   "proves": "Stated for real on Clade's G-1 from Evren's words and on Altio Platform from his words, in altio-platform, Altio-AI/altio named for it only as a reference read for what its code does: each goal passes check-a-record and is agreed by its person, each run kept.",
+   "proves": "Stated for real on Clade's G-1 from Evren's words and on Altio Platform from his, in altio-platform, Altio-AI/altio only a reference for what its code does, today's app seen screen by screen in a closed room, never live: each goal passes check-a-record and is agreed by its person, each run kept.",
    "uses": [
     "start-a-goal",
     "run-a-worker",
     "check-a-record",
-    "show-the-person"
+    "show-the-person",
+    "drive-the-screens"
    ]
   },
   {
@@ -55792,7 +56880,7 @@
    "you": "nothing: not needed",
    "agent": "Runs choosing the way: three fresh rooms on the open model each write a way, piece by piece, until done; each is checked, a break sent back.",
    "clade": "choosing-the-way/propose-the-ways (run-a-worker, room-shell, open-model); choosing-the-way/check-the-proposals (check-a-record)",
-   "kept": "proposal: each room's way; breaks: what a check sent back",
+   "kept": "proposal: each room's way; run: each try a check sent back, with its breaks, what it changed and its transcript",
    "you_see": "nothing; the view shows the rooms if he looks"
   },
   {
