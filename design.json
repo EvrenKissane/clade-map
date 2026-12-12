@@ -51982,7 +51982,11 @@
     "No, records only, as now"
    ],
    "recommendation": "Yes, limited to the paths the way and the shared design name, with the reference repository read-only",
-   "why": "A piece cannot be built on code it cannot see; the whole repository would overflow the model's context and send more than the step needs. (W1-04)"
+   "why": "A piece cannot be built on code it cannot see; the whole repository would overflow the model's context and send more than the step needs. (W1-04)",
+   "settled": {
+    "answer": "Yes, as recommended: the models that build a piece or propose ways read the application's files at the commit the copy starts from, limited to the paths the part's way and the shared design name, gathered and checked like any read; the reference repository is named as a read-only place for the goal, read the same way and never written to. No new user requirement: it falls under G-187. To build with walk 1's rulings.",
+    "on": "11 Dec"
+   }
   },
   {
    "question": "Walk 1: when is a place's setup, such as the team's cloud account, proven, and what happens when it fails? Today its test deploy runs before anything deployable exists, so it always fails, and both name-the-place and read-the-guide go on as if it worked.",
