@@ -190,6 +190,17 @@
     ]
    },
    {
+    "id": "switch",
+    "goal": "G-188",
+    "name": "Switching over",
+    "workflow": "switching-over",
+    "hands_on": [
+     "run",
+     "evidence",
+     "reviews"
+    ]
+   },
+   {
     "id": "notice",
     "goal": "G-65",
     "name": "Noticing what goes wrong",
@@ -260,7 +271,7 @@
   "loops": [
    {
     "name": "Reach",
-    "starts_when": "A person states a goal in a repository set up for Clade (at stating the goal); and, in the copy of a change before it takes effect, again from the first stage that reads what changed, run by proving a change.",
+    "starts_when": "A person states a goal in a repository set up for Clade (at stating the goal); and, in the copy of a change before it takes effect, again from the first stage that reads what changed, run by proving a change, but for switching over, which runs once and never in a copy.",
     "workflows": [
      "stating-the-goal",
      "knowing-the-limits",
@@ -277,7 +288,8 @@
      "doing-each-part",
      "proving-each-part",
      "proving-the-goal",
-     "proving-each-requirement"
+     "proving-each-requirement",
+     "switching-over"
     ]
    },
    {
@@ -524,7 +536,7 @@
   },
   {
    "id": "what-is-available",
-   "does": "Measures each machine it reaches with the person's own access and reads the goal's and the team's kept answers, then writes available.json and what the team's goals share in team-available, or the questions nothing kept or measured settles, each with a recommended answer; measures again when the watch asks; and sets a limit a person raised to what needs it: for the parts over it, what they expect to draw (parts.expected); for a way that needs more, the amount that way needs (ways.needs_more). Works out, when a step asks, what is left of a team amount for a goal: its amount, for each span where it renews, less what every other goal's parts not yet reached expect to draw on it, as each keeps its own in team-available, reading no other repository; and keeps a goal's own expected draws there, from its parts not yet reached, once its parts are approved and again as each is reached. A server the team runs is no amount: runs take their turn on it.",
+   "does": "Measures each machine it reaches with the person's own access and reads the goal's and the team's kept answers, then writes available.json and what the team's goals share in team-available, or the questions nothing kept or measured settles, each with a recommended answer; measures again when the watch asks; and sets a limit a person raised to what needs it: for the parts over it, what they expect to draw (parts.expected); for a way that needs more, the amount that way needs (ways.needs_more). Works out, when a step asks, what is left of a team amount for a goal: its amount, for each span where it renews, less what every other goal's parts not yet reached expect to draw on it, as each keeps its own in team-available, reading no other repository; and keeps a goal's own expected draws there, from its parts not yet reached, once its parts are approved and again as each is reached. A server the team runs is no amount: runs take their turn on it. For a goal that replaces an application in use, the live place goal.replaces names is among its places, nothing deploying there before switching over.",
    "refuses": [
     "an answer out of its range, asking again with why",
     "a machine it cannot reach, asking the person"
@@ -662,14 +674,15 @@
   },
   {
    "id": "run-the-part",
-   "does": "Runs a part's way, or one piece of it, on each case at the setting its readiness allows: alone, joined or realistic in a copy, or real with its change held and each step that acts at a production place held until approved, then run on exactly what took effect, acting there only through the deploy the goal's repository runs on GitHub, whose credentials never reach the API; runs a cause's case before its fix is built, which fails where what its shows_fixed names is not true of the run (a check it names not passed, its measure missing its bar, or a judged value 0), deciding from the run already kept and judged on that try rather than running it again; runs a stage of Clade again in the copy of a change, taking at least four values per measure for a model's way, one for a tool's, on each touched part. Measures what a tool can and keeps each run. Before a step acts at a place whose kind lists checks, such as a public repository, checks what would go there: no credential, no personal data, nothing under clade/, its licence present. Confirms a place's setup with a test deploy to its staging copy through the repository's deploy on GitHub.",
+   "does": "Runs a part's way, or one piece of it, on each case at the setting its readiness allows: alone, joined or realistic in a copy, or real with its change held and each step that acts at a production place held until approved, then run on exactly what took effect, acting there only through the deploy the goal's repository runs on GitHub, whose credentials never reach the API; runs a cause's case before its fix is built, which fails where what its shows_fixed names is not true of the run (a check it names not passed, its measure missing its bar, or a judged value 0), deciding from the run already kept and judged on that try rather than running it again; runs a stage of Clade again in the copy of a change, taking at least four values per measure for a model's way, one for a tool's, on each touched part. Measures what a tool can and keeps each run. Before a step acts at a place whose kind lists checks, such as a public repository, checks what would go there: no credential, no personal data, nothing under clade/, its licence present. Confirms a place's setup with a test deploy to its staging copy through the repository's deploy on GitHub. At switching over, once approved, puts the new application at the live place a goal replaces through the new repository's deploy, keeping what it did, a failure as failed, and marks that place as taking each push to main.",
    "refuses": [
     "a part it comes after not reached, to wait",
     "a piece whose files are missing, to be built",
     "a setting its readiness does not allow",
     "runs that would pass what is left of the cost limit or of an amount available: for a part being done, back to choosing the way with their real cost (map decision 36); for a change's or a cause's runs, to the person",
     "a touched part with no cases, kept as something broken",
-    "a step reading a record that an open severe noticed item touches, or acting outside the team while one is open"
+    "a step reading a record that an open severe noticed item touches, or acting outside the team while one is open",
+    "acting at the live place a goal replaces before switching over moves it there, but for that move itself"
    ],
    "acts_outside": [
     "spends money",
@@ -692,13 +705,14 @@
   },
   {
    "id": "take-effect",
-   "does": "Checks that what is about to take effect is exactly what was approved, or what a trusted run made, and that any code readiness' rule sends to a Developer was approved by one; then puts it on main as one commit naming it and the run that made it, and pushes it as the signed-in person, dropping the copy, or does nothing. Where the main branch of the application's repository deploys to a production place (available.places.main_deploys), the push acts there, as that place's acting_there says. It ends two gates: a part's first way, with nothing of it in use, takes effect from doing each part once its first real run is approved or trusted; any change to what is in use (a way, a record others rest on, Clade's version) only from proving a change, as does any change to Clade's own pieces once proving a change is built. Until it is built at build step 12, the agent commits build steps 1 and 2 through the hook by hand, and keep-a-record steps 3 to 11 in the API, as the Maintainer, with their reviews; step 12 is its first commit. Reached in scheduled work, it waits for a person's session, since only a person's pass pushes main, never the team's GitHub App working in the background.",
+   "does": "Checks that what is about to take effect is exactly what was approved, or what a trusted run made, and that any code readiness' rule sends to a Developer was approved by one; then puts it on main as one commit naming it and the run that made it, and pushes it as the signed-in person, dropping the copy, or does nothing. Where the main branch of the application's repository deploys to a production place (available.places.main_deploys), the push acts there, as that place's acting_there says, but never at the live place a goal replaces (goal.replaces) before switching over has moved it there. It ends two gates: a part's first way, with nothing of it in use, takes effect from doing each part once its first real run is approved or trusted; any change to what is in use (a way, a record others rest on, Clade's version) only from proving a change, as does any change to Clade's own pieces once proving a change is built. Until it is built at build step 12, the agent commits build steps 1 and 2 through the hook by hand, and keep-a-record steps 3 to 11 in the API, as the Maintainer, with their reviews; step 12 is its first commit. Reached in scheduled work, it waits for a person's session, since only a person's pass pushes main, never the team's GitHub App working in the background.",
    "refuses": [
     "a change neither approved nor made by a trusted run",
     "a change that differs from what was approved",
     "code that readiness' rule sends to a Developer, made by a piece below readiness 7 or drawn for sampling, that no Developer approved, to show it to one",
     "main moved since the copy, back to what it touches against the new main",
-    "a move of a repository's Clade pin that did not come from make-the-move, proven in a copy"
+    "a move of a repository's Clade pin that did not come from make-the-move, proven in a copy",
+    "a push whose deploy, or a held step, would reach the live place the goal replaces before switching over has moved it there, kept as something broken"
    ],
    "acts_outside": [
     "spends money",
@@ -719,7 +733,7 @@
   },
   {
    "id": "prove-the-goal",
-   "does": "Names each proof entry's evidence in each case, deciding what a rule can (no run, a command's result, one part's judged values, the person's pick in their review), giving none to an entry whose part is not reached, so the verdict counts it open; checks each verdict rests on evidence there, a contract's or governance document's only on its approval at see-the-duties at the Git mark it has now, and each duty is met only once, for each role someone holds (what-applies), each commitment answering it is made and proven; works out whether the goal is reached, every measured need's miss put right as the noticed items show, and what is open.",
+   "does": "Names each proof entry's evidence in each case, deciding what a rule can (no run, a command's result, one part's judged values, the person's pick in their review), giving none to an entry whose part is not reached, so the verdict counts it open; checks each verdict rests on evidence there, a contract's or governance document's only on its approval at see-the-duties at the Git mark it has now, and each duty is met only once, for each role someone holds (what-applies), each commitment answering it is made and proven; works out whether the goal is reached, every measured need's miss put right as the noticed items show, and what is open. At switching over, decides again only the entries the parts carrying records over serve (parts.carries_over), on their newest real run, every other entry standing as it is.",
    "refuses": [
     "a proof changed after the first run, to set it again",
     "a verdict resting on evidence that is not there"
@@ -847,7 +861,7 @@
   },
   {
    "id": "walk-a-goal",
-   "does": "From the records in the application's repository, after bringing in others' commits to it, the team's repository and the shared library: where each goal stands and what comes next by its written rule (an open noticed item at serious or severe first, then the first stage, in the process' order, whose record is missing or older than a field its workflow reads; a part named in needs_finer or left with no way within the limits, unless it waits on its limit, back to knowing the limits, or straight to breaking into parts where the person picked its split to fit them; in reaching each part, the first part not reached whose parts before are; else reached, or waiting on whom a request or decision names, or on no one knowing a request it rests on), cut-off runs set aside, and each noticed item's state, worked out from its records and runs, never from a branch. A person's pick in the view goes first, even one no one knows, passed by them or not; else the oldest routed to them, a request no kept answer names or a decision unreviewed at its mark (keeping-a-record's: none since passed in). At a session's start, a request or decision whose taker lost role or reach is routed again. In Clade's own repository, the first build step whose proof build-order.json does not show comes next, building Clade by hand taking it where its how says by hand. For a change outside it opens that a record or a way rests on, writes the change: brought up to date, or a new version for a model a way uses.",
+   "does": "From the records in the application's repository, others' commits brought in, the team's repository and the shared library: where each goal stands and what comes next by its written rule (an open noticed item at serious or severe first, then the first stage, in the process' order, whose record is missing or older than a field its workflow reads; a part named in needs_finer or left with no way within the limits, unless it waits on its limit, back to knowing the limits, or to breaking into parts where the person picked its split to fit them; in reaching each part, the first part not reached whose parts before are; reached, a goal replacing an application goes to switching over until the old one is retired; else reached, or waiting on whom a request or decision names, or on no one knowing one it rests on), cut-off runs set aside, and each noticed item's state, from its records and runs, never a branch. A person's pick in the view goes first, even one no one knows, passed on or not; else the oldest routed to them, a request no kept answer names or a decision unreviewed at its mark (keeping-a-record's: none since passed in). At a session's start, a request or decision whose taker lost role or reach is routed again. In Clade's own repository, the first build step whose proof build-order.json lacks comes next, by hand where its how says. For a change outside it opens that a record or a way rests on, writes the change: brought up to date, or a new version for a model a way uses.",
    "refuses": [
     "a goal folder outside the repository the session is in, saying that Clade does no goal work there and that a Developer can ask for it",
     "picking an item unless main is checked out with nothing uncommitted",
@@ -1035,7 +1049,7 @@
   },
   {
    "id": "goal",
-   "holds": "The right goal for the problem in one checkable sentence, with what it must solve, whether reaching it would, each thing intended, each unclear word's meaning and each case met in use.",
+   "holds": "The right goal for the problem in one checkable sentence, with what it must solve, whether reaching it would, each thing intended, each unclear word's meaning, each case met in use and any application in use it replaces.",
    "lives_in": "app-repository",
    "lasts": "a goal",
    "fields": [
@@ -1202,9 +1216,37 @@
        "required": true
       }
      ]
+    },
+    {
+     "name": "replaces",
+     "type": "record",
+     "holds": "The application already in use that this goal's rebuilt one takes over from, from the person's words: its repository and the live place its users reach, which nothing of the new one deploys to before switching over.",
+     "required": false,
+     "absent_means": "The goal replaces nothing in use, so switching over is skipped.",
+     "fields": [
+      {
+       "name": "repository",
+       "type": "text",
+       "required": true,
+       "holds": "The old application's repository, as owner/name on GitHub: never the one the goal lives in, read only as a reference for what it does, and archived once the old one is retired."
+      },
+      {
+       "name": "place",
+       "type": "text",
+       "required": true,
+       "holds": "The live place its users reach, as its provider names it, such as an address on an account in a region, which moves to the new application only at switching over."
+      },
+      {
+       "name": "from",
+       "type": "pointer",
+       "required": true,
+       "points_to": "kept:kept.id",
+       "holds": "words, where the person said it; otherwise the kept answer that confirmed it, so nothing unsaid is guessed."
+      }
+     ]
     }
    ],
-   "from_today": "state-the-goal/goal.schema.json, changed: adds solves (UR-8), intended.from in place of said (UR-28), intended.measure (UR-29), meanings.from (UR-27). Required by: goal, problem, solved_when G-2; kind UR-30; intended G-59; cases_in_use G-62 and the watch (UR-69)."
+   "from_today": "state-the-goal/goal.schema.json, changed: adds solves (UR-8), intended.from in place of said (UR-28), intended.measure (UR-29), meanings.from (UR-27). Required by: goal, problem, solved_when G-2; kind UR-30; intended G-59; cases_in_use G-62 and the watch (UR-69). replaces, new: the application in use a rebuilt one takes over from, its repository and live place, so nothing of the new one deploys there before switching over (decision 79, UR-167)."
   },
   {
    "id": "available",
@@ -2026,6 +2068,13 @@
        "holds": "Each thing intended, need or commitment it serves that needs finer needs than the goal's limits hold, so knowing the limits adds them, linked to this part, before it is split at the same level. Empty where the goal's needs are enough, as in every approved part.",
        "required": true,
        "points_to": "serves"
+      },
+      {
+       "name": "carries_over",
+       "type": "true or false",
+       "required": false,
+       "holds": "Whether the part carries the records of the application the goal replaces into the new one: run for real again at switching over on what was written since its last real run, and proven on its own entries.",
+       "absent_means": "It carries no records over from an application the goal replaces."
       }
      ]
     },
@@ -2037,7 +2086,7 @@
      "points_to": "goal:intended.id, needs:user_requirements.id, commitments:commitments.id"
     }
    ],
-   "from_today": "break-into-steps/steps.schema.json renamed, since a step is now a workflow's step. Adds came_from, expected, needs_finer and across_parts. For Clade's own goal it replaces goals.json, its parts being the goals with nothing under them (build step 4). Required by: part UR-18; serves UR-19, UR-20, UR-38; serves, for each commitment, UR-25; after UR-21, UR-56; expected UR-23 and a part's cost limit; needs_finer map decision 3; across_parts UR-20 and decision 3. came_from: map decision 19."
+   "from_today": "break-into-steps/steps.schema.json renamed, since a step is now a workflow's step. Adds came_from, expected, needs_finer and across_parts. carries_over, new: the part carrying an old application's records over, run again on the final records at switching over (decisions 69 and 79). For Clade's own goal it replaces goals.json, its parts being the goals with nothing under them (build step 4). Required by: part UR-18; serves UR-19, UR-20, UR-38; serves, for each commitment, UR-25; after UR-21, UR-56; expected UR-23 and a part's cost limit; needs_finer map decision 3; across_parts UR-20 and decision 3. came_from: map decision 19."
   },
   {
    "id": "design",
@@ -7464,6 +7513,17 @@
    "by": [
     "seeing-where-things-stand"
    ]
+  },
+  {
+   "id": "UR-167",
+   "met": "in one stage",
+   "by": [
+    "switching-over",
+    "stating-the-goal",
+    "breaking-into-parts",
+    "doing-each-part",
+    "proving-a-change"
+   ]
   }
  ],
  "measures": [
@@ -7736,7 +7796,9 @@
     "setting-up-an-apps-repository/may-it-go-there (a place, yes or no)",
     "setting-up-an-apps-repository/walk-the-steps (setting up a place, one task at a time)",
     "setting-up-an-apps-repository/install-the-app (told, with GitHub's own install page)",
-    "choosing-the-way/tell-it-waits"
+    "choosing-the-way/tell-it-waits",
+    "switching-over/freeze-the-old (a task: freeze the old application)",
+    "switching-over/go-back (a task: use the way back)"
    ],
    "protected_by": [
     "UR-7",
@@ -7787,7 +7849,9 @@
     "building-clade-by-hand/decide-the-build (from build step 3; steps 1 and 2 in today's editor tabs)",
     "reading-a-source/check-the-sample",
     "reading-a-source/review-the-duties",
-    "keeping-watch/pick-the-case"
+    "keeping-watch/pick-the-case",
+    "switching-over/approve-the-move",
+    "switching-over/retire-the-old"
    ],
    "protected_by": [
     "UR-5",
@@ -17774,10 +17838,10 @@
    "name": "Reaching a goal",
    "goal": "G-1",
    "section": "in order",
-   "outcome": "Any goal a person states is reached through the stages in order; a part too big for one way, or needing needs the goal lacks, gets them added to the limits and is split at the same level; anything still broken or open is noticed, and the loops that keep it reached and reach it better take over.",
+   "outcome": "Any goal a person states is reached through the stages in order, a part too big for one way, or needing needs the goal lacks, given them and split at the same level; a rebuilt application takes over from the one in use once proven; then the loops that keep it reached and reach it better take over.",
    "starts_when": [
     "A person states a goal in a repository set up for Clade (at state).",
-    "A session starts in the repository the goal lives in, with the goal not yet reached, a stage was put right, or a change took effect (at what-comes-next)."
+    "A session starts in the repository the goal lives in, with the goal not yet reached or, where it replaces an application in use, not yet switched over, a stage was put right, or a change took effect (at what-comes-next)."
    ],
    "steps": [
     {
@@ -18969,7 +19033,8 @@
        "record": "goal",
        "fields": [
         "intended",
-        "cases_in_use"
+        "cases_in_use",
+        "replaces.from"
        ]
       },
       {
@@ -19073,11 +19138,21 @@
      ],
      "outcomes": [
       {
-       "when": "reached",
+       "when": "reached, and the goal replaces nothing in use",
        "to": "end",
        "decides_on": [
         "verdict:reached",
-        "reviews:reviews.outcome"
+        "reviews:reviews.outcome",
+        "goal:replaces.from"
+       ]
+      },
+      {
+       "when": "reached, and the goal replaces an application in use: switching over takes it",
+       "to": "switch",
+       "decides_on": [
+        "verdict:reached",
+        "reviews:reviews.outcome",
+        "goal:replaces.from"
        ]
       },
       {
@@ -19105,6 +19180,219 @@
      ],
      "level": "serious",
      "enters_at": "prove-each-requirement"
+    },
+    {
+     "id": "switch",
+     "true_once_done": "Where the goal replaces an application in use, the new one has taken over once proven: the old one frozen, its records since the last carry-over carried over and proven, the live place moved with a way back, and the old one retired; or the way back used.",
+     "who": "a workflow",
+     "uses": "switching-over",
+     "enters_at": "where-the-switch-stands",
+     "reads": [
+      {
+       "record": "goal",
+       "fields": [
+        "replaces",
+        "cases_in_use"
+       ]
+      },
+      {
+       "record": "parts",
+       "fields": [
+        "parts.id",
+        "parts.part",
+        "parts.serves",
+        "parts.after",
+        "parts.expected",
+        "parts.carries_over",
+        "across_parts"
+       ]
+      },
+      {
+       "record": "proof",
+       "fields": [
+        "cases",
+        "proofs.id",
+        "proofs.proves",
+        "proofs.covers",
+        "proofs.shows",
+        "proofs.checked_by",
+        "proofs.command"
+       ]
+      },
+      {
+       "record": "evidence",
+       "fields": [
+        "entries"
+       ]
+      },
+      {
+       "record": "run",
+       "fields": [
+        "id",
+        "way",
+        "step",
+        "part",
+        "kind",
+        "case",
+        "values",
+        "checks_passed",
+        "output",
+        "from_commit",
+        "ended"
+       ]
+      },
+      {
+       "record": "available",
+       "fields": [
+        "places",
+        "cost_limit"
+       ]
+      },
+      {
+       "record": "requests",
+       "fields": [
+        "requests.id",
+        "requests.for",
+        "requests.asks",
+        "requests.about",
+        "requests.reply"
+       ]
+      },
+      {
+       "record": "kept",
+       "fields": [
+        "kept.id",
+        "kept.for",
+        "kept.answer",
+        "kept.about",
+        "kept.given",
+        "kept.on",
+        "kept.how"
+       ]
+      },
+      {
+       "record": "team-kept",
+       "fields": [
+        "kept.id",
+        "kept.asks",
+        "kept.answer",
+        "kept.about",
+        "kept.given",
+        "kept.on"
+       ]
+      },
+      {
+       "record": "noticed",
+       "fields": [
+        "id",
+        "seen"
+       ]
+      },
+      {
+       "record": "reviews",
+       "fields": [
+        "reviews.file",
+        "reviews.outcome"
+       ]
+      }
+     ],
+     "writes": [
+      {
+       "record": "run",
+       "fields": [
+        "id",
+        "way",
+        "step",
+        "part",
+        "kind",
+        "case",
+        "pieces",
+        "values",
+        "checks_passed",
+        "output",
+        "from_commit",
+        "ended"
+       ]
+      },
+      {
+       "record": "evidence",
+       "fields": [
+        "entries.proof",
+        "entries.case",
+        "entries.rests_on",
+        "entries.verdict",
+        "entries.by",
+        "entries.why"
+       ]
+      },
+      {
+       "record": "reviews",
+       "fields": [
+        "reviews.file",
+        "reviews.outcome",
+        "reviews.picked",
+        "reviews.by",
+        "reviews.on",
+        "reviews.why",
+        "reviews.shown"
+       ]
+      },
+      {
+       "record": "requests",
+       "fields": [
+        "requests.id",
+        "requests.kind",
+        "requests.for",
+        "requests.asks",
+        "requests.given",
+        "requests.why_a_person",
+        "requests.options",
+        "requests.recommended",
+        "requests.holds_for",
+        "requests.passed",
+        "requests.reply"
+       ]
+      },
+      {
+       "record": "kept",
+       "fields": [
+        "kept.id",
+        "kept.for",
+        "kept.answer",
+        "kept.by",
+        "kept.on",
+        "kept.how"
+       ]
+      },
+      {
+       "record": "available",
+       "fields": [
+        "places.main_deploys"
+       ]
+      }
+     ],
+     "outcomes": [
+      {
+       "when": "switched: the old one retired; or waiting on a person a task or decision names, taken again by what-comes-next",
+       "to": "end",
+       "decides_on": [
+        "run:ended",
+        "reviews:reviews.outcome"
+       ]
+      },
+      {
+       "when": "still broken: a step of the switch failed or was turned down, and the way back used",
+       "to": "keep-it-reached",
+       "decides_on": [
+        "run:ended",
+        "reviews:reviews.outcome"
+       ]
+      }
+     ],
+     "serves": [
+      "UR-167"
+     ],
+     "level": "serious"
     },
     {
      "id": "keep-it-reached",
@@ -19285,7 +19573,7 @@
     },
     {
      "id": "what-comes-next",
-     "true_once_done": "Where the goal stands is worked out from its records alone, and it goes on from the first stage that reads what changed, or waits for the person a request or decision names, or is reached.",
+     "true_once_done": "Where the goal stands is worked out from its records alone, and it goes on from the first stage that reads what changed, or waits for the person a request or decision names, or is reached and, where it replaces an application, switched over.",
      "who": "tool",
      "uses": "walk-a-goal",
      "place": "clade-api",
@@ -19305,7 +19593,8 @@
         "kind",
         "intended",
         "meanings",
-        "cases_in_use"
+        "cases_in_use",
+        "replaces.from"
        ]
       },
       {
@@ -19389,7 +19678,8 @@
         "checks_passed",
         "pieces",
         "way",
-        "id"
+        "id",
+        "step"
        ]
       },
       {
@@ -19523,7 +19813,9 @@
          "noticed:in",
          "proposal:splits",
          "team-link:repository",
-         "outside:github"
+         "outside:github",
+         "goal:replaces.from",
+         "run:step"
         ]
        }
       }
@@ -19625,7 +19917,18 @@
        ]
       },
       {
-       "when": "reached, and nothing it rests on changed since; or waiting on a person, whom the-persons-part calls",
+       "when": "switching over: reached, for a goal that replaces an application in use whose old one is not yet retired",
+       "to": "switch",
+       "decides_on": [
+        "goal:replaces.from",
+        "evidence:entries.verdict",
+        "run:way",
+        "run:step",
+        "reviews:reviews.outcome"
+       ]
+      },
+      {
+       "when": "reached, switched over where it replaces an application in use, and nothing it rests on changed since; or waiting on a person, whom the-persons-part calls",
        "to": "end",
        "decides_on": [
         "noticed:id",
@@ -19633,7 +19936,10 @@
         "requests:requests.id",
         "requests:requests.passed.to",
         "kept:kept.for",
-        "run:id"
+        "run:id",
+        "goal:replaces.from",
+        "run:way",
+        "run:step"
        ]
       },
       {
@@ -19928,7 +20234,7 @@
     },
     {
      "id": "state-it",
-     "true_once_done": "The goal is in one checkable sentence with its kind, its problem, what shows it solved, whether reaching it would solve it, each thing intended, each unclear word's meaning and each case met in use; or each question only the person can settle is written.",
+     "true_once_done": "The goal is in one checkable sentence with its kind, its problem, what shows it solved, whether reaching it would solve it, each thing intended, each unclear word's meaning, each case met in use and any application in use it replaces; or each question only the person can settle is written.",
      "who": "worker",
      "uses": "run-a-worker",
      "place": "room-shell",
@@ -20093,6 +20399,17 @@
          "words:given",
          "kept:kept.answer",
          "team-kept:kept.answer",
+         "reviews:reviews.why",
+         "breaks:breaks"
+        ],
+        "replaces": [
+         "words:words",
+         "words:given",
+         "kept:kept.answer",
+         "kept:kept.id",
+         "team-kept:kept.answer",
+         "team-kept:kept.id",
+         "requests:requests.asks",
          "reviews:reviews.why",
          "breaks:breaks"
         ]
@@ -20393,7 +20710,8 @@
       "UR-27",
       "UR-28",
       "UR-29",
-      "UR-30"
+      "UR-30",
+      "UR-167"
      ],
      "level": "serious",
      "checks": [
@@ -20414,6 +20732,7 @@
        "The rules for the sentence (one meaning, checkable, a number beside each word like quickly)",
        "The cases met in use",
        "For an application that already exists, the goal stated fresh from the person's words, with its needs and proof, never read off its code, which shows only what it does today",
+       "For an application rebuilt to take over from one in use, what it replaces (goal.replaces), from the person's words, asked where they do not say: the old repository, never the one the goal lives in, and the live place its users reach; nothing where it replaces nothing",
        "That it hands back goal or questions",
        "Its page lists what only a person can know at this stage: what problem the goal solves for them and who it is for, where their words and files do not say"
       ]
@@ -20503,7 +20822,7 @@
     },
     {
      "id": "check-the-goal",
-     "true_once_done": "goal meets its contract; each meaning's word is one the person used; each meaning and each thing intended traces to their words or a kept answer; a number stands beside each vague word plain-words lists; and where the goal would not solve its problem, their answer to being told is kept.",
+     "true_once_done": "goal meets its contract; each meaning's word is the person's; each meaning, thing intended and what it replaces traces to their words or a kept answer, never naming its own repository; a number is beside each vague word plain-words lists; where it would not solve its problem, their answer is kept.",
      "who": "tool",
      "uses": "check-a-record",
      "place": "clade-api",
@@ -20518,7 +20837,8 @@
         "solves",
         "intended",
         "meanings",
-        "cases_in_use"
+        "cases_in_use",
+        "replaces"
        ]
       },
       {
@@ -20591,7 +20911,8 @@
          "team-kept:kept.answer",
          "requests:requests.id",
          "requests:requests.about",
-         "plain-words:vague"
+         "plain-words:vague",
+         "goal:replaces"
         ]
        },
        "on": [
@@ -20620,7 +20941,8 @@
          "team-kept:kept.answer",
          "requests:requests.id",
          "requests:requests.about",
-         "plain-words:vague"
+         "plain-words:vague",
+         "goal:replaces"
         ],
         "try": [
          "run:try"
@@ -20639,7 +20961,8 @@
          "requests:requests.about",
          "run:try",
          "settings:tries",
-         "run:checks_passed"
+         "run:checks_passed",
+         "goal:replaces.from"
         ]
        }
       }
@@ -20659,7 +20982,8 @@
         "kept:kept.id",
         "kept:kept.for",
         "team-kept:kept.id",
-        "requests:requests.about"
+        "requests:requests.about",
+        "goal:replaces.from"
        ]
       },
       {
@@ -20678,7 +21002,8 @@
         "team-kept:kept.id",
         "requests:requests.about",
         "run:try",
-        "settings:tries"
+        "settings:tries",
+        "goal:replaces.from"
        ]
       },
       {
@@ -20697,7 +21022,8 @@
         "team-kept:kept.id",
         "requests:requests.about",
         "run:try",
-        "settings:tries"
+        "settings:tries",
+        "goal:replaces.from"
        ]
       }
      ],
@@ -20705,7 +21031,8 @@
       "UR-8",
       "UR-27",
       "UR-28",
-      "UR-29"
+      "UR-29",
+      "UR-167"
      ],
      "level": "serious",
      "checks": [
@@ -20729,7 +21056,8 @@
         "intended",
         "meanings",
         "cases_in_use",
-        "kind"
+        "kind",
+        "replaces"
        ]
       },
       {
@@ -20795,6 +21123,7 @@
        "goal.intended (says, from, measure)",
        "goal.meanings",
        "goal.cases_in_use",
+       "goal.replaces: the application in use it replaces, its repository and live place, or that it replaces none",
        "goal.kind, in plain words, such as 'a software goal', or that Clade holds nothing for its kind",
        "words.words",
        "words.given"
@@ -21488,7 +21817,8 @@
       {
        "record": "goal",
        "fields": [
-        "goal"
+        "goal",
+        "replaces.place"
        ]
       },
       {
@@ -21551,7 +21881,8 @@
        "fields": {
         "places": [
          "kept:kept.answer",
-         "goal:goal"
+         "goal:goal",
+         "goal:replaces.place"
         ],
         "available": [
          "kept:kept.answer",
@@ -26290,7 +26621,8 @@
         "goal",
         "intended",
         "cases_in_use",
-        "kind"
+        "kind",
+        "replaces"
        ]
       },
       {
@@ -26481,7 +26813,8 @@
          "team-kept:kept.on",
          "requests:requests.asks",
          "team-kept:kept.asks",
-         "requests:requests.about"
+         "requests:requests.about",
+         "goal:replaces"
         ],
         "across_parts": [
          "goal:intended",
@@ -26957,7 +27290,8 @@
       "UR-38",
       "UR-147",
       "UR-148",
-      "UR-30"
+      "UR-30",
+      "UR-167"
      ],
      "level": "serious",
      "checks": [
@@ -26978,7 +27312,7 @@
        "A part to split is split by the needs added for it, or as the person picked to fit the limits, each new part naming the part it came from, every other part kept",
        "Each thing intended, need and commitment served by a part, or in across_parts",
        "Each commitment made by a part",
-       "For an application that already exists, its data carried over as a part of the goal, proven before the switch; the old application running until the new one's proof shows the goal reached, then the team switching over",
+       "For an application the goal replaces (goal.replaces), its records carried over as a part of the goal, marked carries_over and proven before the switch; the old application running until the new one's proof shows the goal reached, then switching over, a stage of its own, moving its live place",
        "One sentence per part without code",
        "The order",
        "The expected draw on each thing available and on cost, counting proposing, building, proving and runs",
@@ -27068,7 +27402,7 @@
     },
     {
      "id": "check-the-parts",
-     "true_once_done": "parts meets its contract: each thing intended, need and commitment served by a part or in across_parts, each part serving one, each commitment made, no loop in the order, the draw of parts not yet reached within what is left; after a split, the rest as committed, each new part's came_from given.",
+     "true_once_done": "parts meets its contract: each thing intended, need and commitment served by a part or in across_parts, each part serving one, each commitment made, a part carrying records over where goal.replaces is set, no loop in the order, draws within what is left; after a split, the rest as committed.",
      "who": "tool",
      "uses": "check-a-record",
      "place": "clade-api",
@@ -27083,7 +27417,8 @@
       {
        "record": "goal",
        "fields": [
-        "intended"
+        "intended",
+        "replaces.from"
        ]
       },
       {
@@ -27159,7 +27494,8 @@
          "run:part",
          "run:kind",
          "run:checks_passed",
-         "run:values.value"
+         "run:values.value",
+         "goal:replaces.from"
         ]
        },
        "on": [
@@ -27199,7 +27535,8 @@
          "available:available",
          "available:cost_limit",
          "team-available:amounts",
-         "outside:github"
+         "outside:github",
+         "goal:replaces.from"
         ],
         "try": [
          "run:try"
@@ -27252,7 +27589,9 @@
         "run:part",
         "run:kind",
         "run:checks_passed",
-        "run:values.value"
+        "run:values.value",
+        "goal:replaces.from",
+        "parts:parts.carries_over"
        ]
       },
       {
@@ -27276,7 +27615,9 @@
         "run:part",
         "run:kind",
         "run:checks_passed",
-        "run:values.value"
+        "run:values.value",
+        "goal:replaces.from",
+        "parts:parts.carries_over"
        ]
       },
       {
@@ -27301,7 +27642,9 @@
         "run:part",
         "run:kind",
         "run:checks_passed",
-        "run:values.value"
+        "run:values.value",
+        "goal:replaces.from",
+        "parts:parts.carries_over"
        ]
       },
       {
@@ -27346,7 +27689,9 @@
         "run:part",
         "run:kind",
         "run:checks_passed",
-        "run:values.value"
+        "run:values.value",
+        "goal:replaces.from",
+        "parts:parts.carries_over"
        ]
       }
      ],
@@ -27356,7 +27701,8 @@
       "UR-23",
       "UR-25",
       "UR-38",
-      "UR-17"
+      "UR-17",
+      "UR-167"
      ],
      "level": "serious",
      "checks": [
@@ -27379,7 +27725,8 @@
         "parts.serves",
         "parts.after",
         "parts.expected",
-        "across_parts"
+        "across_parts",
+        "parts.carries_over"
        ]
       },
       {
@@ -27510,6 +27857,7 @@
        "for each part, what it serves in its own words (goal.intended.says, needs.user_requirements.needs, commitments.commitments.true_when)",
        "parts.parts.expected beside available.cost_limit and each available amount, with the fit check-the-parts worked out",
        "parts.across_parts in their own words",
+       "for a goal that replaces an application in use, the part that carries its records over (parts.carries_over)",
        "where the parts pass what is left of a limit after the tries: each limit and how far over it goes (breaks.over), beside raising it, correcting the parts, or correcting the goal"
       ],
       "kept_in": "reviews (outcome, picked, why, by, on, shown), in clade/reviews.json"
@@ -36535,20 +36883,31 @@
        "fields": [
         "id",
         "change",
-        "pieces"
+        "pieces",
+        "way",
+        "step",
+        "ended"
        ]
       },
       {
        "record": "available",
        "fields": [
         "places.main_deploys",
-        "places.acting_there"
+        "places.acting_there",
+        "places.id"
        ]
       },
       {
        "record": "people",
        "fields": [
         "people.github"
+       ]
+      },
+      {
+       "record": "goal",
+       "fields": [
+        "replaces.from",
+        "replaces.place"
        ]
       }
      ],
@@ -36574,7 +36933,12 @@
          "people:people.github",
          "available:places.main_deploys",
          "available:places.acting_there",
-         "outside:github"
+         "outside:github",
+         "goal:replaces.from",
+         "goal:replaces.place",
+         "available:places.id",
+         "run:way",
+         "run:step"
         ]
        }
       }
@@ -36607,6 +36971,18 @@
        ]
       },
       {
+       "to": "end",
+       "decides_on": [
+        "goal:replaces.from",
+        "available:places.id",
+        "available:places.main_deploys",
+        "run:way",
+        "run:step",
+        "run:ended"
+       ],
+       "when": "refused: it would deploy to the live place the goal replaces before switching over moved it there: still broken, which keeping-watch keeps"
+      },
+      {
        "when": "refused: main moved since the copy",
        "to": "find-what-it-touches",
        "decides_on": [
@@ -36618,11 +36994,12 @@
      "serves": [
       "UR-68",
       "UR-76",
-      "UR-75"
+      "UR-75",
+      "UR-167"
      ],
      "level": "serious",
      "checks": [
-      "R-1 (a tool, from negligible; during, by take-effect): each refusal has a way out, as the outcomes name. Neither approved nor made by a trusted run, or differing from what was approved, goes to approve; main moved since the copy goes back to find-what-it-touches."
+      "R-1 (a tool, from negligible; during, by take-effect): each refusal has a way out, as the outcomes name. Neither approved nor made by a trusted run, or differing from what was approved, goes to approve; main moved since the copy goes back to find-what-it-touches; a deploy to the live place the goal replaces before switching over moved it ends still broken."
      ]
     },
     {
@@ -43328,7 +43705,7 @@
    "starts_when": [
     "The part's way is chosen and guarded, and every part it comes after is reached (at find-the-gate).",
     "Proving the part allows the next setting, or a run failed with tries left (at find-the-gate).",
-    "The part, already reached, is used for real again (at find-the-gate)."
+    "The part, already reached, is used for real again, such as a part carrying records over at switching over (at find-the-gate)."
    ],
    "steps": [
     {
@@ -44372,7 +44749,10 @@
         "pieces",
         "kind",
         "checks_passed",
-        "values"
+        "values",
+        "way",
+        "step",
+        "ended"
        ]
       },
       {
@@ -44388,7 +44768,8 @@
        "record": "available",
        "fields": [
         "places.main_deploys",
-        "places.acting_there"
+        "places.acting_there",
+        "places.id"
        ]
       },
       {
@@ -44401,6 +44782,13 @@
        "record": "design",
        "fields": [
         "workflows"
+       ]
+      },
+      {
+       "record": "goal",
+       "fields": [
+        "replaces.from",
+        "replaces.place"
        ]
       }
      ],
@@ -44437,7 +44825,12 @@
          "run:output",
          "run:pieces",
          "people:people.github",
-         "outside:github"
+         "outside:github",
+         "goal:replaces.from",
+         "goal:replaces.place",
+         "available:places.id",
+         "run:way",
+         "run:step"
         ]
        }
       }
@@ -44473,6 +44866,18 @@
        ]
       },
       {
+       "to": "end",
+       "decides_on": [
+        "goal:replaces.from",
+        "available:places.id",
+        "available:places.main_deploys",
+        "run:way",
+        "run:step",
+        "run:ended"
+       ],
+       "when": "refused: main deploys to, or a held step would act at, the live place the goal replaces before switching over moved it there: still broken, which keeping-watch keeps"
+      },
+      {
        "when": "code no Developer has approved: added or changed by a piece below readiness 7, or drawn for sampling once it is trusted",
        "to": "review-the-code",
        "decides_on": [
@@ -44504,13 +44909,15 @@
       }
      ],
      "serves": [
-      "UR-127"
+      "UR-127",
+      "UR-167"
      ],
      "level": "serious",
      "checks": [
       "R-1: each refusal has its way out: a miss that keeping-watch notices, or back to find-the-gate on the new main.",
       "R-3 for act-there: this is the tool's check, just before it, of exactly what it acts on.",
-      "R-6 for build-the-piece's code: review-the-code, a Developer, before it takes effect; once build-the-piece is trusted, for 1 change in 10, drawn like its runs."
+      "R-6 for build-the-piece's code: review-the-code, a Developer, before it takes effect; once build-the-piece is trusted, for 1 change in 10, drawn like its runs.",
+      "R-1: a push reaching the live place the goal replaces before switching over moved it there is refused, still broken, which keeping-watch keeps."
      ]
     },
     {
@@ -44622,7 +45029,10 @@
        "fields": [
         "pieces",
         "output",
-        "values"
+        "values",
+        "way",
+        "step",
+        "ended"
        ]
       },
       {
@@ -44644,6 +45054,13 @@
        "fields": [
         "kinds.id",
         "kinds.checks"
+       ]
+      },
+      {
+       "record": "goal",
+       "fields": [
+        "replaces.from",
+        "replaces.place"
        ]
       }
      ],
@@ -44677,7 +45094,11 @@
          "available:cost_limit",
          "available:places.acting_there",
          "design:places.id",
-         "outside:github"
+         "outside:github",
+         "goal:replaces.from",
+         "goal:replaces.place",
+         "run:way",
+         "run:step"
         ]
        }
       }
@@ -44693,19 +45114,24 @@
        ]
       },
       {
-       "when": "a step failed there, or a refusal: still broken, which keeping-watch keeps",
+       "when": "a step failed there, or a refusal, such as acting at the live place the goal replaces before switching over moved it: still broken, which keeping-watch keeps",
        "to": "end",
        "decides_on": [
         "design:workflows.steps.place",
         "available:places.id",
         "available:places.acting_there",
-        "available:cost_limit"
+        "available:cost_limit",
+        "goal:replaces.from",
+        "run:way",
+        "run:step",
+        "run:ended"
        ]
       }
      ],
      "serves": [
       "UR-57",
-      "UR-127"
+      "UR-127",
+      "UR-167"
      ],
      "level": "serious",
      "checks": [
@@ -45940,7 +46366,8 @@
        "record": "goal",
        "fields": [
         "intended",
-        "cases_in_use"
+        "cases_in_use",
+        "replaces"
        ]
       },
       {
@@ -46017,6 +46444,7 @@
       "shown": [
        "verdict.reached first: reached, or not reached",
        "verdict.open",
+       "goal.replaces, where the goal names one: that once reached, switching over comes next, nothing deployed to its live place before",
        "each evidence.entries (verdict, why, rests_on) beside proof.proofs.shows and the words of what it proves",
        "each proof.cases.case with the proofs covering it, or none"
       ],
@@ -46038,12 +46466,13 @@
    "section": "in order",
    "outcome": "Each thing intended, need without a number and commitment of each duty is judged met or not in each case its proof covers, only against what the proof agreed before the work; a duty counts as met only once each commitment it needs is made and proven.",
    "starts_when": [
-    "Proving the goal starts (at gather-the-evidence)."
+    "Proving the goal starts (at gather-the-evidence).",
+    "Switching over proves again, on the final records, only the entries the parts carrying records over serve (at gather-the-evidence)."
    ],
    "steps": [
     {
      "id": "gather-the-evidence",
-     "true_once_done": "Each proof entry in each case it covers has the runs it rests on named, and a verdict wherever a rule decides it: no run on its case, its command's result, or the judged values of the one part that serves it.",
+     "true_once_done": "Each proof entry in each case it covers has the runs it rests on named, and a verdict wherever a rule decides it: no run on its case, its command's result, or the judged values of the one part that serves it; at switching over, only the entries of the parts carrying records over.",
      "who": "tool",
      "uses": "prove-the-goal",
      "place": "clade-api",
@@ -46077,7 +46506,8 @@
        "fields": [
         "parts.id",
         "parts.serves",
-        "across_parts"
+        "across_parts",
+        "parts.carries_over"
        ]
       },
       {
@@ -46108,7 +46538,8 @@
          "proof:proofs.proves",
          "parts:parts.id",
          "parts:parts.serves",
-         "parts:across_parts"
+         "parts:across_parts",
+         "parts:parts.carries_over"
         ],
         "entries.verdict": [
          "evidence:entries.rests_on",
@@ -47176,6 +47607,976 @@
       "R-1: each refusal has its way back; the fourth time to end, still broken, which keeping-watch keeps.",
       "R-5 for judge-the-evidence and R-8 for the-person-checks: this step checks what each made before proving-the-goal uses it."
      ]
+    }
+   ]
+  },
+  {
+   "id": "switching-over",
+   "name": "Switching over",
+   "goal": "G-188",
+   "section": "in order",
+   "outcome": "Where a goal replaces an application in use, once proven reached: the old one frozen, the records written to it since the last carry-over carried over and proven, its live place moved to the new one through its repository's deploy with a way back kept, and the old one retired.",
+   "starts_when": [
+    "Proving the goal says reached for a goal that replaces an application in use, or a session starts with its switch not finished: reaching-a-goal passes in (at where-the-switch-stands)."
+   ],
+   "steps": [
+    {
+     "id": "where-the-switch-stands",
+     "true_once_done": "What the switch needs next is worked out from the records alone, the part kept in its run: the old application to freeze, a part carrying records over to run again, their entries to prove again, the move to decide or make, the way back, or the retiring; or that it is done.",
+     "who": "tool",
+     "uses": "walk-a-goal",
+     "place": "clade-api",
+     "reads": [
+      {
+       "record": "goal",
+       "fields": [
+        "replaces.from"
+       ]
+      },
+      {
+       "record": "parts",
+       "fields": [
+        "parts.id",
+        "parts.serves",
+        "parts.carries_over"
+       ]
+      },
+      {
+       "record": "proof",
+       "fields": [
+        "proofs.id",
+        "proofs.proves"
+       ]
+      },
+      {
+       "record": "evidence",
+       "fields": [
+        "entries.proof",
+        "entries.rests_on",
+        "entries.verdict"
+       ]
+      },
+      {
+       "record": "run",
+       "fields": [
+        "id",
+        "way",
+        "step",
+        "part",
+        "kind",
+        "checks_passed",
+        "ended"
+       ]
+      },
+      {
+       "record": "requests",
+       "fields": [
+        "requests.id",
+        "requests.for",
+        "requests.reply"
+       ]
+      },
+      {
+       "record": "reviews",
+       "fields": [
+        "reviews.file",
+        "reviews.outcome"
+       ]
+      }
+     ],
+     "writes": [
+      {
+       "record": "run",
+       "fields": {
+        "part": [
+         "parts:parts.id",
+         "parts:parts.carries_over",
+         "run:part",
+         "run:kind",
+         "run:ended"
+        ],
+        "ended": [
+         "goal:replaces.from",
+         "parts:parts.id",
+         "parts:parts.serves",
+         "parts:parts.carries_over",
+         "proof:proofs.id",
+         "proof:proofs.proves",
+         "evidence:entries.proof",
+         "evidence:entries.rests_on",
+         "evidence:entries.verdict",
+         "run:id",
+         "run:way",
+         "run:step",
+         "run:part",
+         "run:kind",
+         "run:checks_passed",
+         "run:ended",
+         "requests:requests.id",
+         "requests:requests.for",
+         "requests:requests.reply",
+         "reviews:reviews.file",
+         "reviews:reviews.outcome"
+        ]
+       }
+      }
+     ],
+     "outcomes": [
+      {
+       "when": "the old application not frozen since the switch began or the way back was last used: a task to freeze it",
+       "to": "freeze-the-old",
+       "decides_on": [
+        "goal:replaces.from",
+        "requests:requests.for",
+        "requests:requests.reply"
+       ]
+      },
+      {
+       "when": "frozen, and a part carrying records over not run for real since: the first such part kept in its run",
+       "to": "carry-over",
+       "decides_on": [
+        "parts:parts.carries_over",
+        "parts:parts.id",
+        "run:part",
+        "run:kind",
+        "run:ended",
+        "requests:requests.for",
+        "requests:requests.reply"
+       ]
+      },
+      {
+       "when": "carried over, and an entry those parts serve not decided on their newest real run",
+       "to": "prove-the-carry-over",
+       "decides_on": [
+        "parts:parts.carries_over",
+        "parts:parts.serves",
+        "proof:proofs.proves",
+        "proof:proofs.id",
+        "evidence:entries.proof",
+        "evidence:entries.verdict",
+        "run:id"
+       ]
+      },
+      {
+       "when": "every entry those parts serve met on their newest real run, and the move not yet decided since",
+       "to": "approve-the-move",
+       "decides_on": [
+        "evidence:entries.verdict",
+        "reviews:reviews.outcome",
+        "run:way",
+        "run:step"
+       ]
+      },
+      {
+       "when": "the move approved since, and the live place not yet moved",
+       "to": "move-the-live-place",
+       "decides_on": [
+        "reviews:reviews.outcome",
+        "run:way",
+        "run:step",
+        "run:ended"
+       ]
+      },
+      {
+       "when": "since the freeze, a carry-over corrected, turned down or still broken, an entry not met, the move turned down or failed, or the retiring turned down, and no way back asked since: a task to use it",
+       "to": "go-back",
+       "decides_on": [
+        "run:way",
+        "run:step",
+        "run:ended",
+        "run:checks_passed",
+        "evidence:entries.verdict",
+        "reviews:reviews.outcome",
+        "requests:requests.for"
+       ]
+      },
+      {
+       "when": "moved, and the retiring not yet decided: a decision for the person",
+       "to": "retire-the-old",
+       "decides_on": [
+        "run:way",
+        "run:step",
+        "run:checks_passed",
+        "reviews:reviews.outcome"
+       ]
+      },
+      {
+       "when": "retired, so the switch is done and never comes again; or a task or decision of it waits on the person it went to, whom the-persons-part calls",
+       "to": "end",
+       "decides_on": [
+        "reviews:reviews.outcome",
+        "requests:requests.for",
+        "requests:requests.reply"
+       ]
+      },
+      {
+       "when": "a record outside its form: still broken, which keeping-watch keeps",
+       "to": "end",
+       "decides_on": [
+        "goal:replaces.from",
+        "parts:parts.carries_over",
+        "run:ended"
+       ]
+      }
+     ],
+     "serves": [
+      "UR-167"
+     ],
+     "level": "serious",
+     "checks": [
+      "R-1: walk-a-goal refuses a record outside its form, ending the switch still broken, where keeping-watch keeps it.",
+      "R-3 for move-the-live-place: this is the tool's check, on its only way in, that the move was approved in this switch, after the carry-over's entries were met on the final records."
+     ]
+    },
+    {
+     "id": "freeze-the-old",
+     "true_once_done": "Whoever the one rule names has frozen the old application at its live place, so it takes no more writes yet still answers, and said done and how; it stays frozen, as the way back, until it is retired.",
+     "who": "a workflow",
+     "uses": "the-persons-part",
+     "enters_at": "take-the-questions",
+     "reads": [
+      {
+       "record": "goal",
+       "fields": [
+        "replaces.repository",
+        "replaces.place"
+       ]
+      }
+     ],
+     "writes": [
+      {
+       "record": "requests",
+       "fields": [
+        "requests.id",
+        "requests.kind",
+        "requests.for",
+        "requests.asks",
+        "requests.given",
+        "requests.why_a_person",
+        "requests.options",
+        "requests.recommended",
+        "requests.holds_for",
+        "requests.passed",
+        "requests.reply"
+       ]
+      },
+      {
+       "record": "kept",
+       "fields": [
+        "kept.id",
+        "kept.for",
+        "kept.answer",
+        "kept.by",
+        "kept.on",
+        "kept.how"
+       ]
+      }
+     ],
+     "next": "where-the-switch-stands",
+     "serves": [
+      "UR-167"
+     ],
+     "level": "serious",
+     "checks": [
+      "Inside the-persons-part: each of its steps carries the checks its kind and level need.",
+      "R-8: where-the-switch-stands goes on only once the task is done, and the carry-over's real run reads the old application as it stands frozen."
+     ],
+     "person": {
+      "asks": "The new application is proven. Freeze <the old application> at <its live place> so it takes no more writes, then say done and how you did it.",
+      "shown": [
+       "goal.replaces: the old application's repository and its live place",
+       "that its users can still read it, but not write, until the switch is done or the way back is used",
+       "what comes next: the records written since the last carry-over carried over and proven, then the live place moved, with a way back",
+       "that how they froze it is kept, so the way back undoes it the same way"
+      ],
+      "kept_in": "kept (answer and how), beside its request in the goal's folder"
+     },
+     "meets_person": "Told the new application is proven, asked to freeze the old one so it takes no more writes while its last records are carried over, and to say done and how."
+    },
+    {
+     "id": "carry-over",
+     "true_once_done": "The part carrying the old application's records over has run for real again on what was written to it since its last real run, final now it is frozen, and taken effect in full or not at all.",
+     "who": "a workflow",
+     "uses": "doing-each-part",
+     "enters_at": "find-the-gate",
+     "reads": [
+      {
+       "record": "design",
+       "fields": [
+        "workflows",
+        "tools",
+        "places"
+       ]
+      },
+      {
+       "record": "ways",
+       "fields": [
+        "ways.part",
+        "ways.found",
+        "ways.chosen"
+       ]
+      },
+      {
+       "record": "parts",
+       "fields": [
+        "parts.id",
+        "parts.part",
+        "parts.after",
+        "parts.expected",
+        "parts.carries_over"
+       ]
+      },
+      {
+       "record": "bars",
+       "fields": [
+        "bars.part",
+        "bars.measures.id",
+        "bars.measures.requirement",
+        "bars.measures.unit",
+        "bars.measures.better",
+        "bars.measures.bar"
+       ]
+      },
+      {
+       "record": "proof",
+       "fields": [
+        "cases",
+        "proofs.shows",
+        "proofs.covers",
+        "proofs.command"
+       ]
+      },
+      {
+       "record": "goal",
+       "fields": [
+        "cases_in_use",
+        "replaces"
+       ]
+      },
+      {
+       "record": "available",
+       "fields": [
+        "places",
+        "available",
+        "cost_limit"
+       ]
+      },
+      {
+       "record": "run",
+       "fields": [
+        "id",
+        "way",
+        "step",
+        "part",
+        "kind",
+        "case",
+        "refusal",
+        "pieces",
+        "values",
+        "checks_passed",
+        "output",
+        "from_commit",
+        "ended"
+       ]
+      },
+      {
+       "record": "reviews",
+       "fields": [
+        "reviews.file",
+        "reviews.outcome",
+        "reviews.why",
+        "reviews.shown"
+       ]
+      },
+      {
+       "record": "kept",
+       "fields": [
+        "kept.id",
+        "kept.for",
+        "kept.answer",
+        "kept.about",
+        "kept.given",
+        "kept.on"
+       ]
+      },
+      {
+       "record": "people",
+       "fields": [
+        "people.github"
+       ]
+      },
+      {
+       "record": "requests",
+       "fields": [
+        "requests.id",
+        "requests.for",
+        "requests.asks",
+        "requests.about"
+       ]
+      },
+      {
+       "record": "team-kept",
+       "fields": [
+        "kept.id",
+        "kept.asks",
+        "kept.answer",
+        "kept.about",
+        "kept.given",
+        "kept.on"
+       ]
+      },
+      {
+       "record": "settings",
+       "fields": [
+        "versions"
+       ]
+      }
+     ],
+     "writes": [
+      {
+       "record": "run",
+       "fields": [
+        "id",
+        "way",
+        "step",
+        "part",
+        "kind",
+        "case",
+        "refusal",
+        "pieces",
+        "values",
+        "checks_passed",
+        "output",
+        "from_commit",
+        "ended"
+       ]
+      },
+      {
+       "record": "reviews",
+       "fields": [
+        "reviews.file",
+        "reviews.outcome",
+        "reviews.by",
+        "reviews.on",
+        "reviews.why",
+        "reviews.shown"
+       ]
+      }
+     ],
+     "next": "where-the-switch-stands",
+     "serves": [
+      "UR-167"
+     ],
+     "level": "serious"
+    },
+    {
+     "id": "prove-the-carry-over",
+     "true_once_done": "Each proof entry the parts carrying records over serve is decided again on their final run, alone, every other entry standing as proven: every record written to the old application is in the new one.",
+     "who": "a workflow",
+     "uses": "proving-each-requirement",
+     "enters_at": "gather-the-evidence",
+     "reads": [
+      {
+       "record": "proof",
+       "fields": [
+        "cases",
+        "proofs.id",
+        "proofs.proves",
+        "proofs.covers",
+        "proofs.shows",
+        "proofs.checked_by",
+        "proofs.command"
+       ]
+      },
+      {
+       "record": "run",
+       "fields": [
+        "id",
+        "part",
+        "kind",
+        "case",
+        "values",
+        "output",
+        "pieces.version",
+        "from_commit",
+        "ended"
+       ]
+      },
+      {
+       "record": "parts",
+       "fields": [
+        "parts.id",
+        "parts.serves",
+        "parts.carries_over",
+        "across_parts"
+       ]
+      },
+      {
+       "record": "evidence",
+       "fields": [
+        "entries"
+       ]
+      },
+      {
+       "record": "requests",
+       "fields": [
+        "requests.id",
+        "requests.for",
+        "requests.asks",
+        "requests.about"
+       ]
+      },
+      {
+       "record": "kept",
+       "fields": [
+        "kept.id",
+        "kept.for",
+        "kept.answer",
+        "kept.about",
+        "kept.given",
+        "kept.on"
+       ]
+      },
+      {
+       "record": "team-kept",
+       "fields": [
+        "kept.id",
+        "kept.asks",
+        "kept.answer",
+        "kept.about",
+        "kept.given",
+        "kept.on"
+       ]
+      }
+     ],
+     "writes": [
+      {
+       "record": "evidence",
+       "fields": [
+        "entries.proof",
+        "entries.case",
+        "entries.rests_on",
+        "entries.verdict",
+        "entries.by",
+        "entries.why"
+       ]
+      },
+      {
+       "record": "reviews",
+       "fields": [
+        "reviews.file",
+        "reviews.outcome",
+        "reviews.picked",
+        "reviews.by",
+        "reviews.on",
+        "reviews.why",
+        "reviews.shown"
+       ]
+      }
+     ],
+     "next": "where-the-switch-stands",
+     "serves": [
+      "UR-167"
+     ],
+     "level": "serious"
+    },
+    {
+     "id": "approve-the-move",
+     "true_once_done": "Whoever stated the goal has seen the last records carried over and proven, what moving the live place does there, and the way back, and approved the move or turned it down with why.",
+     "who": "a workflow",
+     "uses": "the-persons-part",
+     "enters_at": "who-takes-it",
+     "reads": [
+      {
+       "record": "goal",
+       "fields": [
+        "replaces.repository",
+        "replaces.place"
+       ]
+      },
+      {
+       "record": "evidence",
+       "fields": [
+        "entries.proof",
+        "entries.verdict",
+        "entries.why"
+       ]
+      },
+      {
+       "record": "available",
+       "fields": [
+        "places.id",
+        "places.provider",
+        "places.identifier",
+        "places.region",
+        "places.acting_there",
+        "places.leaves"
+       ]
+      },
+      {
+       "record": "kept",
+       "fields": [
+        "kept.how"
+       ]
+      },
+      {
+       "record": "reviews",
+       "fields": [
+        "reviews.outcome"
+       ]
+      }
+     ],
+     "writes": [
+      {
+       "record": "reviews",
+       "fields": [
+        "reviews.file",
+        "reviews.outcome",
+        "reviews.picked",
+        "reviews.by",
+        "reviews.on",
+        "reviews.why",
+        "reviews.shown"
+       ]
+      }
+     ],
+     "outcomes": [
+      {
+       "when": "approved: move it now",
+       "to": "where-the-switch-stands",
+       "decides_on": [
+        "reviews:reviews.outcome"
+       ]
+      },
+      {
+       "when": "turned down, with why: kept by keeping-watch as a correction, and the way back used",
+       "to": "where-the-switch-stands",
+       "decides_on": [
+        "reviews:reviews.outcome"
+       ]
+      }
+     ],
+     "serves": [
+      "UR-167"
+     ],
+     "level": "serious",
+     "checks": [
+      "R-8 (after, by a tool): the-persons-part's check of the answer takes only this step's outcomes as answers, from the signed-in person.",
+      "R-9 for move-the-live-place, at severe: this approval, in this switch, before it acts at the live place.",
+      "Inside the-persons-part: decide and check-the-decision carry the person's own checks; this step names only what is asked and shown."
+     ],
+     "person": {
+      "asks": "Move <the live place> to the new application now?",
+      "shown": [
+       "each evidence entry of the parts carrying the records over, on the final records (verdict, why)",
+       "what moving does at the live place: available.places provider, identifier and region, what acting there does and what leaves the team",
+       "the way back, kept until the old one is retired: the old application, frozen, its repository not archived, pointed back to through its own deploy and unfrozen as kept.how says it was frozen",
+       "that from then on every change is proven and deployed from the new repository, with no new repository and no switch again"
+      ],
+      "kept_in": "reviews (outcome, why, by, on, shown), in clade/reviews.json"
+     },
+     "meets_person": "Shown the last records carried over and proven, what moving the live place does, and the way back kept until the old one is retired, and asked to move it now or turn it down."
+    },
+    {
+     "id": "move-the-live-place",
+     "true_once_done": "The live place the goal replaces serves the new application, put there as approved through the deploy its repository runs on GitHub, and takes each push to its main from then on; what the deploy did is kept in the run, one that failed as failed.",
+     "who": "tool",
+     "uses": "run-the-part",
+     "place": "clade-api",
+     "reads": [
+      {
+       "record": "goal",
+       "fields": [
+        "replaces.place"
+       ]
+      },
+      {
+       "record": "available",
+       "fields": [
+        "places.id",
+        "places.identifier",
+        "places.acting_there"
+       ]
+      },
+      {
+       "record": "reviews",
+       "fields": [
+        "reviews.outcome",
+        "reviews.shown"
+       ]
+      },
+      {
+       "record": "run",
+       "fields": [
+        "checks_passed",
+        "ended"
+       ]
+      },
+      {
+       "record": "design",
+       "fields": [
+        "workflows.id",
+        "workflows.steps.id"
+       ]
+      }
+     ],
+     "writes": [
+      {
+       "record": "run",
+       "fields": {
+        "id": [
+         "outside:clock",
+         "run:signed_in"
+        ],
+        "signed_in": [
+         "outside:github"
+        ],
+        "way": [
+         "design:workflows.id"
+        ],
+        "step": [
+         "design:workflows.steps.id"
+        ],
+        "kind": [],
+        "pieces": [
+         "design:workflows.steps.id",
+         "outside:clock",
+         "outside:github"
+        ],
+        "checks_passed": [
+         "outside:github",
+         "outside:production"
+        ],
+        "output": [
+         "outside:github"
+        ],
+        "from_commit": [
+         "outside:github"
+        ],
+        "ended": [
+         "run:checks_passed",
+         "reviews:reviews.outcome",
+         "reviews:reviews.shown",
+         "available:places.id",
+         "available:places.acting_there",
+         "goal:replaces.place"
+        ]
+       }
+      },
+      {
+       "record": "available",
+       "fields": {
+        "places.main_deploys": [
+         "goal:replaces.place",
+         "available:places.id",
+         "available:places.identifier",
+         "reviews:reviews.outcome",
+         "run:checks_passed"
+        ]
+       },
+       "on": [
+        "moved: the new application answers at the live place"
+       ]
+      }
+     ],
+     "outcomes": [
+      {
+       "when": "moved: the new application answers at the live place",
+       "to": "where-the-switch-stands",
+       "decides_on": [
+        "run:checks_passed",
+        "run:ended",
+        "available:places.id"
+       ]
+      },
+      {
+       "when": "the deploy failed, the new one does not answer there, or refused: still broken, which keeping-watch keeps, and the way back asked for at once",
+       "to": "where-the-switch-stands",
+       "decides_on": [
+        "run:checks_passed",
+        "run:ended",
+        "available:places.id",
+        "reviews:reviews.outcome"
+       ]
+      }
+     ],
+     "serves": [
+      "UR-167"
+     ],
+     "level": "severe",
+     "checks": [
+      "R-1 (during, by run-the-part): a failed deploy, a new application not answering there, or a refusal is kept as failed, and where-the-switch-stands asks for the way back at once.",
+      "R-3: where-the-switch-stands, the tool step on its only way in, checks the move was approved in this switch.",
+      "R-9 (the person, at severe; before): approve-the-move, in this switch, before it acts at the live place."
+     ]
+    },
+    {
+     "id": "go-back",
+     "true_once_done": "The way back is used: whoever the one rule names has pointed the live place back to the old application through its own repository's deploy where it had moved, unfrozen it, and said done and how; the switch waits until what failed is put right.",
+     "who": "a workflow",
+     "uses": "the-persons-part",
+     "enters_at": "take-the-questions",
+     "reads": [
+      {
+       "record": "goal",
+       "fields": [
+        "replaces.repository",
+        "replaces.place"
+       ]
+      },
+      {
+       "record": "kept",
+       "fields": [
+        "kept.how"
+       ]
+      },
+      {
+       "record": "run",
+       "fields": [
+        "way",
+        "step",
+        "ended",
+        "checks_passed"
+       ]
+      }
+     ],
+     "writes": [
+      {
+       "record": "requests",
+       "fields": [
+        "requests.id",
+        "requests.kind",
+        "requests.for",
+        "requests.asks",
+        "requests.given",
+        "requests.why_a_person",
+        "requests.options",
+        "requests.recommended",
+        "requests.holds_for",
+        "requests.passed",
+        "requests.reply"
+       ]
+      },
+      {
+       "record": "kept",
+       "fields": [
+        "kept.id",
+        "kept.for",
+        "kept.answer",
+        "kept.by",
+        "kept.on",
+        "kept.how"
+       ]
+      }
+     ],
+     "next": "end",
+     "serves": [
+      "UR-167"
+     ],
+     "level": "serious",
+     "checks": [
+      "Inside the-persons-part: each of its steps carries the checks its kind and level need.",
+      "R-8: where-the-switch-stands starts the switch again from the freeze only once this task is done and what failed is put right."
+     ],
+     "person": {
+      "asks": "The switch stopped: <what failed or was turned down>. Use the way back: point <the live place> back to the old application where it had moved, and unfreeze it; then say done and how.",
+      "shown": [
+       "what failed or was turned down, and that keeping-watch keeps it to be put right at its root",
+       "whether the live place had moved to the new application, from the run of move-the-live-place",
+       "how the old application was frozen (kept.how), to undo it the same way, and its repository's own deploy, which points the live place back",
+       "that the switch starts again from the freeze once what failed is put right, carrying over only what was written since"
+      ],
+      "kept_in": "kept (answer and how), beside its request in the goal's folder"
+     },
+     "meets_person": "Told the switch stopped and why, asked to point the live place back to the old application where it had moved and unfreeze it, and to say done and how."
+    },
+    {
+     "id": "retire-the-old",
+     "true_once_done": "Whoever stated the goal, once sure of the new application at the live place, has archived the old repository and retired the old application, ending the way back, or turned it down with why, so the way back is used.",
+     "who": "a workflow",
+     "uses": "the-persons-part",
+     "enters_at": "who-takes-it",
+     "reads": [
+      {
+       "record": "goal",
+       "fields": [
+        "replaces.repository",
+        "replaces.place"
+       ]
+      },
+      {
+       "record": "run",
+       "fields": [
+        "id",
+        "way",
+        "step",
+        "output",
+        "checks_passed"
+       ]
+      },
+      {
+       "record": "noticed",
+       "fields": [
+        "id",
+        "seen"
+       ]
+      },
+      {
+       "record": "reviews",
+       "fields": [
+        "reviews.outcome"
+       ]
+      }
+     ],
+     "writes": [
+      {
+       "record": "reviews",
+       "fields": [
+        "reviews.file",
+        "reviews.outcome",
+        "reviews.picked",
+        "reviews.by",
+        "reviews.on",
+        "reviews.why",
+        "reviews.shown"
+       ]
+      }
+     ],
+     "outcomes": [
+      {
+       "when": "retired: the old repository archived, which ends the way back",
+       "to": "where-the-switch-stands",
+       "decides_on": [
+        "reviews:reviews.outcome"
+       ]
+      },
+      {
+       "when": "turned down, with why: the new one must not stay, so the way back is used, kept by keeping-watch as a correction",
+       "to": "where-the-switch-stands",
+       "decides_on": [
+        "reviews:reviews.outcome"
+       ]
+      }
+     ],
+     "serves": [
+      "UR-167"
+     ],
+     "level": "serious",
+     "checks": [
+      "R-8 (after, by a tool): the-persons-part's check of the answer takes only this step's outcomes as answers, from the signed-in person.",
+      "Inside the-persons-part: decide and check-the-decision carry the person's own checks; this step names only what is asked and shown."
+     ],
+     "person": {
+      "asks": "Once you are sure of the new application at <the live place>: archive <the old repository> and retire the old application, ending the way back? Or use the way back?",
+      "shown": [
+       "what the move did at the live place, from its run (run.output, run.checks_passed)",
+       "each thing noticed against the new application since the move (noticed.seen)",
+       "that the old application stays frozen, its repository not archived, as the way back until this is answered",
+       "how to archive goal.replaces.repository on GitHub, which ends the way back for good"
+      ],
+      "kept_in": "reviews (outcome, why, by, on, shown), in clade/reviews.json"
+     },
+     "meets_person": "Asked, once sure of the new application at the live place, to archive the old repository and retire the old one, ending the way back, or to use the way back."
     }
    ]
   },
@@ -52407,12 +53808,12 @@
    },
    {
     "name": "Each application's repository",
-    "holds": "The repository the app already lives in: clade/team-link.json naming the team's repository, clade/pinned/ (the released version of Clade a Developer chose), clade/reviews.json, and clade/<goal>/ for each of its goals, with Clade's hooks, the agent's settings denying it file edits, and its checks on GitHub.",
-    "made": "When a Developer sets it up for Clade, through setting up an application's repository.",
+    "holds": "The repository the app lives in, or, for an application rebuilt to take over from one in use, a new one, as altio-platform is: clade/team-link.json naming the team's repository, clade/pinned/ (the released version of Clade a Developer chose), clade/reviews.json, and clade/<goal>/ for each of its goals, with Clade's hooks, the agent's settings denying it file edits, and its checks on GitHub.",
+    "made": "When a Developer sets it up for Clade, through setting up an application's repository; for a rebuilt application, a new one the person makes private and empty first, as altio-platform is.",
     "folders": [
      {
       "path": "(the application's own code)",
-      "holds": "The application Clade builds from its goal, in its own structure. Code already there is read only as a reference for what it does, never copied, changed or taken as a bar; the old application runs until the new one's proof shows the goal reached, then the team switches over (decision 69)."
+      "holds": "The application Clade builds from its goal, in its own structure. Code already there, or in the one goal.replaces names, is read only as a reference for what it does, never copied, changed or a bar; the old one runs until the new one is proven, then is replaced at switching over (decisions 69, 79)."
      },
      {
       "path": "clade/team-link.json",
@@ -52446,7 +53847,7 @@
    },
    {
     "name": "altio-platform",
-    "holds": "The repository of Altio Platform, the first team's first application goal, set up by set-up-an-apps-repository, its Clade run from Clade's main until build step 16. Built from scratch from its goal: Altio-AI/altio, today's code, is named for the goal only as a reference, read for what the code does, never its structure, nothing written back.",
+    "holds": "The repository of Altio Platform, the first team's first application goal, set up by set-up-an-apps-repository, its Clade run from Clade's main until build step 16. Built from scratch from its goal: Altio-AI/altio, today's code, is named for the goal only as a reference, read for what the code does, never its structure, nothing written back. Its goal names the application it replaces (goal.replaces), which it takes over from at switching over once proven, never deploying to its live place before (decision 79).",
     "made": "At build step 6, by hand, private and empty, in Altio-AI, the team's GitHub organization; its goal is stated at build step 8."
    },
    {
@@ -52616,9 +54017,9 @@
   },
   {
    "order": 13,
-   "builds": "Proving the goal: prove-the-goal, its judge page, and telling the person the verdict; and the view's pages of each part's measures, of what could go wrong, and of every duty across the team, with its audit pack.",
+   "builds": "Proving the goal: prove-the-goal, its judge page, and telling the person the verdict; and the view's pages of each part's measures, of what could go wrong, and of every duty across the team, with its audit pack; and switching over, for a goal that replaces an application in use.",
    "how": "By Clade's own workflows, the agent only running them: reaching-each-part takes it as Clade's next part; doing-each-part's worker builds each piece on the open model in a closed room; Evren reads its code and approves its first real run before take-effect commits it.",
-   "proves": "Altio Platform's goal is told reached or not, with each open entry and each case's proof; the second open model judges what the first made; each piece reaches readiness 6; an audit pack of its duties picked is built within 10 minutes, holding only those.",
+   "proves": "Altio Platform's goal is told reached or not, with each open entry and each case's proof; the second open model judges what the first made; each piece reaches readiness 6, none at the live place it replaces; an audit pack of its duties picked is built within 10 minutes, holding only those.",
    "uses": [
     "prove-the-goal",
     "run-a-worker",
