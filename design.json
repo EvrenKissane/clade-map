@@ -53509,6 +53509,19 @@
     "answer": "Yes, narrowed: every session's first line names the repository it is in, with a way to switch; setting Clade up in a repository names it first and waits for a yes, once; later changes are not asked about apart, each already coming to the person in its own review. Needs UR-172, proposed. To build at the end of session 1.",
     "on": "11 Dec"
    }
+  },
+  {
+   "question": "Session 1: the first goal suggested to a person new to Clade is meant to come from the repository's own files, but its step reads only Clade's records; in an empty repository there is nothing to read.",
+   "options": [
+    "Where the repository holds code, the step reads its files, limited as decision 81 sets, and suggests a first goal from them; where it is empty, it suggests nothing and asks for the person's goal",
+    "Always ask, never suggest"
+   ],
+   "recommendation": "Read the files where there are any; ask where the repository is empty",
+   "why": "A suggestion drawn from nothing misleads; one drawn from the code helps a newcomer reach a first goal in the first session (UR-101), which this already serves.",
+   "settled": {
+    "answer": "Yes, as recommended: where the repository holds code, draft-a-first-goal reads its files, limited as decision 81 sets, and suggests a first goal from them; where it is empty, it suggests nothing and asks for the person's goal. Serves UR-101; no new need. To build at the end of session 1.",
+    "on": "11 Dec"
+   }
   }
  ],
  "repository": {
