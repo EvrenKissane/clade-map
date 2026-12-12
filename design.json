@@ -51847,7 +51847,7 @@
    "recommendation": "Keep everything under EvrenKissane until a teammate needs a role",
    "why": "It keeps the 9 Dec decision to start under his own account, and the design already falls back safely; the move comes with the first teammate who needs a role.",
    "settled": {
-    "answer": "Two organizations: Clade-AI ('Clade AI', new, free, made by Evren by hand) holds Clade's own repositories, clade and clade-library, for Clade's maintainers; Altio-AI, the team's existing organization (GitHub Team plan, Evren its admin), holds the team's: altio-team, altio-legal, altio-platform and later Open Altio's; each role Clade reads (Legal and compliance, Developers, Administrators) is one of the team's organization's teams. Today's repositories stay where they are, EvrenKissane/clade renamed clade-v1, read only; today's Altio Platform is Altio-AI/platform (Evren confirmed), read only as the reference for the new altio-platform. Replaces 9 Dec's 'under Evren's personal GitHub first'. To build into the design.",
+    "answer": "Two organizations: Clade-AI ('Clade AI', new, free, made by Evren by hand) holds Clade's own repositories, clade and clade-library, for Clade's maintainers; Altio-AI, the team's existing organization (GitHub Team plan, Evren its admin), holds the team's: altio-team, altio-legal, altio-platform and later Open Altio's; each role Clade reads (Legal and compliance, Developers, Administrators) is one of the team's organization's teams. Today's repositories stay where they are, EvrenKissane/clade renamed clade-v1, read only; today's Altio Platform is Altio-AI/altio, which preview runs, read only as the reference for the new altio-platform; Altio-AI/platform, which production still runs, goes to Altio-AI-Archive once production runs altio. Replaces 9 Dec's 'under Evren's personal GitHub first'. To build into the design.",
     "on": "11 Dec"
    }
   },
@@ -52296,7 +52296,7 @@
    },
    {
     "name": "altio-platform",
-    "holds": "The repository of Altio Platform, the first team's first application goal, set up by set-up-an-apps-repository, its Clade run from Clade's main until build step 16. Built from scratch from its goal: Altio-AI/platform, today's code, is named for the goal only as a reference, read for what the code does, never its structure, nothing written back.",
+    "holds": "The repository of Altio Platform, the first team's first application goal, set up by set-up-an-apps-repository, its Clade run from Clade's main until build step 16. Built from scratch from its goal: Altio-AI/altio, today's code, is named for the goal only as a reference, read for what the code does, never its structure, nothing written back.",
     "made": "At build step 6, by hand, private and empty, in Altio-AI, the team's GitHub organization; its goal is stated at build step 8."
    },
    {
@@ -52394,7 +52394,7 @@
    "order": 8,
    "builds": "Stating the goal: start-a-goal's words, the stating page with the software kind's page, and the goal's rules in check-a-record.",
    "how": "By hand from stating the goal in this design; Evren decides each change in the pane.",
-   "proves": "Stated for real on Clade's G-1 from Evren's words and on Altio Platform from his words, in altio-platform, Altio-AI/platform named for it only as a reference read for what its code does: each goal passes check-a-record and is agreed by its person, each run kept.",
+   "proves": "Stated for real on Clade's G-1 from Evren's words and on Altio Platform from his words, in altio-platform, Altio-AI/altio named for it only as a reference read for what its code does: each goal passes check-a-record and is agreed by its person, each run kept.",
    "uses": [
     "start-a-goal",
     "run-a-worker",
