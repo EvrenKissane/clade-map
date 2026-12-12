@@ -5413,5 +5413,45 @@
    }
   ],
   "goal_name": "Each person is led by their coding agent through every part, in their own way of working and in words they already know, and can carry on wherever anyone left off."
+ },
+ {
+  "id": "UR-173",
+  "needs": "To point Clade at anything they can see, an app or a page, and have Clade see it too.",
+  "true_when": "An app a goal names whose code Clade can read is run by Clade in a closed space on test data and seen screen by screen; a page only the person can open is read by their helper in their own browser, with their yes; Clade never asks for a password or signs in to a live app.",
+  "goals": [
+   "G-2"
+  ],
+  "level": "severe",
+  "risks": [
+   {
+    "misses": "Clade misses what an app or page they pointed to shows",
+    "reaches": [
+     "the work built on it"
+    ],
+    "harms_a_person": false,
+    "uses_up": [
+     "Evren's working time"
+    ],
+    "level": "serious",
+    "because": [
+     "kind drawn on: time",
+     "reaches: the work built on it"
+    ]
+   },
+   {
+    "misses": "Real people's data in a live app reached through Clade",
+    "reaches": [
+     "people outside the team"
+    ],
+    "harms_a_person": true,
+    "uses_up": [],
+    "level": "severe",
+    "because": [
+     "harms a person: True",
+     "reaches: people outside the team"
+    ]
+   }
+  ],
+  "goal_name": "The right goal for the problem is clearly stated."
  }
 ]

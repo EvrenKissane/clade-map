@@ -53597,7 +53597,7 @@
    "recommendation": "Run a copy from the code on test data",
    "why": "Clade has the code and already starts apps in closed rooms; asking a person to show what Clade can see itself wastes their time, and the live app may hold real people's data. Needs UR-173.",
    "settled": {
-    "answer": "Yes, as recommended: Clade runs a copy of a named app whose code it can read in a closed room on test data, driving each screen as drive-the-screens does and keeping what each shows for the goal; it says in plain words what stops it starting and suggests a way round; it never signs in to the live app; the goal writer suggests from it what the goal covers, each confirmed by the person, and later steps match the app against it. Needs UR-173, proposed. To build at the end of session 2.",
+    "answer": "Yes, as recommended: Clade runs a copy of a named app whose code it can read in a closed room on test data, driving each screen as drive-the-screens does and keeping what each shows for the goal; it says in plain words what stops it starting and suggests a way round; it never signs in to the live app; the goal writer suggests from it what the goal covers, each confirmed by the person, and later steps match the app against it. Needs UR-173, approved. To build at the end of session 2.",
     "on": "11 Dec"
    }
   },
@@ -53610,7 +53610,20 @@
    "recommendation": "The helper reads it in the person's own browser, with their yes",
    "why": "The person can already see the page; reading it where they are signed in shares only what they see, needs no password, and keeps every model of Clade's off the internet. Needs UR-173.",
    "settled": {
-    "answer": "Yes, as recommended, widened by Evren: whatever Clade cannot open (a page behind the person's sign-in, a locked zip, a file it cannot read) it names in plain words and offers every way in: for a page, with the person's yes, page by page, their helper reads it in their own browser and passes a copy through the connector; for anything, the person drops in the files themselves, such as a page saved as a PDF or a zip unzipped, kept with their words like any given file. Clade never asks for a password or holds a login to their accounts. A direct connection to a place a team uses often is one more connection, built when a team asks. Needs UR-173, proposed. To build at the end of session 2.",
+    "answer": "Yes, as recommended, widened by Evren: whatever Clade cannot open (a page behind the person's sign-in, a locked zip, a file it cannot read) it names in plain words and offers every way in: for a page, with the person's yes, page by page, their helper reads it in their own browser and passes a copy through the connector; for anything, the person drops in the files themselves, such as a page saved as a PDF or a zip unzipped, kept with their words like any given file. Clade never asks for a password or holds a login to their accounts. A direct connection to a place a team uses often is one more connection, built when a team asks. Needs UR-173, approved. To build at the end of session 2.",
+    "on": "11 Dec"
+   }
+  },
+  {
+   "question": "Session 2: anyone on the team may state a goal, and only they agree it; nothing else checks it first. Should someone else, such as a developer, approve a goal before Clade spends the team's time on it?",
+   "options": [
+    "No: anyone may state and agree a goal; each goal shows to the whole team in Clade's view, and what matters later (code going live, the switch, what it must comply with) already needs the right person's approval",
+    "Yes: a developer approves each new goal first"
+   ],
+   "recommendation": "No approval to start a goal",
+   "why": "Stating a goal costs little; every step with real effect is already approved by whoever answers for it.",
+   "settled": {
+    "answer": "No, as recommended: anyone on the team may state a goal and agree it without anyone else's approval; each goal shows to the whole team in Clade's view, and every step with real effect is approved later by whoever answers for it. Nothing to build: it is how the design works now.",
     "on": "11 Dec"
    }
   }
