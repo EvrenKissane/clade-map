@@ -53558,7 +53558,7 @@
    "recommendation": "Clade asks the Administrators itself and notices when it is done",
    "why": "The person may not know what to ask for, or who to ask; UR-154 already says an Administrator is asked directly, once, with who needs it and why.",
    "settled": {
-    "answer": "Yes, as recommended: Clade asks the team's Administrators itself, in a request in the team's repository naming them, saying which group to fill, what its person does, GitHub's page for it, and who is waiting; the person is told plainly that it was asked for them; Clade checks again when the request is closed and at each session's start, so no one says done; a person who is an Administrator is given the page alone. Serves UR-154 and UR-128; no new need. To build at the end of session 1.",
+    "answer": "Yes, as recommended, with Evren's addition: Clade asks the team's Administrators itself, in a request in the team's repository naming them, saying which group to fill, what its person does, GitHub's page for it, and who is waiting; the person is told where it was asked, with its link, and given a short message, ready to copy, for wherever their team talks; Clade checks again when the request is closed and at each session's start; an Administrator is given the page alone. Posting to Slack or email is one more connection, built when a team asks. Serves UR-154, UR-128.",
     "on": "11 Dec"
    }
   }
