@@ -53522,6 +53522,19 @@
     "answer": "Yes, as recommended: where the repository holds code, draft-a-first-goal reads its files, limited as decision 81 sets, and suggests a first goal from them; where it is empty, it suggests nothing and asks for the person's goal. Serves UR-101; no new need. To build at the end of session 1.",
     "on": "11 Dec"
    }
+  },
+  {
+   "question": "Session 1: the team's repository (such as altio-team, not Clade's shared library). As designed, a team with none must create it by hand on GitHub first, and one found from another application's repository in the same organization is linked without a word, which links the wrong team where one organization holds several.",
+   "options": [
+    "If the team has none, Clade offers to create it, private, by name, on one yes, with the person's access, or asks an Administrator once where the person cannot create repositories; one found on its own is named once as it is linked, so the person can say no and name theirs",
+    "As now: created by hand, linked without a word"
+   ],
+   "recommendation": "Clade creates it on a yes where it is missing, and names one it found as it links it",
+   "why": "Creating an empty repository is not something only a person can give (UR-166); naming the one found costs nothing and stops a wrong link where an organization holds several teams.",
+   "settled": {
+    "answer": "Yes, both: if the team has no team repository, Clade offers to create it, private, by name, on one yes, with the person's access, or asks an Administrator once where the person cannot create repositories; one found from another application's repository is named once as it is linked, so the person can say no and name theirs. No new need (UR-128, UR-154, UR-166). To build at the end of session 1.",
+    "on": "11 Dec"
+   }
   }
  ],
  "repository": {
