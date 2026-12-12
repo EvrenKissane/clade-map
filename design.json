@@ -53548,6 +53548,19 @@
     "answer": "Evren, 11 Dec: everything Clade's agent says, shows or asks is said as plainly as to a five-year-old: everyday words; a word it must use explained in a few plain words the first time, unless the person knows it or asks for less, kept as their way of working; technical detail only when asked. UR-100 reworded, approved. To build at the end of session 1.",
     "on": "11 Dec"
    }
+  },
+  {
+   "question": "Session 1: where the team's Developers or Legal and compliance holds no one, give-the-roles tells the person which and has them carry it to an Administrator and say when it is done, against UR-154, which asks an Administrator directly, with who needs it and why.",
+   "options": [
+    "Clade asks the team's Administrators itself, as UR-154 says: a request in the team's repository naming them, saying which group to fill, what that person does, GitHub's page for it, and who is waiting; the person is told plainly that it was asked for them; Clade checks again when the request is closed and at each session's start; a person who is an Administrator is given the page alone",
+    "As now: the person carries it and says done"
+   ],
+   "recommendation": "Clade asks the Administrators itself and notices when it is done",
+   "why": "The person may not know what to ask for, or who to ask; UR-154 already says an Administrator is asked directly, once, with who needs it and why.",
+   "settled": {
+    "answer": "Yes, as recommended: Clade asks the team's Administrators itself, in a request in the team's repository naming them, saying which group to fill, what its person does, GitHub's page for it, and who is waiting; the person is told plainly that it was asked for them; Clade checks again when the request is closed and at each session's start, so no one says done; a person who is an Administrator is given the page alone. Serves UR-154 and UR-128; no new need. To build at the end of session 1.",
+    "on": "11 Dec"
+   }
   }
  ],
  "repository": {
