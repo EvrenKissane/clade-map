@@ -52055,6 +52055,19 @@
     "answer": "Yes, as recommended: each step a person does keeps what it was given, their answer and why; a model learned from those runs beside them, its agreement measured, and takes the step once it agrees enough times in a row at the step's level; anything new or unlike what it learned still comes to them the first time; a trained model is a way like any other; a step at severe stays the person's. Needs UR-166, proposed for approval. To build with walk 1's rulings.",
     "on": "11 Dec"
    }
+  },
+  {
+   "question": "Session 1: who may use the hosted Clade? Nothing stops any GitHub organization installing Clade's app and using the hosted API, on the first team's GPU server, without Clade's maintainers' permission; a self-run API is already refused releases without a subscription.",
+   "options": [
+    "The hosted API keeps a list of GitHub organizations Clade's maintainers approved, and refuses sign-ins and background work for any other installation, saying who to ask",
+    "Make Clade's app installable only by approved organizations"
+   ],
+   "recommendation": "The hosted API keeps a list of approved organizations and refuses every other installation",
+   "why": "GitHub lets any organization install an app other teams can install, so only the API can turn others away. Needs UR-170.",
+   "settled": {
+    "answer": "Yes, as recommended: the hosted API keeps a list of GitHub organizations Clade's maintainers approved and refuses sign-ins and background work for any other installation of Clade's app, saying who to ask. Needs UR-170, proposed. To build.",
+    "on": "11 Dec"
+   }
   }
  ],
  "repository": {
