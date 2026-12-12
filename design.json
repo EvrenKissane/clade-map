@@ -56191,6 +56191,19 @@
     "answer": "Yes, as recommended (Evren, 12 Dec): trust per kind, a kind being the file's language and the change's purpose, risk staying the step's level; a change with any unearned file goes to a Developer whole, unearned files first and open, earned ones folded with the model's answer and why; correcting a folded file resets that kind's count; one kind at a time for every learned step. UR-166 reworded, approved. To build with session 3.",
     "on": "12 Dec"
    }
+  },
+  {
+   "question": "The optimizer talk (12 Dec): should Clade keep what matters more and what is never allowed as weights and rules at each level, and settle a choice they decide instead of asking? A test of the 99 settled decisions found 54 to 60 needed nothing new from the person.",
+   "options": [
+    "The simple cost function: weights (what comes first) and rules (never and always) kept at four levels, each over the one above: Clade's defaults, the team, the goal, the person; a choice below severe they decide is settled by Clade, naming the weight or rule that decided, shown with a way to undo it, an undo kept and counted against it; a person is asked only what they leave open, a missing piece or clash, or a severe step; each answer kept at the level it holds for, as a weight, rule or fact",
+    "As now: each choice asked"
+   ],
+   "recommendation": "The simple cost function",
+   "why": "Most choices follow from what the person already said (the sorting test); asking them again spends the person's time (A-14) for nothing, against G-8 and UR-166; severe steps and anything open still reach a person, and an undo is the loss that tells a weight was wrong.",
+   "settled": {
+    "answer": "Yes, the simple version (Evren, 12 Dec): weights and rules at four levels, each over the one above (Clade, team, goal, person); a choice below severe they decide is settled by Clade, naming which, shown with undo, an undo counted against it; a person asked only what they leave open, a missing piece or clash, or a severe step; each answer kept at its level. Needs UR-175, approved. To build tonight.",
+    "on": "12 Dec"
+   }
   }
  ],
  "repository": {

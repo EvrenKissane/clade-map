@@ -5489,5 +5489,56 @@
    }
   ],
   "goal_name": "Any goal a person states is reached, kept reached, and reached better each time."
+ },
+ {
+  "id": "UR-175",
+  "needs": "To say once what matters more and what is never allowed, for the team, a goal and themselves, and have Clade settle each choice those decide.",
+  "true_when": "Weights and rules are kept at four levels, each over the one above: Clade, the team, the goal, the person; a choice below severe they decide is settled by Clade, naming the weight or rule, shown with a way to undo it; only what they leave open, or a severe step, is asked.",
+  "goals": [
+   "G-8"
+  ],
+  "level": "severe",
+  "risks": [
+   {
+    "misses": "A choice is settled by a weight or rule that does not decide it",
+    "reaches": [
+     "the work built on it"
+    ],
+    "harms_a_person": false,
+    "uses_up": [
+     "Evren's working time"
+    ],
+    "level": "serious",
+    "because": [
+     "kind drawn on: time",
+     "reaches: the work built on it"
+    ]
+   },
+   {
+    "misses": "A severe step is settled without the person",
+    "reaches": [
+     "people outside the team"
+    ],
+    "harms_a_person": false,
+    "uses_up": [],
+    "level": "severe",
+    "because": [
+     "reaches: people outside the team"
+    ]
+   },
+   {
+    "misses": "A person is asked what their weights and rules already settle",
+    "reaches": [],
+    "harms_a_person": false,
+    "uses_up": [
+     "Evren's working time"
+    ],
+    "level": "minor",
+    "because": [
+     "kind drawn on: time"
+    ]
+   }
+  ],
+  "goal_name": "Each person is asked only what other means have not yet shown they can settle, with each thing a person settles kept so that other means can settle that thing next time."
  }
 ]
