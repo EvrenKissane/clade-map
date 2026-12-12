@@ -5114,5 +5114,79 @@
    }
   ],
   "goal_name": "Each person is asked only what other means have not yet shown they can settle, with each thing a person settles kept so that other means can settle that thing next time."
+ },
+ {
+  "id": "UR-167",
+  "needs": "To have a rebuilt application take over from the old one without its users losing any data or service, with a way back.",
+  "true_when": "The live address moves to a rebuilt application only once its goal is proven; the old one is frozen first, every record written to it since the last carry-over is carried and proven, and a way back is kept until the person retires the old one.",
+  "goals": [
+   "G-188"
+  ],
+  "level": "severe",
+  "risks": [
+   {
+    "misses": "Records written to the old app after the last carry-over are lost",
+    "reaches": [
+     "people outside the team",
+     "the work built on it"
+    ],
+    "harms_a_person": false,
+    "uses_up": [
+     "Evren's working time"
+    ],
+    "level": "severe",
+    "because": [
+     "kind drawn on: time",
+     "reaches: people outside the team, the work built on it"
+    ]
+   },
+   {
+    "misses": "The live address moves before the new app is proven",
+    "reaches": [
+     "people outside the team"
+    ],
+    "harms_a_person": false,
+    "uses_up": [
+     "Evren's working time"
+    ],
+    "level": "severe",
+    "because": [
+     "kind drawn on: time",
+     "reaches: people outside the team"
+    ]
+   },
+   {
+    "misses": "No way back when the new app fails in production",
+    "reaches": [
+     "people outside the team"
+    ],
+    "harms_a_person": false,
+    "uses_up": [
+     "Evren's working time"
+    ],
+    "level": "severe",
+    "because": [
+     "kind drawn on: time",
+     "reaches: people outside the team"
+    ]
+   },
+   {
+    "misses": "The old app keeps taking writes after the switch",
+    "reaches": [
+     "the work built on it",
+     "people outside the team"
+    ],
+    "harms_a_person": false,
+    "uses_up": [
+     "Evren's working time"
+    ],
+    "level": "severe",
+    "because": [
+     "kind drawn on: time",
+     "reaches: the work built on it, people outside the team"
+    ]
+   }
+  ],
+  "goal_name": "Where a goal replaces something already in use, the new one takes its place only once the goal is proven, with every record carried over and a way back kept until the old one is retired."
  }
 ]

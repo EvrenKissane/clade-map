@@ -51968,7 +51968,11 @@
     "Each part deploys to production as soon as it is ready"
    ],
    "recommendation": "A pre-switch place with named users, each use read into runs through GitHub; realistic runs at the staging copy",
-   "why": "Trust must come from real use, which tests are not; deploying part by part breaks decision 69. A screen that signs in through a customer's identity provider can only be driven where that provider is reachable, which a closed room is not. (W1-01, W1-12)"
+   "why": "Trust must come from real use, which tests are not; deploying part by part breaks decision 69. A screen that signs in through a customer's identity provider can only be driven where that provider is reachable, which a closed room is not. (W1-01, W1-12)",
+   "settled": {
+    "answer": "Every version is proven by tests: alone, joined, and realistic, the realistic runs at the change's own preview address, one per branch, on test data only, taken down when the branch merges or is dropped, its cost counted against the limit. Real use happens in production; only for the one-time switch, each part has one real use checked by the person, by people they name, at a pre-switch address on carried-over data. The app records each use, and the repository's own scheduled job on GitHub reads them into Clade's runs daily, Clade holding no cloud credentials. Needs UR-168, proposed. To build with walk 1's rulings.",
+    "on": "11 Dec"
+   }
   },
   {
    "question": "Walk 1: should the models that build a piece or propose ways for an app part see the app's code? Today they are sent records only, never the code earlier parts put on main, nor the old app named as the reference.",
