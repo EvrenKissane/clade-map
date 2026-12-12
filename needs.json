@@ -5259,5 +5259,47 @@
    }
   ],
   "goal_name": "Each part is reached by the way chosen for it, with its guards in place."
+ },
+ {
+  "id": "UR-170",
+  "needs": "To decide which teams may use the hosted Clade.",
+  "true_when": "The hosted API serves only GitHub organizations Clade's maintainers have approved; a sign-in or background work from any other installation of Clade's app is refused, saying who to ask.",
+  "goals": [
+   "G-183"
+  ],
+  "level": "serious",
+  "risks": [
+   {
+    "misses": "A team not approved uses the hosted Clade",
+    "reaches": [
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [
+     "Hours a day the GPU server is on"
+    ],
+    "level": "serious",
+    "because": [
+     "kind drawn on: hardware",
+     "reaches: other goals"
+    ]
+   },
+   {
+    "misses": "An approved team refused",
+    "reaches": [
+     "the work built on it"
+    ],
+    "harms_a_person": false,
+    "uses_up": [
+     "Evren's working time"
+    ],
+    "level": "serious",
+    "because": [
+     "kind drawn on: time",
+     "reaches: the work built on it"
+    ]
+   }
+  ],
+  "goal_name": "Each person acts only as themselves, with only their own access; the team's work stays within the team, and only what the work needs is sent out."
  }
 ]
