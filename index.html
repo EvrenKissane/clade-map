@@ -1,4 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>:root{color-scheme:light;box-sizing:border-box}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<meta charset="utf-8">
 <title>Clade Map</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -319,7 +320,7 @@ svg text { font-family: var(--body); }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 
 /* Which fields lead where: one step, its fields on the left, what it concludes on the right */
-.fieldmap { position: fixed; inset: 0; z-index: 40; background: var(--ground); display: grid; grid-template-rows: auto auto minmax(0, 1fr); }
+.fieldmap { position: fixed; inset: 0; z-index: 40; background: var(--ground); display: grid; grid-template-rows: auto minmax(0, 1fr); }
 .fieldmap .fhd { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; padding: 10px max(16px, env(safe-area-inset-right, 0px)) 10px max(16px, env(safe-area-inset-left, 0px)); background: var(--surface); border-bottom: 1px solid var(--line); }
 .fieldmap .fhd h2 { margin: 0; font-family: var(--disp); font-size: 18px; font-weight: 600; line-height: 1.2; }
 .fieldmap .fhd .sub { color: var(--muted); font-size: 13px; }
@@ -355,15 +356,89 @@ svg text { font-family: var(--body); }
 .fsvg .out .oto { font: 600 13px var(--body); fill: var(--ink); }
 .fsvg .out .owhen { font: 400 12px var(--body); fill: var(--muted); }
 .fsvg .out.on rect.box, .fsvg .frow.on .port { stroke: var(--ink); stroke-width: 2; }
-.fsvg .edge { fill: none; stroke: var(--ink); stroke-opacity: 0.42; stroke-width: 1.4; }
-.fsvg .edge.data { stroke-dasharray: 5 4; stroke-opacity: 0.38; }
-.fsvg .edge.wide { stroke-dasharray: 1.5 3.5; stroke-opacity: 0.32; }
-.flegend .edge { stroke: var(--ink); stroke-width: 1.6; }
+/* only the lines of what is chosen are drawn */
+.fsvg .edge { display: none; fill: none; stroke: var(--ink); stroke-opacity: 0.85; stroke-width: 1.8; }
+.fsvg .edge.on { display: inline; }
+.fsvg .edge.data { stroke-dasharray: 5 4; stroke-opacity: 0.6; }
+.fsvg .edge.wide { stroke-dasharray: 1.5 3.5; stroke-opacity: 0.6; }
+.flegend .edge { fill: none; stroke: var(--ink); stroke-width: 1.6; }
 .flegend .edge.data { stroke-dasharray: 5 4; }
 .flegend .edge.wide { stroke-dasharray: 1.5 3.5; }
-.fsvg.has-on .edge { stroke-opacity: 0.08; }
-.fsvg.has-on .edge.on { stroke-opacity: 0.95; stroke-width: 2.2; }
-.fsvg.has-on .frow:not(.on), .fsvg.has-on .out:not(.on) { opacity: 0.45; }
+.fsvg.has-on .frow:not(.on), .fsvg.has-on .out:not(.on), .fsvg.has-on .mid:not(.on) { opacity: 0.5; }
+.fsvg .frow, .fsvg .out, .fsvg .mid { cursor: pointer; outline: none; }
+.fsvg .frow:focus-visible rect.hit, .fsvg .out:focus-visible rect.box, .fsvg .mid:focus-visible rect.box { stroke: var(--ink); stroke-width: 2px; }
+.fsvg .frow.pinned rect.hit { fill: var(--hl-soft); stroke: var(--ink); stroke-width: 1.5px; }
+.fsvg .out.pinned rect.box { stroke: var(--ink); stroke-width: 2.5px; fill: var(--hl-soft); }
+.fsvg .fp { font-family: var(--body); }
+.fsvg .fcode { font: 400 10.5px var(--mono); fill: var(--faint); }
+.fsvg .rname .fcode { font-size: 11px; font-weight: 400; }
+.fsvg .grp .rname { font: 600 13px var(--body); }
+.fsvg .frow .fname { font: 400 12.5px var(--body); }
+.fsvg .frow.ended rect.hit { fill: var(--hl-soft); stroke: var(--line-strong); stroke-dasharray: 3 2; }
+.fsvg .frow.ended .fp { font-style: italic; }
+.fsvg .mid.ended rect.box { stroke-dasharray: 3 2; fill: var(--hl-soft); }
+.fsvg .mid.ended .fp { font-style: italic; }
+.fsvg .out .onum { font: 500 12px var(--mono); fill: var(--muted); }
+.fsvg .grp.page rect.box { fill: var(--ground); }
+/* the rules, first */
+.fieldmap .fbody { scroll-behavior: auto; }
+.fieldmap .rules { max-width: 1080px; margin: 0 auto; padding: 16px max(16px, env(safe-area-inset-right, 0px)) 20px max(16px, env(safe-area-inset-left, 0px)); display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr); }
+.rules .sec { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; }
+.rules .sec h3 { margin: 0; font: 600 15px var(--disp); }
+.rules .hint { color: var(--muted); font-size: 12.5px; }
+.rtable { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.rhead, .rrow { display: grid; grid-template-columns: 26px minmax(0, 1fr) minmax(140px, 24%); gap: 14px; padding: 10px 14px; align-items: start; }
+.rhead { font: 600 10.5px var(--body); letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); background: var(--band); padding-block: 6px; }
+.rrow { border-top: 1px solid var(--line); }
+.rrow[data-i] { cursor: pointer; }
+.rrow[data-i]:hover { background: var(--hl-soft); }
+.rrow[aria-pressed="true"] { background: var(--hl-soft); box-shadow: inset 3px 0 0 var(--ink); }
+.rnum { font: 500 12px var(--mono); color: var(--muted); padding-top: 2px; }
+.rcond { display: grid; gap: 3px; min-width: 0; }
+.cond { font-size: 13.5px; line-height: 1.55; }
+.cond .and { display: inline-block; min-width: 30px; color: var(--muted); font-size: 12px; }
+.fp { color: var(--ink); }
+.fc { font: 400 11px var(--mono); color: var(--faint); margin-left: 5px; white-space: nowrap; }
+.op { color: var(--muted); }
+.op .val { color: var(--ink); }
+.val { display: inline-block; font-weight: 600; font-size: 12.5px; padding: 0 7px; margin-right: 3px; border-radius: 6px; background: var(--rec-soft); border: 1px solid var(--line-strong); line-height: 1.55; }
+.rwords { color: var(--muted); font-size: 12.5px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.wtext { font-size: 13.5px; }
+.decon { display: flex; flex-wrap: wrap; gap: 2px 12px; align-items: baseline; font-size: 12.5px; margin-top: 2px; }
+.decon .fp { color: var(--muted); }
+.lab2 { font: 600 10px var(--body); letter-spacing: 0.07em; text-transform: uppercase; color: var(--faint); }
+.dfield { white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+.rto { font-weight: 600; font-size: 13.5px; }
+.rto.end { color: var(--muted); font-weight: 500; }
+.tagq { justify-self: start; display: inline-block; margin: 3px 0 0; border: 1.5px dashed var(--line-strong); border-radius: 999px; padding: 0 9px; font-size: 11.5px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+.facts { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 12px 16px; margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px; }
+.facts dt { font: 600 10.5px var(--body); letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); padding-top: 3px; }
+.facts dd { margin: 0; font-size: 13.5px; min-width: 0; display: grid; gap: 4px; }
+.facts .muted, .rules .muted { color: var(--muted); }
+.facts .small { font-size: 12.5px; }
+ul.plain { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; }
+.rule { display: inline-block; font: 500 11px var(--mono); border: 1px solid var(--line-strong); border-radius: 5px; padding: 0 5px; margin-right: 7px; color: var(--ink); }
+ol.cases { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.case { display: inline-flex; align-items: baseline; gap: 7px; border: 1px solid var(--line); background: var(--ground); border-radius: 7px; padding: 3px 10px; font-size: 12.5px; font-weight: 600; cursor: pointer; }
+.case:hover, .case:focus-visible { border-color: var(--ink); background: var(--surface); }
+.case .rnum { padding: 0; font-weight: 500; }
+ul.known { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 5px; }
+ul.known li { display: flex; flex-wrap: wrap; gap: 2px 8px; align-items: baseline; }
+.kb { display: inline-block; font-size: 11px; font-weight: 600; border-radius: 999px; padding: 0 8px; border: 1.5px solid; white-space: nowrap; }
+.kb.bad { color: var(--s3); border-color: var(--s3); background: var(--s3-soft); }
+.kb.good { color: var(--s1); border-color: var(--s1); background: var(--s1-soft); }
+/* the lines, behind a button */
+.fieldmap .lines { border-top: 1px solid var(--line); background: var(--ground); padding-bottom: 24px; }
+.fieldmap .lhd { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 12px; padding: 9px 16px; background: var(--surface); border-bottom: 1px solid var(--line); font-size: 13.5px; }
+.fieldmap .lcap { flex: 1; min-width: 0; }
+.fieldmap .ltop { color: var(--muted); font-size: 12.5px; white-space: nowrap; }
+@media (max-width: 640px) {
+  .rhead { display: none; }
+  .rrow { grid-template-columns: 22px minmax(0, 1fr); gap: 4px 10px; }
+  .rto { grid-column: 2; }
+  .facts { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .facts dd { margin-bottom: 8px; }
+}
 .fsvg .stepnode rect { fill: var(--surface); stroke-width: 1.5; }
 .fsvg .stepnode text { font: 600 13px var(--body); fill: var(--ink); }
 .fsvg .stepnode .who { font: 400 11.5px var(--body); fill: var(--muted); }
@@ -521,7 +596,7 @@ function prose(t) { return esc(t).replace(NEED_RE, (id) => { const n = S.needs.g
 function tpSvg(kind) { return `<svg class="tp-ic" viewBox="-9 -9 18 18" aria-hidden="true"><circle r="8.5" fill="var(--person)"/><path d="${ICON[tpIcon(kind)]}" fill="none" stroke="var(--surface)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`; }
 
 /* ---------- state ---------- */
-const S = { D: null, needs: new Map(), session: [], sample: false, view: 'session', stack: [], scene: null, t: d3.zoomIdentity, run: 0, playing: false, cardAnchor: null, sel: null, layoutKey: '' };
+const S = { D: null, needs: new Map(), available: new Map(), session: [], sample: false, view: 'session', stack: [], scene: null, t: d3.zoomIdentity, run: 0, playing: false, cardAnchor: null, sel: null, layoutKey: '' };
 
 /* ---------- elements, zoom ---------- */
 const svg = d3.select('#map'), world = d3.select('#world'), pinned = d3.select('#pinned');
@@ -1377,7 +1452,7 @@ function buildWorkflow(id) {
       body: `${S.entryNote && S.entryNote.step === s.id ? `<p class="entrynote">You came in here: ${esc(S.entryNote.lines.join(' · '))}.</p>` : ''}<div class="pills"><span class="pill ${who.pill}">${esc(who.label)}</span>${s.level ? `<span class="pill ${esc(s.level)}" data-full="${esc(levelTip(s.level))}">${esc(s.level)}</span>` : ''}</div>
         <div class="row"><span class="lab">True once done</span><p>${prose(s.true_once_done)}</p></div>
         ${usesHtml ? `<div class="row"><span class="lab">Uses</span>${usesHtml}${s.how_run ? `<p class="muted" data-full="${esc(s.how_run)}">${esc(words(s.how_run, 24))}</p>` : ''}</div>` : ''}
-        ${arr(s.reads).length || arr(s.writes).length ? `<div class="go"><button class="btn" data-go="flow|${esc(wf.id)}|${esc(s.id)}">Which fields lead where</button></div>` : ''}
+        <div class="go"><button class="btn" data-go="flow|${esc(wf.id)}|${esc(s.id)}">Its rules${arr(s.reads).length || arr(s.writes).length ? ', and which fields lead where' : ''}</button></div>
         ${serves.length ? `<div class="row"><span class="lab">Serves ${serves.length} need${serves.length === 1 ? '' : 's'}</span>${needsHtml(serves)}</div>` : ''}
         ${s.who === 'a workflow' && designed(s.uses) ? `<div class="go"><button class="btn primary" data-go="enter|${esc(s.uses)}|${esc(s.id)}">Go into ${esc(wfName(s.uses))}</button></div>` : ''}`,
     }, it.p, avoidOf(stepId));
@@ -1751,11 +1826,11 @@ function buildDecisions() {
   return { caption: 'Click a question to see why it is recommended.' };
 }
 
-/* ---------- which fields lead where: one step, each field it reads drawn to what it concludes ---------- */
+/* ---------- one step: its rules first, then which fields lead where, behind a button ---------- */
 const flowEl = document.createElement('div'); flowEl.className = 'fieldmap'; flowEl.hidden = true;
-flowEl.setAttribute('role', 'dialog'); flowEl.setAttribute('aria-modal', 'true'); flowEl.setAttribute('aria-label', 'Which fields lead where');
+flowEl.setAttribute('role', 'dialog'); flowEl.setAttribute('aria-modal', 'true'); flowEl.setAttribute('aria-label', 'Its rules, and which fields lead where');
 document.body.appendChild(flowEl);
-const FL = { wf: null, step: null, back: null, pin: null };
+const FL = { wf: null, step: null, back: null, pin: null, lines: false, light: null };
 function fieldAt(rid, path) {
   const r = S.records.get(rid); if (!r) return null;
   let fs = arr(r.fields), f = null;
@@ -1763,8 +1838,8 @@ function fieldAt(rid, path) {
   return f;
 }
 const keyUnder = (a, b) => a === b || (b.endsWith(':') ? a.startsWith(b) : a.endsWith(':') ? b.startsWith(a) : a.startsWith(b + '.') || b.startsWith(a + '.'));
+const splitRef = (ref) => { const s = String(ref), i = s.indexOf(':'); return i < 0 ? [s, ''] : [s.slice(0, i), s.slice(i + 1)]; };
 function shownPath(rid, path) { const p = String(path).split('.'); return p.length > 1 && p[0] === rid ? p.slice(1).join('.') : String(path); }
-function typeShort(f) { if (!f) return ''; if (arr(f.choices).length) return 'one of ' + f.choices.length; const t = String(f.type || ''); return t === 'list of records' ? 'list' : t; }
 function fieldTip(rid, path, more) {
   const f = fieldAt(rid, path); const L = [`${rid} · ${shownPath(rid, path)}`];
   if (f) {
@@ -1778,15 +1853,103 @@ function recTip(rid) {
   const r = S.records.get(rid); if (!r) return rid;
   return [rid, 'Holds: ' + words(r.holds, 25), r.lives_in === 'within-a-run' ? 'Passed within one run, never kept' : S.places.get(r.lives_in) ? 'Kept in: ' + splitName(S.places.get(r.lives_in).name)[0] : ''].filter(Boolean).join('\n');
 }
-function outsideName(o) { return o === 'person' ? 'The person, in the chat' : o === 'clock' ? 'The clock' : S.places.has(o) ? splitName(S.places.get(o).name)[0] : o; }
+function outsideName(o) { const n = S.places.has(o) ? splitName(S.places.get(o).name)[0] : o; return o === 'person' ? 'the person, in the chat' : o === 'clock' ? 'the clock' : 'what ' + (/^[A-Z][a-z]/.test(n) ? n.charAt(0).toLowerCase() + n.slice(1) : n) + ' says'; }
 function flowRows(rid, fields) {
   let paths = arr(fields).map(String);
   if (!paths.length) { const rec = S.records.get(rid); paths = rec ? arr(rec.fields).map((f) => f.name) : []; }
   return paths;
 }
+/* A field's plain name, from the first clause of what it holds; its code name is shown small beside it. */
+const singular = (w) => { const s = String(w).replace(/[-_]+/g, ' '); return /ies$/.test(s) ? s.slice(0, -3) + 'y' : /(ss|us)$/.test(s) ? s : s.replace(/s$/, ''); };
+function plainName(rid, path) {
+  if (rid === 'outside') return outsideName(path);
+  if (rid === 'run' && path === 'ended') return 'how it ended';
+  const parts = String(path).split('.'), f = path ? fieldAt(rid, path) : null;
+  if (!path) { const r = S.records.get(rid); return r ? firstClause(r.holds).replace(/^./, (c) => c.toLowerCase()) : rid; }
+  if (!f || !f.holds) return human(parts[parts.length - 1]).toLowerCase();
+  let t = firstClause(f.holds).trim().replace(/\.$/, '');
+  if (/^its\s/i.test(t)) t = 'the ' + singular(parts.length > 1 ? parts[parts.length - 2] : rid) + "'s " + t.slice(4);
+  if (/^[A-Z][a-z]/.test(t)) t = t.charAt(0).toLowerCase() + t.slice(1);
+  const w = t.split(/\s+/); return w.length > 13 ? w.slice(0, 12).join(' ') + '…' : t;
+}
+function codeName(rid, path) { return rid === 'outside' ? 'from ' + path : path ? rid + '.' + shownPath(rid, path) : rid; }
+function fieldHtml(ref) {
+  const [rid, path] = splitRef(ref);
+  return `<span class="fp" data-full="${esc(rid === 'outside' ? outsideName(path) : fieldTip(rid, path))}">${esc(plainName(rid, path))}</span><code class="fc">· ${esc(codeName(rid, path))}</code>`;
+}
+/* One condition of an if or a done_when, in plain words. */
+const TESTS = ['is', 'in', 'not', 'empty', 'at_least', 'at_most'];
+function valText(v) { return v === true ? 'yes' : v === false ? 'no' : v === null ? 'nothing' : String(v); }
+function condHtml(c) {
+  if (!c || typeof c !== 'object') return `<span>${esc(String(c))}</span>`;
+  const [rid, path] = splitRef(c.field), f = fieldAt(rid, path), list = !!f && /^list/.test(String(f.type));
+  const test = TESTS.find((t) => t in c), v = c[test], val = (x) => `<b class="val">${esc(valText(x))}</b>`;
+  const op = {
+    is: () => (list ? 'holds ' : 'is ') + val(v),
+    in: () => (list ? 'holds one of ' : 'is one of ') + arr(v).map(val).join(' '),
+    not: () => (list ? 'does not hold ' : 'is not ') + val(v),
+    empty: () => (list ? (v ? 'holds nothing' : 'holds something') : v ? 'is not given' : 'is given'),
+    at_least: () => (list ? 'holds at least ' : 'is at least ') + val(v),
+    at_most: () => (list ? 'holds at most ' : 'is at most ') + val(v),
+  }[test];
+  return `${fieldHtml(c.field)} <span class="op">${op ? op() : esc(JSON.stringify(c))}</span>`;
+}
+function condsHtml(cs) { return arr(cs).map((c, i) => `<div class="cond">${i ? '<span class="and">and</span>' : ''}${condHtml(c)}</div>`).join(''); }
+function condsText(cs) { const d = document.createElement('div'); d.innerHTML = arr(cs).map((c) => condHtml(c)).join(' and '); d.querySelectorAll('.fc').forEach((x) => x.remove()); return d.textContent.replace(/\s+/g, ' ').trim(); }
+/* Each way on: its rule (if, or otherwise) where the step has them, else its words and the fields it is decided on. */
+function waysOf(s) {
+  const outs = [];
+  if (s.next) outs.push({ to: s.next, when: '', conds: null, otherwise: false, refs: [] });
+  arr(s.outcomes).forEach((o) => {
+    if (!o || !o.to) return;
+    const conds = Array.isArray(o.if) ? o.if : null;
+    outs.push({ to: o.to, when: o.when || '', conds, otherwise: !!o.otherwise, refs: conds ? conds.map((c) => String((c && c.field) || '')).filter(Boolean) : arr(o.decides_on).map(String) });
+  });
+  const wide = arr(s.decides_on).map(String);
+  if (outs.length > 1 && wide.length) outs.forEach((x) => { if (!x.conds && !x.otherwise && !x.refs.length) { x.refs = wide; x.wide = true; } });
+  if (outs.length < 2) outs.forEach((x) => { x.refs = []; });
+  return outs.filter((x) => !x.otherwise).concat(outs.filter((x) => x.otherwise));
+}
+const goesTo = (to) => (to === 'end' ? 'Ends here' : '→ ' + human(to));
+function wayLabel(o, outs) {
+  if (outs.filter((x) => x.to === o.to).length < 2) return goesTo(o.to);
+  const lead = o.when ? o.when.split(/:\s|,\s|;\s/)[0].split(/\s+/) : [];
+  return goesTo(o.to) + ' · ' + (lead.length && lead.length <= 5 ? lead.join(' ') : o.otherwise ? 'otherwise' : lead.slice(0, 4).join(' ') + (lead.length > 4 ? '…' : ''));
+}
+function checkParts(c) {
+  if (c && typeof c === 'object') return { rule: String(c.rule || ''), check: String(c.check || '') };
+  const m = String(c ?? '').match(/^(R-\d+(?:\s*(?:,|and)\s*R-\d+)*)\s*(\([^)]*\))?\s*:\s*(.*)$/s);
+  return m ? { rule: m[1], check: (m[2] ? m[2] + ' ' : '') + m[3], old: true } : { rule: '', check: String(c ?? ''), old: true };
+}
+/* What is known for a step's kind: the kinds of step in rules (a tool, a model, the person, a tool acting outside the records), and any kind the step names. */
+function stepKinds(s) {
+  const k = arr(s.kind).concat(arr(s.kinds)).map(String);
+  const tool = s.uses && S.tools.get(s.uses), outside = arr(s.acts_outside).length > 0 || (tool && arr(tool.acts_outside).length > 0);
+  if (s.who === 'tool') { k.push('a tool'); if (outside) k.push('a tool acting outside the records'); }
+  else if (s.who === 'agent' || s.who === 'worker') k.push('a model');
+  else if (s.who === 'person') k.push('the person');
+  return [...new Set(k)];
+}
+function knownItems() {
+  const D = S.D, rec = S.records.get('known');
+  const src = D.known ? (Array.isArray(D.known) ? D.known : D.known.items) : rec && rec.items;
+  return arr(src).filter((x) => x && x.id && x.says);
+}
+function knownFor(s) { const ks = stepKinds(s).map((x) => x.toLowerCase()); return knownItems().filter((x) => ks.includes(String(x.kind || '').toLowerCase())); }
+const USES_WORDS = { "a person's time": "a person's time", 'model time': 'model time', 'machine time': 'machine time', money: 'money' };
+function usesHtml(u) {
+  if (!u || typeof u !== 'object') return esc(String(u));
+  const a = u.of && S.available.get(u.of);
+  const of = u.of ? ` of <span class="fp" data-full="${esc(a ? `${u.of}: ${a.what}${a.amount != null ? ` (${a.amount} ${a.unit || ''})` : ''}` : u.of)}">${esc(a ? a.what : u.of)}</span><code class="fc">· ${esc(u.of)}</code>` : '';
+  const bar = u.expected == null ? `<span class="muted">its bar set from its first real runs, in ${esc(u.unit || 'a unit to name')}</span>` : `expected <b class="val">${esc(u.expected)} ${esc(u.unit || '')}</b>`;
+  return `<b>${esc(USES_WORDS[u.kind] || u.kind)}</b>${of} · ${bar}`;
+}
+const CHECKED_WORDS = { tool: 'A tool: a command decides whether it is done.', model: 'A model that did no step serving it.', person: 'The person.' };
+const notYet = (t = 'not set yet') => `<span class="tagq">${esc(t)}</span>`;
+
 function openFlow(wfId, stepId) {
   const w = S.wfs.get(wfId), s = w && arr(w.steps).find((x) => x.id === stepId); if (!s) return;
-  FL.wf = wfId; FL.step = stepId; FL.pin = null; FL.back = document.activeElement;
+  FL.wf = wfId; FL.step = stepId; FL.pin = null; FL.lines = false; FL.back = document.activeElement;
   flowEl.hidden = false; drawFlow();
   const b = flowEl.querySelector('.fback'); if (b) b.focus({ preventScroll: true });
 }
@@ -1794,194 +1957,280 @@ function closeFlow() { if (flowEl.hidden) return false; flowEl.hidden = true; ht
 function drawFlow() {
   const w = S.wfs.get(FL.wf), s = arr(w.steps).find((x) => x.id === FL.step), who = WHO[s.who] || WHO.tool;
   const usesName = !s.uses ? '' : s.who === 'a workflow' ? wfName(s.uses) : S.tools.has(s.uses) ? s.uses : clip(firstClause(s.uses), 360, 13);
+  const outs = waysOf(s), ruled = outs.some((o) => o.conds || o.otherwise), multi = outs.length > 1, hasFields = arr(s.reads).length || arr(s.writes).length;
+  // the rules: one row per way on, in order
+  const row = (o, i) => {
+    let when;
+    const said = o.when ? `<div class="rwords"${o.when.length > 150 ? ` data-full="${esc(o.when)}"` : ''}>${esc(o.when)}</div>` : '';
+    if (o.conds) when = condsHtml(o.conds) + said;
+    else if (o.otherwise) when = `<div class="cond"><b>Otherwise</b><span class="muted">, when no row above holds</span></div>` + said;
+    else if (!multi) when = `<div class="cond"><b>Always</b>${o.when ? ` <span class="muted">· ${esc(o.when)}</span>` : ''}</div>`;
+    else when = `<div class="wtext">${o.when ? esc(o.when.charAt(0).toUpperCase() + o.when.slice(1)) : '<span class="muted">No words yet</span>'}</div>` + (o.refs.length ? `<div class="decon"><span class="lab2">${o.wide ? 'The step decides on' : 'Decided on'}</span>${o.refs.map((r) => `<span class="dfield">${fieldHtml(r)}</span>`).join('')}</div>` : '');
+    return `<div class="rrow" role="button" tabindex="0" aria-pressed="false" data-i="${i}" aria-label="Way on ${i + 1}: ${esc(goesTo(o.to))}"><span class="rnum">${i + 1}</span><div class="rcond">${when}</div><div class="rto${o.to === 'end' ? ' end' : ''}">${esc(goesTo(o.to))}</div></div>`;
+  };
+  // done when, uses up, checked by, checks, proof cases
+  const done = arr(s.done_when).length ? condsHtml(s.done_when) + (s.true_once_done ? `<div class="rwords"${s.true_once_done.length > 150 ? ` data-full="${esc(s.true_once_done)}"` : ''}>${esc(s.true_once_done)}</div>` : '')
+    : `<div>${prose(s.true_once_done || '')}</div>${notYet('in words only, not yet as fields')}`;
+  const uses = !('uses_up' in s) ? notYet() : !arr(s.uses_up).length ? '<span>Nothing that runs out.</span>' : `<ul class="plain">${arr(s.uses_up).map((u) => `<li>${usesHtml(u)}</li>`).join('')}</ul>`;
+  const checked = s.checked_by ? esc(CHECKED_WORDS[s.checked_by] || s.checked_by) : notYet();
+  const checks = arr(s.checks).map(checkParts);
+  const checksHtml = checks.length ? `<ul class="plain">${checks.map((c) => `<li>${c.rule ? `<span class="rule">${esc(c.rule)}</span>` : ''}${esc(c.check)}${c.old && !c.rule ? notYet('names no rule yet') : ''}</li>`).join('')}</ul>` : '<span class="muted">None.</span>';
+  const known = knownFor(s), kinds = stepKinds(s);
+  const caseText = (o) => (o.conds ? condsText(o.conds) : o.otherwise ? 'no row above holds' : !multi ? 'it is done' : o.when || 'its words hold');
+  const casesHtml = `<ol class="cases">${outs.map((o, i) => `<li><button class="case" data-i="${i}" data-full="${esc('A case where ' + caseText(o) + ', which must ' + (o.to === 'end' ? 'end here' : 'go to ' + human(o.to)) + '.')}"><span class="rnum">${i + 1}</span>${esc(wayLabel(o, outs))}</button></li>`).join('')}</ol>`
+    + (known.length ? `<ul class="known">${known.map((k) => `<li><span class="kb ${k.good ? 'good' : 'bad'}">${k.good ? 'known good' : 'known bad'}</span><span>${esc(k.says)}</span><code class="fc" data-full="${esc(`${k.id} · ${k.level} level · ${k.kind}\nChecked by ${k.checked_by === 'bar' ? 'a bar on its runs' : 'a proof case'}`)}">${esc(k.id)} · ${esc(k.level)} · checked by ${k.checked_by === 'bar' ? 'a bar' : 'a proof case'}</code></li>`).join('')}</ul>` : '');
+  flowEl.innerHTML = `<div class="fhd"><button class="btn fback">← Back to the step</button><div><h2>${esc(human(s.id))}</h2><div class="sub">${esc(who.label)}${usesName ? ' · ' + esc(usesName) : ''} · in ${esc(wfName(FL.wf))}</div></div><span class="spacer"></span>${hasFields ? `<button class="btn flines" aria-expanded="false">Show which fields lead where</button>` : ''}</div>
+    <div class="fbody"><section class="rules">
+      <div class="sec"><h3>Which way it goes</h3>${multi && !ruled ? notYet('told in words, no rules yet') : ''}${multi && hasFields ? '<span class="hint">Click a row to see the fields that lead to it.</span>' : ''}</div>
+      <div class="rtable"><div class="rhead"><span>#</span><span>${multi ? 'When' : ''}</span><span>Goes to</span></div>${outs.map(row).join('') || '<div class="rrow"><span></span><div class="muted">No way on.</div><span></span></div>'}</div>
+      <dl class="facts">
+        <dt>Done when</dt><dd>${done}</dd>
+        <dt>Uses up</dt><dd>${uses}</dd>
+        <dt>Checked by</dt><dd>${checked}</dd>
+        <dt>Checks</dt><dd>${checksHtml}</dd>
+        <dt>Proof cases</dt><dd><div class="muted small">One for each way on${known.length ? ', and each thing known for its kind' : ''}${kinds.length ? ` (${esc(kinds.join(', '))})` : ''}.</div>${casesHtml}</dd>
+      </dl>
+    </section><section class="lines" hidden></section></div>`;
+  flowEl.querySelector('.fback').onclick = () => closeFlow();
+  const linesBtn = flowEl.querySelector('.flines'), linesEl = flowEl.querySelector('.lines');
+  const setLines = (on, scroll) => {
+    FL.lines = on; linesEl.hidden = !on; if (linesBtn) { linesBtn.setAttribute('aria-expanded', String(on)); linesBtn.textContent = on ? 'Hide the lines' : 'Show which fields lead where'; }
+    if (on) { if (FL.pin == null && multi) FL.pin = 'o|0'; drawLines(linesEl, w, s, outs); if (scroll) linesEl.scrollIntoView({ behavior: dur(300) ? 'smooth' : 'auto', block: 'start' }); }
+    markRow();
+  };
+  const markRow = () => flowEl.querySelectorAll('.rrow[data-i]').forEach((r) => r.setAttribute('aria-pressed', String(FL.lines && FL.pin === 'o|' + r.dataset.i)));
+  const pick = (i) => { if (!hasFields) return; FL.pin = 'o|' + i; if (!FL.lines) setLines(true, true); else { if (FL.light) FL.light(FL.pin); markRow(); linesEl.scrollIntoView({ behavior: dur(300) ? 'smooth' : 'auto', block: 'start' }); } };
+  FL.markRow = markRow;
+  if (linesBtn) linesBtn.onclick = () => setLines(!FL.lines, !FL.lines);
+  flowEl.querySelectorAll('.rrow[data-i], .case[data-i]').forEach((r) => {
+    r.addEventListener('click', () => pick(+r.dataset.i));
+    r.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(+r.dataset.i); } });
+  });
+  FL.redraw = () => { if (FL.lines) drawLines(linesEl, w, s, outs); };
+}
+
+/* The lines: fields read on the left, what is worked out here in the middle, ways on and fields written on the right.
+   Only the chosen way on's lines are drawn; how the step ended is one note, its lines folded away. */
+function drawLines(host, w, s, outs) {
+  const viaWf = s.who === 'a workflow', multi = outs.length > 1, who = WHO[s.who] || WHO.tool;
   // what goes in: each record read, its fields
   const ins = [];
   arr(s.reads).forEach((r) => {
     let g = ins.find((x) => x.rid === r.record); if (!g) { g = { rid: r.record, rows: [] }; ins.push(g); }
-    flowRows(r.record, r.fields).forEach((p) => { if (!g.rows.some((x) => x.path === p)) g.rows.push({ path: p, key: r.record + ':' + p }); });
+    flowRows(r.record, r.fields).forEach((p) => { if (!g.rows.some((x) => x.path === p)) g.rows.push({ path: p, ref: r.record + ':' + p, key: 'i|' + r.record + ':' + p }); });
   });
-  // what comes out: each way on, with the fields that pick it, then each record written
-  const multi = arr(s.outcomes).length > 1, stepWide = arr(s.decides_on);
-  const outs = [];
-  if (s.next) outs.push({ to: s.next, when: '', refs: [] });
-  arr(s.outcomes).forEach((o) => { if (!o || !o.to) return; const own = arr(o.decides_on); outs.push({ to: o.to, when: o.when || '', refs: multi ? (own.length ? own : stepWide) : [], wide: multi && !own.length && stepWide.length > 0 }); });
-  const wgs = [], viaWf = s.who === 'a workflow';
+  // what is written: each record, run's ending folded into one note
+  const wgs = [];
   arr(s.writes).forEach((r) => {
     const on = arr(r.on).join(' or '); let g = wgs.find((x) => x.rid === r.record && x.on === on); if (!g) { g = { rid: r.record, on, rows: [] }; wgs.push(g); }
     const map = r.fields && !Array.isArray(r.fields) ? r.fields : null, paths = map ? Object.keys(map) : flowRows(r.record, r.fields);
-    if (r.record === 'run' && paths.length > 4) { g.rows.push({ path: '', key: 'run:*', all: paths, from: map ? [...new Set(paths.flatMap((q) => arr(map[q]).map(String)))] : [] }); return; }
-    paths.forEach((q) => { if (!g.rows.some((x) => x.path === q)) g.rows.push({ path: q, key: r.record + ':' + q, from: map ? arr(map[q]).map(String) : [] }); });
+    paths.forEach((q) => { if (g.rows.some((x) => x.path === q)) return; g.rows.push({ path: q, ref: r.record + ':' + q, key: 'w|' + r.record + ':' + q, from: map ? arr(map[q]).map(String) : [], ended: r.record === 'run' && q === 'ended' }); });
   });
+  wgs.forEach((g) => { if (g.rid !== 'run') return; const rest = g.rows.filter((r) => !r.ended); if (rest.length > 4) g.rows = g.rows.filter((r) => r.ended).concat([{ path: '', ref: 'run:*', key: 'w|run:*', all: rest.map((r) => r.path), from: [] }]); });
   // what comes from no record: the person in the chat, the clock, or an answer read from a place
   const outsideIds = [...new Set(wgs.flatMap((g) => g.rows.flatMap((r) => r.from.filter((df) => df.startsWith('outside:')))))];
-  if (outsideIds.length) ins.unshift({ rid: 'outside', outside: true, rows: outsideIds.map((k) => ({ path: k.slice(8), key: k })) });
+  if (outsideIds.length) ins.unshift({ rid: 'outside', outside: true, rows: outsideIds.map((k) => ({ path: k.slice(8), ref: k, key: 'i|' + k })) });
+  const inRows = ins.flatMap((g) => g.rows), wRows = wgs.flatMap((g) => g.rows.filter((r) => r.path));
+  const readsOf = (ref) => inRows.filter((r) => keyUnder(r.ref, ref));
+  // worked out here: a field the step writes that a way on is picked by, or that another field it writes is worked out of
+  const mids = new Map(); // ref -> { ref, from, ended, feeds:Set }
+  const addMid = (wr) => { if (!mids.has(wr.ref)) mids.set(wr.ref, { ref: wr.ref, from: wr.from, ended: wr.ended, feeds: new Set() }); return mids.get(wr.ref); };
+  outs.forEach((o) => o.refs.forEach((ref) => { if (readsOf(ref).length) return; wRows.filter((wr) => keyUnder(wr.ref, ref)).forEach(addMid); }));
+  wRows.forEach((wr) => wr.from.forEach((df) => { if (df.startsWith('outside:') || readsOf(df).length) return; wRows.filter((x) => x !== wr && keyUnder(x.ref, df) && !keyUnder(x.ref, wr.ref)).forEach((x) => addMid(x).feeds.add(wr.key)); }));
   // the lines
-  const inRows = ins.flatMap((g) => g.rows), edges = [];
-  outs.forEach((o, i) => o.refs.forEach((ref) => inRows.filter((r) => keyUnder(r.key, String(ref))).forEach((r) => { if (!edges.some((e) => e.a === r.key && e.b === 'o' + i)) edges.push({ a: r.key, b: 'o' + i, cls: o.wide ? 'wide' : 'route', ref }); })));
-  wgs.forEach((g) => g.rows.forEach((wr) => wr.from.forEach((df) => inRows.filter((r) => keyUnder(r.key, df)).forEach((r) => { if (!edges.some((e) => e.a === r.key && e.b === wr.key)) edges.push({ a: r.key, b: wr.key, cls: 'data', ref: df }); }))));
-  // in the middle: a field this step writes and then works another field of the same record out of, where nothing read here holds it
-  const wKeys = wgs.flatMap((g) => g.rows.filter((r) => r.path).map((r) => r.key)), mids = new Map();
-  wgs.forEach((g) => g.rows.forEach((wr) => wr.from.forEach((df) => {
-    if (df.startsWith('outside:') || inRows.some((r) => keyUnder(r.key, df))) return;
-    wKeys.filter((k) => k !== wr.key && keyUnder(k, df) && !keyUnder(k, wr.key)).forEach((k) => { if (!mids.has(k)) mids.set(k, new Set()); mids.get(k).add(wr.key); });
-  })));
-  mids.forEach((deps, k) => {
-    edges.forEach((e) => { if (e.b === k && e.cls === 'data') { e.b = 'm:' + k; e.pb = 'mi:' + k; } });
-    edges.push({ a: 'm:' + k, pa: 'mo:' + k, b: k, cls: 'data' });
-    deps.forEach((t) => edges.push({ a: 'm:' + k, pa: 'mo:' + k, b: t, cls: 'data' }));
-  });
+  const edges = [], add = (e) => { if (!edges.some((x) => x.a === e.a && x.b === e.b)) edges.push(e); };
+  outs.forEach((o, i) => o.refs.forEach((ref) => {
+    const rs = readsOf(ref); rs.forEach((r) => add({ a: r.key, b: 'o|' + i, cls: o.wide ? 'wide' : 'route' }));
+    if (!rs.length) [...mids.values()].filter((m) => keyUnder(m.ref, ref)).forEach((m) => add({ a: 'm|' + m.ref, b: 'o|' + i, cls: 'route' }));
+  }));
+  const srcKeys = (df) => { const rs = readsOf(df).map((r) => r.key); return rs.length ? rs : [...mids.values()].filter((m) => keyUnder(m.ref, df)).map((m) => 'm|' + m.ref); };
+  mids.forEach((m) => { if (m.ended) return; m.from.forEach((df) => srcKeys(df).forEach((k) => { if (k !== 'm|' + m.ref) add({ a: k, b: 'm|' + m.ref, cls: 'data' }); })); add({ a: 'm|' + m.ref, b: 'w|' + m.ref, cls: 'data' }); });
+  wRows.forEach((wr) => { if (wr.ended || mids.has(wr.ref)) return; wr.from.forEach((df) => srcKeys(df).forEach((k) => add({ a: k, b: wr.key, cls: 'data' }))); });
+  // what a person is shown, and what a workflow inside takes in
   const extra = [], routeUsed = new Set(edges.filter((e) => e.cls !== 'data').map((e) => e.a));
-  const shownRows = s.who === 'person' ? inRows.filter((r) => !r.key.startsWith('outside:')) : inRows.filter((r) => arr(s.shows).some((x) => keyUnder(r.key, String(x))));
+  const shownRows = s.who === 'person' ? inRows.filter((r) => !r.ref.startsWith('outside:')) : inRows.filter((r) => arr(s.shows).some((x) => keyUnder(r.ref, String(x))));
   if (shownRows.length) {
     const keepers = s.who !== 'person' || arr(s.writes).length ? [] : outs.map((o) => arr(w.steps).find((x) => x.id === o.to)).filter((x) => x && arr(x.writes).some((r) => r.fields && !Array.isArray(r.fields) && Object.values(r.fields).some((v) => arr(v).includes('outside:person'))));
     const note = keepers.length ? 'They answer in the chat; ' + keepers.map((x) => human(x.id)).join(' or ') + ' keeps it.' : '';
-    extra.push({ key: 'n:shown', label: s.who === 'person' ? 'Shown to the person' : 'Shown to a person', note, tip: [s.who === 'person' ? 'What the person is shown' : 'What this step shows a person', note].filter(Boolean).join('\n') });
-    shownRows.forEach((r) => edges.push({ a: r.key, b: 'n:shown', pb: 'mi:n:shown', cls: 'data' }));
-    if (s.who === 'person' && !arr(s.writes).length) outs.forEach((o, i) => edges.push({ a: 'n:shown', pa: 'mo:n:shown', b: 'o' + i, cls: 'data' }));
+    extra.push({ key: 'n|shown', label: s.who === 'person' ? 'Shown to the person' : 'Shown to a person', note, tip: [s.who === 'person' ? 'What the person is shown' : 'What this step shows a person', note].filter(Boolean).join('\n') });
+    shownRows.forEach((r) => add({ a: r.key, b: 'n|shown', cls: 'data' }));
+    if (s.who === 'person' && !arr(s.writes).length) outs.forEach((o, i) => add({ a: 'n|shown', b: 'o|' + i, cls: 'data' }));
   }
   if (viaWf && s.uses) {
     const inner = wfName(s.uses);
-    extra.push({ key: 'n:into', label: 'Inside ' + inner, note: 'takes these in, writes these out', tip: `${inner} takes in what this step hands it, and writes what is on the right; its own steps say how.` });
-    inRows.filter((r) => !routeUsed.has(r.key)).forEach((r) => edges.push({ a: r.key, b: 'n:into', pb: 'mi:n:into', cls: 'data' }));
-    wgs.forEach((g) => g.rows.forEach((wr) => edges.push({ a: 'n:into', pa: 'mo:n:into', b: wr.key, cls: 'data' })));
+    extra.push({ key: 'n|into', label: 'Inside ' + inner, note: 'takes these in, writes these out', tip: `${inner} takes in what this step hands it, and writes what is on the right; its own steps say how.` });
+    inRows.filter((r) => !routeUsed.has(r.key)).forEach((r) => add({ a: r.key, b: 'n|into', cls: 'data' }));
+    wRows.forEach((wr) => add({ a: 'n|into', b: wr.key, cls: 'data' }));
   }
   const used = new Set(edges.map((e) => e.a)), fed = new Set(edges.map((e) => e.b));
-  const anyWide = edges.some((e) => e.cls === 'wide'), anyData = edges.some((e) => e.cls === 'data'), anyIdle = inRows.some((r) => !used.has(r.key)), anySelf = !viaWf && wgs.some((g) => g.rows.some((r) => r.path && !fed.has(r.key)));
-  const line = (cls) => `<svg viewBox="0 0 30 10" aria-hidden="true"><path class="edge ${cls}" d="M0,5H30" style="stroke-opacity:.9"/></svg>`;
-  flowEl.innerHTML = `<div class="fhd"><button class="btn fback">← Back to the step</button><div><h2>${esc(human(s.id))}</h2><div class="sub">${esc(who.label)}${usesName ? ' · ' + esc(usesName) : ''} · in ${esc(wfName(FL.wf))}</div></div><span class="spacer"></span></div>
-    <div class="flegend"><span>${line('route')}picks this way on</span>${anyData ? `<span>${line('data')}worked into what it writes</span>` : ''}${anyWide ? `<span>${line('wide')}read to pick its way on; which way, not named yet</span>` : ''}${anyIdle ? `<span><svg viewBox="0 0 30 10" aria-hidden="true"><circle cx="15" cy="5" r="3.5" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1.5"/></svg>on the left: read, but leads to nothing shown here</span>` : ''}${anySelf ? `<span><svg viewBox="0 0 30 10" aria-hidden="true"><circle cx="15" cy="5" r="3.5" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1.5"/></svg>on the right: filled in by the step itself, from nothing read here</span>` : ''}<span>Hover a field or a way on to follow its lines; hover for what a field holds.</span></div>
-    <div class="fbody"></div>`;
-  flowEl.querySelector('.fback').onclick = () => closeFlow();
-  const body = flowEl.querySelector('.fbody');
-  const W = Math.max(780, Math.min(1500, body.clientWidth - 16));
-  const wL = Math.min(400, Math.max(260, W * 0.32)), wR = Math.min(460, Math.max(280, W * 0.37));
+  // order: what the first way on reads first, then the second's, and so on; what only feeds what is written after; what leads nowhere last
+  const rank = new Map(), setRank = (k, r) => { if (!rank.has(k) || rank.get(k) > r) rank.set(k, r); };
+  outs.forEach((o, i) => edges.filter((e) => e.b === 'o|' + i).forEach((e) => { setRank(e.a, i); if (e.a.startsWith('m|')) edges.filter((x) => x.b === e.a).forEach((x) => setRank(x.a, i + 0.1)); }));
+  inRows.forEach((r) => setRank(r.key, used.has(r.key) ? outs.length + 1 : outs.length + 2));
+  ins.forEach((g) => { g.rows.sort((a, b) => rank.get(a.key) - rank.get(b.key)); g.min = Math.min(...g.rows.map((r) => rank.get(r.key))); });
+  ins.sort((a, b) => a.min - b.min);
+  // drawing
+  const anyWide = edges.some((e) => e.cls === 'wide'), anyIdle = inRows.some((r) => !used.has(r.key)), anyEnded = wRows.some((r) => r.ended);
+  const line = (cls) => `<svg viewBox="0 0 30 10" aria-hidden="true"><path class="edge ${cls}" d="M0,5H30"/></svg>`;
+  host.innerHTML = `<div class="lhd"><div class="lcap" aria-live="polite"></div><a class="ltop" href="#" role="button">↑ The rules</a></div>
+    <div class="flegend"><span>${line('route')}picks this way on</span><span>${line('data')}worked into what it writes</span>${anyWide ? `<span>${line('wide')}read to pick its way on; which way, not named yet</span>` : ''}${anyEnded ? `<span><svg viewBox="0 0 30 10" aria-hidden="true"><rect x="3" y="1" width="24" height="8" rx="4" fill="var(--hl-soft)" stroke="var(--line-strong)"/></svg>notes how it ended: from what it read and found, its lines left out</span>` : ''}${anyIdle ? `<span><svg viewBox="0 0 30 10" aria-hidden="true"><circle cx="15" cy="5" r="3.5" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1.5"/></svg>read, but leads to nothing drawn here</span>` : ''}<span>Click a way on, or any field, to see its lines.</span></div>`;
+  host.querySelector('.ltop').onclick = (e) => { e.preventDefault(); flowEl.querySelector('.fbody').scrollTo({ top: 0, behavior: dur(300) ? 'smooth' : 'auto' }); };
+  const W = Math.max(780, Math.min(1500, host.clientWidth - 16));
+  const wL = Math.min(400, Math.max(270, W * 0.31)), wR = Math.min(440, Math.max(280, W * 0.34));
   const xL = 16, xR = W - 16 - wR, ROW = 24, HDR = 30, GAP = 12, TOP = 34;
-  const svgEl = d3.select(body).append('svg').attr('class', 'fsvg').attr('width', W);
+  const svgEl = d3.select(host).append('svg').attr('class', 'fsvg').attr('width', W);
   const lE = svgEl.append('g'), lN = svgEl.append('g');
   const pos = new Map();
-  // left column
+  const nameText = (G, x, y, wmax, rid, path, cls, plainOverride) => {
+    const plain = plainOverride || plainName(rid, path), code = codeName(rid, path);
+    let cw = Math.min(tw(code, 10.5, 'mono') + 4, wmax * 0.42); const pw = Math.min(tw(plain, 12.5), wmax - cw - 8);
+    const T = G.append('text').attr('class', cls).attr('x', x).attr('y', y);
+    T.append('tspan').attr('class', 'fp').text(clip(plain, pw + 1, 12.5));
+    T.append('tspan').attr('class', 'fcode').attr('dx', 7).text(clip(code, cw, 10.5, 'mono'));
+  };
+  // left column: fields read, in the order the ways on use them
   lN.append('text').attr('class', 'colhd').attr('x', xL).attr('y', 20).text(ins.length || s.page ? 'Goes in' : 'Goes in: nothing');
   let y = TOP;
-  // the page a worker or the agent follows, with what it must hold
+  ins.forEach((g) => {
+    const G = lN.append('g').attr('class', 'grp'); const h = HDR + g.rows.length * ROW + 6;
+    G.append('rect').attr('class', 'box').attr('x', xL).attr('y', y).attr('width', wL).attr('height', h).attr('rx', 8);
+    const rplain = g.outside ? 'From outside' : plainName(g.rid, '');
+    const rn = G.append('text').attr('class', 'rname').attr('x', xL + 12).attr('y', y + 19).attr('data-full', g.outside ? 'What comes from no record: a person in the chat, the clock, or an answer read from a place.' : recTip(g.rid));
+    rn.append('tspan').text(clip(rplain.charAt(0).toUpperCase() + rplain.slice(1), wL - 40 - (g.outside ? 0 : Math.min(tw(g.rid, 11, 'mono'), wL * 0.4)), 13, 'body', 600));
+    if (!g.outside) rn.append('tspan').attr('class', 'fcode').attr('dx', 7).text(clip(g.rid, wL * 0.4, 11, 'mono'));
+    let ry = y + HDR;
+    g.rows.forEach((r) => {
+      const R = lN.append('g').attr('class', 'frow' + (used.has(r.key) ? '' : ' idle')).attr('data-k', r.key).attr('tabindex', 0).attr('role', 'button')
+        .attr('data-full', g.outside ? outsideName(r.path) : fieldTip(g.rid, r.path, used.has(r.key) ? [] : ['Leads to nothing drawn here.']));
+      R.append('rect').attr('class', 'hit').attr('x', xL + 4).attr('y', ry).attr('width', wL - 8).attr('height', ROW).attr('rx', 5);
+      nameText(R, xL + 14, ry + 16, wL - 30, g.outside ? 'outside' : g.rid, r.path, 'fname');
+      R.append('circle').attr('class', 'port').attr('cx', xL + wL).attr('cy', ry + ROW / 2).attr('r', 3.6);
+      pos.set(r.key, { x: xL + wL, y: ry + ROW / 2 }); ry += ROW;
+    });
+    y += h + GAP;
+  });
+  // the page a worker or the agent follows, with what it must hold, after the fields
   if (s.page && s.page.path) {
     const pg = s.page, items = arr(pg.must_hold), withs = arr(pg.with).map((x) => 'with ' + x).concat(arr(pg.instead).map((x) => 'or instead ' + x)), hdr = HDR + (withs.length ? 14 : 0);
-    const G = lN.append('g').attr('class', 'grp'); const h = hdr + items.length * ROW + 6;
+    const G = lN.append('g').attr('class', 'grp page'); const h = hdr + items.length * ROW + 6;
     G.append('rect').attr('class', 'box').attr('x', xL).attr('y', y).attr('width', wL).attr('height', h).attr('rx', 8);
-    G.append('text').attr('class', 'rname').attr('x', xL + 12).attr('y', y + 19).attr('data-full', `${pg.path}\nThe page ${who.label.toLowerCase()} follows. It must hold each line below.`).text(clip(pg.path, wL - 24, 13, 'mono', 600));
+    G.append('text').attr('class', 'rname').attr('x', xL + 12).attr('y', y + 19).attr('data-full', `${pg.path}\nThe page ${who.label.toLowerCase()} follows. It must hold each line below.`).text(clip('The page it follows: ' + pg.path, wL - 24, 13, 'body', 600));
     if (withs.length) G.append('text').attr('class', 'rnote').attr('x', xL + 12).attr('y', y + 34).attr('data-full', withs.join('\n')).text(clip(withs.join('; '), wL - 24, 11.5));
     let ry = y + hdr;
     items.forEach((t) => {
-      const R = lN.append('g').attr('class', 'prow').attr('tabindex', 0).attr('data-full', t);
+      const R = lN.append('g').attr('class', 'prow').attr('data-full', t);
       R.append('rect').attr('class', 'hit').attr('x', xL + 4).attr('y', ry).attr('width', wL - 8).attr('height', ROW).attr('rx', 5);
       R.append('text').attr('class', 'ptext').attr('x', xL + 14).attr('y', ry + 16).text(clip(t, wL - 28, 12.5));
       ry += ROW;
     });
     y += h + GAP;
   }
-  ins.forEach((g) => {
-    const G = lN.append('g').attr('class', 'grp'); const h = HDR + g.rows.length * ROW + 6;
-    G.append('rect').attr('class', 'box').attr('x', xL).attr('y', y).attr('width', wL).attr('height', h).attr('rx', 8);
-    const rn = G.append('text').attr('class', 'rname').attr('x', xL + 12).attr('y', y + 19).text(g.outside ? 'From outside' : g.rid);
-    rn.attr('data-full', g.outside ? 'What comes from no record: a person in the chat, the clock, or an answer read from a place.' : recTip(g.rid));
-    let ry = y + HDR;
-    g.rows.forEach((r) => {
-      const f = g.outside ? null : fieldAt(g.rid, r.path), t = typeShort(f), tW = t ? tw(t, 10.5) + 10 : 0;
-      const label = g.outside ? outsideName(r.path) : shownPath(g.rid, r.path);
-      const R = lN.append('g').attr('class', 'frow' + (used.has(r.key) ? '' : ' idle')).attr('data-k', r.key).attr('tabindex', 0)
-        .attr('data-full', g.outside ? label : fieldTip(g.rid, r.path, used.has(r.key) ? [] : ['Leads to nothing shown here.']));
-      R.append('rect').attr('class', 'hit').attr('x', xL + 4).attr('y', ry).attr('width', wL - 8).attr('height', ROW).attr('rx', 5);
-      R.append('text').attr('class', g.outside ? 'otext' : 'fname').attr('x', xL + 14).attr('y', ry + 16).text(clip(label, wL - 34 - tW, 12.5, g.outside ? 'body' : 'mono'));
-      if (t) R.append('text').attr('class', 'ftype').attr('x', xL + wL - 14).attr('y', ry + 16).attr('text-anchor', 'end').text(t);
-      R.append('circle').attr('class', 'port').attr('cx', xL + wL).attr('cy', ry + ROW / 2).attr('r', 3.6);
-      pos.set(r.key, { x: xL + wL, y: ry + ROW / 2 }); ry += ROW;
-    });
-    y += h + GAP;
-  });
   const hL = y;
-  // right column: each way on
-  lN.append('text').attr('class', 'colhd').attr('x', xR).attr('y', 20).text(outs.length > 1 ? 'Picks one way on' : 'Goes on');
-  y = TOP;
+  // right column: each way on, numbered as its row
+  lN.append('text').attr('class', 'colhd').attr('x', xR).attr('y', 20).text(multi ? 'Picks one way on' : 'Goes on');
+  y = TOP; const OH = 32;
   outs.forEach((o, i) => {
-    const lines = o.when ? wrap('when ' + o.when, wR - 26, 12, 'body', 400, 3) : [o.to === 'end' ? '' : 'always'];
-    const h = 14 + 16 + lines.filter(Boolean).length * 16 + 6;
-    const O = lN.append('g').attr('class', 'out').attr('data-k', 'o' + i).attr('tabindex', 0)
-      .attr('data-full', [o.to === 'end' ? 'Done' : '→ ' + human(o.to), o.when ? 'When ' + o.when : 'Always next', o.refs.length ? 'Read to pick it: ' + o.refs.map((x) => { const [rid, p] = String(x).split(':'); return rid + ' · ' + shownPath(rid, p); }).join(', ') : ''].filter(Boolean).join('\n'));
-    O.append('rect').attr('class', 'box').attr('x', xR).attr('y', y).attr('width', wR).attr('height', h).attr('rx', 8);
-    O.append('text').attr('class', 'oto').attr('x', xR + 12).attr('y', y + 20).text(o.to === 'end' ? 'Done' : '→ ' + clip(human(o.to), wR - 40, 13));
-    textLines(O, lines.filter(Boolean), xR + 12, y + 37, 12, 'owhen', 1.33);
-    pos.set('o' + i, { x: xR, y: y + h / 2 }); y += h + 8;
+    const O = lN.append('g').attr('class', 'out').attr('data-k', 'o|' + i).attr('tabindex', 0).attr('role', 'button')
+      .attr('data-full', [`Way on ${i + 1}: ${goesTo(o.to)}`, o.conds ? 'When ' + condsText(o.conds) : o.otherwise ? 'Otherwise: when no row above holds' : o.when ? 'When ' + o.when : 'Always'].join('\n'));
+    O.append('rect').attr('class', 'box').attr('x', xR).attr('y', y).attr('width', wR).attr('height', OH).attr('rx', 8);
+    O.append('text').attr('class', 'onum').attr('x', xR + 14).attr('y', y + 20.5).text(i + 1);
+    O.append('text').attr('class', 'oto').attr('x', xR + 36).attr('y', y + 21).text(clip(wayLabel(o, outs), wR - 50, 13, 'body', 600));
+    pos.set('o|' + i, { x: xR, y: y + OH / 2 }); y += OH + 8;
   });
   // right column: each record written
   if (wgs.length) {
     y += 14; lN.append('text').attr('class', 'colhd').attr('x', xR).attr('y', y).text('Writes'); y += 14;
     wgs.forEach((g) => {
-      const note = g.on ? clip('only when ' + g.on, wR - 24, 11.5) : '';
-      const hdr = HDR + (note ? 14 : 0);
+      const note = g.on ? clip('only when ' + g.on, wR - 24, 11.5) : '', hdr = HDR + (note ? 14 : 0);
       const G = lN.append('g').attr('class', 'grp'); const h = hdr + g.rows.length * ROW + 6;
       G.append('rect').attr('class', 'box').attr('x', xR).attr('y', y).attr('width', wR).attr('height', h).attr('rx', 8);
-      const rn = G.append('text').attr('class', 'rname').attr('x', xR + 12).attr('y', y + 19).text(g.rid);
-      rn.attr('data-full', recTip(g.rid));
+      const rplain = plainName(g.rid, '');
+      const rn = G.append('text').attr('class', 'rname').attr('x', xR + 12).attr('y', y + 19).attr('data-full', recTip(g.rid));
+      rn.append('tspan').text(clip(rplain.charAt(0).toUpperCase() + rplain.slice(1), wR - 40 - Math.min(tw(g.rid, 11, 'mono'), wR * 0.4), 13, 'body', 600));
+      rn.append('tspan').attr('class', 'fcode').attr('dx', 7).text(clip(g.rid, wR * 0.4, 11, 'mono'));
       if (note) G.append('text').attr('class', 'rnote').attr('x', xR + 12).attr('y', y + 34).attr('data-full', 'Only when ' + g.on).text(note);
       let ry = y + hdr;
       g.rows.forEach((r) => {
-        const f = r.path ? fieldAt(g.rid, r.path) : null, t = typeShort(f), tW = t ? tw(t, 10.5) + 10 : 0;
         const some = (a, n) => (a.length <= n ? a.join(', ') : a.slice(0, n).join(', ') + ` and ${a.length - n} more`);
         const tip = r.all ? `run · what happened in this run\n${r.all.length} fields: ${some(r.all.map((p) => shownPath('run', p)), 6)}`
-          : fieldTip(g.rid, r.path, viaWf ? ['Written inside ' + wfName(s.uses) + '.'] : r.from.length ? [] : ['Made up by the tool itself, such as a new id.']);
-        const R = lN.append('g').attr('class', 'frow' + (fed.has(r.key) ? '' : ' idle')).attr('data-k', r.key).attr('tabindex', 0).attr('data-full', tip);
-        R.append('rect').attr('class', 'hit').attr('x', xR + 4).attr('y', ry).attr('width', wR - 8).attr('height', ROW).attr('rx', 5);
-        R.append('text').attr('class', 'fname').attr('x', xR + 14).attr('y', ry + 16).text(r.all ? `${r.all.length} fields of this run` : clip(shownPath(g.rid, r.path), wR - 34 - tW, 12.5, 'mono'));
-        if (t) R.append('text').attr('class', 'ftype').attr('x', xR + wR - 14).attr('y', ry + 16).attr('text-anchor', 'end').text(t);
+          : r.ended ? 'run · ended\nNotes how it ended, from what it read and found: the lines into it are folded into this one note.'
+          : fieldTip(g.rid, r.path, viaWf ? ['Written inside ' + wfName(s.uses) + '.'] : r.from.length ? [] : ['Made up by the step itself, such as a new id.']);
+        const R = lN.append('g').attr('class', 'frow' + (r.ended ? ' ended' : fed.has(r.key) ? '' : ' idle')).attr('data-k', r.key).attr('tabindex', 0).attr('role', 'button').attr('data-full', tip);
+        R.append('rect').attr('class', 'hit').attr('x', xR + 4).attr('y', ry).attr('width', wR - 8).attr('height', ROW).attr('rx', r.ended ? ROW / 2 : 5);
+        if (r.all) R.append('text').attr('class', 'fname').attr('x', xR + 14).attr('y', ry + 16).append('tspan').attr('class', 'fp').text(`${r.all.length} other fields of this run`);
+        else nameText(R, xR + 14, ry + 16, wR - 30, g.rid, r.path, 'fname', r.ended ? 'notes how it ended' : null);
         R.append('circle').attr('class', 'port').attr('cx', xR).attr('cy', ry + ROW / 2).attr('r', 3.6);
         pos.set(r.key, { x: xR, y: ry + ROW / 2 }); ry += ROW;
       });
       y += h + GAP;
     });
   }
+  // middle: what a person is shown, a workflow inside, and each field worked out here, near the first way on it picks
   if (mids.size || extra.length) {
-    const gapW = xR - (xL + wL), wM = Math.min(230, gapW - 70), xM = xL + wL + (gapW - wM) / 2, MH = 26;
-    if (mids.size) lN.append('text').attr('class', 'colhd').attr('x', xM).attr('y', 20).text('Worked out here');
+    const gapW = xR - (xL + wL), wM = Math.min(280, gapW - 60), xM = xL + wL + (gapW - wM) / 2, MH = 26, MH2 = 38;
+    lN.append('text').attr('class', 'colhd').attr('x', xM).attr('y', 20).text(mids.size ? 'Worked out here' : '');
     let my = TOP;
     extra.forEach((n) => {
       const nl = n.note ? wrap(n.note, wM - 24, 11.5, 'body', 400, 3) : [], h = MH + nl.length * 15 + (nl.length ? 4 : 0), cy = my + h / 2;
-      const M = lN.append('g').attr('class', 'mid special').attr('data-k', n.key).attr('tabindex', 0).attr('data-full', n.tip);
+      const M = lN.append('g').attr('class', 'mid special').attr('data-k', n.key).attr('tabindex', 0).attr('role', 'button').attr('data-full', n.tip);
       M.append('rect').attr('class', 'box').attr('x', xM).attr('y', my).attr('width', wM).attr('height', h).attr('rx', 10);
       M.append('text').attr('class', 'mlabel').attr('x', xM + 12).attr('y', my + 17).text(clip(n.label, wM - 24, 12.5, 'body', 600));
       if (nl.length) textLines(M, nl, xM + 12, my + 33, 11.5, 'mnote', 1.3);
-      pos.set('mi:' + n.key, { x: xM, y: cy }); pos.set('mo:' + n.key, { x: xM + wM, y: cy }); my += h + 12;
+      pos.set('mi:' + n.key, { x: xM, y: cy }); pos.set('mo:' + n.key, { x: xM + wM, y: cy }); pos.set(n.key, { x: xM, y: cy }); my += h + 12;
     });
-    [...mids.keys()].sort((a, b) => pos.get(a).y - pos.get(b).y).forEach((k) => {
-      const [rid, p] = [k.split(':')[0], k.slice(k.indexOf(':') + 1)]; const cy = Math.max(my + MH / 2, pos.get(k).y);
-      const M = lN.append('g').attr('class', 'mid').attr('data-k', 'm:' + k).attr('tabindex', 0)
-        .attr('data-full', fieldTip(rid, p, ['Worked out here, then used to work out ' + [...mids.get(k)].map((t) => { const tr = t.split(':')[0]; return tr + '.' + shownPath(tr, t.slice(t.indexOf(':') + 1)); }).join(', ')]));
-      M.append('rect').attr('class', 'box').attr('x', xM).attr('y', cy - MH / 2).attr('width', wM).attr('height', MH).attr('rx', MH / 2);
-      M.append('text').attr('class', 'fname').attr('x', xM + 12).attr('y', cy + 4.5).text(clip(rid + '.' + shownPath(rid, p), wM - 24, 12.5, 'mono'));
-      pos.set('mi:' + k, { x: xM, y: cy }); pos.set('mo:' + k, { x: xM + wM, y: cy }); my = cy + MH / 2 + 8;
+    const mr = (m) => { const r = rank.get('m|' + m.ref); return r == null ? 99 : r; };
+    [...mids.values()].sort((a, b) => mr(a) - mr(b)).forEach((m) => {
+      const k = 'm|' + m.ref, [rid, p] = splitRef(m.ref), want = mr(m) < 99 ? pos.get('o|' + Math.floor(mr(m))) : null;
+      const cy = Math.max(my + MH2 / 2, want ? want.y : 0);
+      const M = lN.append('g').attr('class', 'mid' + (m.ended ? ' ended' : '')).attr('data-k', k).attr('tabindex', 0).attr('role', 'button')
+        .attr('data-full', m.ended ? 'run · ended\nNotes how it ended, from what it read and found: the lines into it are folded into this one note.' : fieldTip(rid, p, ['Worked out here' + (m.feeds.size ? ', then used to work out ' + [...m.feeds].map((t) => { const [tr, tp] = splitRef(t.slice(2)); return plainName(tr, tp); }).join(', ') : '') + '.']));
+      M.append('rect').attr('class', 'box').attr('x', xM).attr('y', cy - MH2 / 2).attr('width', wM).attr('height', MH2).attr('rx', 10);
+      M.append('text').attr('class', 'fname').attr('x', xM + 12).attr('y', cy - 2).append('tspan').attr('class', 'fp').text(clip(m.ended ? 'notes how it ended' : plainName(rid, p), wM - 24, 12.5));
+      M.append('text').attr('class', 'fcode').attr('x', xM + 12).attr('y', cy + 12).text(clip(codeName(rid, p), wM - 24, 10.5, 'mono'));
+      pos.set('mi:' + k, { x: xM, y: cy }); pos.set('mo:' + k, { x: xM + wM, y: cy }); my = cy + MH2 / 2 + 8;
     });
+    y = Math.max(y, my);
   }
   svgEl.attr('height', Math.max(hL, y) + 24).attr('viewBox', `0 0 ${W} ${Math.max(hL, y) + 24}`);
-  // draw the lines
+  // every line is drawn once, hidden until what it belongs to is chosen
+  const at = (k, side) => pos.get((side === 'a' ? 'mo:' : 'mi:') + k) || pos.get(k);
   edges.forEach((e) => {
-    const a = pos.get(e.pa || e.a), b = pos.get(e.pb || e.b); if (!a || !b) return;
-    const dx = (b.x - a.x) * 0.45;
+    const a = at(e.a, 'a'), b = at(e.b, 'b'); if (!a || !b) return;
+    const dx = Math.max(30, (b.x - a.x) * 0.45);
     lE.append('path').attr('class', 'edge ' + e.cls).attr('data-a', e.a).attr('data-b', e.b).attr('d', `M${a.x},${a.y}C${a.x + dx},${a.y} ${b.x - dx},${b.y} ${b.x},${b.y}`);
   });
-  if (!edges.length && (ins.length || outs.length > 1)) lN.append('text').attr('class', 'gapnote').attr('x', (xL + wL + xR) / 2).attr('y', 40).attr('text-anchor', 'middle').text(outs.length > 1 ? 'No field is named yet for any way on.' : 'One way on, so no field picks it.');
-  // follow a field or a way on
   const reach = (k, from, to) => { const got = new Set([k]), todo = [k]; while (todo.length) { const x = todo.pop(); edges.forEach((e) => { if (e[from] === x && !got.has(e[to])) { got.add(e[to]); todo.push(e[to]); } }); } return got; };
+  const cap = host.querySelector('.lcap');
+  const capFor = (k) => {
+    if (!k) return 'Click a way on, or any field, to see its lines.';
+    if (k.startsWith('o|')) {
+      const i = +k.slice(2), o = outs[i], n = edges.filter((e) => e.b === k).length;
+      const tail = o.otherwise ? 'taken when no row above holds, so no field leads to it alone.' : !multi ? 'its only way on, so no field picks it.' : n ? `the fields that pick it.` : 'no field is named for it yet.';
+      return `<b>Way on ${i + 1}: ${esc(wayLabel(o, outs))}</b> · ${tail}`;
+    }
+    const sideOf = k.slice(0, 2), ref = k.slice(2), [rid, p] = splitRef(ref);
+    if (k === 'n|shown' || k === 'n|into') return `<b>${esc((extra.find((x) => x.key === k) || {}).label || '')}</b> · what goes into it and comes out of it.`;
+    const nm = ref === 'run:*' ? 'the other fields of this run' : (rid === 'run' && p === 'ended') ? 'how it ended' : plainName(rid, p);
+    return `<b>${esc(nm)}</b> <code class="fc">· ${esc(codeName(rid, p))}</code> · ${sideOf === 'i|' ? 'what it leads to.' : (rid === 'run' && p === 'ended') ? 'noted from what it read and found; its lines are folded away.' : 'what it is worked out of.'}`;
+  };
   const light = (k) => {
     svgEl.classed('has-on', !!k);
     const F = k ? reach(k, 'a', 'b') : new Set(), B = k ? reach(k, 'b', 'a') : new Set();
     lE.selectAll('.edge').classed('on', function () { const a = this.dataset.a, b = this.dataset.b; return !!k && ((F.has(a) && F.has(b)) || (B.has(a) && B.has(b))); });
-    lN.selectAll('[data-k]').classed('on', function () { return F.has(this.dataset.k) || B.has(this.dataset.k); });
+    lN.selectAll('[data-k]').classed('on', function () { return F.has(this.dataset.k) || B.has(this.dataset.k); }).classed('pinned', function () { return this.dataset.k === k; });
+    cap.innerHTML = capFor(k);
   };
+  FL.light = (k) => light(k);
+  const pinTo = (k) => { FL.pin = k; light(k); if (FL.markRow) FL.markRow(); };
   lN.selectAll('[data-k]')
-    .on('mouseenter focus', function () { if (!FL.pin) light(this.dataset.k); })
-    .on('mouseleave blur', () => { if (!FL.pin) light(null); else light(FL.pin); })
-    .on('click', function (ev) { ev.stopPropagation(); FL.pin = FL.pin === this.dataset.k ? null : this.dataset.k; light(FL.pin || this.dataset.k); });
-  svgEl.on('click', () => { FL.pin = null; light(null); });
+    .on('mouseenter focus', function () { light(this.dataset.k); })
+    .on('mouseleave blur', () => light(FL.pin))
+    .on('click', function (ev) { ev.stopPropagation(); pinTo(FL.pin === this.dataset.k ? (multi ? FL.pin : null) : this.dataset.k); })
+    .on('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); pinTo(this.dataset.k); } });
+  if (!edges.length) lN.append('text').attr('class', 'gapnote').attr('x', (xL + wL + xR) / 2).attr('y', TOP + 10).attr('text-anchor', 'middle').text(multi ? 'No field is named yet for any way on.' : 'One way on, so no field picks it.');
+  light(FL.pin);
 }
-window.addEventListener('resize', () => { if (!flowEl.hidden) drawFlow(); });
+window.addEventListener('resize', () => { if (!flowEl.hidden && FL.redraw) FL.redraw(); });
 
 /* ---------- keys, resize, routing ---------- */
 document.addEventListener('keydown', (e) => {
@@ -2015,6 +2264,9 @@ async function load() {
   if (!S.session.length) { try { const r = await fetch('session.json', { cache: 'no-store' }); if (r.ok) { const j = await r.json(); S.session = arr(Array.isArray(j) ? j : j.session).filter(Boolean); } } catch (e) { S.session = []; } }
   if (!S.session.length) { try { const r = await fetch('sample-session.json', { cache: 'no-store' }); const j = await r.json(); S.session = arr(j.session || j); S.sample = S.session.length > 0; } catch (e) { S.session = []; } }
   try { const r = await fetch('needs.json', { cache: 'no-store' }); if (r.ok) { const j = await r.json(); arr(Array.isArray(j) ? j : j.needs).forEach((n) => n && n.id && S.needs.set(n.id, n)); } } catch (e) { /* the ids alone are shown */ }
+  // what a step uses up names an A- id of Clade's limits: its words come from the design, or from available.json beside the page where there is one
+  arr(S.D.available).forEach((a) => a && a.id && S.available.set(a.id, a));
+  if (!S.available.size) { try { const r = await fetch('available.json', { cache: 'no-store' }); if (r.ok) { const j = await r.json(); arr(Array.isArray(j) ? j : j.available).forEach((a) => a && a.id && S.available.set(a.id, a)); } } catch (e) { /* the ids alone are shown */ } }
   index(); buildSeg(); $('#loading').hidden = true; route();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (S.view !== 'decisions' && !S.playing) { const t = S.t; const card0 = !card.hidden; if (!card0) { render(); svg.call(zoom.transform, t); } } });
 }
