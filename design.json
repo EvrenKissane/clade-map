@@ -51945,6 +51945,91 @@
     "answer": "The second open model, chosen from open models that read images, of another family than the first and licensed for any use.",
     "on": "11 Dec"
    }
+  },
+  {
+   "question": "Walk 1: when a rebuilt app's proof shows its goal reached, how does it replace the old app in production? Today no step does decision 69's switch: the goal ends at the verdict, and nothing stops the new app's parts deploying over the live old app before then.",
+   "options": [
+    "A switch after the proof: the goal names the app it replaces; the rebuilt app gets a new repository, as altio-platform does, and never deploys to the old app's live place before the switch; once the verdict says reached, the person freezes the old app, the data written since the last carry-over is carried over and proven, the live place moves to the new app through its repository's deploy with a way back kept, and the old repository is archived. Built from existing steps.",
+    "The switch done by hand, outside Clade",
+    "The switch as one more part of the goal"
+   ],
+   "recommendation": "A switch after the proof, built from existing steps, the rebuilt app in a new repository and never deployed over the live one before the switch",
+   "why": "Decision 69 orders it: the old app runs until the proof, then the switch, with the data proven. By hand, the riskiest step is unproven and unrecorded and loses data written after the copy; as a part, it would need trust before the proof, which inverts that order. (W1-01, W1-02, W1-14)"
+  },
+  {
+   "question": "Walk 1: what counts as a real use of a part of a deployed app, and where does it happen before the switch? A part earns trust from real runs, but the design never says what one is for an app, and nothing records real use.",
+   "options": [
+    "Before the switch the new app runs at a pre-switch place, as preview runs altio today, on carried-over data, used by people the person names; each use is an event the app records, read into Clade's runs daily by the repository's own scheduled job on GitHub, since Clade holds no cloud credentials. Realistic runs drive the app at the place's staging copy, the room reaching only addresses named as copies.",
+    "The app's automated tests count as real runs",
+    "Each part deploys to production as soon as it is ready"
+   ],
+   "recommendation": "A pre-switch place with named users, each use read into runs through GitHub; realistic runs at the staging copy",
+   "why": "Trust must come from real use, which tests are not; deploying part by part breaks decision 69. A screen that signs in through a customer's identity provider can only be driven where that provider is reachable, which a closed room is not. (W1-01, W1-12)"
+  },
+  {
+   "question": "Walk 1: should the models that build a piece or propose ways for an app part see the app's code? Today they are sent records only, never the code earlier parts put on main, nor the old app named as the reference.",
+   "options": [
+    "Yes: the files at the commit the copy starts from, limited to the paths the part's way and the shared design name, gathered and checked like any read; and the reference repository named as a read-only place for the goal, read the same way and never written to",
+    "Yes, the whole repository each time",
+    "No, records only, as now"
+   ],
+   "recommendation": "Yes, limited to the paths the way and the shared design name, with the reference repository read-only",
+   "why": "A piece cannot be built on code it cannot see; the whole repository would overflow the model's context and send more than the step needs. (W1-04)"
+  },
+  {
+   "question": "Walk 1: when is a place's setup, such as the team's cloud account, proven, and what happens when it fails? Today its test deploy runs before anything deployable exists, so it always fails, and both name-the-place and read-the-guide go on as if it worked.",
+   "options": [
+    "Setting up a place also asks for its staging copy and whether main deploys; the test deploy moves to the first realistic run of the part that deploys there; setup proven is kept in a field, and no real run happens at a place not proven; a failed setup or an unreadable guide leaves the place not set up, and says so, rather than walking the person through steps no guide stands behind",
+    "Keep the test deploy at setup, deploying a placeholder app first"
+   ],
+   "recommendation": "Prove the setup at the first realistic run of the part that deploys there, keep it in a field, and stop on failure",
+   "why": "It reuses steps the design already has, adds no placeholder to build and keep, and the setup is proven on the app that will really run there. (W1-03, W1-11)"
+  },
+  {
+   "question": "Walk 1: what does Clade watch once an app is deployed? Today nothing reads whether a deploy worked, so a failed one is reported as put right; outages and new releases of data the app depends on, such as Open Altio's, go unnoticed; and a paid place's monthly cost is never estimated or counted.",
+   "options": [
+    "All three, through the repository's own jobs on GitHub, never cloud credentials in Clade: after each push that deploys, its result is read, and a failed deploy reverts that one commit and is kept as noticed; daily, each production place's health check is read, and a dependency marked as one the goal must take has each new release kept as a change outside against the parts that read it; a paid place's monthly cost is estimated when ways are compared, reported by the repository's scheduled job and counted against the limit",
+    "Only the deploy's result now, the rest later"
+   ],
+   "recommendation": "All three, through the repository's own jobs on GitHub",
+   "why": "A goal is not kept reached if it can be down, out of date or over budget unseen; reading through GitHub keeps every provider credential out of Clade, as the design requires. (W1-08, W1-09, W1-13)"
+  },
+  {
+   "question": "Walk 1: when a person gives a contract with the goal, such as a signed customer agreement, where is it kept and how are its duties read? Today its copy goes into the goal's folder, which every member can read; the steps that name sources never read it, so it is asked for again; and a contract with no public source is filed as broken.",
+   "options": [
+    "The person says of each file given, in one question each, whether it is a contract, a governance document or other; a contract's or governance document's copy goes to altio-legal, never the goal's folder; the steps that name and fetch sources read the files given; a signed contract with no public source is named as having none and read from its copy, not filed as broken",
+    "A model sorts the files given",
+    "Keep it in the goal's folder"
+   ],
+   "recommendation": "The person sorts each file in one question; contracts and governance documents go to altio-legal and are read from there",
+   "why": "Who may read a contract is the team's choice (decision 76), which a copy readable by every member defeats; keeping the words happens before any model runs, so the person, not a guess, says what each file is. (W1-05, W1-06)"
+  },
+  {
+   "question": "Walk 1: a settled rule says that while a fault in Clade itself waits for its maintainers, severe work resting on it stops and the rest is marked; no tool reads that rule today. Build it, and should a record the person has corrected and approved since be exempt?",
+   "options": [
+    "Build it on fields: each run names the paused item it read through, and severe work stops on an item open or paused for Clade, running again once put right; a record the person has corrected and approved since is exempt, since it no longer rests on the fault",
+    "Build it with no exemption"
+   ],
+   "recommendation": "Build it, with a record the person has corrected and approved since exempt",
+   "why": "A rule no tool reads is not kept. The person's approved correction replaces what the fault made, so stopping work on it would wait for nothing. The exemption narrows decisions 6 and 60. (W1-15)"
+  },
+  {
+   "question": "Walk 1: should a provider's setup guide, such as the cloud's, go through the full checks a law's text gets: a judging model, a person's sample and a count?",
+   "options": [
+    "No: a guide states no duty, so it is parsed with the parse tool's own proof and goes on; laws, standards, agreements and advisories keep the full checks",
+    "Yes, every source the same"
+   ],
+   "recommendation": "No, a guide is parsed with the tool's own proof only",
+   "why": "The full checks protect duties; a guide carries none, so they cost the person's minutes for nothing. (W1-10)"
+  },
+  {
+   "question": "The sweep: two fields are used without the steps that use them saying so: the API's exchange address (deployment.exchange) and how each telling was given (told.how). Declare those reads?",
+   "options": [
+    "Yes: the steps that send through the exchange read deployment.exchange, and where-each-goal-stands reads told.how so it tells in the chat only what was not shown in the view",
+    "Drop told.how"
+   ],
+   "recommendation": "Yes, declare both reads",
+   "why": "A use not declared is invisible to the check, so a change to either field would be traced to nothing. (S-A1, S-A2)"
   }
  ],
  "repository": {
