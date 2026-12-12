@@ -5188,5 +5188,76 @@
    }
   ],
   "goal_name": "Where a goal replaces something already in use, the new one takes its place only once the goal is proven, with every record carried over and a way back kept until the old one is retired."
+ },
+ {
+  "id": "UR-168",
+  "needs": "To try each change to their application running at its own address, on test data, before it takes effect.",
+  "true_when": "While a change's branch is open, the application runs with it at an address of its own, on test data only, where its realistic runs are driven and the person can try it before it takes effect; the address is taken down when the branch merges or is dropped.",
+  "goals": [
+   "G-6",
+   "G-117"
+  ],
+  "level": "severe",
+  "risks": [
+   {
+    "misses": "A change takes effect with no one able to try it running first",
+    "reaches": [
+     "people outside the team",
+     "the work built on it"
+    ],
+    "harms_a_person": false,
+    "uses_up": [
+     "Evren's working time"
+    ],
+    "level": "severe",
+    "because": [
+     "kind drawn on: time",
+     "reaches: people outside the team, the work built on it"
+    ]
+   },
+   {
+    "misses": "Customer data reaches a branch's address",
+    "reaches": [
+     "people outside the team"
+    ],
+    "harms_a_person": false,
+    "uses_up": [
+     "Evren's working time"
+    ],
+    "level": "severe",
+    "because": [
+     "kind drawn on: time",
+     "reaches: people outside the team"
+    ]
+   },
+   {
+    "misses": "Two changes overwrite each other at one shared address",
+    "reaches": [
+     "the work built on it"
+    ],
+    "harms_a_person": false,
+    "uses_up": [
+     "Evren's working time"
+    ],
+    "level": "serious",
+    "because": [
+     "kind drawn on: time",
+     "reaches: the work built on it"
+    ]
+   },
+   {
+    "misses": "A branch's address left running after its branch is gone",
+    "reaches": [],
+    "harms_a_person": false,
+    "uses_up": [
+     "Evren's working time"
+    ],
+    "level": "minor",
+    "because": [
+     "kind drawn on: time"
+    ]
+   }
+  ],
+  "goal_name": "Each part is reached by the way chosen for it, with its guards in place."
  }
 ]
