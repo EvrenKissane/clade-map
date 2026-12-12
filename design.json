@@ -53626,6 +53626,19 @@
     "answer": "No, as recommended: anyone on the team may state a goal and agree it without anyone else's approval; each goal shows to the whole team in Clade's view, and every step with real effect is approved later by whoever answers for it. Nothing to build: it is how the design works now.",
     "on": "11 Dec"
    }
+  },
+  {
+   "question": "Session 2: a worker hands back all its questions at once, but the-persons-part shows the person one at a time (meet-them: the one thing picked, alone), so they cannot see how many are left and answer them in turn.",
+   "options": [
+    "Every question a step has for a person is shown at once, each with its suggested answer; they answer all at once (such as all as suggested), in any order, or one by one; each answer is checked by tools within 2 seconds; a question an answer settles is crossed off; questions for others go to them at the same time; the step's worker runs again once all are answered",
+    "One at a time, as now"
+   ],
+   "recommendation": "All at once, answered in any order",
+   "why": "The questions exist together already; showing them together lets a person answer in one sitting and see what is left, with no model run between answers. Needs UR-174.",
+   "settled": {
+    "answer": "Yes, as recommended: every question a step has for a person is shown at once, each with its suggested answer; they answer all at once, in any order, or one by one; each answer is checked by tools within 2 seconds; a question an answer settles is crossed off; questions for others go to them at the same time; the step's worker runs again once all are answered. For every step that asks, through the-persons-part. Needs UR-174, proposed. To build at the end of session 2.",
+    "on": "11 Dec"
+   }
   }
  ],
  "repository": {
