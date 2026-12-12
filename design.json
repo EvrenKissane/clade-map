@@ -53496,6 +53496,19 @@
     "answer": "Renew silently, as recommended: the connector keeps GitHub's pass and renewal key sealed on the person's machine and gets a fresh pass before the old one runs out; GitHub's sign-in page opens again only after six months unused or when access is taken back; each request acts with only the person's current access. Needs UR-171, proposed. To build at the end of session 1.",
     "on": "11 Dec"
    }
+  },
+  {
+   "question": "Session 1: opened in a clone, a session takes that repository without asking, so a person can work in the wrong one without noticing. Should the agent always say which repository it is in?",
+   "options": [
+    "Yes: every session's first line names the repository, with a way to switch; setting Clade up, or anything else that changes a repository, names it first and waits for a yes",
+    "No: the clone names it, as now"
+   ],
+   "recommendation": "Yes, name the repository first and confirm by name before changing it",
+   "why": "Nothing changes by accident today, but a person can read and answer in the wrong repository unawares; one line prevents it. Needs UR-172.",
+   "settled": {
+    "answer": "Yes, as recommended: every session's first line names the repository it is in, with a way to switch; setting Clade up, or anything else that changes a repository, names it first and waits for a yes. Needs UR-172, proposed. To build at the end of session 1.",
+    "on": "11 Dec"
+   }
   }
  ],
  "repository": {
