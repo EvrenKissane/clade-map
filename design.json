@@ -432,7 +432,7 @@
   },
   {
    "id": "clade-repository",
-   "name": "Clade's own repository, clade: a new private repository in clade-ai, Clade's GitHub organization, made at build step 1, private to Clade's maintainers; teams receive only its releases",
+   "name": "Clade's own repository, clade: a new private repository in Clade-AI, Clade's GitHub organization, made at build step 1, private to Clade's maintainers; teams receive only its releases",
    "reaches": [],
    "holds": [
     "Clade itself in the folders repository.folders lists, its own goal in clade/g-1/ among them, nothing under clade/ ever released",
@@ -51847,7 +51847,7 @@
    "recommendation": "Keep everything under EvrenKissane until a teammate needs a role",
    "why": "It keeps the 9 Dec decision to start under his own account, and the design already falls back safely; the move comes with the first teammate who needs a role.",
    "settled": {
-    "answer": "Two organizations: clade-ai ('Clade AI', new, free, made by Evren by hand) holds Clade's own repositories, clade and clade-library, for Clade's maintainers; Altio-AI, the team's existing organization (GitHub Team plan, Evren its admin), holds the team's: altio-team, altio-legal, altio-platform and later Open Altio's; each role Clade reads (Legal and compliance, Developers, Administrators) is one of the team's organization's teams. Today's repositories stay where they are, EvrenKissane/clade renamed clade-v1, read only; today's Altio Platform is Altio-AI/platform (Evren confirmed), read only as the reference for the new altio-platform. Replaces 9 Dec's 'under Evren's personal GitHub first'. To build into the design.",
+    "answer": "Two organizations: Clade-AI ('Clade AI', new, free, made by Evren by hand) holds Clade's own repositories, clade and clade-library, for Clade's maintainers; Altio-AI, the team's existing organization (GitHub Team plan, Evren its admin), holds the team's: altio-team, altio-legal, altio-platform and later Open Altio's; each role Clade reads (Legal and compliance, Developers, Administrators) is one of the team's organization's teams. Today's repositories stay where they are, EvrenKissane/clade renamed clade-v1, read only; today's Altio Platform is Altio-AI/platform (Evren confirmed), read only as the reference for the new altio-platform. Replaces 9 Dec's 'under Evren's personal GitHub first'. To build into the design.",
     "on": "11 Dec"
    }
   },
@@ -52231,7 +52231,7 @@
    {
     "name": "clade-library",
     "holds": "The shared library: each public law and standard Clade's own goal complies with, each advisory list for what Clade pins, and each principle Clade tries or adopts, read, stated and validated by Clade's maintainers for Clade itself, never on a team's request; readable by every team through the exchange and read at its main; nothing of any team's.",
-    "made": "At build step 1, by hand, private, in clade-ai, Clade's GitHub organization, with clade.",
+    "made": "At build step 1, by hand, private, in Clade-AI, Clade's GitHub organization, with clade.",
     "folders": [
      {
       "path": "sources.json",
@@ -52309,8 +52309,8 @@
  "build": [
   {
    "order": 1,
-   "builds": "clade-v1, today's repository renamed; clade and clade-library in clade-ai, a new organization, and altio-team in Altio-AI, all private; LICENSE; the foundation carried over (guides, checks, hook, severity, rules, rooms, model server, review tool, machine list); a contract for each record it commits.",
-   "how": "By hand: Evren makes clade-ai, which no tool can, and Altio-AI's teams Developers, Legal and compliance and Administrators, himself in each for now; the agent renames EvrenKissane/clade clade-v1, points today's clone at it, makes the new ones and carries each piece where the design puts it.",
+   "builds": "clade-v1, today's repository renamed; clade and clade-library in Clade-AI, a new organization, and altio-team in Altio-AI, all private; LICENSE; the foundation carried over (guides, checks, hook, severity, rules, rooms, model server, review tool, machine list); a contract for each record it commits.",
+   "how": "By hand: Evren makes Clade-AI, which no tool can, and Altio-AI's teams Developers, Legal and compliance and Administrators, himself in each for now; the agent renames EvrenKissane/clade clade-v1, points today's clone at it, makes the new ones and carries each piece where the design puts it.",
    "proves": "run-the-checks passes in clade, each check catching its case, the commit check refusing a change with no review; today's folder links to clade-v1; LICENSE names Altio AI Platform LLC; Evren's answers are in kept and team-kept; the server answers; each room builds.",
    "uses": [
     "run-the-checks",
@@ -52321,7 +52321,7 @@
   {
    "order": 2,
    "builds": "Clade's API on the GPU server, only on the team's private network, put up from its deployment record, and its connector, signing Evren in with GitHub; in it, what protects him: keep-a-record, check-a-record, ask-the-person asking once, and the decision pane; with their contracts.",
-   "how": "By hand from this design; Evren makes Clade's one GitHub App, installs it on clade-ai's clade and clade-library and Altio-AI's altio-team, and puts its key and the model server's in the API's secret store himself, so no model sees them. Decided in today's review tool, for the last time.",
+   "how": "By hand from this design; Evren makes Clade's one GitHub App, installs it on Clade-AI's clade and clade-library and Altio-AI's altio-team, and puts its key and the model server's in the API's secret store himself, so no model sees them. Decided in today's review tool, for the last time.",
    "proves": "Nothing off the team's private network is answered; a pass reaches only what Evren and the app both may, expiring within hours; the agent's call to write a file, and an answer outside its choices, are refused; a decision shows no field its step does not name; two people adding to one list keep both.",
    "uses": [
     "put-up-the-api",
@@ -52535,8 +52535,8 @@
  "session": [
   {
    "moment": "1 · In today's repository, he asks to start",
-   "you": "Asks his agent, in today's repository, to start building Clade anew; when asked, makes the clade-ai organization and Altio-AI's teams for Clade's roles, himself in each, which no tool can.",
-   "agent": "Builds step 1 by hand in a copy: renames today's repository clade-v1 and relinks it; makes clade and clade-library in clade-ai, altio-team in Altio-AI; copies the foundation in; runs the proof.",
+   "you": "Asks his agent, in today's repository, to start building Clade anew; when asked, makes the Clade-AI organization and Altio-AI's teams for Clade's roles, himself in each, which no tool can.",
+   "agent": "Builds step 1 by hand in a copy: renames today's repository clade-v1 and relinks it; makes clade and clade-library in Clade-AI, altio-team in Altio-AI; copies the foundation in; runs the proof.",
    "clade": "Nothing of the new Clade yet. What runs for the proof is carried over from today's repository: its checks and hook, the open model's server and the rooms.",
    "kept": "run: the proof's output; kept: his answers and decisions, settled in his review of the map",
    "you_see": "Chat: clade-v1 renamed; clade, altio-team and clade-library made; each check catches its case; the model answers; each room builds."
