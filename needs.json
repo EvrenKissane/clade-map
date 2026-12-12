@@ -5301,5 +5301,88 @@
    }
   ],
   "goal_name": "Each person acts only as themselves, with only their own access; the team's work stays within the team, and only what the work needs is sent out."
+ },
+ {
+  "id": "UR-171",
+  "needs": "To sign in once and stay signed in while they work.",
+  "true_when": "A person signs in with GitHub once through the connector and is not asked again unless six months pass unused or their access is taken back; each request still acts with only the access they have at that moment.",
+  "goals": [
+   "G-185"
+  ],
+  "level": "severe",
+  "risks": [
+   {
+    "misses": "Asked to sign in again while working",
+    "reaches": [],
+    "harms_a_person": false,
+    "uses_up": [
+     "Evren's working time"
+    ],
+    "level": "minor",
+    "because": [
+     "kind drawn on: time"
+    ]
+   },
+   {
+    "misses": "A lost machine's renewal key keeps acting as the person",
+    "reaches": [
+     "people outside the team",
+     "the work built on it"
+    ],
+    "harms_a_person": false,
+    "uses_up": [
+     "Evren's working time"
+    ],
+    "level": "severe",
+    "because": [
+     "kind drawn on: time",
+     "reaches: people outside the team, the work built on it"
+    ]
+   }
+  ],
+  "goal_name": "Clade works for the whole team at once, on the machines, accounts, coding agents and repositories they already have."
+ },
+ {
+  "id": "UR-172",
+  "needs": "To always know which repository they're working in, and switch if it's the wrong one.",
+  "true_when": "Every session's first line names the repository it is in, with a way to switch; setting Clade up in a repository first names it and waits for a yes, once.",
+  "goals": [
+   "G-181"
+  ],
+  "level": "serious",
+  "risks": [
+   {
+    "misses": "Work done in a repository the person did not mean",
+    "reaches": [
+     "the work built on it",
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [
+     "Evren's working time"
+    ],
+    "level": "serious",
+    "because": [
+     "kind drawn on: time",
+     "reaches: the work built on it, other goals"
+    ]
+   },
+   {
+    "misses": "Clade set up in the wrong repository",
+    "reaches": [
+     "the work built on it"
+    ],
+    "harms_a_person": false,
+    "uses_up": [
+     "Evren's working time"
+    ],
+    "level": "serious",
+    "because": [
+     "kind drawn on: time",
+     "reaches: the work built on it"
+    ]
+   }
+  ],
+  "goal_name": "Each person is led by their coding agent through every part, in their own way of working and in words they already know, and can carry on wherever anyone left off."
  }
 ]
