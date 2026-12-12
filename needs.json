@@ -3050,15 +3050,15 @@
  },
  {
   "id": "UR-100",
-  "needs": "To understand everything Clade shows or asks them without first learning words only Clade uses.",
-  "true_when": "Nothing shown or asked uses words only Clade uses.",
+  "needs": "To understand everything Clade says, shows or asks them without knowing anything technical.",
+  "true_when": "Everything Clade's agent says, shows or asks uses everyday words a child would know; a word it must use, such as repository, is explained in a few plain words the first time, unless the person knows it or asks for less, which is kept as their way.",
   "goals": [
    "G-1"
   ],
-  "level": "serious",
+  "level": "severe",
   "risks": [
    {
-    "misses": "Something shown or asked in words only Clade uses",
+    "misses": "Something said, shown or asked that the person cannot understand",
     "reaches": [
      "the work built on it",
      "other goals"
@@ -3069,7 +3069,36 @@
     ],
     "level": "serious",
     "because": [
-     "reaches: other goals, the work built on it"
+     "kind drawn on: time",
+     "reaches: the work built on it, other goals"
+    ]
+   },
+   {
+    "misses": "A person agrees to something they did not understand",
+    "reaches": [
+     "the work built on it",
+     "people outside the team"
+    ],
+    "harms_a_person": false,
+    "uses_up": [
+     "Evren's working time"
+    ],
+    "level": "severe",
+    "because": [
+     "kind drawn on: time",
+     "reaches: the work built on it, people outside the team"
+    ]
+   },
+   {
+    "misses": "A person slowed by explanations of words they already know",
+    "reaches": [],
+    "harms_a_person": false,
+    "uses_up": [
+     "Evren's working time"
+    ],
+    "level": "minor",
+    "because": [
+     "kind drawn on: time"
     ]
    }
   ],
