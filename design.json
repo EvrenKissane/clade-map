@@ -53500,13 +53500,13 @@
   {
    "question": "Session 1: opened in a clone, a session takes that repository without asking, so a person can work in the wrong one without noticing. Should the agent always say which repository it is in?",
    "options": [
-    "Yes: every session's first line names the repository, with a way to switch; setting Clade up in a repository names it first and waits for a yes, once; later changes come to the person in their own reviews",
+    "Yes: every session's first line names the repository, with a way to switch; a person asking for Clade there after that is the yes, so nothing asks again",
     "No: the clone names it, as now"
    ],
    "recommendation": "Yes, name the repository first and confirm by name before changing it",
    "why": "Nothing changes by accident today, but a person can read and answer in the wrong repository unawares; one line prevents it. Needs UR-172.",
    "settled": {
-    "answer": "Yes, narrowed: every session's first line names the repository it is in, with a way to switch; setting Clade up in a repository names it first and waits for a yes, once; later changes are not asked about apart, each already coming to the person in its own review. Needs UR-172, proposed. To build at the end of session 1.",
+    "answer": "Yes, narrowed by Evren: every session's first line names the repository it is in, with a way to switch; a person who then asks for Clade to be set up there has said yes, so setup does not ask again, and later changes come to the person in their own reviews. Needs UR-172. To build at the end of session 1.",
     "on": "11 Dec"
    }
   },

@@ -5345,7 +5345,7 @@
  {
   "id": "UR-172",
   "needs": "To always know which repository they're working in, and switch if it's the wrong one.",
-  "true_when": "Every session's first line names the repository it is in, with a way to switch; setting Clade up in a repository first names it and waits for a yes, once.",
+  "true_when": "Every session's first line names the repository it is in, with a way to switch.",
   "goals": [
    "G-181"
   ],
