@@ -5047,5 +5047,72 @@
    }
   ],
   "goal_name": "For each thing the goal must comply with, the goal is proven to comply with that thing."
+ },
+ {
+  "id": "UR-166",
+  "needs": "To be asked only what is new to them, each step they do passing to a model once it decides as they would.",
+  "true_when": "Each step a person does is kept with what it was given, their answer and why; a model learned from those runs beside them and takes the step once it agrees K times in a row at the step's level; anything unlike what it learned still comes to them; a severe step stays theirs.",
+  "goals": [
+   "G-8"
+  ],
+  "level": "severe",
+  "risks": [
+   {
+    "misses": "A model takes a step before it decides as the person would",
+    "reaches": [
+     "the work built on it",
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [
+     "Evren's working time"
+    ],
+    "level": "serious",
+    "because": [
+     "kind drawn on: time",
+     "reaches: the work built on it, other goals"
+    ]
+   },
+   {
+    "misses": "Something unlike what the model learned is settled without the person",
+    "reaches": [
+     "the work built on it"
+    ],
+    "harms_a_person": false,
+    "uses_up": [
+     "Evren's working time"
+    ],
+    "level": "serious",
+    "because": [
+     "kind drawn on: time",
+     "reaches: the work built on it"
+    ]
+   },
+   {
+    "misses": "A severe step is taken from the person",
+    "reaches": [
+     "people outside the team"
+    ],
+    "harms_a_person": false,
+    "uses_up": [],
+    "level": "severe",
+    "because": [
+     "reaches: people outside the team"
+    ]
+   },
+   {
+    "misses": "A step a model could take stays the person's",
+    "reaches": [],
+    "harms_a_person": false,
+    "uses_up": [
+     "Evren's working time"
+    ],
+    "level": "minor",
+    "because": [
+     "kind drawn on: time"
+    ]
+   }
+  ],
+  "goal_name": "Each person is asked only what other means have not yet shown they can settle, with each thing a person settles kept so that other means can settle that thing next time."
  }
 ]
