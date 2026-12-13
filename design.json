@@ -6127,7 +6127,7 @@
      ]
     }
    ],
-   "from_today": "checks/checks.json as it is; every_data_file_sits_beside_its_contract learns goal folders, and every_committed_change_was_reviewed accepts a change the rules let take effect without a person once trust is earned. Required by: UR-111, guides/tool.md. New: from the end of building by hand, each commit is made by take-effect or keep-a-record with the run that made it (decision 18). At build step 1: every_committed_change_was_reviewed reads each repository's reviews.json where the design puts it (clade/reviews.json in clade, at the root in altio-team and clade-library); every_workflow_holds_together and every_workflow_step_meets_the_rules_for_its_kind give way to check_design.py's checks of clade/clade/design.json, carried into checks/, since workflows.json and goals.json are not carried."
+   "from_today": "checks/checks.json as it is; every_data_file_has_one_contract finds each data file's one contract by name, wherever it sits, and every_committed_change_was_reviewed accepts a change the rules let take effect without a person once trust is earned. Required by: UR-111, guides/tool.md. New: from the end of building by hand, each commit is made by take-effect or keep-a-record with the run that made it (decision 18). At build step 1: every_committed_change_was_reviewed reads each repository's reviews.json where the design puts it (clade/reviews.json in clade, at the root in altio-team and clade-library); every_workflow_holds_together and every_workflow_step_meets_the_rules_for_its_kind give way to check_design.py's checks of clade/clade/design.json, carried into checks/, since workflows.json and goals.json are not carried."
   },
   {
    "id": "sources-to-read",
