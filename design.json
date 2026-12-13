@@ -337,7 +337,7 @@
    "id": "clade-api",
    "name": "Clade's API: on the team's GPU server now, answering only on the team's private network; moved to a cloud later by a change to its deployment record",
    "reaches": [
-    "GitHub as the team's one GitHub App: as each signed-in person, with a pass limited to what both they and the app may do, lasting hours and renewed silently by the connector, with only the access they have at that moment (UR-105, UR-171); for background work, as the app on that team's installation only (map decision 8; one GitHub App per team, 10 Dec)",
+    "GitHub as the team's one GitHub App: reading as each signed-in person, with a pass limited to what both they and the app may do, lasting hours and renewed silently, with only the access they have at that moment (UR-105, UR-171); changing a repository set up for Clade, where people only read, as the app itself, for a person whose role in the team's groups allows the change, the commit naming them (decision 140); for background work, as the app on that team's installation only, never pushing main (map decision 8; one GitHub App per team, 10 Dec)",
     "the team's model server its server record names, over the team's private network, for the rooms beside it",
     "each publisher's address, only through fetch-a-source after its address check",
     "for the exchange, as Clade's app on Clade's maintainers' own installation: Clade's repository and the shared library, never a team's repository"
@@ -409,8 +409,8 @@
     "the repositories",
     "issues in an application's repository, where a person is called",
     "issues in Clade's repository, written only by the exchange, holding only what a team agreed to send, each labelled with its team",
-    "every check, run again on each push on macOS, Windows and Ubuntu, main protected in each repository set up for Clade so only a commit made by take-effect or keep-a-record lands there",
-    "who may change what: each team's one GitHub App on its own repositories (Clade's app for a hosted team, a self-run team's own), installed by its Administrators, acting as each signed-in person within what both they and it may do, and in the background as itself; Clade's maintainers' installation on Clade's and the shared library too, never on main; only Clade's maintainers change Clade's and the shared library"
+    "every check, run again on each push on macOS, Windows and Ubuntu, a failure there noticed as gone wrong; in each repository set up for Clade people only read and only the team's GitHub App writes, so only a commit made by take-effect or keep-a-record lands there, on any GitHub plan (decision 140)",
+    "who may change what: each team's one GitHub App on its own repositories (Clade's app for a hosted team, a self-run team's own), installed by its Administrators, reading as each signed-in person within what both they and it may do, the only writer to repositories set up for Clade, for a person whose role allows it, and in the background as itself; Clade's maintainers' installation on Clade's and the shared library too, never on main; only Clade's maintainers change Clade's and the shared library"
    ],
    "exists": ".github/workflows/checks.yml (Ubuntu only today)",
    "why": "Where the team's applications already live (UR-117); its permissions decide who changes Clade (UR-104) and bound every pass to what both the person and an app may do (UR-105), and its notices call a person within a minute (UR-122). It is Clade's code host for now, and this is the one place listing what Clade needs from a code host: signing people in, roles as teams, who reaches what, issues, checks, deploys, scheduled jobs and protecting main; another host, such as GitLab, is one more connection to these same needs, built when a team on it asks (decision 90)."
@@ -487,7 +487,7 @@
  "tools": [
   {
    "id": "connector",
-   "does": "Clade's one connector, to MCP, the standard both Claude's and ChatGPT's coding agents support, so a session is the same from any of them (UR-137). The person adds it to their coding agent once and signs in with GitHub once through it, by the one GitHub App the team installed, which the API's deployment record names; it keeps their pass and GitHub's renewal key on their machine, sealed so only the API can read them, carries the pass with each call and renews it with the key before it runs out, GitHub's page opening again only after six months unused or once their access is taken back (UR-171); the API acts with it as them, with only what both they and that app may do at that moment (UR-105). It names the repository a session is in, the one the clone it was started in names or one the person picks among those their pass reaches, which the agent says in the session's first line, with a way to switch (UR-172), and, from the coding agent the call comes from, whether the person works in VS Code. It offers the agent only reading what Clade keeps, each record in its contract's words; passing in the person's words, answers and what they hand over; and starting a workflow at a step its starts_when names: so the agent reads, explains, asks and runs Clade's workflows and changes no repository itself (decision 18). While building by hand, through build step 12, it also takes in a change the agent made in a copy, for the API to run its proof, show it in the pane and commit it.",
+   "does": "Clade's one connector, to MCP, which Claude's and ChatGPT's coding agents both support, so a session is the same from any (UR-137). The person adds it to their coding agent once and signs in with GitHub once through it, by the one GitHub App the team installed, which the API's deployment record names; it keeps their pass and GitHub's renewal key on their machine, sealed so only the API can read them, carries the pass with each call and renews it with the key before it runs out, GitHub asking again only after six months unused or access taken back (UR-171); the API reads as them, within what both they and that app may do, and writes only as the team's app, for them, where their role allows it (UR-105, decision 140). It names the session's repository, its clone's or one the person picks among those their pass reaches, which the agent says in the session's first line, with a way to switch (UR-172), and, from the coding agent the call comes from, whether the person works in VS Code. It offers the agent only reading what Clade keeps, each record in its contract's words; passing in the person's words, answers and what they hand over; and starting a workflow at a step its starts_when names: so the agent reads, explains, asks and runs Clade's workflows and changes no repository itself (decision 18). While building by hand, through build step 12, it also takes in a change the agent made in a copy, for the API to run its proof, show it in the pane and commit it.",
    "refuses": [
     "a call with no pass, or one it cannot renew (its renewal key six months unused or taken back), back to signing in through GitHub's page",
     "a sign-in for a repository whose GitHub organization the hosted API's deployment record does not list as approved, saying that Clade's maintainers decide which teams use the hosted Clade, and to ask them",
@@ -529,7 +529,7 @@
   },
   {
    "id": "set-up-an-apps-repository",
-   "does": "Checks first who may set up, and makes Clade's groups at install, by its rules. Finds the team's repository from another application's repository the person reaches under the same owner, named as it is linked, else made on the person's yes, by its rules; checks each repository is private and reachable with the person's pass, the team's one GitHub App installed on it, else giving GitHub's own install page in the chat, checking again once they say done; sets up the application's repository in one commit through keep-a-record (Clade at its latest released version under its licence, Clade's main before the first, at build step 16; VS Code's settings and the agent's, denying it file edits and every command but Clade's and reading ones, the hooks, checks on GitHub with main protected so only Clade's commit tools land work there, a pointer in AGENTS.md, team-link); lists it in app-repositories once the team's setup is finished: at once where one is listed already, else once Developers and Legal and compliance each hold someone, an Administrator asked as its rules say where one holds no one. A hosted team is asked nothing about its server and app, Clade's, from its deployment record; for a self-run team's first repository, writes both records from its running API, asking nothing, a later change to either approved like any. Adds a place a step needs to available.places, in the core fields and the fields its kind adds in place-kinds, once available exists.",
+   "does": "Checks first who may set up, and makes Clade's groups at install, by its rules. Finds the team's repository from another application's repository the person reaches under the same owner, named as it is linked, else made on the person's yes, by its rules; checks each repository is private and reachable with the person's pass, the team's one GitHub App installed on it, else giving GitHub's own install page in the chat, checking again once they say done; sets up the application's repository in one commit through keep-a-record (Clade's latest release under its licence, or its main until build step 16; VS Code's settings and the agent's, denying it file edits and every command but Clade's and reading ones, the hooks, checks on GitHub, everyone set to read so only Clade's app writes, a pointer in AGENTS.md, team-link); lists it in app-repositories once the team's setup is finished: at once where one is listed already, else once Developers and Legal and compliance each hold someone, an Administrator asked as its rules say where one holds no one. A hosted team is asked nothing about its server and app, Clade's, from its deployment record; for a self-run team's first repository, writes both records from its running API, asking nothing, a later change to either approved like any. Adds a place a step needs to available.places, in the core fields and the fields its kind adds in place-kinds, once available exists.",
    "refuses": [
     "setting a repository up for anyone not in Developers, but an Administrator beginning where it holds no one, telling them it is a developer's job, with a message ready to send to one by name",
     "a public repository of kind repository (an application's, the team's, or a place of that kind), back to the person to make it private or name another; a place of kind public-repository is public by design, and run-the-part checks what goes there",
@@ -621,7 +621,7 @@
   },
   {
    "id": "keep-a-record",
-   "does": "Checks a record, writes it whole in one move, commits it as the person with any review it needs, naming the run of the step that kept it, brings in others' changes (joining additions to one list, numbering new items after theirs) and pushes; keeps a change that clashes with another's on one item on a branch of its own, pushed beside it, until the person settles it; brings back an earlier version as a new one; removes a goal's records in one commit.",
+   "does": "Checks a record, writes it whole in one move, commits it naming the person, with any review it needs, naming the run of the step that kept it, brings in others' changes (joining additions to one list, numbering new items after theirs) and pushes it as the team's GitHub App (decision 140); keeps a change that clashes with another's on one item on a branch of its own, pushed beside it, until the person settles it; brings back an earlier version as a new one; removes a goal's records in one commit.",
    "refuses": [
     "a record that breaks its contract, back to the step that made it",
     "a record whose contract it cannot find, kept as something broken",
@@ -731,7 +731,7 @@
     "An application's realistic runs are at the change's own preview address: its copy pushed to a branch of its own, never main, which the repository's deploy on GitHub puts up on test data only, one address per branch; its cost kept in the run and counted against the cost limit; the branch deleted, and with it the address, once the change takes effect or is dropped. Its real setting holds the change, tried there, for its review before it takes effect; its real runs are then its uses where it is deployed, which keeping watch reads in.",
     "A realistic run that deploys to a place only tested, deployed and answering, keeps the place as proven (decision 82); one whose deploy fails there sets the place back to not set up and keeps the deploy's own error as its breaks, saying what to fix. At a place's setup it deploys the kind's tiny test app the same way, from a branch of its own, and takes it down after.",
     "For a cause in Clade (decision 85), show-it-fails also runs the cause's case at the released version before the file at cause_in last changed, and back a version at a time while it fails, keeping the run of the first at which it passes as cause.last_good, null where none does, so the steps resting on that part run on it until it is put right.",
-    "A change's preview branch is pushed as the signed-in person in a session, and as the team's GitHub App in background work; never main, which only a person's pass pushes (decision 112).",
+    "A change's preview branch is pushed as the team's GitHub App, naming the signed-in person in a session; never main, which take-effect alone pushes, in a person's session (decisions 112, 140).",
     "At move-the-live-place, the new application at the live place runs on the records of the final carry-over, proven complete; what was written at the place standing before it is trial use, dropped with that place, which is taken down after the move; the old application's store stays frozen and read-only, as the way back, until retire-the-old archives it (decision 113)."
    ]
   },
@@ -755,7 +755,7 @@
   },
   {
    "id": "take-effect",
-   "does": "Checks that what is about to take effect is exactly what was approved, or what a trusted run made, and that any code readiness' rule sends to a Developer was approved by one; then puts it on main as one commit naming it and the run that made it, and pushes it as the signed-in person, dropping the copy and any branch it was pushed to, which takes its preview address down, or does nothing. Where the main branch of the application's repository deploys to a production place (available.places.main_deploys), the push acts there, as that place's acting_there says, but never at the live place a goal replaces (goal.replaces) before switching over has moved it there; until then main deploys to the place standing before it (places.stands_before). It ends two gates: a part's first way, with nothing of it in use, takes effect from doing each part once its first real run is approved or trusted; any change to what is in use (a way, a record others rest on, Clade's version) only from proving a change, as does any change to Clade's own pieces once proving a change is built. Until it is built at build step 12, the agent commits build steps 1 and 2 through the hook by hand, and keep-a-record steps 3 to 11 in the API, as the Maintainer, with their reviews; step 12 is its first commit. Reached in scheduled work, it waits for a person's session, since only a person's pass pushes main, never the team's GitHub App working in the background.",
+   "does": "Checks that what is about to take effect is exactly what was approved, or what a trusted run made, and that any code readiness' rule sends to a Developer was approved by one; then puts it on main as one commit naming it and the run that made it, and pushes it as the team's GitHub App, naming the signed-in person, dropping the copy and any branch it was pushed to, which takes its preview address down, or does nothing. Where the main branch of the application's repository deploys to a production place (available.places.main_deploys), the push acts there, as that place's acting_there says, but never at the live place a goal replaces (goal.replaces) before switching over has moved it there; until then main deploys to the place standing before it (places.stands_before). It ends two gates: a part's first way, with nothing of it in use, takes effect from doing each part once its first real run is approved or trusted; any change to what is in use (a way, a record others rest on, Clade's version) only from proving a change, as does any change to Clade's own pieces once proving a change is built. Until it is built at build step 12, the agent commits build steps 1 and 2 through the hook by hand, and keep-a-record steps 3 to 11 in the API, as the Maintainer, with their reviews; step 12 is its first commit. Reached in scheduled work, it waits for a person's session, since main is pushed only in a person's session, for them, never by background work.",
    "refuses": [
     "a change neither approved nor made by a trusted run",
     "a change that differs from what was approved",
@@ -1039,7 +1039,7 @@
   },
   {
    "id": "run-the-checks",
-   "does": "Runs every check on its own case, then on the repository and on each goal folder, at every commit through the hooks, where Clade's commit tools commit in the API and in any clone, and again on GitHub on macOS, Windows and Ubuntu, main protected so a commit failing there never lands. From the end of building by hand, the hooks also refuse any commit not made by take-effect or keep-a-record, naming in its message the run whose files it commits; GitHub refuses it again. Every parser and resolver runs its cases, each parser one for each bad thing known for the media type it reads; a team's or goal's settings, severity or rules crossing a floor are refused.",
+   "does": "Runs every check on its own case, then on the repository and on each goal folder, at every commit through the hooks, where Clade's commit tools commit in the API and in any clone, and again on GitHub on macOS, Windows and Ubuntu, a failure there noticed as gone wrong. From the end of building by hand, the hooks also refuse any commit not made by take-effect or keep-a-record, naming in its message the run whose files it commits; GitHub takes no other, since people only read where Clade's app alone writes (decision 140). Every parser and resolver runs its cases, each parser one for each bad thing known for the media type it reads; a team's or goal's settings, severity or rules crossing a floor are refused.",
    "refuses": [
     "a commit that breaks a check, saying where and what to do next",
     "once building by hand has ended, a commit not made by take-effect or keep-a-record with the run that made it"
@@ -5750,7 +5750,7 @@
     {
      "name": "app",
      "type": "record",
-     "holds": "The one GitHub App a team installs, acting as each signed-in person, within what both they and it may do, and doing the team's background work on its installation: Clade's for the hosted API; a self-run team's own, made for both jobs. Its id and permissions, never its key.",
+     "holds": "The one GitHub App a team installs: it reads as each signed-in person, writes alone to the team's repositories set up for Clade, and does the team's background work: Clade's for the hosted API; a self-run team's own. Its id and permissions, never its key.",
      "required": true,
      "fields": [
       {
@@ -10234,7 +10234,7 @@
     },
     {
      "id": "set-it-up",
-     "true_once_done": "In one commit through keep-a-record, the repository holds the latest released Clade, the agent's and VS Code's settings, the hooks, checks on GitHub, main protected, a pointer in AGENTS.md, team-link and reviews under clade/; once per self-run team, its server and API records from its API.",
+     "true_once_done": "In one commit through keep-a-record: the latest released Clade, the agent's and VS Code's settings, the hooks, checks on GitHub, a pointer in AGENTS.md, team-link and reviews under clade/; everyone set to read so only Clade's app writes; once per self-run team, its server and API records.",
      "who": "tool",
      "uses": "set-up-an-apps-repository",
      "place": "clade-api",
@@ -20624,7 +20624,7 @@
    "name": "Keeping a record",
    "goal": null,
    "section": "around every step",
-   "outcome": "Every record is kept whole or not at all, inside the goal's places, as a commit by the person it was done for with any review it needs, pushed where the team reads it, never undoing another's change unseen; earlier versions come back, and a goal's records go when the team decides.",
+   "outcome": "Every record is kept whole or not at all, inside the goal's places, as a commit naming the person it was done for with any review it needs, pushed where the team reads it, never undoing another's change unseen; earlier versions come back, and a goal's records go when the team decides.",
    "starts_when": [
     "Any step of any workflow writes a record (at keep-it)",
     "Bringing in others' commits clashes on one item at a session's start (at set-mine-aside)",
@@ -20634,7 +20634,7 @@
    "steps": [
     {
      "id": "keep-it",
-     "true_once_done": "The record is checked against its contract and each rule across records, written whole, and committed through the hook as the person it was done for, with its review; until approved it stays in its copy outside the repository, dropped with its run kept if never approved.",
+     "true_once_done": "The record is checked against its contract and each rule across records, written whole, and committed through the hook naming the person it was done for, with its review; until approved it stays in its copy outside the repository, dropped with its run kept if never approved.",
      "who": "tool",
      "uses": "keep-a-record",
      "reads": [
@@ -67106,6 +67106,19 @@
     "answer": "Yes (Evren, 12 Dec, from the notes list).",
     "on": "12 Dec"
    }
+  },
+  {
+   "question": "How is a repository set up for Clade locked so only Clade's commits land, when GitHub's branch protection on private repositories needs a paid plan?",
+   "options": [
+    "People only read every repository set up for Clade (each project, the team's repository, Clade's and the shared library), and only the team's GitHub App writes: Clade reads as the signed-in person, within what both they and the app may do, and changes a repository as the app itself, for a person whose role in the team's groups allows the change, the commit naming them; main is pushed only by take-effect in a person's session, never by background work; GitHub's checks on each push notice a failure rather than block it; works on any GitHub plan, and people keep their own write access everywhere else",
+    "Pay for GitHub Team and protect main"
+   ],
+   "recommendation": "People only read, only Clade's app writes",
+   "why": "It locks harder (nothing reaches any branch but through Clade), and any team can use Clade on free GitHub, Clade-AI included. Needs UR-105 reworded, since the app writes for a person with read-only access.",
+   "settled": {
+    "answer": "Yes (Evren, 12 Dec). UR-105's rewording proposed for his approval.",
+    "on": "12 Dec"
+   }
   }
  ],
  "repository": {
@@ -67132,7 +67145,7 @@
    },
    {
     "path": ".github/",
-    "holds": "Every check run again on each push, on macOS, Windows and Ubuntu, main protected so only a commit made by take-effect or keep-a-record, its checks passing, lands.",
+    "holds": "Every check run again on each push, on macOS, Windows and Ubuntu, a failure noticed as gone wrong. People only read and only the team's GitHub App writes, so only a commit made by take-effect or keep-a-record, its checks passing, lands, on any GitHub plan (decision 140).",
     "from_today": ".github/ (Ubuntu only today)."
    },
    {
@@ -67294,7 +67307,7 @@
    },
    {
     "name": "altio-team",
-    "holds": "Everything that holds for the whole team, apart from Clade's and from every application's repository: people.json (its own people only), app-repositories.json with the GitHub App installed on its repositories, team-kept.json, team-available.json, server.json, its library of sources not public and of its own reading of any public one it keeps, the runs of Clade's workflows around every step that belong to no one goal, and the folders of goals with no app of their own. Private to the team; any member writes to it. Like an application's repository, it carries the agent's settings and Clade's hooks, from build step 12.",
+    "holds": "Everything that holds for the whole team, apart from Clade's and from every application's repository: people.json (its own people only), app-repositories.json with the GitHub App installed on its repositories, team-kept.json, team-available.json, server.json, its library of sources not public and of its own reading of any public one it keeps, the runs of Clade's workflows around every step that belong to no one goal, and the folders of goals with no app of their own. Private to the team; any member changes it through Clade, since people only read and Clade's app writes (decision 140). Like an application's repository, it carries the agent's settings and Clade's hooks, from build step 12.",
     "made": "At build step 1, by hand, private, in Altio-AI, the team's GitHub organization.",
     "folders": [
      {
@@ -67625,7 +67638,7 @@
   },
   {
    "order": 12,
-   "builds": "Reaching each part (set-the-bars, choosing with rooms, the second model judging, compare-ways, guard-the-ways, run-the-part, drive-the-screens, take-effect, readiness); the agent's settings denying it edits, the connector refusing its changes, hooks and main's protection taking only Clade's commits.",
+   "builds": "Reaching each part (set-the-bars, choosing with rooms, the second model judging, compare-ways, guard-the-ways, run-the-part, drive-the-screens, take-effect, readiness); the agent's settings denying it edits, the connector refusing its changes, hooks taking only Clade's commits, people only reading.",
    "how": "The last by hand; take-effect makes its commit; from then the agent only runs Clade's workflows. With Clade's bars set, reaching each part chooses each remaining part's way in order (rooms on the open model, this design's held back; the second model judges; Evren settles), guards all, builds each.",
    "proves": "On Altio Platform's goal, a way is chosen on judged values, guarded, run in copies, screens driven, and for real once approved; step 11's place passes a test deploy; Clade's first part's ways settled; the agent's edit, hand-in and any commit but Clade's refused; a way of working kept by its tool.",
    "uses": [
