@@ -5864,5 +5864,34 @@
    }
   ],
   "goal_name": "Each person is led by their coding agent through every part, in their own way of working and in words they already know, and can carry on wherever anyone left off."
+ },
+ {
+  "id": "UR-181",
+  "needs": "To decide on something made for a goal the person has not worked on, without first having to learn the goal.",
+  "true_when": "Each decision on something made shows, beside it, the goal and the part in a sentence each, the needs it serves, what it replaces, how it was proven and on which cases, and what is known to go wrong with its kind; and the person can ask the goal's person a question before deciding.",
+  "effect": "A Developer can review code for any goal on the team without having followed it.",
+  "goals": [
+   "G-181"
+  ],
+  "level": "serious",
+  "risks": [
+   {
+    "misses": "The person approves without understanding, or turns it down needlessly",
+    "reaches": [
+     "the work built on it",
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [
+     "Evren's working time"
+    ],
+    "level": "serious",
+    "because": [
+     "kind drawn on: time",
+     "reaches: the work built on it, other goals"
+    ]
+   }
+  ],
+  "goal_name": "Each person is led by their coding agent through every part, in their own way of working and in words they already know, and can carry on wherever anyone left off."
  }
 ]
