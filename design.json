@@ -5789,7 +5789,7 @@
       {
        "name": "id",
        "type": "number",
-       "holds": "Its number.",
+       "holds": "Its number, given once and kept for good.",
        "required": true
       },
       {
@@ -6365,7 +6365,7 @@
       {
        "name": "id",
        "type": "number",
-       "holds": "Its number.",
+       "holds": "Its number, given once and kept for good.",
        "required": true
       },
       {

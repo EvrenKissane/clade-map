@@ -65,6 +65,14 @@ button { font: inherit; color: inherit; }
 .seg::-webkit-scrollbar { display: none; }
 .seg button { flex: none; border: 0; background: transparent; color: var(--muted); font-weight: 500; font-size: 13px; padding: 6px 11px; border-radius: 8px; cursor: pointer; white-space: nowrap; }
 .seg button:hover { color: var(--ink); }
+.seg button.pages-btn { margin-left: 6px; box-shadow: inset 1px 0 0 var(--line); border-radius: 0 8px 8px 0; }
+.pages { position: absolute; inset: 0; display: flex; flex-direction: column; background: var(--ground); }
+.pages[hidden] { display: none; }
+.pages-tabs { display: flex; gap: 2px; padding: 8px 16px 6px; overflow-x: auto; scrollbar-width: none; }
+.pages-tabs button { flex: none; border: 0; background: transparent; color: var(--muted); font: inherit; font-weight: 500; font-size: 13px; padding: 6px 11px; border-radius: 8px; cursor: pointer; white-space: nowrap; }
+.pages-tabs button:hover { color: var(--ink); }
+.pages-tabs button[aria-selected="true"] { background: var(--surface); color: var(--ink); font-weight: 600; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12); }
+.pages iframe { flex: 1; width: 100%; border: 0; border-top: 1px solid var(--line); background: var(--surface); }
 .seg button[aria-selected="true"] { background: var(--surface); color: var(--ink); font-weight: 600; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12); }
 .seg .n { font-family: var(--mono); font-size: 11px; color: var(--faint); margin-right: 6px; }
 .seg .short { display: none; }
@@ -473,6 +481,7 @@ ul.known li { display: flex; flex-wrap: wrap; gap: 2px 8px; align-items: baselin
     </div>
     <div class="float card" id="card" hidden role="dialog" aria-label="Details"></div>
     <div class="list" id="list" hidden></div>
+    <div class="pages" id="pages" hidden><nav class="pages-tabs" id="pages-tabs" role="tablist" aria-label="Session pages"></nav><iframe id="pages-frame" title="Session pages"></iframe></div>
     <div class="float loading" id="loading">Loading the design…</div>
   </main>
   <footer class="capbar" aria-live="polite"><span class="num" id="cap-num"></span><span class="txt" id="cap-txt"></span></footer>
@@ -484,6 +493,12 @@ ul.known li { display: flex; flex-wrap: wrap; gap: 2px 8px; align-items: baselin
 'use strict';
 
 /* ---------- constants ---------- */
+const PAGES = [
+  { id: 'walk', label: 'The sessions', src: 'sessions/index.html' },
+  { id: 'model', label: "Clade's building blocks", src: 'sessions/model.html' },
+  { id: 'needs', label: 'Needs, named', src: 'sessions/needs-reword.html' },
+  { id: 'optimizer', label: 'Clade as an optimizer', src: 'sessions/optimizer.html' },
+];
 const VIEWS = [
   { id: 'session', label: 'Building Clade with an agent', short: 'With an agent' },
   { id: 'process', label: 'The process', short: 'Process' },
@@ -597,7 +612,7 @@ function prose(t) { return esc(t).replace(NEED_RE, (all, word, run) => `${word} 
 function tpSvg(kind) { return `<svg class="tp-ic" viewBox="-9 -9 18 18" aria-hidden="true"><circle r="8.5" fill="var(--person)"/><path d="${ICON[tpIcon(kind)]}" fill="none" stroke="var(--surface)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`; }
 
 /* ---------- state ---------- */
-const S = { D: null, needs: new Map(), available: new Map(), session: [], sample: false, view: 'session', stack: [], scene: null, t: d3.zoomIdentity, run: 0, playing: false, cardAnchor: null, sel: null, layoutKey: '' };
+const S = { D: null, needs: new Map(), available: new Map(), session: [], sample: false, view: 'session', page: 'walk', stack: [], scene: null, t: d3.zoomIdentity, run: 0, playing: false, cardAnchor: null, sel: null, layoutKey: '' };
 
 /* ---------- elements, zoom ---------- */
 const svg = d3.select('#map'), world = d3.select('#world'), pinned = d3.select('#pinned');
@@ -908,7 +923,7 @@ function goalLabel(g) { const v = Array.isArray(g) ? g[0] : g; if (Number.isInte
 /* ---------- top-level rendering ---------- */
 function buildSeg() {
   const seg = $('#seg');
-  seg.innerHTML = VIEWS.map((v, i) => `<button role="tab" id="tab-${v.id}" aria-selected="false" data-v="${v.id}"><span class="n">${i + 1}</span><span class="long">${esc(v.label)}</span><span class="short">${esc(v.short)}</span></button>`).join('');
+  seg.innerHTML = VIEWS.map((v, i) => `<button role="tab" id="tab-${v.id}" aria-selected="false" data-v="${v.id}"><span class="n">${i + 1}</span><span class="long">${esc(v.label)}</span><span class="short">${esc(v.short)}</span></button>`).join('') + `<button role="tab" id="tab-pages" class="pages-btn" aria-selected="false" data-v="pages"><span class="long">Session pages</span><span class="short">Sessions</span></button>`;
   seg.onclick = (e) => { const b = e.target.closest('button[data-v]'); if (b) show(b.dataset.v); };
   seg.onkeydown = (e) => {
     if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
@@ -920,14 +935,17 @@ function show(view, opts = {}) {
   S.view = view; S.stack = opts.stack || [];
   document.querySelectorAll('#seg button').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.v === view)));
   const tab = $('#tab-' + view); if (tab && tab.scrollIntoView) tab.scrollIntoView({ block: 'nearest', inline: 'nearest' });
-  if (location.hash.slice(1) !== view && !opts.keepHash) { try { history.replaceState(null, '', '#' + view); } catch (e) { /* the frame may refuse */ } }
+  const hash = view === 'pages' ? 'pages-' + S.page : view;
+  if (location.hash.slice(1) !== hash && !opts.keepHash) { try { history.replaceState(null, '', '#' + hash); } catch (e) { /* the frame may refuse */ } }
   render();
-  if (!opts.noFit) fitScene(0);
+  if (!opts.noFit && view !== 'pages') fitScene(0);
 }
 function render() {
   stopPlay(); closeCard();
   world.selectAll('*').remove(); pinned.selectAll('*').remove(); content = world.append('g');
   svg.classed('has-sel', false).classed('touring', false).classed('far', false);
+  const isPages = S.view === 'pages'; $('#pages').hidden = !isPages;
+  if (isPages) { list.hidden = true; $('#map').style.display = 'none'; document.querySelector('.zoombar').hidden = true; $('#legend').innerHTML = ''; $('#crumbs').innerHTML = ''; playBtn.hidden = true; say(''); showPage(); return; }
   const isList = S.view === 'decisions' || S.view === 'risks' || S.view === 'moments';
   list.hidden = !isList; $('#map').style.display = isList ? 'none' : ''; document.querySelector('.zoombar').hidden = isList;
   const top = S.stack[S.stack.length - 1];
@@ -946,6 +964,12 @@ function render() {
   playBtn.hidden = !scene.play; setPlayLabel(false);
   renderCrumbs(); sayDefault();
   if (scene.onZoom) scene.onZoom(S.t);
+}
+function showPage() {
+  const tabs = $('#pages-tabs'); const page = PAGES.find((p) => p.id === S.page) || PAGES[0];
+  tabs.innerHTML = PAGES.map((p) => `<button role="tab" aria-selected="${p.id === page.id}" data-p="${p.id}">${esc(p.label)}</button>`).join('');
+  tabs.onclick = (e) => { const b = e.target.closest('button[data-p]'); if (b) { S.page = b.dataset.p; try { history.replaceState(null, '', '#pages-' + S.page); } catch (err) { /* the frame may refuse */ } showPage(); } };
+  const frame = $('#pages-frame'); if (frame.getAttribute('src') !== page.src) frame.setAttribute('src', page.src);
 }
 function layoutKey() { return S.view + ':' + (narrow() ? 'n' : 'w') + ':' + (W() > 1200 ? 'x' : 'm'); }
 
@@ -2246,6 +2270,7 @@ let rz = 0;
 window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (!S.D) return; if (layoutKey() !== S.layoutKey) { render(); fitScene(0); } else placeCard(); }, 160); });
 function route() {
   const h = decodeURIComponent(location.hash.slice(1));
+  if (h === 'pages' || h.startsWith('pages-')) { S.page = PAGES.some((p) => p.id === h.slice(6)) ? h.slice(6) : S.page; show('pages', { keepHash: true }); return; }
   if (VIEWS.some((v) => v.id === h)) { show(h, { keepHash: true }); return; }
   if (h.startsWith('wf-')) { const [wf, step] = h.slice(3).split('--'); goWorkflow(wf, step); return; }
   if (h.startsWith('flow-')) { const [wf, step] = h.slice(5).split('--'); goWorkflow(wf, step); setTimeout(() => openFlow(wf, step), 120); return; }
