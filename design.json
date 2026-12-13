@@ -338,7 +338,7 @@
    "name": "Clade's API: on the team's GPU server now, answering only on the team's private network; moved to a cloud later by a change to its deployment record",
    "reaches": [
     "GitHub as the team's one GitHub App: reading as each signed-in person, with a pass limited to what both they and the app may do, lasting hours and renewed silently, with only the access they have at that moment (UR-105, UR-171); changing a repository set up for Clade, where people only read, as the app itself, for a person whose role in the team's groups allows the change, the commit naming them (decision 140); for background work, as the app on that team's installation only, never pushing main (map decision 8; one GitHub App per team, 10 Dec)",
-    "the team's model server its server record names, over the team's private network, for the rooms beside it",
+    "the team's model servers its models record names, over the team's private network, for the rooms beside it",
     "each publisher's address, only through fetch-a-source after its address check",
     "for the exchange, as Clade's app on Clade's maintainers' own installation: Clade's repository and the shared library, never a team's repository"
    ],
@@ -363,14 +363,14 @@
     "only the team's private network: the team's machines and Clade's API, which runs on this machine for now as a place of its own and reaches GitHub for it"
    ],
    "holds": [
-    "for the first team: the open model, Qwen3.8-27B served by vLLM, and a second open model of another family that judges, swapped in for it while there is judging to do (decisions); each keeps nothing: each conversation ends with its run",
+    "the team's models, each served by vLLM, taking turns on the card: for the first team, Qwen3.8-27B, and a model of another family that judges (decisions 15, 144); each keeps nothing: each conversation ends with its run",
     "for now, Clade's API and the rooms beside it (clade-api), put up from the API's deployment record, their keys among this machine's",
     "other work of the team, such as the teammate's training for Open Altio until its goal is stated, with which Clade's runs take their turn: the server is not booked",
-    "only the services Clade and the team need, each listed in the team's server record and reachable only from the team's machines over its private network, the model server listening only there; the machine kept updated and its keys rotated on the record's schedule, each checked by the daily look (UR-153)"
+    "only the services Clade and the team need, each listed in the team's models record and reachable only from the team's machines over its private network, the model server listening only there; the machine kept updated and its keys rotated on the record's schedule, each checked by the daily look (UR-153)"
    ],
    "exists": "the-open-model/server.json, its machine and model",
-   "why": "Each team runs its own open models, or a model server it chose, named in its server record, and no team's information goes to another team's server (decisions). The first team's is shared by Clade's own goal, Altio Platform and Open Altio, not booked: it only has to serve the model, runs taking their turn with other work on it; a limit a person sets on its hours, such as at most 10 a week for Clade's work, is kept in team-available and counted across every goal. Every model step runs on our own models (decisions 12 and 17), ones the team may use in any way, commercially and in closed products (UR-144); judging too, on a model of another family; keeping reached runs without being asked (UR-80, UR-139); it is on 24 hours a day (A-13). Locked down and checked daily, so no one outside the team reaches it or the keys it holds (UR-153).",
-   "deployed_from": "server"
+   "why": "Each team runs its own open models, or a model server it chose, named in its models record, and no team's information goes to another team's server (decisions). The first team's is shared by Clade's own goal, Altio Platform and Open Altio, not booked: it only has to serve the model, runs taking their turn with other work on it; a limit a person sets on its hours, such as at most 10 a week for Clade's work, is kept in team-available and counted across every goal. Every model step runs on our own models (decisions 12 and 17), ones the team may use in any way, commercially and in closed products (UR-144); judging too, on a model of another family; keeping reached runs without being asked (UR-80, UR-139); it is on 24 hours a day (A-13). Locked down and checked daily, so no one outside the team reaches it or the keys it holds (UR-153).",
+   "deployed_from": "models"
   },
   {
    "id": "room-shell",
@@ -386,7 +386,7 @@
     "for the application a goal replaces, looked at when the goal is stated, a copy started from its code on test data and a headless browser driving it, reaching nothing else, never its live place (decision 99)"
    ],
    "exists": "environments/environments.json, E-3",
-   "why": "Every worker runs here: the open model, or the second open model when judging, runs each command in a room with no network, so nothing it is given can leave (UR-106, UR-107); rooms propose ways here (decisions 12 and 17). No model reaches the internet: a document a reference cites is named here by its identifier, and a resolver tool builds its address.",
+   "why": "Every worker runs here: the model its step runs on runs each command in a room with no network, so nothing it is given can leave (UR-106, UR-107); rooms propose ways here (decisions 12 and 17). No model reaches the internet: a document a reference cites is named here by its identifier, and a resolver tool builds its address.",
    "deployed_from": "environments"
   },
   {
@@ -638,7 +638,7 @@
   },
   {
    "id": "run-a-worker",
-   "does": "Hands one step to fresh models, only ever the team's own: gathers only the records and fields it reads into to-send, with only the answers and words people gave filed under those fields, and the documents handed over, whole (for a step building a piece or proposing ways, the application's files and a reference's, at its copy's starting commit, only at the paths the part's way and the shared design name; for a first session's draft, the README and list of files at main's newest commit), in a fresh folder outside every repository; checks nothing sent holds a credential (each key the API's place holds, the person's pass, each credential pattern) and its room is approved; starts it on the team's open model, on its server record's server, in one room or, for a proposing step, several fresh rooms on the same brief; each writes its answer in pieces, its conversation trimmed between them, until it says done; checks its answer's form with check-a-record, each break sent back, and keeps the run, the folder dropped once its answer, its difference from the try before (for code, lines out and in) and its transcript (its brief, what it did and handed back, each retry) are in the step's copy: both kept with its run for a try a check fails, the next try's difference showing the fix, else going with the copy unless the run came back wrong. A judge gets the second open model, of another family, swapped in by open-model. How many times an answer off its form is sent back is settings' tries.",
+   "does": "Hands one step to fresh models, only ever the team's own: gathers only the records and fields it reads into to-send, with only the answers and words people gave filed under those fields, and the documents handed over, whole (for a step building a piece or proposing ways, the application's files and a reference's, at its copy's starting commit, only at the paths the part's way and the shared design name; for a first session's draft, the README and list of files at main's newest commit), in a fresh folder outside every repository; checks nothing sent holds a credential (each key the API's place holds, the person's pass, each credential pattern) and its room is approved; starts it on its step's model in models.uses, else the first, in one room or, for a proposing step, several fresh rooms on the same brief; each writes its answer in pieces, its conversation trimmed between them, until it says done; checks its answer's form with check-a-record, each break sent back, and keeps the run, the folder dropped once its answer, its difference from the try before (for code, lines out and in) and its transcript (its brief, what it did and handed back, each retry) are in the step's copy: both kept with its run for a try a check fails, the next try's difference showing the fix, else going with the copy unless the run came back wrong. A judge gets the first model of another family reading what is judged, through open-model. An answer off its form is sent back up to settings' tries times.",
    "refuses": [
     "a read outside the goal's places, handing back a question about the goal's places carrying the place in its fields",
     "a credential in what would be sent, kept as something broken",
@@ -647,7 +647,7 @@
     "a step reading a record that an open severe noticed item touches, or acting outside the team while one is open, unless it is putting that item right",
     "a room whose conversation fills before it says done, kept as something broken with the pieces it wrote",
     "for identifying references in a copy the team keeps, any of its words but the citations",
-    "a model server other than the one the team's server record names, so nothing of a team's reaches another team's server",
+    "a model server other than one the team's models record names, so nothing of a team's reaches another team's server",
     "a read of a repository named for the goal that the signed-in person cannot reach, such as one kept for Legal and compliance alone, to wait for the session of one who can",
     "for a first session's draft, a repository holding no file but Clade's own, so no goal is suggested and the person is asked for theirs"
    ],
@@ -737,7 +737,7 @@
   },
   {
    "id": "drive-the-screens",
-   "does": "A headless browser, run inside the closed room where the application is started from the run's copy, reaching nothing but that application, or, at an application's realistic setting, nothing but the change's own preview address (run.preview), on test data: drives each case a person uses through the application's screens (proof.cases.through_screens) as a person would, from what its case is tried as, and keeps each screen it reaches, its picture and its structure (each element with its role, name and state, as the browser gives it), in the run's copy, as the run's evidence (run.screens). Each screen's proof is then decided where a rule can by a tool, its command reading the kept structure; where only the look can tell, by the second open model, which reads images, from the picture; else by the person, shown the pictures. Runs only in a copy or at a preview address, never on a real run. It also looks at the application a goal replaces (goal.replaces), whose code Clade can read, when the goal is stated: started from its repository's newest commit in the room, on test data, reaching nothing else and never its live place, it drives each screen it reaches from the first and keeps each for the goal; where something it needs to start is missing, such as a sign-in service, it hands back what, in plain words, with a way round, such as a test user.",
+   "does": "A headless browser, run inside the closed room where the application is started from the run's copy, reaching nothing but that application, or, at an application's realistic setting, nothing but the change's own preview address (run.preview), on test data: drives each case a person uses through the application's screens (proof.cases.through_screens) as a person would, from what its case is tried as, and keeps each screen it reaches, its picture and its structure (each element with its role, name and state, as the browser gives it), in the run's copy, as the run's evidence (run.screens). Each screen's proof is then decided where a rule can by a tool, its command reading the kept structure; where only the look can tell, by a model of the team's that reads images, of another family than the one that made it, from the picture; else by the person, shown the pictures. Runs only in a copy or at a preview address, never on a real run. It also looks at the application a goal replaces (goal.replaces), whose code Clade can read, when the goal is stated: started from its repository's newest commit in the room, on test data, reaching nothing else and never its live place, it drives each screen it reaches from the first and keeps each for the goal; where something it needs to start is missing, such as a sign-in service, it hands back what, in plain words, with a way round, such as a test user.",
    "refuses": [
     "a room that reaches anything but the application started in it, or the preview address it drives, stopping it and keeping it as something broken",
     "an application that does not start in the room, kept as something broken with what it printed",
@@ -814,7 +814,7 @@
   },
   {
    "id": "watch-outside",
-   "does": "Daily, as the team's GitHub App, and before a run reads a source: reads and parses each source of each library the team keeps (the shared one too for Clade's maintainers), after check-the-addresses, keeping nothing, so a changed character in a part is seen and one around it not; for a kept copy, reads its edition page. Each source is in each look once, a failure kept as broken; a change is kept against the source and each duty resting on a changed part, directly or through a reference. For each goal, notices each commitment or document what-applies finds resting on a duty that changed, went or no longer applies. Sets each pin (a room's system and programs and the API's image, for Clade's goal; its server's models and image) against its advisories: one inside an affected range is noticed once; one whose advisories no library holds is named in sources-to-read. Daily, checks the server's network, updates, services and keys against its record, the API's against its deployment record, and that Developers and Legal and compliance hold someone, noticing each failure where its record lives. Rereads each amount, model, tool and principle available, keeping each change; a new one starts finding other ways. Keeps what the exchange hands back: teams' items for Clade's maintainers, replies and fixes for a team. A team's corrected reading of a shared source that now matches it exactly is dropped; one still differing is a change outside naming only the duties that differ (sources.own).",
+   "does": "Daily, as the team's GitHub App, and before a run reads a source: reads and parses each source of each library the team keeps (the shared one too for Clade's maintainers), after check-the-addresses, keeping nothing, so a changed character in a part is seen and one around it not; for a kept copy, reads its edition page. Each source is in each look once, a failure kept as broken; a change is kept against the source and each duty resting on a changed part, directly or through a reference. For each goal, notices each commitment or document what-applies finds resting on a duty that changed, went or no longer applies. Sets each pin (a room's system and programs and the API's image, for Clade's goal; each of its models and its image) against its advisories: one inside an affected range is noticed once; one whose advisories no library holds is named in sources-to-read. Daily, checks the server's network, updates, services and keys against its record, the API's against its deployment record, and that Developers and Legal and compliance hold someone, noticing each failure where its record lives. Rereads each amount, model, tool and principle available, keeping each change; a new one starts finding other ways. Keeps what the exchange hands back: teams' items for Clade's maintainers, replies and fixes for a team. A team's corrected reading of a shared source that now matches it exactly is dropped; one still differing is a change outside naming only the duties that differ (sources.own).",
    "refuses": [
     "a source whose parser no longer proves itself on the source's own text, kept as something broken",
     "an application's repository it cannot read",
@@ -916,7 +916,7 @@
     "Only the trade with the biggest pile is asked, as one question about settings:order holding for the level it is asked at, its requests.settles naming the pile, which waits on it, a tie going to the pile a step needs soonest; its answer is kept at its level and the rest settled again. Nothing at severe, no task and no free-word question is settled; an undone choice reopens its trade for that step until answered (decision 106).",
     "At a goal's start, the questions state-it hands back on its first pass are shown as one list, each with its guess filled in from the code, records and past answers, whatever the person's way of working, so the start asks once; anything missed is asked when it comes up (decision 108).",
     "Once a model takes a kind of a step, 1 in 10 of that kind's requests, drawn as readiness 7 draws code changes, still goes to the person, the model answering beside them unseen, a disagreement setting the kind's count back to 0; each answer a model took is shown to the person with an undo, as a settled choice is (decision 116).",
-    "A learned model is the team's open model given the step's earlier answers and why, one per team, step and kind; a trained one replaces it only once proving-a-change, replaying the step's kept answers, shows it agrees more, and any new model runs in shadow first. A free-word answer counts as agreeing where the judge is sure it means the same (decision 116).",
+    "A learned model is one of the team's models given the step's earlier answers and why, one per team, step and kind; a trained one replaces it only once proving-a-change, replaying the step's kept answers, shows it agrees more, and any new model runs in shadow first. A free-word answer counts as agreeing where the judge is sure it means the same (decision 116).",
     "An answer picking the option a go-on-or-stop request offers to stop (the second, as the tool asking about a step past its tries or a cost limit not raised puts them) is kept with kept.stops true; any other answer with it false, so the step it goes back to stops or runs again by it exactly, never by an option's place alone (decision 134's rule)."
    ],
    "acts_outside": [],
@@ -987,7 +987,10 @@
    "refuses": [],
    "acts_outside": [],
    "exists": null,
-   "place": "clade-api"
+   "place": "clade-api",
+   "rules": [
+    "For a model added to the team's models record, each step that runs on a model is searched on it, but a step the team pinned to a model (models.uses.chosen_by), which stays on its pin (decision 144)."
+   ]
   },
   {
    "id": "what-is-missing",
@@ -1002,7 +1005,7 @@
   },
   {
    "id": "open-model",
-   "does": "Gets either open model's server ready on the GPU server, the one that works or the second, of another family, that judges; swaps one for the other when there is judging to do, once the conversations on the one it stops end; starts it and waits until it answers, stops it, and says which answers and how much graphics memory is in use. Where other work on the server holds the card, the run takes its turn until the card is free: the server is not booked, so more work only takes longer.",
+   "does": "Gets any of the team's models ready on the server its models record names for it; swaps the model on a server's card for the one a step needs, once the conversations on the one it stops end; starts it and waits until it answers, stops it, and says which answers and how much graphics memory is in use. Where other work on the server holds the card, the run takes its turn until the card is free: the server is not booked, so more work only takes longer.",
    "refuses": [
     "a GPU server it cannot reach",
     "a card with too little graphics memory for the model even when free",
@@ -4235,7 +4238,7 @@
     {
      "name": "cause_in",
      "type": "text",
-     "holds": "Where the cause lives, as a path: clade: and a path in Clade at the application's pin; library: and a path in the shared library at its main; team: and a path in the team's repository at its main, such as its own parser, resolver, reading of a source or server record.",
+     "holds": "Where the cause lives, as a path: clade: and a path in Clade at the application's pin; library: and a path in the shared library at its main; team: and a path in the team's repository at its main, such as its own parser, resolver, reading of a source or models record.",
      "required": false,
      "absent_means": "It no longer happens."
     },
@@ -5542,130 +5545,223 @@
    "from_today": "environments/environments.json, changed: E-2 goes, since no model reaches the internet: a reference's document is named by its identifier in E-3 and its address built by a resolver tool (the owner's decision on resolvers); E-1 goes, since no step runs on Claude, not even as a fallback (decision 17), and with it account and settings, which only a room running Claude Code used; status goes, since a room's approval is the review of this file at its mark. Required by: UR-107 (closed rooms), UR-137 (pinned)."
   },
   {
-   "id": "server",
-   "holds": "A team's open models, the one that works and the second that judges, the server they are served by and its settings, the machine it runs on, how it is reached and kept locked down: the team's own, or a server it chose, never another team's.",
+   "id": "models",
+   "holds": "A team's models, each pinned with its licence, family, what it reads and its settings, the servers they take turns on, how each is reached and kept locked down, and which model runs each step that runs on one other than the first: the team's own, or servers it chose, never another team's.",
    "lives_in": "team-repository",
    "lasts": "the team",
    "fields": [
     {
-     "name": "model",
-     "type": "record",
-     "holds": "The model, pinned: its repository, revision, the names it is asked and answers by, and a licence that lets it be used in any way.",
-     "required": true
-    },
-    {
-     "name": "judge",
-     "type": "record",
-     "holds": "The second open model, of another family than model's, that judges and reads images, so it can judge how a screen looks: pinned the same way, with a licence for any use and its own settings, served on the same machine in model's place while there is judging to do.",
-     "required": false,
-     "absent_means": "None is pinned yet, so no judge runs until one is."
-    },
-    {
-     "name": "image",
-     "type": "text",
-     "holds": "The server program's image, pinned by its digest.",
-     "required": true
-    },
-    {
-     "name": "settings",
-     "type": "list of records",
-     "holds": "Each setting given to the server, with what it does, and why it is set to its value where that needs saying, as a fact true now.",
-     "required": true
-    },
-    {
-     "name": "machine",
-     "type": "record",
-     "holds": "The machine it runs on: its name, SSH port and folder.",
-     "required": true
-    },
-    {
-     "name": "address",
-     "type": "text",
-     "holds": "The private network address it is reached at.",
-     "required": true
-    },
-    {
-     "name": "port",
-     "type": "number",
-     "holds": "The port at that address.",
-     "required": true
-    },
-    {
-     "name": "port_on_the_machine",
-     "type": "number",
-     "holds": "The port on the machine's own loopback address.",
-     "required": true
-    },
-    {
-     "name": "key_variable",
-     "type": "text",
-     "holds": "The variable in Clade's API's place that holds the model server's key, never its value.",
-     "required": true
-    },
-    {
-     "name": "network",
-     "type": "text",
-     "required": true,
-     "holds": "The address range of the team's private network, the only one the model server or any other service on the machine answers on, so only the team's machines reach it."
-    },
-    {
-     "name": "services",
+     "name": "models",
      "type": "list of records",
      "required": true,
-     "holds": "Each service the machine may run, the only ones it runs: those Clade and the team need, such as SSH, the model server and, for now, Clade's API.",
+     "holds": "Each of the team's models, the first running every step nothing else picks a model for. At least one.",
      "fields": [
       {
        "name": "name",
        "type": "text",
        "required": true,
-       "holds": "The service, as the machine names it."
+       "holds": "The name it is asked by, which every other record uses for it."
+      },
+      {
+       "name": "repository",
+       "type": "text",
+       "required": true,
+       "holds": "Where its weights are published."
+      },
+      {
+       "name": "revision",
+       "type": "text",
+       "required": true,
+       "holds": "The exact revision of its weights it is pinned to."
+      },
+      {
+       "name": "answered_as",
+       "type": "text",
+       "required": true,
+       "holds": "The name every answer gives it, whichever name its request gave."
+      },
+      {
+       "name": "licence",
+       "type": "text",
+       "required": true,
+       "holds": "Its licence: one that lets it be used in any way, commercially and in products kept closed."
+      },
+      {
+       "name": "family",
+       "type": "text",
+       "required": true,
+       "holds": "The family of models it comes from, so a judge is always of another family than the model whose work it judges."
+      },
+      {
+       "name": "reads",
+       "type": "list of text",
+       "required": true,
+       "holds": "What it can take in.",
+       "choices": [
+        "text",
+        "images"
+       ]
+      },
+      {
+       "name": "image",
+       "type": "text",
+       "required": true,
+       "holds": "The server program's image it is served by, pinned by its digest."
+      },
+      {
+       "name": "settings",
+       "type": "list of records",
+       "holds": "Each setting given to the server program for this model, with what it does, and why it is set to its value where that needs saying, as a fact true now.",
+       "required": true
+      },
+      {
+       "name": "server",
+       "type": "pointer",
+       "required": true,
+       "holds": "The server it is served on, taking turns on its card with the others served there.",
+       "points_to": "models:servers.name"
+      }
+     ]
+    },
+    {
+     "name": "servers",
+     "type": "list of records",
+     "required": true,
+     "holds": "Each server the team's models are served on. At least one.",
+     "fields": [
+      {
+       "name": "name",
+       "type": "text",
+       "required": true,
+       "holds": "The server's name, as the team calls it."
+      },
+      {
+       "name": "machine",
+       "type": "record",
+       "holds": "The machine it runs on: its name, SSH port and folder.",
+       "required": true
+      },
+      {
+       "name": "address",
+       "type": "text",
+       "holds": "The private network address it is reached at.",
+       "required": true
       },
       {
        "name": "port",
        "type": "number",
-       "required": true,
-       "holds": "The port it answers on, on the team's private network only."
+       "holds": "The port at that address.",
+       "required": true
       },
       {
-       "name": "why",
+       "name": "port_on_the_machine",
+       "type": "number",
+       "holds": "The port on the machine's own loopback address.",
+       "required": true
+      },
+      {
+       "name": "key_variable",
+       "type": "text",
+       "holds": "The variable in Clade's API's place that holds this server's key, never its value.",
+       "required": true
+      },
+      {
+       "name": "network",
        "type": "text",
        "required": true,
-       "holds": "What Clade or the team needs it for, in one sentence."
+       "holds": "The address range of the team's private network, the only one the server or any other service on the machine answers on, so only the team's machines reach it."
+      },
+      {
+       "name": "services",
+       "type": "list of records",
+       "required": true,
+       "holds": "Each service the machine may run, the only ones it runs: those Clade and the team need, such as SSH, the model server and, for now, Clade's API.",
+       "fields": [
+        {
+         "name": "name",
+         "type": "text",
+         "required": true,
+         "holds": "The service, as the machine names it."
+        },
+        {
+         "name": "port",
+         "type": "number",
+         "required": true,
+         "holds": "The port it answers on, on the team's private network only."
+        },
+        {
+         "name": "why",
+         "type": "text",
+         "required": true,
+         "holds": "What Clade or the team needs it for, in one sentence."
+        }
+       ]
+      },
+      {
+       "name": "keys",
+       "type": "list of records",
+       "required": true,
+       "holds": "Each key the machine holds, such as a self-run team's GitHub App's, the model server's and its SSH host keys, with how often it is rotated; its age is read on the machine, never stored.",
+       "fields": [
+        {
+         "name": "name",
+         "type": "text",
+         "required": true,
+         "holds": "The key, in a few words."
+        },
+        {
+         "name": "at",
+         "type": "text",
+         "required": true,
+         "holds": "Where it is on the machine, as a path or the variable holding it, never its value."
+        },
+        {
+         "name": "rotate_every",
+         "type": "number",
+         "required": true,
+         "holds": "The most days it may be kept before it is rotated."
+        }
+       ]
       }
      ]
     },
     {
-     "name": "keys",
+     "name": "uses",
      "type": "list of records",
      "required": true,
-     "holds": "Each key the machine holds, such as a self-run team's GitHub App's, the model server's and its SSH host keys, with how often it is rotated; its age is read on the machine, never stored.",
+     "holds": "Each step that runs on a model other than the first, Clade's or one of the team's goals': the model, and whether proving a change chose it or the team pinned it. Empty where every step runs on the first.",
      "fields": [
       {
-       "name": "name",
+       "name": "step",
        "type": "text",
        "required": true,
-       "holds": "The key, in a few words."
+       "holds": "The step, as workflow/step, with the goal's folder name before it for a goal's own step."
       },
       {
-       "name": "at",
+       "name": "model",
+       "type": "pointer",
+       "required": true,
+       "holds": "The model it runs on.",
+       "points_to": "models:models.name"
+      },
+      {
+       "name": "chosen_by",
        "type": "text",
        "required": true,
-       "holds": "Where it is on the machine, as a path or the variable holding it, never its value."
-      },
-      {
-       "name": "rotate_every",
-       "type": "number",
-       "required": true,
-       "holds": "The most days it may be kept before it is rotated."
+       "holds": "proof where proving a change found it better there; the team where a person on the team pinned it.",
+       "choices": [
+        "proof",
+        "the team"
+       ]
       }
      ]
     }
    ],
-   "from_today": "the-open-model/server.json, with judge added for the second open model (decisions), moved to the team's repository: each team runs its own open models, or points to a server it chose, and no team's information goes to another team's server (decisions). Required by: decisions 12 and 17 (our own models), UR-144 (licence). network, services and keys are new, so the daily look can check the machine's upkeep against them (UR-153). key_variable now names the variable in the API's place, where workers start, not on the person's machine; the API, on this machine for now, is one of its services, its own deployment kept in its own record (Clade is an API, now)."
+   "from_today": "the-open-model/server.json, made a list of the team's models and the servers they run on, so any number of models serve different steps (decision 144), moved to the team's repository: each team runs its own open models, or points to a server it chose, and no team's information goes to another team's server (decisions). Required by: decisions 12 and 17 (our own models), UR-144 (licence). network, services and keys are new, so the daily look can check the machine's upkeep against them (UR-153). key_variable now names the variable in the API's place, where workers start, not on the person's machine; the API, on this machine for now, is one of its services, its own deployment kept in its own record (Clade is an API, now)."
   },
   {
    "id": "deployment",
-   "holds": "Where Clade's API runs and how, like the model server's record: its place, its pinned image, its settings, the network it answers on and the address the connector reaches, whether it is the hosted one, whom it serves, its GitHub App, and the keys it holds; changed only through proving a change.",
+   "holds": "Where Clade's API runs and how, like the team's models record: its place, its pinned image, its settings, the network it answers on and the address the connector reaches, whether it is the hosted one, whom it serves, its GitHub App, and the keys it holds; changed only through proving a change.",
    "lives_in": "clade-repository",
    "lasts": "Clade",
    "fields": [
@@ -5688,7 +5784,7 @@
       {
        "name": "name",
        "type": "text",
-       "holds": "The machine's name, as its server record names it, or the account and region.",
+       "holds": "The machine's name, as its models record names it, or the account and region.",
        "required": true
       }
      ]
@@ -7546,7 +7642,7 @@
       {
        "name": "model",
        "type": "text",
-       "holds": "The model that answers as they would, as the team's server names it: the team's open model given the step's earlier answers and why, or one trained on them.",
+       "holds": "The model that answers as they would, as the team's models record names it: one of the team's models given the step's earlier answers and why, or one trained on them.",
        "required": true
       },
       {
@@ -10273,54 +10369,75 @@
        }
       },
       {
-       "record": "server",
+       "record": "models",
        "fields": {
-        "model": [
+        "models.name": [
          "outside:clade-api"
         ],
-        "judge": [
+        "models.family": [
          "outside:clade-api"
         ],
-        "image": [
+        "models.reads": [
          "outside:clade-api"
         ],
-        "settings": [
+        "models.image": [
          "outside:clade-api"
         ],
-        "machine": [
+        "models.settings": [
          "outside:clade-api"
         ],
-        "address": [
+        "servers.machine": [
          "outside:clade-api"
         ],
-        "port": [
+        "servers.address": [
          "outside:clade-api"
         ],
-        "port_on_the_machine": [
+        "servers.port": [
          "outside:clade-api"
         ],
-        "key_variable": [
+        "servers.port_on_the_machine": [
          "outside:clade-api"
         ],
-        "network": [
+        "servers.key_variable": [
          "outside:clade-api"
         ],
-        "services.name": [
+        "servers.network": [
          "outside:clade-api"
         ],
-        "services.port": [
+        "servers.services.name": [
          "outside:clade-api"
         ],
-        "services.why": [
+        "servers.services.port": [
          "outside:clade-api"
         ],
-        "keys.name": [
+        "servers.services.why": [
          "outside:clade-api"
         ],
-        "keys.at": [
+        "servers.keys.name": [
          "outside:clade-api"
         ],
-        "keys.rotate_every": [
+        "servers.keys.at": [
+         "outside:clade-api"
+        ],
+        "servers.keys.rotate_every": [
+         "outside:clade-api"
+        ],
+        "servers.name": [
+         "outside:clade-api"
+        ],
+        "models.repository": [
+         "outside:clade-api"
+        ],
+        "models.revision": [
+         "outside:clade-api"
+        ],
+        "models.answered_as": [
+         "outside:clade-api"
+        ],
+        "models.licence": [
+         "outside:clade-api"
+        ],
+        "models.server": [
          "outside:clade-api"
         ]
        },
@@ -10392,7 +10509,7 @@
        "record": "deployment",
        "fields": {
         "place": [
-         "server:machine"
+         "models:servers.machine"
         ],
         "hosted": [
          "outside:clade-api"
@@ -10401,7 +10518,7 @@
          "outside:clade-api"
         ],
         "network": [
-         "server:network"
+         "models:servers.network"
         ],
         "address": [
          "outside:clade-api"
@@ -14136,7 +14253,7 @@
      "checks": [
       {
        "rule": "R-2",
-       "check": "(during, by run-a-worker): an answer off the form of answered-before is refused and sent back, at most three times, then no verdict; the judge gets the second open model, of another family than the workers that asked."
+       "check": "(during, by run-a-worker): an answer off the form of answered-before is refused and sent back, at most three times, then no verdict; the judge gets a model of another family than the workers that asked."
       },
       {
        "rule": "R-4",
@@ -14856,7 +14973,7 @@
      "who": "worker",
      "uses": "run-a-worker",
      "place": "room-shell",
-     "how_run": "On the second open model, of another family than the workers that asked, as the judge of earlier answers is.",
+     "how_run": "On a model of another family than the workers that asked, as the judge of earlier answers is.",
      "reads": [
       {
        "record": "requests",
@@ -19256,7 +19373,7 @@
    "name": "Starting a worker",
    "goal": null,
    "section": "around every step",
-   "outcome": "Each worker is sent only the records and fields its step reads, from the goal's places, with no one's credentials, in its closed room, on the team's open model, a judge on the second open model of another family, never a model outside the team; and each run is kept.",
+   "outcome": "Each worker is sent only the records and fields its step reads, from the goal's places, with no one's credentials, in its closed room, on one of the team's models, a judge on a model of another family, never a model outside the team; and each run is kept.",
    "starts_when": [
     "A step done by a worker is reached in any workflow: a stage's worker, a proposing step's rooms, a judge, or putting right's (at gather-what-it-reads)"
    ],
@@ -19593,10 +19710,11 @@
        ]
       },
       {
-       "record": "server",
+       "record": "models",
        "fields": [
-        "model",
-        "judge"
+        "models.name",
+        "models.family",
+        "models.reads"
        ]
       }
      ],
@@ -19625,8 +19743,9 @@
         ],
         "model": [
          "design:workflows",
-         "server:model",
-         "server:judge"
+         "models:models.name",
+         "models:models.family",
+         "models:models.reads"
         ]
        }
       },
@@ -19865,7 +19984,7 @@
       },
       {
        "rule": "R-9",
-       "check": "the person's approval of the room's record at its mark, which this step checks; on the team's open model nothing leaves the team"
+       "check": "the person's approval of the room's record at its mark, which this step checks; on the team's own models nothing leaves the team"
       }
      ],
      "uses_up": [],
@@ -19879,7 +19998,7 @@
     },
     {
      "id": "start-the-worker",
-     "true_once_done": "The worker ran its step in its closed room, on the team's open model, on its own server (a judge on the second open model, of another family than the one that did the work), any key handed only as it starts, never in a file, and ended with its record or questions.",
+     "true_once_done": "The worker ran its step in its closed room, on the model the team's models record gives it, on its server (a judge on a model of another family than the one that did the work), any key handed only as it starts, never in a file, and ended with its record or questions.",
      "who": "tool",
      "uses": "run-a-worker",
      "reads": [
@@ -19903,13 +20022,16 @@
        ]
       },
       {
-       "record": "server",
+       "record": "models",
        "fields": [
-        "model",
-        "judge",
-        "address",
-        "port",
-        "key_variable"
+        "models.name",
+        "models.family",
+        "models.reads",
+        "servers.address",
+        "servers.port",
+        "servers.key_variable",
+        "uses.step",
+        "uses.model"
        ]
       }
      ],
@@ -19966,18 +20088,21 @@
        "record": "run",
        "fields": {
         "ended": [
-         "server:port",
-         "server:address",
-         "server:model",
-         "server:judge",
-         "server:key_variable",
+         "models:servers.port",
+         "models:servers.address",
+         "models:models.name",
+         "models:servers.key_variable",
          "to-send:room",
          "to-send:model",
          "environments:environments.system",
          "environments:environments.variables",
          "environments:environments.starts",
          "environments:environments.reaches",
-         "outside:gpu-server"
+         "outside:gpu-server",
+         "models:models.family",
+         "models:models.reads",
+         "models:uses.step",
+         "models:uses.model"
         ]
        }
       }
@@ -20007,7 +20132,7 @@
        ]
       },
       {
-       "when": "refused: its conversation filled before it said done, or a model server other than the one the team's server record names: still broken, kept for keeping-watch",
+       "when": "refused: its conversation filled before it said done, or a model server other than one the team's models record names: still broken, kept for keeping-watch",
        "to": "end",
        "otherwise": true
       }
@@ -20055,17 +20180,21 @@
      "uses": "open-model",
      "reads": [
       {
-       "record": "server",
+       "record": "models",
        "fields": [
-        "model",
-        "judge",
-        "image",
-        "settings",
-        "machine",
-        "address",
-        "port",
-        "port_on_the_machine",
-        "key_variable"
+        "models.name",
+        "models.image",
+        "models.settings",
+        "servers.machine",
+        "servers.address",
+        "servers.port",
+        "servers.port_on_the_machine",
+        "servers.key_variable",
+        "models.server",
+        "servers.name",
+        "models.repository",
+        "models.revision",
+        "models.answered_as"
        ]
       }
      ],
@@ -20074,16 +20203,20 @@
        "record": "run",
        "fields": {
         "ended": [
-         "server:port",
-         "server:port_on_the_machine",
-         "server:model",
-         "server:judge",
-         "server:image",
-         "server:settings",
-         "server:machine",
-         "server:address",
-         "server:key_variable",
-         "outside:gpu-server"
+         "models:servers.port",
+         "models:servers.port_on_the_machine",
+         "models:models.name",
+         "models:models.image",
+         "models:models.settings",
+         "models:servers.machine",
+         "models:servers.address",
+         "models:servers.key_variable",
+         "outside:gpu-server",
+         "models:models.server",
+         "models:servers.name",
+         "models:models.repository",
+         "models:models.revision",
+         "models:models.answered_as"
         ]
        }
       }
@@ -23557,9 +23690,9 @@
        ]
       },
       {
-       "record": "server",
+       "record": "models",
        "fields": [
-        "machine"
+        "servers.machine"
        ]
       },
       {
@@ -27864,9 +27997,9 @@
        ]
       },
       {
-       "record": "server",
+       "record": "models",
        "fields": [
-        "machine"
+        "servers.machine"
        ]
       },
       {
@@ -28456,9 +28589,9 @@
        ]
       },
       {
-       "record": "server",
+       "record": "models",
        "fields": [
-        "machine"
+        "servers.machine"
        ]
       },
       {
@@ -28546,24 +28679,24 @@
        "record": "handed-back-question",
        "fields": {
         "questions.kind": [
-         "server:machine",
+         "models:servers.machine",
          "goal:goal"
         ],
         "questions.question": [
          "goal:goal",
-         "server:machine",
+         "models:servers.machine",
          "kept:kept.answer",
          "team-kept:kept.asks",
          "team-kept:kept.answer",
          "goal:replaces.place"
         ],
         "questions.why_a_person": [
-         "server:machine",
+         "models:servers.machine",
          "goal:goal"
         ],
         "questions.given": [
          "goal:goal",
-         "server:machine",
+         "models:servers.machine",
          "parts:parts.expected",
          "team-available:amounts.draws",
          "goal:replaces.place"
@@ -28573,12 +28706,12 @@
         ],
         "questions.recommended": [
          "goal:goal",
-         "server:machine",
+         "models:servers.machine",
          "parts:parts.expected",
          "team-available:amounts.draws"
         ],
         "questions.holds_for": [
-         "server:machine",
+         "models:servers.machine",
          "team-kept:kept.asks"
         ],
         "questions.about": [
@@ -35378,9 +35511,9 @@
        ]
       },
       {
-       "record": "server",
+       "record": "models",
        "fields": [
-        "machine"
+        "servers.machine"
        ]
       },
       {
@@ -37051,26 +37184,8 @@
          "bars:bars.measures.better",
          "run:way",
          "run:part",
-         "run:values.measure",
-         "run:values.value",
-         "bars:bars.measures.bar",
-         "bars:bars.measures.better",
          "bars:bars.part",
          "bars:bars.measures.id",
-         "run:part",
-         "run:case",
-         "run:case_sure",
-         "reviews:reviews.picked",
-         "run:way",
-         "run:step",
-         "run:id",
-         "run:values.measure",
-         "run:values.value",
-         "bars:bars.measures.bar",
-         "bars:bars.measures.better",
-         "run:case",
-         "run:way",
-         "run:step",
          "run:id"
         ],
         "ended": [
@@ -37087,26 +37202,8 @@
          "bars:bars.measures.better",
          "run:way",
          "run:part",
-         "run:values.measure",
-         "run:values.value",
-         "bars:bars.measures.bar",
-         "bars:bars.measures.better",
          "bars:bars.part",
          "bars:bars.measures.id",
-         "run:part",
-         "run:case",
-         "run:case_sure",
-         "reviews:reviews.picked",
-         "run:way",
-         "run:step",
-         "run:id",
-         "run:values.measure",
-         "run:values.value",
-         "bars:bars.measures.bar",
-         "bars:bars.measures.better",
-         "run:case",
-         "run:way",
-         "run:step",
          "run:id"
         ]
        }
@@ -37777,14 +37874,16 @@
        ]
       },
       {
-       "record": "server",
+       "record": "models",
        "fields": [
-        "model",
-        "judge",
-        "image",
-        "network",
-        "services",
-        "keys"
+        "models.name",
+        "models.image",
+        "servers.network",
+        "servers.services",
+        "servers.keys",
+        "models.repository",
+        "models.revision",
+        "models.licence"
        ]
       },
       {
@@ -37849,9 +37948,9 @@
          "source-parts:parts.stamp",
          "source-parts:parts.affects.versions",
          "commitments:commitments.answers.stamp",
-         "server:network",
-         "server:services",
-         "server:keys",
+         "models:servers.network",
+         "models:servers.services",
+         "models:servers.keys",
          "deployment:keys.rotate_every",
          "available:available",
          "team-available:amounts",
@@ -37893,12 +37992,11 @@
          "complies-with:sources.categories.category",
          "available:available",
          "team-available:amounts",
-         "server:model",
-         "server:judge",
-         "server:image",
-         "server:network",
-         "server:services",
-         "server:keys",
+         "models:models.name",
+         "models:models.image",
+         "models:servers.network",
+         "models:servers.services",
+         "models:servers.keys",
          "deployment:place",
          "deployment:image",
          "deployment:network",
@@ -37913,7 +38011,10 @@
          "outside:publishers",
          "outside:gpu-server",
          "outside:clade-api",
-         "outside:github"
+         "outside:github",
+         "models:models.repository",
+         "models:models.revision",
+         "models:models.licence"
         ],
         "by": [],
         "on": [
@@ -37933,15 +38034,17 @@
          "commitments:commitments.document.path",
          "environments:environments.system",
          "environments:environments.programs.name",
-         "server:model",
-         "server:judge",
-         "server:image",
-         "server:services.name",
-         "server:keys.name",
+         "models:models.name",
+         "models:models.image",
+         "models:servers.services.name",
+         "models:servers.keys.name",
          "deployment:image",
          "deployment:keys.name",
          "team-kept:kept.id",
-         "people:people.github"
+         "people:people.github",
+         "models:models.repository",
+         "models:models.revision",
+         "models:models.licence"
         ],
         "issue": [
          "noticed:issue",
@@ -37956,15 +38059,17 @@
        "record": "sources-to-read",
        "fields": {
         "new": [
-         "server:model",
-         "server:judge",
-         "server:image",
+         "models:models.name",
+         "models:models.image",
          "environments:environments.system",
          "environments:environments.programs",
          "deployment:image",
          "sources:sources.id",
          "sources:sources.kind",
-         "sources:sources.cited_as"
+         "sources:sources.cited_as",
+         "models:models.repository",
+         "models:models.revision",
+         "models:models.licence"
         ]
        },
        "on": [
@@ -38023,8 +38128,8 @@
          "complies-with:sources.roles.held_by",
          "available:available.amount",
          "team-available:amounts.amount",
-         "server:keys.rotate_every",
-         "server:services.port",
+         "models:servers.keys.rotate_every",
+         "models:servers.services.port",
          "deployment:keys.rotate_every",
          "team-kept:kept.id",
          "noticed:id",
@@ -38502,8 +38607,6 @@
          "run:part",
          "run:kind",
          "reviews:reviews.outcome",
-         "run:kind",
-         "run:part",
          "run:step",
          "run:id",
          "noticed:id",
@@ -39418,17 +39521,6 @@
          "team-available:amounts.id",
          "run:way",
          "sources:sources.kind",
-         "noticed:kind",
-         "sources:sources.id",
-         "source-parts:parts.id",
-         "duties:duties.id",
-         "commitments:commitments.id",
-         "available:available.id",
-         "team-available:amounts.id",
-         "run:way",
-         "sources:sources.kind",
-         "noticed:kind",
-         "source-parts:parts.id",
          "source-parts:parts.kind",
          "noticed:id",
          "cause:where",
@@ -39438,27 +39530,7 @@
          "run:step",
          "run:ended",
          "reviews:reviews.outcome",
-         "reviews:reviews.outcome",
-         "cause:where",
-         "change:id",
-         "change:reason",
-         "run:item",
-         "run:step",
-         "run:ended",
-         "run:item",
-         "run:step",
-         "run:ended",
-         "available:cost_limit",
-         "change:id",
-         "noticed:kind",
-         "run:item",
-         "run:ended",
-         "noticed:id",
-         "run:item",
-         "run:step",
-         "run:ended",
-         "sources:sources.kind",
-         "noticed:id"
+         "available:cost_limit"
         ],
         "resumed": [
          "noticed:id",
@@ -39479,20 +39551,7 @@
          "team-available:amounts.id",
          "run:way",
          "sources:sources.kind",
-         "noticed:kind",
-         "sources:sources.id",
-         "source-parts:parts.id",
-         "duties:duties.id",
-         "commitments:commitments.id",
-         "available:available.id",
-         "team-available:amounts.id",
-         "run:way",
-         "sources:sources.kind",
-         "noticed:kind",
-         "source-parts:parts.id",
-         "source-parts:parts.kind",
-         "noticed:kind",
-         "sources:sources.kind"
+         "source-parts:parts.kind"
         ]
        }
       }
@@ -40697,12 +40756,6 @@
          "run:try",
          "settings:tries",
          "cause:happens",
-         "cause:fixes.form",
-         "cause:happens",
-         "cause:fixes.form",
-         "cause:happens",
-         "cause:fixes.form",
-         "cause:happens",
          "cause:fixes.form"
         ]
        }
@@ -40953,49 +41006,12 @@
          "run:values.measure",
          "run:values.value",
          "run:checks_passed",
-         "run:values.measure",
-         "run:values.value",
          "bars:bars.measures.bar",
          "bars:bars.measures.better",
          "cause:where",
          "reviews:reviews.outcome",
-         "run:item",
          "run:step",
          "run:ended",
-         "run:checks_passed",
-         "run:values.measure",
-         "run:values.value",
-         "bars:bars.measures.bar",
-         "bars:bars.measures.better",
-         "cause:where",
-         "reviews:reviews.outcome",
-         "run:item",
-         "run:step",
-         "run:ended",
-         "run:checks_passed",
-         "run:values.measure",
-         "run:values.value",
-         "bars:bars.measures.bar",
-         "bars:bars.measures.better",
-         "cause:where",
-         "run:checks_passed",
-         "run:values.measure",
-         "run:values.value",
-         "bars:bars.measures.bar",
-         "bars:bars.measures.better",
-         "cause:where",
-         "run:checks_passed",
-         "run:values.measure",
-         "run:values.value",
-         "bars:bars.measures.bar",
-         "bars:bars.measures.better",
-         "run:try",
-         "settings:tries",
-         "run:checks_passed",
-         "run:values.measure",
-         "run:values.value",
-         "bars:bars.measures.bar",
-         "bars:bars.measures.better",
          "run:try",
          "settings:tries",
          "ways:ways.chosen",
@@ -41012,44 +41028,12 @@
          "run:item",
          "run:values.measure",
          "run:values.value",
-         "run:values.measure",
-         "run:values.value",
          "bars:bars.measures.bar",
          "bars:bars.measures.better",
          "cause:where",
          "reviews:reviews.outcome",
-         "run:item",
          "run:step",
          "run:ended",
-         "run:values.measure",
-         "run:values.value",
-         "bars:bars.measures.bar",
-         "bars:bars.measures.better",
-         "cause:where",
-         "reviews:reviews.outcome",
-         "run:item",
-         "run:step",
-         "run:ended",
-         "run:values.measure",
-         "run:values.value",
-         "bars:bars.measures.bar",
-         "bars:bars.measures.better",
-         "cause:where",
-         "run:values.measure",
-         "run:values.value",
-         "bars:bars.measures.bar",
-         "bars:bars.measures.better",
-         "cause:where",
-         "run:values.measure",
-         "run:values.value",
-         "bars:bars.measures.bar",
-         "bars:bars.measures.better",
-         "run:try",
-         "settings:tries",
-         "run:values.measure",
-         "run:values.value",
-         "bars:bars.measures.bar",
-         "bars:bars.measures.better",
          "run:try",
          "settings:tries",
          "ways:ways.chosen",
@@ -41409,7 +41393,7 @@
     },
     {
      "id": "judge-the-case",
-     "true_once_done": "The value cause.case.shows_fixed asks about on the cause's run is 1 or 0 with why, judged by the second open model from the run's output alone, which did none of the work.",
+     "true_once_done": "The value cause.case.shows_fixed asks about on the cause's run is 1 or 0 with why, judged from the run's output alone by a model of another family, which did none of the work.",
      "who": "a workflow",
      "uses": "proving-each-part",
      "enters_at": "judge-the-runs",
@@ -42046,12 +42030,6 @@
          "settings:tries",
          "change:id",
          "change:reason",
-         "cause:fixes.form",
-         "change:id",
-         "change:reason",
-         "cause:fixes.form",
-         "change:id",
-         "change:reason",
          "cause:fixes.form"
         ]
        }
@@ -42567,14 +42545,7 @@
          "run:step",
          "run:kind",
          "run:id",
-         "available:places.acting_there",
-         "design:workflows.steps.acts_outside",
-         "design:workflows.steps.place",
-         "run:step",
-         "run:kind",
-         "run:id",
          "noticed:id",
-         "run:step",
          "run:part",
          "parts:parts.id",
          "design:workflows.steps.id"
@@ -44171,9 +44142,6 @@
         "ended": [
          "kept:kept.id",
          "team-kept:kept.id",
-         "settings:said",
-         "kept:kept.id",
-         "team-kept:kept.id",
          "settings:said"
         ]
        }
@@ -44789,10 +44757,6 @@
          "proof:proofs.proves",
          "proof:proofs.covers",
          "run:part",
-         "parts:parts.serves",
-         "proof:proofs.proves",
-         "proof:proofs.covers",
-         "run:part",
          "run:step"
         ]
        }
@@ -45064,22 +45028,14 @@
          "run:values",
          "proven:touches.parts",
          "proof:cases.through_screens",
-         "proven:touches.parts",
          "bars:bars.measures.requirement",
          "proof:proofs.proves",
          "proof:proofs.checked_by",
-         "proven:touches.parts",
-         "bars:bars.measures.requirement",
-         "proof:proofs.proves",
-         "proof:proofs.checked_by",
-         "proven:touches.parts",
-         "proven:touches.parts",
          "parts:parts.after",
          "ways:ways.part",
          "ways:ways.chosen",
          "ways:ways.found.id",
          "run:way",
-         "proven:touches.parts",
          "proof:cases.case",
          "run:pieces.cost",
          "available:cost_limit"
@@ -45349,10 +45305,7 @@
          "run:case",
          "proof:cases",
          "run:ended",
-         "run:values.value",
-         "run:ended",
-         "run:values.value",
-         "run:ended"
+         "run:values.value"
         ]
        }
       }
@@ -45598,22 +45551,8 @@
          "bars:bars.measures.better",
          "bars:bars.measures.replace_by",
          "bars:bars.measures.rank",
-         "change:reason",
-         "run:way",
-         "ways:ways.chosen",
-         "run:values.measure",
-         "run:values.value",
-         "run:pieces.cost",
-         "run:item",
-         "run:checks_passed",
-         "bars:bars.measures.bar",
-         "bars:bars.measures.better",
-         "bars:bars.measures.replace_by",
-         "bars:bars.measures.rank",
          "run:case",
-         "run:way",
-         "run:part",
-         "ways:ways.chosen"
+         "run:part"
         ]
        }
       },
@@ -45928,19 +45867,10 @@
          "proof:proofs.id",
          "proof:proofs.covers",
          "proof:cases.case",
-         "evidence:entries.proof",
-         "evidence:entries.case",
-         "evidence:entries.verdict",
-         "proof:proofs.id",
-         "proof:proofs.covers",
-         "proof:cases.case",
          "run:step",
          "run:pieces.cost",
          "available:cost_limit",
-         "run:way",
-         "run:step",
-         "run:pieces.cost",
-         "available:cost_limit"
+         "run:way"
         ]
        }
       }
@@ -46130,22 +46060,7 @@
          "change:reason",
          "proven:touches.parts",
          "run:step",
-         "reviews:reviews.outcome",
-         "design:workflows.steps.level",
-         "rules:rules.id",
-         "rules:rules.kind",
-         "rules:rules.from_level",
-         "rules:rules.by",
-         "rules:rules.lifts_once_proven",
-         "change:reason",
-         "proven:touches.parts",
-         "run:step",
-         "reviews:reviews.outcome",
-         "change:reason",
-         "reviews:reviews.outcome",
-         "rules:rules.kind",
-         "rules:rules.from_level",
-         "design:workflows.steps.level"
+         "reviews:reviews.outcome"
         ]
        }
       }
@@ -46558,10 +46473,6 @@
          "change:deployment",
          "reviews:reviews.outcome",
          "run:deployed",
-         "change:deployment",
-         "reviews:reviews.outcome",
-         "run:deployed",
-         "reviews:reviews.outcome",
          "reviews:reviews.by",
          "run:id",
          "run:change",
@@ -46571,9 +46482,6 @@
          "run:way",
          "run:step",
          "run:ended",
-         "run:deployed",
-         "available:places.main_deploys",
-         "run:id",
          "change:id"
         ]
        }
@@ -46791,6 +46699,70 @@
         ],
         "items.learned_from.person": [
          "change:by"
+        ]
+       },
+       "on": [
+        "it took effect"
+       ]
+      },
+      {
+       "record": "models",
+       "fields": {
+        "models.name": [
+         "change:id",
+         "outside:github"
+        ],
+        "models.repository": [
+         "change:id",
+         "outside:github"
+        ],
+        "models.revision": [
+         "change:id",
+         "outside:github"
+        ],
+        "models.answered_as": [
+         "change:id",
+         "outside:github"
+        ],
+        "models.licence": [
+         "change:id",
+         "outside:github"
+        ],
+        "models.family": [
+         "change:id",
+         "outside:github"
+        ],
+        "models.reads": [
+         "change:id",
+         "outside:github"
+        ],
+        "models.image": [
+         "change:id",
+         "outside:github"
+        ],
+        "models.settings": [
+         "change:id",
+         "outside:github"
+        ],
+        "models.server": [
+         "change:id",
+         "outside:github"
+        ],
+        "servers.name": [
+         "change:id",
+         "outside:github"
+        ],
+        "uses.step": [
+         "change:id",
+         "outside:github"
+        ],
+        "uses.model": [
+         "change:id",
+         "outside:github"
+        ],
+        "uses.chosen_by": [
+         "change:id",
+         "outside:github"
         ]
        },
        "on": [
@@ -47396,7 +47368,8 @@
    "outcome": "Other ways of reaching each part keep being found without anyone asking, where parts miss, run nearest their bars or cost most, or where a new model, tool, more computation or a principle waiting to be adopted could serve, and each is sent to be proven against the way in use on the same cases.",
    "starts_when": [
     "The weekly look, in Clade's API as the team's GitHub App (where-to-look).",
-    "The watch keeps a noticed item for a new model, a new tool or more computation, or against a principle waiting to be adopted, such as the bitter lesson, Freehand's findings or the readiness principles, read into its library like any source: it is tried for the parts its duties bear on, and adopted only where proving a change shows a way from it better (where-to-look)."
+    "The watch keeps a noticed item for a new model, a new tool or more computation, or against a principle waiting to be adopted, such as the bitter lesson, Freehand's findings or the readiness principles, read into its library like any source: it is tried for the parts its duties bear on, and adopted only where proving a change shows a way from it better (where-to-look).",
+    "A model is added to the team's models record: each step that runs on a model is tried on it, and moved to it in models.uses where proving a change shows it better there (decision 144)."
    ],
    "steps": [
     {
@@ -47509,6 +47482,15 @@
         "hosted",
         "organizations"
        ]
+      },
+      {
+       "record": "models",
+       "fields": [
+        "models.name",
+        "uses.step",
+        "uses.model",
+        "uses.chosen_by"
+       ]
       }
      ],
      "writes": [
@@ -47518,7 +47500,11 @@
         "ended": [
          "run:open",
          "deployment:organizations",
-         "deployment:hosted"
+         "deployment:hosted",
+         "models:models.name",
+         "models:uses.step",
+         "models:uses.model",
+         "models:uses.chosen_by"
         ],
         "open": [
          "parts:parts.id",
@@ -48286,18 +48272,6 @@
          "available:available.amount",
          "available:cost_limit",
          "team-available:amounts.id",
-         "team-available:amounts.amount",
-         "available:places.id",
-         "available:available.id",
-         "available:available.amount",
-         "available:cost_limit",
-         "team-available:amounts.id",
-         "team-available:amounts.amount",
-         "available:places.id",
-         "available:available.id",
-         "available:available.amount",
-         "available:cost_limit",
-         "team-available:amounts.id",
          "team-available:amounts.amount"
         ],
         "passed": [
@@ -48313,21 +48287,7 @@
          "team-available:amounts.id",
          "team-available:amounts.amount",
          "run:try",
-         "settings:rounds",
-         "available:places.id",
-         "available:available.id",
-         "available:available.amount",
-         "available:cost_limit",
-         "team-available:amounts.id",
-         "team-available:amounts.amount",
-         "run:try",
-         "settings:rounds",
-         "available:places.id",
-         "available:available.id",
-         "available:available.amount",
-         "available:cost_limit",
-         "team-available:amounts.id",
-         "team-available:amounts.amount"
+         "settings:rounds"
         ]
        }
       }
@@ -48771,7 +48731,7 @@
      "checks": [
       {
        "rule": "R-2",
-       "check": "Run-a-worker refuses an answer off its form and hands back questions instead; it gives the judge the second open model, which made none of the ways (map decision 15)."
+       "check": "Run-a-worker refuses an answer off its form and hands back questions instead; it gives the judge a model of another family than the one that made the ways (map decision 15)."
       },
       {
        "rule": "R-4",
@@ -49131,27 +49091,8 @@
          "available:cost_limit",
          "team-available:amounts.amount",
          "settings:simplest",
-         "proposal:expected.measure",
-         "proposal:expected.value",
-         "bars:bars.measures.bar",
-         "bars:bars.measures.better",
-         "bars:bars.measures.replace_by",
-         "bars:bars.measures.rank",
-         "run:way",
-         "run:values.measure",
-         "run:values.value",
-         "ways:ways.chosen",
-         "available:available.amount",
-         "available:cost_limit",
-         "team-available:amounts.amount",
-         "settings:simplest",
          "run:try",
          "settings:tries",
-         "proposal:expected.measure",
-         "bars:bars.measures.id",
-         "run:try",
-         "settings:tries",
-         "proposal:expected.measure",
          "bars:bars.measures.id"
         ]
        }
@@ -54420,9 +54361,9 @@
        ]
       },
       {
-       "record": "server",
+       "record": "models",
        "fields": [
-        "machine"
+        "servers.machine"
        ]
       },
       {
@@ -57065,7 +57006,7 @@
        "Where the goal replaces an application Clade looked at when stating it (goal.replaces.seen), set each screen beside what the old one showed for the same thing, so the new one is matched against what the old one did"
       ]
      },
-     "how_run": "A model of another family than every piece that did the runs, and that did none of them (the second open model, where the work ran on the first), reading each picture where a screen's look is judged.",
+     "how_run": "A model of another family than every piece that did the runs, and that did none of them, reading each picture where a screen's look is judged.",
      "uses_up": [
       {
        "kind": "model time",
@@ -59081,7 +59022,7 @@
        "Where only the look can tell, judge a screen from its picture in run.screens, read as an image"
       ]
      },
-     "how_run": "A model of another family than every piece that did the runs (the second open model, where they ran on the open model), and that did no step serving what the entry proves, reading each picture where a screen's look is judged.",
+     "how_run": "A model of another family than every piece that did the runs, and that did no step serving what the entry proves, reading each picture where a screen's look is judged.",
      "uses_up": [
       {
        "kind": "model time",
@@ -61594,7 +61535,7 @@
    "starts_when": [
     "knowing-what-it-must-comply-with names a source neither library holds, by its identifier (at resolve-the-address).",
     "A part a duty of another source rests on cites a document the library does not hold, and identify-the-references named it by its identifier (at resolve-the-address).",
-    "keeping-watch's daily look finds a package, container image or model pinned in environments or a team's server record whose advisories no library holds, and names them by the pin (at resolve-the-address).",
+    "keeping-watch's daily look finds a package, container image or model pinned in environments or a team's models record whose advisories no library holds, and names them by the pin (at resolve-the-address).",
     "In the copy of a change brought up to date, after the watch saw a source's words change, proving-a-change runs it again for that source in its library's repository (at check-the-address), and for each source with a duty resting on a changed part, as its own or one its parts refer to (at find-what-changed).",
     "A parser a source's version in force was read with has changed, as when the team's repository moves to a Clade version with a new parser, and proving-a-change runs it again (at parse).",
     "The person corrected a duty the team's library keeps, with why in reviews (at state-the-duties).",
@@ -67139,6 +67080,19 @@
     "answer": "Yes (Evren, 13 Dec).",
     "on": "13 Dec"
    }
+  },
+  {
+   "question": "How does a team use more than one model, at different times and in different rooms?",
+   "options": [
+    "A list of the team's models in place of one that works and one that judges: each pinned, with its licence, family, what it reads, its settings and the server it runs on; the servers they take turns on; and which step runs on which. A step runs on the model proving a change found best there, or one the team pinned, else the first; a judge on the first of another family that reads what is judged; a model added is tried on every step. server.json becomes models.json",
+    "Keep one model that works and one that judges"
+   ],
+   "recommendation": "A list of the team's models",
+   "why": "Teams will want a small model for easy steps, a large one for hard ones and a new one next month; Clade's design is shared by every team, so which model runs a step is kept in each team's own record, picked by proof.",
+   "settled": {
+    "answer": "Yes (Evren, 13 Dec).",
+    "on": "13 Dec"
+   }
   }
  ],
  "repository": {
@@ -67285,7 +67239,7 @@
    },
    {
     "path": "the-open-model/",
-    "holds": "How a team serves its open models, the one that works and the second that judges: the server contract and open-model. Each team's own server record lives in its repository.",
+    "holds": "How a team serves its models: the contract of its models record and open-model. Each team's own models record lives in its repository.",
     "from_today": "the-open-model/; server.json moves to the first team's repository."
    },
    {
@@ -67327,7 +67281,7 @@
    },
    {
     "name": "altio-team",
-    "holds": "Everything that holds for the whole team, apart from Clade's and from every application's repository: people.json (its own people only), app-repositories.json with the GitHub App installed on its repositories, team-kept.json, team-available.json, server.json, its library of sources not public and of its own reading of any public one it keeps, the runs of Clade's workflows around every step that belong to no one goal, and the folders of goals with no app of their own. Private to the team; any member changes it through Clade, since people only read and Clade's app writes (decision 140). Like an application's repository, it carries the agent's settings and Clade's hooks, from build step 12.",
+    "holds": "Everything that holds for the whole team, apart from Clade's and from every application's repository: people.json (its own people only), app-repositories.json with the GitHub App installed on its repositories, team-kept.json, team-available.json, models.json, its library of sources not public and of its own reading of any public one it keeps, the runs of Clade's workflows around every step that belong to no one goal, and the folders of goals with no app of their own. Private to the team; any member changes it through Clade, since people only read and Clade's app writes (decision 140). Like an application's repository, it carries the agent's settings and Clade's hooks, from build step 12.",
     "made": "At build step 1, by hand, private, in Altio-AI, the team's GitHub organization.",
     "folders": [
      {
@@ -67343,8 +67297,8 @@
       "holds": "What the team's goals share that runs out, such as a budget or a limit set on the GPU server's hours, and what each goal's parts not yet reached expect to draw on it."
      },
      {
-      "path": "server.json",
-      "holds": "The team's open models and the server they run on: its private network, the services it may run, and each key's rotation."
+      "path": "models.json",
+      "holds": "The team's models, the servers they run on, with each one's private network, services and key rotation, and which model runs each step."
      },
      {
       "path": "app-repositories.json",
@@ -67580,7 +67534,7 @@
   },
   {
    "order": 6,
-   "builds": "Setting up an application's repository: set-up-an-apps-repository, writing a new team's server record, start-a-goal, and tell-the-person, which calls a person by a mention in an issue.",
+   "builds": "Setting up an application's repository: set-up-an-apps-repository, writing a new team's models record, start-a-goal, and tell-the-person, which calls a person by a mention in an issue.",
    "how": "By hand from setting up an application's repository and the person's part in this design, the agent first making altio-platform, private and empty, in Altio-AI; Evren decides each change in the pane.",
    "proves": "A public repository, a goal in Clade's repository and anyone not in Developers are refused; altio-platform is set up in one commit in 10 minutes, on Clade's main; setup waits on an empty Developers or Legal and compliance, asked of an Administrator once; a test call reaches its person in a minute.",
    "uses": [
@@ -67592,8 +67546,8 @@
   {
    "order": 7,
    "builds": "Starting a worker: run-a-worker on the open model in closed rooms beside the API; open-model swapping in the second model to judge; make-brief; and the workers of the person's part (judging a question already answered, filing what is said unasked, structuring a setting) and of a first session.",
-   "how": "By hand from starting a worker in this design, once Evren has picked the second open model (another family than Qwen, licensed for any use, reading images, fitting the card alone); Evren decides each change in the pane.",
-   "proves": "A token planted in a record is refused; a run's sent list holds only its step's reads; a worker and three rooms on the open model, writing in pieces until done, each leave a run that meets its contract; the second open model is swapped in, settles a reworded question, and is swapped back.",
+   "how": "By hand from starting a worker in this design, once Evren has picked a second model for Altio's models (another family than Qwen, licensed for any use, reading images, fitting the card alone); Evren decides each change in the pane.",
+   "proves": "A token planted in a record is refused; a run's sent list holds only its step's reads; a worker and three rooms on the open model, writing in pieces until done, each leave a run that meets its contract; the second model is swapped in, settles a reworded question, and is swapped back.",
    "uses": [
     "run-a-worker",
     "make-brief",
@@ -67681,7 +67635,7 @@
    "order": 13,
    "builds": "Proving the goal: prove-the-goal, its judge page, and telling the person the verdict; and the view's pages of each part's measures, of what could go wrong, and of every duty across the team, with its audit pack; and switching over, for a goal that replaces an application in use.",
    "how": "By Clade's own workflows, the agent only running them: reaching-each-part takes it as Clade's next part; doing-each-part's worker builds each piece on the open model in a closed room; Evren reads its code and approves its first real run before take-effect commits it.",
-   "proves": "Altio Platform's goal is told reached or not, with each open entry and each case's proof; the second open model judges what the first made; each piece reaches readiness 6 at the place standing before the live one; an audit pack of its duties picked is built within 10 minutes, holding only those.",
+   "proves": "Altio Platform's goal is told reached or not, with each open entry and each case's proof; a model of another family judges what the worker's made; each piece reaches readiness 6 at the place standing before the live one; an audit pack of its duties picked is built within 10 minutes, holding only those.",
    "uses": [
     "prove-the-goal",
     "run-a-worker",
@@ -67721,7 +67675,7 @@
    "order": 16,
    "builds": "Reaching better and versions: where-to-look and finding other ways in the API, and make-a-version: a version checked, its pinned image proven on the hosted API through proving a change, then published under Clade's licence, the product a team may run itself; and the view's page of how Clade does.",
    "how": "By Clade's own workflows, as step 13. The first version made becomes altio-platform's first pin through make-the-move, and the API stops running its Clade from Clade's main.",
-   "proves": "A better way the weekly look finds with no session open is checked, run in copies and judged by the second open model, Evren called only to approve; a version and its image are published only once its checks pass, holding nothing under clade/, and the hosted API is proven on its image.",
+   "proves": "A better way the weekly look finds with no session open is checked, run in copies and judged by a model of another family, Evren called only to approve; a version and its image are published only once its checks pass, holding nothing under clade/, and the hosted API is proven on its image.",
    "uses": [
     "where-to-look",
     "run-a-worker",
@@ -67820,8 +67774,8 @@
   },
   {
    "moment": "1 · Step 7: workers on our own model",
-   "you": "Picks the second open model when asked; approves step 7 in the pane, each change beside its proof.",
-   "agent": "Builds starting a worker by hand; for its proof, runs one worker and three rooms on the open model, then has the second open model swapped in and back.",
+   "you": "Picks a second model for Altio's models when asked; approves step 7 in the pane, each change beside its proof.",
+   "agent": "Builds starting a worker by hand; for its proof, runs one worker and three rooms on the open model, then has the second model swapped in and back.",
    "clade": "For the proof, in clade-api: run-a-worker in room-shell beside it, and open-model swapping in the second model on the gpu-server; build-the-rooms, carried over at step 1.",
    "kept": "run: each worker's run, what it was sent and its pieces; reviews: his yes",
    "you_see": "Decision pane: a planted token refused; three rooms done in pieces; the second model answered."
@@ -67867,10 +67821,10 @@
    "you_see": "nothing; the view shows the rooms if he looks"
   },
   {
-   "moment": "2 · The second open model judges them all",
+   "moment": "2 · A model of another family judges them all",
    "you": "nothing: not needed",
-   "agent": "Runs the judging. The design's own way joins, held back from the rooms; the second open model, which wrote none, scores each blind; they are ranked by the measures in order.",
-   "clade": "choosing-the-way/judge-the-ways in room-shell, open-model swapping in the second open model on the gpu-server; choosing-the-way/compare-ways (compare-ways)",
+   "agent": "Runs the judging. The design's own way joins, held back from the rooms; a model of another family, which wrote none, scores each blind; they are ranked by the measures in order.",
+   "clade": "choosing-the-way/judge-the-ways in room-shell, open-model swapping in a model of another family on the gpu-server; choosing-the-way/compare-ways (compare-ways)",
    "kept": "proposal: each way's expected scores, with why; ways: the pick, why, the next best; design: the pick's steps",
    "you_see": "nothing"
   },
@@ -67891,10 +67845,10 @@
    "you_see": "nothing"
   },
   {
-   "moment": "2 · Judged by the second model; how far it has come",
+   "moment": "2 · Judged by a model of another family; how far it has come",
    "you": "nothing: not needed",
-   "agent": "Runs proving the part: the second open model, which built none of it, judges each run; each piece's level of nine is worked out.",
-   "clade": "proving-each-part/judge-the-runs (room-shell, the second open model); proving-each-part/work-out-readiness (readiness)",
+   "agent": "Runs proving the part: a model of another family, which built none of it, judges each run; each piece's level of nine is worked out.",
+   "clade": "proving-each-part/judge-the-runs (room-shell, a model of another family); proving-each-part/work-out-readiness (readiness)",
    "kept": "run: each judged score, with why",
    "you_see": "The view, if he looks: the part at 5 of 9, and what keeps it from 6."
   },
@@ -67950,7 +67904,7 @@
    "moment": "2 · A better way, found and judged with no session open",
    "you": "Answers the call at his next session; approves in the pane.",
    "agent": "Not running until he opens a session; then says what waits, and has the commit tool put it on main once he approves.",
-   "clade": "Weekly in clade-api, as the team's App: finding-other-ways/find-other-ways (open-model); proving-a-change/judge-the-runs (the second open model); the-persons-part/call-them; proving-a-change/approve",
+   "clade": "Weekly in clade-api, as the team's App: finding-other-ways/find-other-ways (open-model); proving-a-change/judge-the-runs (another family's model); the-persons-part/call-them; proving-a-change/approve",
    "kept": "proposal; change: what started the search; proven: the measure it wins, by how much; reviews: his yes",
    "you_see": "A call: a GitHub mention. Then the pane: the old way beside the new, what it wins, by how much."
   }
