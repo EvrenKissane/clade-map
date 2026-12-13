@@ -529,7 +529,7 @@
   },
   {
    "id": "set-up-an-apps-repository",
-   "does": "Checks first who may set up, and makes Clade's groups at install, by its rules. Finds the team's repository from another application's repository the person reaches under the same owner, named as it is linked, else made on the person's yes, by its rules; checks each repository is private and reachable with the person's pass, the team's one GitHub App installed on it, else giving GitHub's own install page in the chat, checking again once they say done; sets up the application's repository in one commit through keep-a-record (Clade at its latest released version under its licence, Clade's main before the first, at build step 16; VS Code's settings and the agent's, denying it file edits and every command but Clade's and reading ones, the hooks, checks on GitHub with main protected so only Clade's commit tools land work there, a pointer in AGENTS.md, team-link.json); lists it in app-repositories once the team's setup is finished: at once where one is listed already, else once Developers and Legal and compliance each hold someone, an Administrator asked as its rules say where one holds no one. A hosted team is asked nothing about its server and app, Clade's, from its deployment record; for a self-run team's first repository, writes both records from its running API, asking nothing, a later change to either approved like any. Adds a place a step needs to available.places, in the core fields and the fields its kind adds in place-kinds, once available exists.",
+   "does": "Checks first who may set up, and makes Clade's groups at install, by its rules. Finds the team's repository from another application's repository the person reaches under the same owner, named as it is linked, else made on the person's yes, by its rules; checks each repository is private and reachable with the person's pass, the team's one GitHub App installed on it, else giving GitHub's own install page in the chat, checking again once they say done; sets up the application's repository in one commit through keep-a-record (Clade at its latest released version under its licence, Clade's main before the first, at build step 16; VS Code's settings and the agent's, denying it file edits and every command but Clade's and reading ones, the hooks, checks on GitHub with main protected so only Clade's commit tools land work there, a pointer in AGENTS.md, team-link); lists it in app-repositories once the team's setup is finished: at once where one is listed already, else once Developers and Legal and compliance each hold someone, an Administrator asked as its rules say where one holds no one. A hosted team is asked nothing about its server and app, Clade's, from its deployment record; for a self-run team's first repository, writes both records from its running API, asking nothing, a later change to either approved like any. Adds a place a step needs to available.places, in the core fields and the fields its kind adds in place-kinds, once available exists.",
    "refuses": [
     "setting a repository up for anyone not in Developers, but an Administrator beginning where it holds no one, telling them it is a developer's job, with a message ready to send to one by name",
     "a public repository of kind repository (an application's, the team's, or a place of that kind), back to the person to make it private or name another; a place of kind public-repository is public by design, and run-the-part checks what goes there",
@@ -554,7 +554,7 @@
   },
   {
    "id": "what-is-available",
-   "does": "Measures each machine it reaches with the person's own access and reads the goal's and the team's kept answers, then writes available.json and what the team's goals share in team-available, or the questions nothing kept or measured settles, each with a recommended answer; measures again when the watch asks; and sets a limit a person raised to what needs it: for the parts over it, what they expect to draw (parts.expected); for a way that needs more, the amount that way needs (ways.needs_more). Works out, when a step asks, what is left of a team amount for a goal: its amount, for each span where it renews, less what every other goal's parts not yet reached expect to draw on it, as each keeps its own in team-available, reading no other repository; and keeps a goal's own expected draws there, from its parts not yet reached, once its parts are approved and again as each is reached. A server the team runs is no amount: runs take their turn on it. For a goal that replaces an application in use, the live place goal.replaces names is among its places, nothing deploying there before switching over: until then main deploys to the place standing before it (places.stands_before), an address of its own, never the live one, on the records carried over, used only by people the person names, asked for with who they are. A repository named for the goal as a reference, the one a goal replaces among them, is among its places, marked only read (places.read_only).",
+   "does": "Measures each machine it reaches with the person's own access and reads the goal's and the team's kept answers, then writes the available record and what the team's goals share in team-available, or the questions nothing kept or measured settles, each with a recommended answer; measures again when the watch asks; and sets a limit a person raised to what needs it: for the parts over it, what they expect to draw (parts.expected); for a way that needs more, the amount that way needs (ways.needs_more). Works out, when a step asks, what is left of a team amount for a goal: its amount, for each span where it renews, less what every other goal's parts not yet reached expect to draw on it, as each keeps its own in team-available, reading no other repository; and keeps a goal's own expected draws there, from its parts not yet reached, once its parts are approved and again as each is reached. A server the team runs is no amount: runs take their turn on it. For a goal that replaces an application in use, the live place goal.replaces names is among its places, nothing deploying there before switching over: until then main deploys to the place standing before it (places.stands_before), an address of its own, never the live one, on the records carried over, used only by people the person names, asked for with who they are. A repository named for the goal as a reference, the one a goal replaces among them, is among its places, marked only read (places.read_only).",
    "refuses": [
     "an answer out of its range, asking again with why",
     "a machine it cannot reach, asking the person"
@@ -925,7 +925,7 @@
   },
   {
    "id": "show-the-person",
-   "does": "Shows a decision in the view's decision pane: only the records and fields its step names, as far as GitHub lets the person reach them, anything else only as there, beside what they replace, each answer settled without asking that they rest on, and what anyone said unasked that is filed under the fields shown, with who and when, as plainly as to a five-year-old, each field in its contract's words (today's fields.py), and code only to a Developer; takes only the step's outcomes, and a pick only among what the step offers, as answers, checks the answer, and keeps it in reviews.json with Git's mark of what was shown. One answer may decide a group of files the step shows together, such as the contracts of one stage, keeping a review of each file.",
+   "does": "Shows a decision in the view's decision pane: only the records and fields its step names, as far as GitHub lets the person reach them, anything else only as there, beside what they replace, each answer settled without asking that they rest on, and what anyone said unasked that is filed under the fields shown, with who and when, as plainly as to a five-year-old, each field in its contract's words (today's fields.py), and code only to a Developer; takes only the step's outcomes, and a pick only among what the step offers, as answers, checks the answer, and keeps it in reviews with Git's mark of what was shown. One answer may decide a group of files the step shows together, such as the contracts of one stage, keeping a review of each file.",
    "refuses": [
     "an answer that is not one of the step's outcomes",
     "an outcome the file does not bear out",
@@ -940,7 +940,7 @@
   },
   {
    "id": "walk-a-goal",
-   "does": "From the records in the application's repository, others' commits brought in, the team's repository and the shared library: where each goal stands and what comes next by its written rule (an open noticed item at serious or severe first, then the first stage, in the process' order, whose record is missing or older than a field its workflow reads; a part named in needs_finer or left with no way within the limits, unless it waits on its limit, back to knowing the limits, or to breaking into parts where the person picked its split to fit them; in reaching each part, the first part not reached whose parts before are; reached, a goal replacing an application goes to switching over until the old one is retired; else reached, or waiting on whom a request or decision names, or on no one knowing one it rests on), cut-off runs set aside, and each noticed item's state, from its records and runs, never a branch. A person's pick in the view goes first, even one no one knows, passed on or not; else the oldest routed to them, a request no kept answer names or a decision unreviewed at its mark (keeping-a-record's: none since passed in). At a session's start, a request or decision whose taker lost role or reach is routed again. In Clade's own repository, the first build step whose proof build-order.json lacks comes next, by hand where its how says. For a change outside it opens that a record or a way rests on, writes the change: brought up to date, or a new version for a model a way uses.",
+   "does": "From the records in the application's repository, others' commits brought in, the team's repository and the shared library: where each goal stands and what comes next by its written rule (an open noticed item at serious or severe first, then the first stage, in the process' order, whose record is missing or older than a field its workflow reads; a part named in needs_finer or left with no way within the limits, unless it waits on its limit, back to knowing the limits, or to breaking into parts where the person picked its split to fit them; in reaching each part, the first part not reached whose parts before are; reached, a goal replacing an application goes to switching over until the old one is retired; else reached, or waiting on whom a request or decision names, or on no one knowing one it rests on), cut-off runs set aside, and each noticed item's state, from its records and runs, never a branch. A person's pick in the view goes first, even one no one knows, passed on or not; else the oldest routed to them, a request no kept answer names or a decision unreviewed at its mark (keeping-a-record's: none since passed in). At a session's start, a request or decision whose taker lost role or reach is routed again. In Clade's own repository, the first build step whose proof build-order lacks comes next, by hand where its how says. For a change outside it opens that a record or a way rests on, writes the change: brought up to date, or a new version for a model a way uses.",
    "refuses": [
     "a goal folder outside the repository the session is in, saying that Clade isn't set up there yet and offering to set it up, which only a Developer does",
     "picking an item unless main is checked out with nothing uncommitted",
@@ -991,10 +991,10 @@
   },
   {
    "id": "what-is-missing",
-   "does": "At a session's start, from the connector's call, checks the few things the person's machine must have, as machine.json lists: the call came through Clade's connector, over the team's private network, from a coding agent machine.json names, with a pass that has not expired; names what is missing as the person's to put in place, with the command or screen that does it, such as adding the connector to their agent at the deployment record's address. It runs nothing on the machine: what the machine had to have for Clade's tools, rooms and pinned copy is gone, since they run in the API.",
+   "does": "At a session's start, from the connector's call, checks the few things the person's machine must have, as the machine record lists: the call came through Clade's connector, over the team's private network, from a coding agent the machine record names, with a pass that has not expired; names what is missing as the person's to put in place, with the command or screen that does it, such as adding the connector to their agent at the deployment record's address. It runs nothing on the machine: what the machine had to have for Clade's tools, rooms and pinned copy is gone, since they run in the API.",
    "refuses": [
-    "a machine.json it cannot read",
-    "a coding agent machine.json does not name, to the person, saying which it takes"
+    "a machine record it cannot read",
+    "a coding agent the machine record does not name, to the person, saying which it takes"
    ],
    "acts_outside": [],
    "exists": "set-up/what_is_missing.py, to shrink and move into the API",
@@ -3713,7 +3713,7 @@
       {
        "name": "team_named",
        "type": "true or false",
-       "holds": "Whether another application's repository the person reaches under the same owner names the team's repository in its team-link.json, as GitHub showed it.",
+       "holds": "Whether another application's repository the person reaches under the same owner names the team's repository in its team-link, as GitHub showed it.",
        "required": false,
        "absent_means": "The step did not look for the team's repository."
       },
@@ -3748,7 +3748,7 @@
       {
        "name": "machine",
        "type": "text",
-       "holds": "What the connector's call showed of what machine.json lists: everything there, something only the person can put in place missing, or machine.json could not be read.",
+       "holds": "What the connector's call showed of what the machine record lists: everything there, something only the person can put in place missing, or the machine record could not be read.",
        "required": false,
        "absent_means": "The step did not look at the person's machine.",
        "choices": [
@@ -5380,7 +5380,7 @@
     {
      "name": "repository",
      "type": "pointer",
-     "holds": "This application's repository, as its address, such as github.com/owner/name: the one this team-link.json is in, which a tool asks GitHub or git about when it reads, commits or pushes here.",
+     "holds": "This application's repository, as its address, such as github.com/owner/name: the one this team-link is in, which a tool asks GitHub or git about when it reads, commits or pushes here.",
      "required": true
     }
    ],
@@ -6366,7 +6366,7 @@
   },
   {
    "id": "build-order",
-   "holds": "How far building Clade has come: each step of the build order in design.json whose proof is shown, with the run that showed it; read with design.build, which holds what each step builds, how and what proves it.",
+   "holds": "How far building Clade has come: each step of the build order in the design whose proof is shown, with the run that showed it; read with design.build, which holds what each step builds, how and what proves it.",
    "lives_in": "clade-repository",
    "lasts": "a goal",
    "fields": [
@@ -6379,7 +6379,7 @@
       {
        "name": "order",
        "type": "pointer",
-       "holds": "The build step, by its order in design.json.",
+       "holds": "The build step, by its order in the design.",
        "required": true,
        "points_to": "design:build.order"
       },
@@ -9624,7 +9624,7 @@
        "what goes in it: who is on the team and how each likes to work, answers that count for every goal, and the list of projects using Clade",
        "that they can give another name instead: the one their team already has, or one for Clade to make"
       ],
-      "kept_in": "team-link.team in this repository, written here in the step's copy and committed by set-it-up; this repository is added to app-repositories.json in the team's repository once the team's setup is finished"
+      "kept_in": "team-link.team in this repository, written here in the step's copy and committed by set-it-up; this repository is added to app-repositories in the team's repository once the team's setup is finished"
      },
      "meets_person": "The team's first time: asked one yes to set the team up once, starting with its private shared folder by the name offered; they can name their team's own, or another to make.",
      "done_when": [
@@ -10234,7 +10234,7 @@
     },
     {
      "id": "set-it-up",
-     "true_once_done": "In one commit through keep-a-record, the repository holds the latest released Clade, the agent's and VS Code's settings, the hooks, checks on GitHub, main protected, a pointer in AGENTS.md, team-link.json and reviews.json under clade/; once per self-run team, its server and API records from its API.",
+     "true_once_done": "In one commit through keep-a-record, the repository holds the latest released Clade, the agent's and VS Code's settings, the hooks, checks on GitHub, main protected, a pointer in AGENTS.md, its team-link and reviews records under clade/; once per self-run team, its server and API records from its API.",
      "who": "tool",
      "uses": "set-up-an-apps-repository",
      "place": "clade-api",
@@ -11021,7 +11021,7 @@
     },
     {
      "id": "add-the-place",
-     "true_once_done": "The place is in the goal's available.places in its core fields and the fields its kind adds; before available.json exists, the kept answer stands for it until what-is-available carries it in.",
+     "true_once_done": "The place is in the goal's available.places in its core fields and the fields its kind adds; before the available record exists, the kept answer stands for it until what-is-available carries it in.",
      "who": "tool",
      "uses": "set-up-an-apps-repository",
      "place": "clade-api",
@@ -12462,7 +12462,7 @@
     },
     {
      "id": "ready-the-machine",
-     "true_once_done": "Everything machine.json lists is shown by the connector's call, or named missing: a coding agent it names, on the person's own account, Clade's connector, the team's private network, and a pass not yet expired.",
+     "true_once_done": "Everything the machine record lists is shown by the connector's call, or named missing: a coding agent it names, on the person's own account, Clade's connector, the team's private network, and a pass not yet expired.",
      "who": "tool",
      "uses": "what-is-missing",
      "place": "clade-api",
@@ -12521,7 +12521,7 @@
        ]
       },
       {
-       "when": "something only the person can put in place, such as a coding agent machine.json does not name, in a repository whose clade/team-link.json names the team's repository",
+       "when": "something only the person can put in place, such as a coding agent the machine record does not name, in a repository whose team-link names the team's repository",
        "to": "the-person-does-it",
        "if": [
         {
@@ -12535,7 +12535,7 @@
        ]
       },
       {
-       "when": "something only the person can put in place, in a repository with no clade/team-link.json: the agent says what and how, from machine.json, and nothing is kept",
+       "when": "something only the person can put in place, in a repository with no team-link: the agent says what and how, from the machine record, and nothing is kept",
        "to": "end",
        "if": [
         {
@@ -12549,7 +12549,7 @@
        ]
       },
       {
-       "when": "machine.json cannot be read: a failed check, which keeping-watch keeps",
+       "when": "the machine record cannot be read: a failed check, which keeping-watch keeps",
        "to": "end",
        "otherwise": true
       }
@@ -12563,7 +12563,7 @@
      "checks": [
       {
        "rule": "R-1",
-       "check": "what-is-missing refuses a coding agent machine.json does not name → the-person-does-it, and a machine.json it cannot read → end, a failed check for keeping-watch"
+       "check": "what-is-missing refuses a coding agent the machine record does not name → the-person-does-it, and a machine record it cannot read → end, a failed check for keeping-watch"
       }
      ],
      "shows": [
@@ -12584,7 +12584,7 @@
     },
     {
      "id": "the-person-does-it",
-     "true_once_done": "The person did on their own machine the one thing only they can, such as moving to a coding agent, or a version of it, that machine.json names, and said how they did it.",
+     "true_once_done": "The person did on their own machine the one thing only they can, such as moving to a coding agent, or a version of it, that the machine record names, and said how they did it.",
      "who": "a workflow",
      "uses": "the-persons-part",
      "place": "clade-api",
@@ -12637,7 +12637,7 @@
       "asks": "Only you can do this, on your own computer: <what is missing>. Do it, then tell me 'done' and how you did it.",
       "shown": [
        "what is missing, in plain words (machine.must_have)",
-       "the command or screen that does it, where machine.json gives one",
+       "the command or screen that does it, where the machine record gives one",
        "that nothing else waits on it once it's done"
       ],
       "kept_in": "team-kept (answer and how), beside its request in the team's repository, since it belongs to no goal"
@@ -12776,7 +12776,7 @@
      ],
      "outcomes": [
       {
-       "when": "no clade/team-link.json here: the agent says this project isn't added to Clade yet, and offers to add it, asking for which is the yes to this repository: checked first, and nothing here is noticed",
+       "when": "no team-link here: the agent says this project isn't added to Clade yet, and offers to add it, asking for which is the yes to this repository: checked first, and nothing here is noticed",
        "to": "end",
        "if": [
         {
@@ -17100,7 +17100,7 @@
        "a place to say why, in a few words, even when they agree, if they want to, so Clade learns how they decide",
        "each choice Clade settled by the weights and rules for a step whose work is shown, with what decided it and a way to undo it (kept.decided_by)"
       ],
-      "kept_in": "reviews, in clade/reviews.json, with Git's mark of what was shown; passed on, its to, and the teammate named also in team-kept's ask_first for the asking step"
+      "kept_in": "reviews, in this repository, with Git's mark of what was shown; passed on, its to, and the teammate named also in team-kept's ask_first for the asking step"
      },
      "meets_person": "In the decision pane, only what the asking step names, each beside what it replaces, with what anyone said unasked about it; the person picks an outcome, or names who should decide it.",
      "uses_up": [
@@ -17355,7 +17355,7 @@
     },
     {
      "id": "keep-their-way",
-     "true_once_done": "Each way the person stated of how they want to be led is one line in their people.json entry in the team's repository, in their own words as the agent passed them in, in the order stated, replacing any line they corrected.",
+     "true_once_done": "Each way the person stated of how they want to be led is one line in their people entry in the team's repository, in their own words as the agent passed them in, in the order stated, replacing any line they corrected.",
      "who": "tool",
      "uses": "ask-the-person",
      "place": "clade-api",
@@ -21219,7 +21219,7 @@
        "who made and who approved each, and when (reviews.by, reviews.on)",
        "what each choice keeps and undoes"
       ],
-      "kept_in": "reviews, in clade/reviews.json"
+      "kept_in": "reviews, in this repository"
      },
      "enters_at": "who-takes-it",
      "meets_person": "The person whose change came second sees both versions of the item side by side, who made and approved each and when, and what each choice keeps and undoes, and picks which stands.",
@@ -21372,7 +21372,7 @@
        "each earlier version: who made it, when, and its review",
        "for the one picked, what it undoes of what was approved since, beside the current"
       ],
-      "kept_in": "reviews, in clade/reviews.json"
+      "kept_in": "reviews, in this repository"
      },
      "enters_at": "who-takes-it",
      "meets_person": "The person sees every earlier version of the file with who made it, when and its review, and for the one they pick, what bringing it back would undo since, and brings one back or none.",
@@ -21452,7 +21452,7 @@
        "the goal's folder",
        "that earlier versions stay in Git's history unless the repository's admin rewrites it"
       ],
-      "kept_in": "reviews, in clade/reviews.json"
+      "kept_in": "reviews, in this repository"
      },
      "enters_at": "who-takes-it",
      "meets_person": "Shown the goal's folder and that earlier versions stay in Git's history unless the admin rewrites it, the person removes its records as agreed, or keeps them.",
@@ -27590,7 +27590,7 @@
        "their own words, and each file and link they gave (words.words, words.given)",
        "each app they named for it to work like, with why and the screens Clade saw of it (goal.like)"
       ],
-      "kept_in": "reviews (outcome, why, by, on, shown), in clade/reviews.json"
+      "kept_in": "reviews (outcome, why, by, on, shown), in this repository"
      },
      "enters_at": "who-takes-it",
      "meets_person": "Shown their goal in one clear sentence beside their own words, with everything that goes with it, and asked: does this say what you mean? They say yes, or correct it until it does.",
@@ -29618,7 +29618,7 @@
        "on a change, each changed need beside the one it replaces, and proven.touches: each step and part that rests on it",
        "for needs added for a part, only those needs, beside the part (parts.part) and what made them needed: the item of its needs_finer, or ways.why"
       ],
-      "kept_in": "reviews (outcome, why, by, on, shown), in clade/reviews.json"
+      "kept_in": "reviews (outcome, why, by, on, shown), in this repository"
      },
      "enters_at": "who-takes-it",
      "meets_person": "Shown each group and what it needs, with why, what is true once met, its number and how it could be missed, and asked what is wrong or missing; for a part or a change, only what changed.",
@@ -32959,7 +32959,7 @@
        "each provision with a force cue said to place no duty, with why (duties.no_duty), as a count per source, opened when asked",
        "for a source the team keeps its own reading of, each duty it kept as its own where the shared library's still differs (sources.own), which it can take from the shared library at any time"
       ],
-      "kept_in": "reviews (outcome, why, by, on, shown): in clade/reviews.json for complies-with and commitments; for a library's duties, or a document, in the reviews.json of the repository it is kept in"
+      "kept_in": "reviews (outcome, why, by, on, shown): in this repository's reviews for complies-with and commitments; for a library's duties, or a document, in the reviews of the repository it is kept in"
      },
      "enters_at": "who-takes-it",
      "meets_person": "Legal and compliance sees each source binding it, who holds each role, each duty beside its source's words, each commitment and document, and approves or corrects them.",
@@ -33936,7 +33936,7 @@
        "not shown: each part's proof and each step's below severe, drawn from its rules and checked by a tool",
        "each need with a measure, with its true_when and measure as its proof, and the proof for the rest where its true_when says more"
       ],
-      "kept_in": "reviews (outcome, why, by, on, shown), in clade/reviews.json"
+      "kept_in": "reviews (outcome, why, by, on, shown), in this repository"
      },
      "enters_at": "who-takes-it",
      "meets_person": "Shown, situation by situation, what will be tried for it, each check that would show the goal met, or a severe step done, and who makes it, and asked whether this would show their goal reached.",
@@ -35269,7 +35269,7 @@
        "for a goal that replaces an application in use, the part that carries its records over (parts.carries_over)",
        "where the parts pass what is left of a limit after the tries: each limit and how far over it goes (breaks.over), beside raising it, correcting the parts, or correcting the goal"
       ],
-      "kept_in": "reviews (outcome, picked, why, by, on, shown), in clade/reviews.json"
+      "kept_in": "reviews (outcome, picked, why, by, on, shown), in this repository"
      },
      "enters_at": "who-takes-it",
      "meets_person": "Shown the parts in order, each with what it serves and its expected cost, and how far over a limit they go, and asked to approve, raise the limit, or say what to change in the parts or the goal.",
@@ -36715,7 +36715,7 @@
      "checks": [
       {
        "rule": "R-9",
-       "check": "Met inside setting-up-an-apps-repository, whose steps carry the checks their kind and level need, a pass being no kind of piece in rules.json: UR-106, which it also makes true, is met at severe there and not carried here, so the rooms' steps keep their own level."
+       "check": "Met inside setting-up-an-apps-repository, whose steps carry the checks their kind and level need, a pass being no kind of piece in rules: UR-106, which it also makes true, is met at severe there and not carried here, so the rooms' steps keep their own level."
       }
      ],
      "enters_at": "may-it-go-there",
@@ -36838,7 +36838,7 @@
        "design.needs: where each thing intended, need and commitment is met, in its own words",
        "each other proposal's way in one sentence, to pick instead"
       ],
-      "kept_in": "reviews (outcome, picked, why, by, on, shown), in clade/reviews.json"
+      "kept_in": "reviews (outcome, picked, why, by, on, shown), in this repository"
      },
      "enters_at": "who-takes-it",
      "meets_person": "Shown the places, tools and records every part will share, where each need is met, and each other proposal in one sentence, and asked to use it, pick another, or say what to change.",
@@ -38620,7 +38620,7 @@
        "what it should have done (proof.proofs.shows for it)",
        "that this is the only time you are asked about this part before the switch; after this, Clade watches its uses by itself"
       ],
-      "kept_in": "reviews (outcome, why), in clade/reviews.json"
+      "kept_in": "reviews (outcome, why), in this repository"
      },
      "meets_person": "Shown the first time someone they chose used a part of the new app before the switch, and asked if it worked right.",
      "uses_up": [],
@@ -43082,7 +43082,7 @@
        "that it holds nothing of the team's records, as check-the-cause found",
        "for a cause in Clade, plainly: sending it is how it gets fixed, and until then each step resting on it runs on the last version of Clade without it, or comes to a person where none exists; kept, its case runs again at each move to a new version, and it can be sent from the view at any time; for one in the shared library's reading, that the team's own reading already fixes it for the team's goals, and is dropped once the shared library's matches it exactly"
       ],
-      "kept_in": "reviews, in clade/reviews.json"
+      "kept_in": "reviews, in this repository"
      },
      "enters_at": "who-takes-it",
      "meets_person": "Shown exactly what would go to Clade's maintainers, the problem alone, told plainly that sending is how a fault in Clade gets fixed, its work waiting till then, or that the team's reading fixed it.",
@@ -56595,7 +56595,7 @@
        "its runs on each case and each refusal: run.values and run.checks_passed",
        "the whole change, files of a kind no model has earned yet first and open; files of a kind a model has earned (settings.learned.kind) folded, each with the model's one-line answer and why, to open and correct"
       ],
-      "kept_in": "reviews (outcome, why), in clade/reviews.json"
+      "kept_in": "reviews (outcome, why), in this repository"
      },
      "enters_at": "who-takes-it",
      "meets_person": "A Developer sees the whole change, unearned kinds first, earned ones folded, beside what it replaces, the step it does and its runs on each case, and lets it take effect, corrects it or turns it down.",
@@ -60390,7 +60390,7 @@
        "the way back, kept until the old one is retired: the old application, frozen, its repository not archived, pointed back to through its own deploy and unfrozen as kept.how says it was frozen",
        "that from then on every change is proven and deployed from the new repository, with no new repository and no switch again"
       ],
-      "kept_in": "reviews (outcome, why, by, on, shown), in clade/reviews.json"
+      "kept_in": "reviews (outcome, why, by, on, shown), in this repository"
      },
      "meets_person": "Shown the last records carried over and proven, what moving the live place does, and the way back kept until the old one is retired, and asked to move it now or turn it down.",
      "uses_up": [],
@@ -60762,7 +60762,7 @@
        "that the old application stays frozen, its repository not archived, as the way back until this is answered",
        "how to archive goal.replaces.repository on GitHub, which ends the way back for good"
       ],
-      "kept_in": "reviews (outcome, why, by, on, shown), in clade/reviews.json"
+      "kept_in": "reviews (outcome, why, by, on, shown), in this repository"
      },
      "meets_person": "Asked, once sure of the new application at the live place, to archive the old repository and retire the old one, ending the way back, or to use the way back.",
      "uses_up": [],
@@ -60793,7 +60793,7 @@
    "steps": [
     {
      "id": "whats-next-to-build",
-     "true_once_done": "The next build step is worked out from the records alone and kept in its run: the first in design.json's build order whose proof build-order.json does not show, and whether the agent builds it by hand or Clade's own workflows do; or that every step is shown.",
+     "true_once_done": "The next build step is worked out from the records alone and kept in its run: the first in the design's build order whose proof build-order does not show, and whether the agent builds it by hand or Clade's own workflows do; or that every step is shown.",
      "who": "tool",
      "uses": "walk-a-goal",
      "place": "clade-api",
@@ -61208,7 +61208,7 @@
      "checks": [
       {
        "rule": "R-2",
-       "check": "what it cannot settle goes to ask; its page limits it to the build step design.json names"
+       "check": "what it cannot settle goes to ask; its page limits it to the build step the design names"
       },
       {
        "rule": "R-4",
@@ -61228,7 +61228,7 @@
       "path": "AGENTS.md#Building Clade by hand",
       "must_hold": [
        "Only until build step 12 takes effect",
-       "Build only what the next build step names, from design.json alone, each piece in the folder it gives, in a copy of main",
+       "Build only what the next build step names, from the design alone, each piece in the folder it gives, in a copy of main",
        "From build step 3, hand it in through the connector, whose API runs its proof, shows it in the pane and commits it",
        "Do a step whose tool is not built yet by hand from that tool's does, and say so",
        "Ask each open decision it builds on, and anything else, once, through the person's part",
@@ -61431,12 +61431,12 @@
      "person": {
       "asks": "Take this build step's changes as shown, correct them, or turn them down?",
       "shown": [
-       "the build step's builds and proves, from design.json",
+       "the build step's builds and proves, from the design",
        "each changed file beside what it replaces; at build step 1, beside today's file it comes from",
        "contracts in a few groups, one for each stage's records, a review kept for each file",
        "the output of each command the step's proof names"
       ],
-      "kept_in": "reviews, in clade/reviews.json, with Git's mark of what was shown"
+      "kept_in": "reviews, in this repository, with Git's mark of what was shown"
      },
      "enters_at": "who-takes-it",
      "meets_person": "A Maintainer sees each change of the build step beside what it replaces (at step 1, today's file), the contracts in a few groups and each proof's output, and takes, corrects or turns them down.",
@@ -61451,7 +61451,7 @@
     },
     {
      "id": "take-the-step",
-     "true_once_done": "The approved change is on main as one commit naming the build step, with its reviews and build-order.json, every check passing through the hook, and pushed; or nothing is.",
+     "true_once_done": "The approved change is on main as one commit naming the build step, with its reviews and build-order, every check passing through the hook, and pushed; or nothing is.",
      "who": "tool",
      "uses": "take-effect",
      "place": "clade-api",
@@ -62993,7 +62993,7 @@
        "the judge's verdict on each, and its objection where it has one",
        "the source, its version and the parser that read it"
       ],
-      "kept_in": "reviews, in the library's reviews.json: picked naming each part found wrong"
+      "kept_in": "reviews, in the library's repository: picked naming each part found wrong"
      },
      "meets_person": "Shown a sample of parts as read, spread across the kinds not yet proven, beside the source's own words and the judge's verdict, the person says which are wrong.",
      "uses_up": [],
@@ -63461,7 +63461,7 @@
        "each provision said to place no duty, with why",
        "the source, its kind, version and the parser that read it"
       ],
-      "kept_in": "reviews, in the shared library's reviews.json"
+      "kept_in": "reviews, in the shared library's repository"
      },
      "meets_person": "A Maintainer sees every duty stated on this pass beside its parts' words and each objection, once for every team, and agrees or corrects each before it reaches main.",
      "uses_up": [],
@@ -67007,6 +67007,19 @@
    "why": "No one works in a Clade project without Clade, so every change there is proven and reviewed (UR-68), while a person using their coding agent for other things is not interrupted. Needs UR-177 and UR-178.",
    "settled": {
     "answer": "Yes (Evren, 12 Dec, session 1's walk): no one works in a Clade repository without Clade; elsewhere Clade is quiet unless asked or something waits. UR-177 approved. To build with session 1's build. Split (Evren, 12 Dec): UR-177 narrowed to Clade being quiet outside its projects unless asked or another need says to tell; nothing changing in a Clade project except through Clade rests on UR-68, no new need; UR-178 approved: the agent answers any question about a Clade project by reading it, the answer kept nowhere.",
+    "on": "12 Dec"
+   }
+  },
+  {
+   "question": "Session 1's walk: setting-up-an-apps-repository's steps from may-it-go-there to try-a-deploy get a place ready, such as a cloud account, and run only when a goal first needs somewhere to run (session 4), not when a project is added. Should they be a flow of their own?",
+   "options": [
+    "A flow of its own, getting a place ready, shown in session 4, entered where they are entered today (a worker or keep-a-record refusing a path outside the goal's places, fixing-what-the-parts-share naming a place); setting up an app's repository keeps only adding a project and the team's first setup; what each step does is unchanged",
+    "As now, one flow"
+   ],
+   "recommendation": "A flow of its own",
+   "why": "One flow, one thing (Evren's way of working); the person meets setting up a place in session 4, so session 1's flow should hold only what happens when a project is added.",
+   "settled": {
+    "answer": "Yes (Evren, 12 Dec, session 1's walk). To build with session 1's build.",
     "on": "12 Dec"
    }
   }
