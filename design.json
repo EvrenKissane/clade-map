@@ -5569,7 +5569,7 @@
     {
      "name": "settings",
      "type": "list of records",
-     "holds": "Each setting given to the server, with what it does.",
+     "holds": "Each setting given to the server, with what it does, and why it is set to its value where that needs saying, as a fact true now.",
      "required": true
     },
     {
