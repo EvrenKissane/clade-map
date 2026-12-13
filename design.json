@@ -67004,9 +67004,9 @@
     "Clade speaks at every session"
    ],
    "recommendation": "By where they are",
-   "why": "No one works in a Clade project without Clade, so every change there is proven and reviewed (UR-68), while a person using their coding agent for other things is not interrupted. Needs UR-177.",
+   "why": "No one works in a Clade project without Clade, so every change there is proven and reviewed (UR-68), while a person using their coding agent for other things is not interrupted. Needs UR-177 and UR-178.",
    "settled": {
-    "answer": "Yes (Evren, 12 Dec, session 1's walk): no one works in a Clade repository without Clade; elsewhere Clade is quiet unless asked or something waits. UR-177 approved. To build with session 1's build.",
+    "answer": "Yes (Evren, 12 Dec, session 1's walk): no one works in a Clade repository without Clade; elsewhere Clade is quiet unless asked or something waits. UR-177 approved. To build with session 1's build. Split (Evren, 12 Dec): UR-177 narrowed to Clade being quiet outside its projects unless asked or another need says to tell; nothing changing in a Clade project except through Clade rests on UR-68, no new need; UR-178 approved: the agent answers any question about a Clade project by reading it, the answer kept nowhere.",
     "on": "12 Dec"
    }
   }
