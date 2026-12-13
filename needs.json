@@ -5584,11 +5584,11 @@
  {
   "id": "UR-177",
   "needs": "To use their coding agent outside their Clade projects without Clade getting in the way.",
-  "true_when": "In a project added to Clade, everything they ask goes through Clade; anywhere else, Clade says nothing unless asked, except once, in one line, when something waits on them or something severe needs them.",
+  "true_when": "Outside a project added to Clade, Clade says nothing unless they ask, or another need says they must be told.",
   "goals": [
    "G-181"
   ],
-  "level": "serious",
+  "level": "minor",
   "risks": [
    {
     "misses": "Clade interrupts work outside its projects",
@@ -5601,18 +5601,41 @@
     "because": [
      "kind drawn on: time"
     ]
-   },
+   }
+  ],
+  "goal_name": "Each person is led by their coding agent through every part, in their own way of working and in words they already know, and can carry on wherever anyone left off."
+ },
+ {
+  "id": "UR-178",
+  "needs": "To ask their agent about a Clade project and keep the answer to themselves.",
+  "true_when": "Their agent answers any question about a project added to Clade by reading it, and the answer is kept nowhere.",
+  "goals": [
+   "G-181"
+  ],
+  "level": "severe",
+  "risks": [
    {
-    "misses": "Work in a Clade project happens without Clade",
+    "misses": "An answer meant for the person is kept where others see it",
     "reaches": [
-     "the work built on it",
-     "other goals"
+     "people outside the team"
     ],
     "harms_a_person": false,
     "uses_up": [],
-    "level": "serious",
+    "level": "severe",
     "because": [
-     "reaches: the work built on it, other goals"
+     "reaches: people outside the team"
+    ]
+   },
+   {
+    "misses": "A question needlessly runs a workflow",
+    "reaches": [],
+    "harms_a_person": false,
+    "uses_up": [
+     "Evren's working time"
+    ],
+    "level": "minor",
+    "because": [
+     "kind drawn on: time"
     ]
    }
   ],
