@@ -1734,24 +1734,6 @@
        "points_to": "parties.id"
       },
       {
-       "name": "category",
-       "type": "text",
-       "holds": "The section it belongs to, in the order a person meets the software.",
-       "required": true,
-       "choices": [
-        "Tasks",
-        "Information",
-        "Data",
-        "Access and security",
-        "Ease of use",
-        "Where it works",
-        "Speed and capacity",
-        "Reliability",
-        "Rules",
-        "Change and support"
-       ]
-      },
-      {
        "name": "needs",
        "type": "text",
        "holds": "What the party needs, in one sentence starting with To: one need, never how it is met. It stands on its own: it names what it is about, and never leans on another line or on how anything else is handled, as 'bind it as a law's duties do' would.",
@@ -29570,7 +29552,6 @@
         "user_requirements.id",
         "user_requirements.for_part",
         "user_requirements.parties",
-        "user_requirements.category",
         "user_requirements.needs",
         "user_requirements.true_when",
         "user_requirements.measure",
@@ -29684,7 +29665,7 @@
       "asks": "Is each need right, and is any group or need missing? On a change: make this change, with everything it touches?",
       "shown": [
        "needs.parties (name, does)",
-       "needs.user_requirements by party, then category: needs, true_when, measure, effect, and risks with the level severity.levels gives each",
+       "needs.user_requirements by party, then the stage each is met in, from the steps that serve it: needs, true_when, measure, effect, and risks with the level severity.levels gives each",
        "on a change, each changed need beside the one it replaces, and proven.touches: each step and part that rests on it",
        "for needs added for a part, only those needs, beside the part (parts.part) and what made them needed: the item of its needs_finer, or ways.why"
       ],
@@ -67117,6 +67098,19 @@
    "why": "It locks harder (nothing reaches any branch but through Clade), and any team can use Clade on free GitHub, Clade-AI included. Needs UR-105 reworded, since the app writes for a person with read-only access.",
    "settled": {
     "answer": "Yes (Evren, 12 Dec). UR-105's rewording proposed for his approval.",
+    "on": "12 Dec"
+   }
+  },
+  {
+   "question": "Are a need's sections (Tasks, Information, Data and the rest) needed for anything?",
+   "options": [
+    "Drop them: the one place they were used, sorting the needs when a person reads them, groups them instead by who each is for, then the stage of Clade each is met in, worked out from the steps that serve it",
+    "Keep them"
+   ],
+   "recommendation": "Drop them",
+   "why": "Nothing decides anything from a section; a grouping worked out from the design needs no one to choose it and cannot go out of date.",
+   "settled": {
+    "answer": "Yes (Evren, 12 Dec). The needs data keeps its old sections until build step 4 brings the needs in under the new contract, which has none.",
     "on": "12 Dec"
    }
   }
