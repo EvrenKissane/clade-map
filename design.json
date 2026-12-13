@@ -5423,7 +5423,7 @@
       {
        "name": "must_have",
        "type": "text",
-       "holds": "What must be there, in one sentence.",
+       "holds": "What must be there, in one sentence, in plain words, naming no file or folder: how it is checked is in its check.",
        "required": true
       },
       {
@@ -5442,7 +5442,7 @@
      ]
     }
    ],
-   "from_today": "set-up/machine.json, shrunk now that Clade is an API: a coding agent on the person's own Claude or ChatGPT account (UR-116), Clade's connector added to it, the same from any agent (UR-137), the team's private network, and a pass from signing in with GitHub once through the connector (UR-105). Dropped, since they run in or come from the API: Clade at the pinned version, the hooks path, GitHub signed in on the machine, the rooms and their way out, the model token, the agent's memory setting (any clone still carries it, and everything said reaches Clade through the connector, so nothing lives only in an agent's memory, UR-138), the code editor and its trust of the folder. Required by: UR-105, UR-115, UR-116, UR-137. At build step 1, before the API exists, today's list is carried, numbered afresh, without what no step needs: Podman and its memory, since the rooms and the model run on the GPU server; the Claude account's token; and the two rooms' ways out; it shrinks to the above at build step 5."
+   "from_today": "set-up/machine.json, shrunk now that Clade is an API: a coding agent on the person's own Claude or ChatGPT account (UR-116), Clade's connector added to it, the same from any agent (UR-137), the team's private network, and a pass from signing in with GitHub once through the connector (UR-105). Dropped, since they run in or come from the API: Clade at the pinned version, the hooks path, GitHub signed in on the machine, the rooms and their way out, the model token, the agent's memory setting (any clone still carries it, and everything said reaches Clade through the connector, so nothing lives only in an agent's memory, UR-138), the code editor and its trust of the folder. Required by: UR-105, UR-115, UR-116, UR-137. At build step 1, before the API exists, today's list is carried, numbered afresh, with GitHub's command-line tool signed in, which reading the team's models record needs, and without what no step needs: Podman and its memory, since the rooms and the model run on the GPU server; the Claude account's token; and the two rooms' ways out; it shrinks to the above at build step 5."
   },
   {
    "id": "environments",
