@@ -5668,5 +5668,32 @@
    }
   ],
   "goal_name": "Each person is led by their coding agent through every part, in their own way of working and in words they already know, and can carry on wherever anyone left off."
+ },
+ {
+  "id": "UR-180",
+  "needs": "To know whose rule stops something whenever Clade says it cannot or should not be done.",
+  "true_when": "Each time Clade says something cannot or should not be done, Clade names whose rule stops it: a law, standard or agreement, with its source; a setting of Clade's, which the team can change; a protection of Clade's, which no setting can cross; or Clade's own judgment.",
+  "goals": [
+   "G-181"
+  ],
+  "level": "serious",
+  "risks": [
+   {
+    "misses": "A setting or Clade's judgment is taken for a fixed rule",
+    "reaches": [
+     "the work built on it"
+    ],
+    "harms_a_person": false,
+    "uses_up": [
+     "Evren's working time"
+    ],
+    "level": "serious",
+    "because": [
+     "kind drawn on: time",
+     "reaches: the work built on it"
+    ]
+   }
+  ],
+  "goal_name": "Each person is led by their coding agent through every part, in their own way of working and in words they already know, and can carry on wherever anyone left off."
  }
 ]
