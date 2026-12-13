@@ -1,7 +1,7 @@
 [
  {
   "id": "UR-1",
-  "needs": "To take a new version of Clade into a repository only when they choose.",
+  "needs": "To take a new version of Clade into a repository only when a Developer chooses.",
   "true_when": "A repository takes a new version of Clade only when a Developer chooses.",
   "effect": "Work under way is never broken by a change to Clade.",
   "goals": [
@@ -26,7 +26,7 @@
  },
  {
   "id": "UR-2",
-  "needs": "To report a problem with Clade in their own words.",
+  "needs": "To report a problem with Clade in the person's own words.",
   "true_when": "The person can report a problem with Clade in their own words.",
   "effect": "Problems reach Maintainers from the people who meet them first.",
   "goals": [
@@ -133,7 +133,7 @@
  },
  {
   "id": "UR-7",
-  "needs": "To state a goal in their own words, with any files or links that explain it.",
+  "needs": "To state a goal in the person's own words, with any files or links that explain it.",
   "true_when": "The person can state the goal in their own words, with any files or links that explain it.",
   "effect": "They start without first working out how to word it.",
   "goals": [
@@ -205,7 +205,7 @@
  },
  {
   "id": "UR-9",
-  "needs": "To correct the wording of their goal before any work on it starts.",
+  "needs": "To correct the wording of the person's goal before any work on it starts.",
   "true_when": "Before any work starts, the person has been able to correct the goal's wording.",
   "effect": "No work is spent on a misread goal.",
   "goals": [
@@ -235,7 +235,7 @@
  },
  {
   "id": "UR-10",
-  "needs": "To agree, before work starts, on what would show their goal reached, in each situation it must work in.",
+  "needs": "To agree, before work starts, on what would show the person's goal reached, in each situation it must work in.",
   "true_when": "Before work starts, the person has agreed what would show the goal reached, in each situation it must work in.",
   "effect": "The goal is proven against what they agreed, in every situation it must work in.",
   "goals": [
@@ -282,7 +282,7 @@
  },
  {
   "id": "UR-12",
-  "needs": "To see each party their goal touches, with what each needs from it and why.",
+  "needs": "To see each party the person's goal touches, with what each needs from it and why.",
   "true_when": "The person can see each party the goal touches, with what each needs from it and why.",
   "effect": "The work serves every party's needs, not only those of whoever stated the goal.",
   "goals": [
@@ -307,7 +307,7 @@
  },
  {
   "id": "UR-13",
-  "needs": "To be shown the gaps in what they said a party needs, each with a recommended answer.",
+  "needs": "To be shown the gaps in what the person said a party needs, each with a recommended answer.",
   "true_when": "Each gap in what the person said a party needs has been shown to them, with a recommended answer.",
   "effect": "Needs no one thought of are found, and a recommended answer makes each quicker to settle.",
   "goals": [
@@ -404,7 +404,7 @@
  },
  {
   "id": "UR-16",
-  "needs": "To know each law, standard and agreement their goal must comply with, and why it applies.",
+  "needs": "To know each law, standard and agreement the team's goal must comply with, and why it applies.",
   "true_when": "The person can see each law, standard and agreement the goal must comply with, and why it applies.",
   "effect": "Duties are planned for before work starts, not discovered through a breach.",
   "goals": [
@@ -451,7 +451,7 @@
  },
  {
   "id": "UR-17",
-  "needs": "To set the most that the work on a goal may cost, where they want a limit.",
+  "needs": "To set the most that the work on a goal may cost, where the person wants a limit.",
   "true_when": "The person can set the most the work on a goal may cost, or set no limit.",
   "effect": "The work costs no more than the limit they set.",
   "goals": [
@@ -479,7 +479,7 @@
  },
  {
   "id": "UR-18",
-  "needs": "To see the parts their goal is broken into, each in one sentence understood without code.",
+  "needs": "To see the parts the person's goal is broken into, each in one sentence understood without code.",
   "true_when": "The person can see each part, in one sentence understood without code.",
   "effect": "They can judge the plan before work starts, without reading code.",
   "goals": [
@@ -521,7 +521,7 @@
  },
  {
   "id": "UR-19",
-  "needs": "To see which user requirements each part of their goal serves.",
+  "needs": "To see which user requirements each part of the person's goal serves.",
   "true_when": "The person can see which user requirements each part serves.",
   "effect": "They can trace each part to the needs it serves.",
   "goals": [
@@ -563,7 +563,7 @@
  },
  {
   "id": "UR-20",
-  "needs": "To have everything their goal must meet, each thing intended, user requirement and duty, served by at least one part before work starts.",
+  "needs": "To have everything the person's goal must meet, each thing intended, user requirement and duty, served by at least one part before work starts.",
   "true_when": "Before work starts, every thing intended, user requirement and duty is served by at least one part.",
   "effect": "Nothing their goal must meet is left out of the plan.",
   "goals": [
@@ -610,7 +610,7 @@
  },
  {
   "id": "UR-21",
-  "needs": "To see the order the parts of their goal must be done in.",
+  "needs": "To see the order the parts of the person's goal must be done in.",
   "true_when": "The person can see the order the parts must be done in.",
   "effect": "No part waits on, or redoes, work done out of order.",
   "goals": [
@@ -681,7 +681,7 @@
  },
  {
   "id": "UR-23",
-  "needs": "To know, before work starts, whether the parts of their goal fit within the limit set on what it may cost.",
+  "needs": "To know, before work starts, whether the parts of the person's goal fit within the limit set on what it may cost.",
   "true_when": "Before work starts, the person knows whether the parts fit within the limit set on what the goal may cost.",
   "effect": "They learn before spending, not halfway through, whether the work costs too much.",
   "goals": [
@@ -710,7 +710,7 @@
  },
  {
   "id": "UR-25",
-  "needs": "To have each commitment that a duty of their goal needs made by at least one part before work starts.",
+  "needs": "To have each commitment that a duty of the person's goal needs made by at least one part before work starts.",
   "true_when": "Before work starts, every commitment each duty needs is made by at least one part.",
   "effect": "Each duty is met in full, not just in part.",
   "goals": [
@@ -740,7 +740,7 @@
  },
  {
   "id": "UR-27",
-  "needs": "To be asked what each unclear word in their goal means to them.",
+  "needs": "To be asked what each unclear word in the person's goal means to them.",
   "true_when": "The person has been asked what each unclear word in the goal means to them.",
   "effect": "The work follows the meaning they intend, not a guess.",
   "goals": [
@@ -770,7 +770,7 @@
  },
  {
   "id": "UR-28",
-  "needs": "To be asked about what they intend by their goal but never said.",
+  "needs": "To be asked about what the person intends by their goal but never said.",
   "true_when": "The person has been asked about what they intend by the goal but never said.",
   "effect": "What they expect but did not say is built too.",
   "goals": [
@@ -800,7 +800,7 @@
  },
  {
   "id": "UR-29",
-  "needs": "To have each phrase of their goal checkable, with a measure where a word like \"quickly\" needs one.",
+  "needs": "To have each phrase of the person's goal checkable, with a measure where a word like \"quickly\" needs one.",
   "true_when": "Every phrase of the goal can be checked, and each word like \"quickly\" in it has a measure.",
   "effect": "Whether the goal is reached can be shown, not argued.",
   "goals": [
@@ -830,7 +830,7 @@
  },
  {
   "id": "UR-30",
-  "needs": "To have Clade bring what it knows about their kind of goal, such as software.",
+  "needs": "To have Clade bring what it knows about the person's kind of goal, such as software.",
   "true_when": "Where Clade holds what is known about the goal's kind, such as software, it is used on the goal.",
   "effect": "Gaps are found from what is already known about that kind of goal.",
   "goals": [
@@ -860,7 +860,7 @@
  },
  {
   "id": "UR-31",
-  "needs": "To be asked about each kind of party left out when they say who their goal is for, such as those who pay for it or are affected by it.",
+  "needs": "To be asked about each kind of party left out when the person says who their goal is for, such as those who pay for it or are affected by it.",
   "true_when": "The person has been asked about each kind of party their answer left out, such as those who pay for the goal or are affected by it.",
   "effect": "Parties easy to forget, such as those who pay or are affected, are not missed.",
   "goals": [
@@ -920,7 +920,7 @@
  },
  {
   "id": "UR-33",
-  "needs": "To correct each user requirement before work on their goal starts.",
+  "needs": "To correct each user requirement before work on the person's goal starts.",
   "true_when": "Before work starts, the person has been able to correct each user requirement.",
   "effect": "No work is spent on a wrong requirement.",
   "goals": [
@@ -950,7 +950,7 @@
  },
  {
   "id": "UR-34",
-  "needs": "To know which version of each source their goal is held to.",
+  "needs": "To know which version of each source the person's goal is held to.",
   "true_when": "The person can see which version of each source the goal is held to.",
   "effect": "Each duty is met against the text actually in force.",
   "goals": [
@@ -992,7 +992,7 @@
  },
  {
   "id": "UR-35",
-  "needs": "To see in plain words each duty a source places on them, with the source's own words beside it.",
+  "needs": "To see in plain words each duty a source places on the person, with the source's own words beside it.",
   "true_when": "The person can see each duty a source places on them in plain words, with the source's own words beside it.",
   "effect": "They can check each duty is read right, without legal training.",
   "goals": [
@@ -1034,7 +1034,7 @@
  },
  {
   "id": "UR-36",
-  "needs": "To see which commitments each duty on their goal needs: a technical requirement, a governance document, a contract or a role requirement.",
+  "needs": "To see which commitments each duty on the team's goal needs: a technical requirement, a governance document, a contract or a role requirement.",
   "true_when": "The person can see which commitments each duty needs: a technical requirement, a governance document, a contract or a role requirement.",
   "effect": "Each duty is met in every way it requires, not just one.",
   "goals": [
@@ -1064,7 +1064,7 @@
  },
  {
   "id": "UR-37",
-  "needs": "To see what is available to reach their goal: money, agents and tools.",
+  "needs": "To see what is available to reach the person's goal: money, agents and tools.",
   "true_when": "The person can see what is available to reach the goal: money, agents and tools.",
   "effect": "The way chosen uses only what the team has.",
   "goals": [
@@ -1094,7 +1094,7 @@
  },
  {
   "id": "UR-38",
-  "needs": "To have every part of their goal serve at least one thing intended, user requirement or duty.",
+  "needs": "To have every part of the person's goal serve at least one thing intended, user requirement or duty.",
   "true_when": "Every part serves at least one thing intended, user requirement or duty.",
   "effect": "No work is spent on a part that serves nothing.",
   "goals": [
@@ -1124,7 +1124,7 @@
  },
  {
   "id": "UR-39",
-  "needs": "To see, for each part of their goal, what makes one way of reaching it better than another, in plain words.",
+  "needs": "To see, for each part of the person's goal, what makes one way of reaching it better than another, in plain words.",
   "true_when": "The person can see, for each part, what makes one way of reaching it better than another, in plain words.",
   "effect": "Ways are chosen on grounds people can see.",
   "goals": [
@@ -1163,7 +1163,7 @@
  },
  {
   "id": "UR-40",
-  "needs": "To see how well a way must do before it is used for a part of their goal, as a number.",
+  "needs": "To see how well a way must do before it is used for a part of the person's goal, as a number.",
   "true_when": "The person can see, as a number, how well a way must do before it is used for each part.",
   "effect": "Everyone judges a way against the same number.",
   "goals": [
@@ -1202,7 +1202,7 @@
  },
  {
   "id": "UR-41",
-  "needs": "To set how well a way must do before it is used for a part of their goal.",
+  "needs": "To set how well a way must do before it is used for a part of the person's goal.",
   "true_when": "The person can set how well a way must do before it is used for each part.",
   "effect": "Ways are held to the bar the team set.",
   "goals": [
@@ -1254,7 +1254,7 @@
  },
  {
   "id": "UR-43",
-  "needs": "To know what a part of their goal must show before it runs without a person checking it.",
+  "needs": "To know what a part of the person's goal must show before it runs without a person checking it.",
   "true_when": "The person can see what each part must show before it runs without a person checking it.",
   "effect": "A person stops checking a part once it has shown what it must, and not before.",
   "goals": [
@@ -1282,7 +1282,7 @@
  },
  {
   "id": "UR-44",
-  "needs": "To have the way chosen for each part of their goal meet every user requirement and duty that part serves, using only what is available.",
+  "needs": "To have the way chosen for each part of the person's goal meet every user requirement and duty that part serves, using only what is available.",
   "true_when": "The way chosen for each part meets every user requirement and duty the part serves, using only what is available.",
   "effect": "No way is chosen that breaks a need, a duty or a limit.",
   "goals": [
@@ -1337,7 +1337,7 @@
  },
  {
   "id": "UR-45",
-  "needs": "To see the ways considered for each part of their goal, with why the one chosen is best.",
+  "needs": "To see the ways considered for each part of the person's goal, with why the one chosen is best.",
   "true_when": "The person can see the ways considered for each part, with why the one chosen is best.",
   "effect": "A weak choice is caught before work is spent on it.",
   "goals": [
@@ -1376,7 +1376,7 @@
  },
  {
   "id": "UR-46",
-  "needs": "To understand, for each part of their goal, what goes in, what happens to it and what comes out, without reading code.",
+  "needs": "To understand, for each part of the person's goal, what goes in, what happens to it and what comes out, without reading code.",
   "true_when": "For each part, the person can see what goes in, what happens to it and what comes out, without reading code.",
   "effect": "People who don't read code can tell whether the work is right.",
   "goals": [
@@ -1406,7 +1406,7 @@
  },
  {
   "id": "UR-47",
-  "needs": "To see an overview of how each part of their goal is reached before its details.",
+  "needs": "To see an overview of how each part of the person's goal is reached before its details.",
   "true_when": "The person sees an overview of how each part is reached before its details.",
   "effect": "People look into details only where they need to.",
   "goals": [
@@ -1431,7 +1431,7 @@
  },
  {
   "id": "UR-48",
-  "needs": "To know who or what acts at each point in reaching each part of their goal.",
+  "needs": "To know who or what acts at each point in reaching each part of the person's goal.",
   "true_when": "The person can see who or what acts at each point in reaching each part.",
   "effect": "A mistake can be traced to who or what made it.",
   "goals": [
@@ -1474,7 +1474,7 @@
  },
  {
   "id": "UR-49",
-  "needs": "To have what Clade shows them about how their goal is reached match what actually happens.",
+  "needs": "To have what Clade shows the person about how their goal is reached match what actually happens.",
   "true_when": "What Clade shows about how the goal is reached matches what actually happens.",
   "effect": "Decisions rest on what is true now, not on an outdated picture.",
   "goals": [
@@ -1504,7 +1504,7 @@
  },
  {
   "id": "UR-50",
-  "needs": "To trace what Clade shows them down to what actually runs.",
+  "needs": "To trace what Clade shows the person down to what actually runs.",
   "true_when": "From anything Clade shows, the person can reach what actually runs.",
   "effect": "A problem seen can be found in what runs.",
   "goals": [
@@ -1547,7 +1547,7 @@
  },
  {
   "id": "UR-51",
-  "needs": "To see what could go wrong in reaching each part of their goal, with how likely it is and the harm it would do.",
+  "needs": "To see what could go wrong in reaching each part of the person's goal, with how likely it is and the harm it would do.",
   "true_when": "The person can see what could go wrong in reaching each part, with how likely it is and the harm it would do.",
   "effect": "Each risk is named, so it can be guarded.",
   "goals": [
@@ -1586,7 +1586,7 @@
  },
  {
   "id": "UR-52",
-  "needs": "To have each part of their goal guarded in proportion to how likely each risk is and the harm it would do.",
+  "needs": "To have each part of the person's goal guarded in proportion to how likely each risk is and the harm it would do.",
   "true_when": "Each part is guarded in proportion to how likely each risk is and the harm it would do.",
   "effect": "Guarding effort goes where the harm is greatest.",
   "goals": [
@@ -1625,7 +1625,7 @@
  },
  {
   "id": "UR-53",
-  "needs": "To be told where a risk in reaching their goal has no guard in proportion to it.",
+  "needs": "To be told where a risk in reaching the person's goal has no guard in proportion to it.",
   "true_when": "Where a risk has no guard in proportion to it, the person has been told.",
   "effect": "A risk is left unguarded only by choice.",
   "goals": [
@@ -1677,7 +1677,7 @@
  },
  {
   "id": "UR-55",
-  "needs": "To have each guard on the work toward their goal in place, and shown to work, before what it guards against could happen.",
+  "needs": "To have each guard on the work toward the person's goal in place, and shown to work, before what it guards against could happen.",
   "true_when": "Each guard is in place, and shown to work, before what it guards against could happen.",
   "effect": "Each guard is working before what it guards against could happen.",
   "goals": [
@@ -1716,7 +1716,7 @@
  },
  {
   "id": "UR-56",
-  "needs": "To have no part of their goal start before the parts it depends on are done.",
+  "needs": "To have no part of the person's goal start before the parts it depends on are done.",
   "true_when": "No part starts before the parts it depends on are done.",
   "effect": "No part is built on unfinished work and then rebuilt.",
   "goals": [
@@ -1746,7 +1746,7 @@
  },
  {
   "id": "UR-57",
-  "needs": "To see what each part of their goal cost and how long it took.",
+  "needs": "To see what each part of the person's goal cost and how long it took.",
   "true_when": "The person can see what each part cost and how long it took.",
   "effect": "Each later run can be compared with what this one cost and took.",
   "goals": [
@@ -1785,7 +1785,7 @@
  },
  {
   "id": "UR-58",
-  "needs": "To have each part of their goal proven to do as well as it must before it is used.",
+  "needs": "To have each part of the person's goal proven to do as well as it must before it is used.",
   "true_when": "Each part is proven to do as well as it must before it is used.",
   "effect": "A part's errors are caught before other parts are built on it.",
   "goals": [
@@ -1811,7 +1811,7 @@
  },
  {
   "id": "UR-59",
-  "needs": "To see how far each way of reaching a part of their goal has come, from first drafted to trusted to run without a person.",
+  "needs": "To see how far each way of reaching a part of the person's goal has come, from first drafted to trusted to run without a person.",
   "true_when": "The person can see how far each way of reaching a part has come, from first drafted to trusted to run without a person.",
   "effect": "People rely on each way only as far as it has come.",
   "goals": [
@@ -1850,7 +1850,7 @@
  },
  {
   "id": "UR-60",
-  "needs": "To see what would prove each thing intended, each user requirement and each duty of their goal.",
+  "needs": "To see what would prove each thing intended, each user requirement and each duty of the team's goal.",
   "true_when": "The person can see what would prove each thing intended, user requirement and duty.",
   "effect": "What counts as proof is set before the work, not fitted to it after.",
   "goals": [
@@ -1882,7 +1882,7 @@
  },
  {
   "id": "UR-61",
-  "needs": "To see the evidence for each thing intended, each user requirement and each duty of their goal, beside what it had to show.",
+  "needs": "To see the evidence for each thing intended, each user requirement and each duty of the team's goal, beside what it had to show.",
   "true_when": "The person can see the evidence for each thing intended, user requirement and duty, beside what it had to show.",
   "effect": "Each claim that something is proven can be checked against its evidence.",
   "goals": [
@@ -1909,7 +1909,7 @@
  },
  {
   "id": "UR-62",
-  "needs": "To have a duty on their goal count as met only when each commitment it needs is made and proven.",
+  "needs": "To have a duty on the team's goal count as met only when each commitment it needs is made and proven.",
   "true_when": "A duty counts as met only once each commitment it needs is made and proven.",
   "effect": "No duty is counted as met while a commitment it needs is missing.",
   "goals": [
@@ -1939,7 +1939,7 @@
  },
  {
   "id": "UR-63",
-  "needs": "To see, for each situation their goal must work in, the proof that covers it, or that none does.",
+  "needs": "To see, for each situation the person's goal must work in, the proof that covers it, or that none does.",
   "true_when": "For each situation the goal must work in, the person can see the proof that covers it, or that none does.",
   "effect": "Situations no proof covers are seen before the goal meets them in use.",
   "goals": [
@@ -1969,7 +1969,7 @@
  },
  {
   "id": "UR-64",
-  "needs": "To be told plainly whether their goal is reached, and what is still open if it is not.",
+  "needs": "To be told plainly whether the person's goal is reached, and what is still open if it is not.",
   "true_when": "The person is told plainly whether the goal is reached, and what is still open if it is not.",
   "effect": "People rely on the goal once it is reached, and know what is left when it is not.",
   "goals": [
@@ -2011,7 +2011,7 @@
  },
  {
   "id": "UR-65",
-  "needs": "To be told when the work toward their goal stops matching what they intended, such as an agent building something other than what was asked.",
+  "needs": "To be told when the work toward the person's goal stops matching what they intended, such as an agent building something other than what was asked.",
   "true_when": "When the work stops matching what the person intended, such as an agent building something other than what was asked, the person is told.",
   "effect": "Work going wrong is stopped before more is built on it.",
   "goals": [
@@ -2040,7 +2040,7 @@
  },
  {
   "id": "UR-66",
-  "needs": "To see the signs that would show their goal is no longer reached.",
+  "needs": "To see the signs that would show the person's goal is no longer reached.",
   "true_when": "The person can see the signs that would show the goal is no longer reached.",
   "effect": "A goal that stops being reached is noticed by its signs.",
   "goals": [
@@ -2079,7 +2079,7 @@
  },
  {
   "id": "UR-67",
-  "needs": "To see what a change to what their goal brought about will touch, before it takes effect.",
+  "needs": "To see what a change to what the person's goal brought about will touch, before it takes effect.",
   "true_when": "Before a change to what the goal brought about takes effect, the person can see what it will touch.",
   "effect": "What a change could harm is checked before it takes effect.",
   "goals": [
@@ -2118,7 +2118,7 @@
  },
  {
   "id": "UR-68",
-  "needs": "To have each change to what their goal brought about proven not to stop it being reached, before the change takes effect.",
+  "needs": "To have each change to what the person's goal brought about proven not to stop it being reached, before the change takes effect.",
   "true_when": "Before a change to what the goal brought about takes effect, it is proven not to stop the goal being reached.",
   "effect": "A change that would break what worked is stopped before it does.",
   "goals": [
@@ -2144,7 +2144,7 @@
  },
  {
   "id": "UR-69",
-  "needs": "To be told when anything their goal depends on changes, such as a source's text by even one character, a user requirement, what is available, or a situation it meets in use, with what the change touches.",
+  "needs": "To be told when anything the team's goal depends on changes, such as a source's text by even one character, a user requirement, what is available, or a situation it meets in use, with what the change touches.",
   "true_when": "When anything the goal depends on changes, such as a source's text by even one character, a user requirement, what is available, or a situation it meets in use, the person is told, with what the change touches.",
   "effect": "What an outside change breaks is found when it happens, not when someone meets it.",
   "goals": [
@@ -2185,7 +2185,7 @@
  },
  {
   "id": "UR-70",
-  "needs": "To update whatever a change to something their goal depends on touches, such as a duty and its commitments.",
+  "needs": "To update whatever a change to something the person's goal depends on touches, such as a duty and its commitments.",
   "true_when": "The person can update whatever a change to something the goal depends on touches, such as a duty and its commitments.",
   "effect": "What depended on the changed thing is brought up to date.",
   "goals": [
@@ -2250,7 +2250,7 @@
  },
  {
   "id": "UR-72",
-  "needs": "To have each thing that went wrong with their goal kept, so it is guarded against in every later thing of its kind.",
+  "needs": "To have each thing that went wrong with the person's goal kept, so it is guarded against in every later thing of its kind.",
   "true_when": "Each thing that went wrong is kept with the kind of thing it happened to, such as a step, or code by language and purpose; every later thing of that kind on the team is proven against it before it is used.",
   "effect": "A thing that went wrong once is guarded against in everything of its kind that comes after.",
   "goals": [
@@ -2427,7 +2427,7 @@
  },
  {
   "id": "UR-77",
-  "needs": "To be told when a problem they reported with Clade is fixed.",
+  "needs": "To be told when a problem the person reported with Clade is fixed.",
   "true_when": "The person is told when a problem they reported with Clade is fixed.",
   "effect": "They go back to using that part of Clade as soon as it is fixed.",
   "goals": [
@@ -2452,7 +2452,7 @@
  },
  {
   "id": "UR-78",
-  "needs": "To see where each problem they reported with Clade stands on its way to a fix.",
+  "needs": "To see where each problem the person reported with Clade stands on its way to a fix.",
   "true_when": "The person can see where each problem they reported with Clade stands on its way to a fix.",
   "effect": "They know whether to wait for a fix or work around the problem.",
   "goals": [
@@ -2477,7 +2477,7 @@
  },
  {
   "id": "UR-79",
-  "needs": "To set how much better a different way must be on each measure before it replaces the way in use for a part of their goal.",
+  "needs": "To set how much better a different way must be on each measure before it replaces the way in use for a part of the person's goal.",
   "true_when": "The person can set, for each measure, how much better a different way must be before it replaces the way in use for a part.",
   "effect": "A way is replaced only for a gain at least as large as the one set.",
   "goals": [
@@ -2503,7 +2503,7 @@
  },
  {
   "id": "UR-80",
-  "needs": "To have different ways of reaching each part of their goal keep being found, without asking for them.",
+  "needs": "To have different ways of reaching each part of the person's goal keep being found, without asking for them.",
   "true_when": "Different ways of reaching each part keep being found, without the person asking.",
   "effect": "Better ways turn up without anyone having to look for them.",
   "goals": [
@@ -2529,7 +2529,7 @@
  },
  {
   "id": "UR-81",
-  "needs": "To see each different way tried for a part of their goal, measured against the way in use on the same cases.",
+  "needs": "To see each different way tried for a part of the person's goal, measured against the way in use on the same cases.",
   "true_when": "The person can see each different way tried for a part, measured against the way in use on the same cases.",
   "effect": "A new way is judged on the same cases as the old one, not on easier ones.",
   "goals": [
@@ -2604,7 +2604,7 @@
  },
  {
   "id": "UR-83",
-  "needs": "To have a different way replace the way in use for a part of their goal only when it is better by as much as they set.",
+  "needs": "To have a different way replace the way in use for a part of the person's goal only when it is better by as much as they set.",
   "true_when": "A different way replaces the way in use for a part only when it is better by as much as the person set.",
   "effect": "Only a way better by the amount set replaces the way in use.",
   "goals": [
@@ -2633,7 +2633,7 @@
  },
  {
   "id": "UR-84",
-  "needs": "To have what a part of their goal serves proven again whenever its way is replaced.",
+  "needs": "To have what a part of the person's goal serves proven again whenever its way is replaced.",
   "true_when": "Whenever the way of reaching a part is replaced, what the part serves is proven again.",
   "effect": "A new way that breaks what its part serves is caught before it is kept.",
   "goals": [
@@ -2659,7 +2659,7 @@
  },
  {
   "id": "UR-85",
-  "needs": "To see what got better, and by how much, each time a way of reaching a part of their goal is replaced.",
+  "needs": "To see what got better, and by how much, each time a way of reaching a part of the person's goal is replaced.",
   "true_when": "Each time a way of reaching a part is replaced, the person can see what got better, and by how much.",
   "effect": "They see how much faster, better or cheaper each change made the work.",
   "goals": [
@@ -2680,7 +2680,7 @@
  },
  {
   "id": "UR-86",
-  "needs": "To see how well Clade's steps do on their own goals, on quality, speed and cost.",
+  "needs": "To see how well Clade's steps do on the person's own goals, on quality, speed and cost.",
   "true_when": "The person can see how well Clade's steps do on their own goals, on quality, speed and cost.",
   "effect": "They rely on Clade for their work only as far as it has done well.",
   "goals": [
@@ -2768,7 +2768,7 @@
  },
  {
   "id": "UR-89",
-  "needs": "To be asked only what nothing they already gave, and nothing else available, can settle.",
+  "needs": "To be asked only what nothing the person already gave, and nothing else available, can settle.",
   "true_when": "The person is asked only what nothing they already gave, and nothing else available, can settle.",
   "effect": "A person's time goes only to questions nothing else can settle.",
   "goals": [
@@ -2808,7 +2808,7 @@
  },
  {
   "id": "UR-90",
-  "needs": "To be given, with each question, what they need to answer it.",
+  "needs": "To be given, with each question, what the person needs to answer it.",
   "true_when": "Each question comes with what the person needs to answer it.",
   "effect": "People answer from the facts in front of them, not from memory or a guess.",
   "goals": [
@@ -2836,7 +2836,7 @@
  },
  {
   "id": "UR-91",
-  "needs": "To have each answer they give kept, so no one on their team is asked it again.",
+  "needs": "To have each answer the person gives kept, so no one on their team is asked it again.",
   "true_when": "Each answer is kept, so no one on the team is asked it again.",
   "effect": "A question one person answered is not put to anyone on the team again.",
   "goals": [
@@ -2918,7 +2918,7 @@
  },
  {
   "id": "UR-93",
-  "needs": "To have each thing they do for Clade kept, with how they did it, so Clade can do it next time.",
+  "needs": "To have each thing the person does for Clade kept, with how they did it, so Clade can do it next time.",
   "true_when": "Each thing the person does for Clade is kept, with how they did it, so Clade can do it next time.",
   "effect": "What a person did once, Clade can do the next time.",
   "goals": [
@@ -3036,7 +3036,7 @@
  },
  {
   "id": "UR-97",
-  "needs": "To carry on with a goal where they or someone else left off, without having to remember where that was.",
+  "needs": "To carry on with a goal where the person or someone else left off, without having to remember where that was.",
   "true_when": "The person can carry on with a goal where anyone left off, without having to remember where that was.",
   "effect": "Paused or handed-over work starts again where it stopped.",
   "goals": [
@@ -3079,7 +3079,7 @@
  },
  {
   "id": "UR-98",
-  "needs": "To be guided through each step as much as they need.",
+  "needs": "To be guided through each step as much as the Business user needs.",
   "true_when": "A Business user is guided through each step as much as they need.",
   "effect": "Business users finish steps they could not do alone.",
   "goals": [
@@ -3107,7 +3107,7 @@
  },
  {
   "id": "UR-99",
-  "needs": "To be led in their own way of working, kept so they need not say it twice.",
+  "needs": "To be led in the person's own way of working, kept so they need not say it twice.",
   "true_when": "The person is led in their own way of working, and never has to say it twice.",
   "effect": "Each person is led the way they work best, without repeating how that is.",
   "goals": [
@@ -3144,7 +3144,7 @@
  },
  {
   "id": "UR-100",
-  "needs": "To understand everything Clade says, shows or asks them without knowing anything technical.",
+  "needs": "To understand everything Clade says, shows or asks the person without knowing anything technical.",
   "true_when": "Everything Clade's agent says, shows or asks uses everyday words a child would know; a word it must use, such as repository, is explained in a few plain words the first time, unless the person knows it or asks for less, which is kept as their way.",
   "effect": "Anyone acts on what Clade says without first learning technical words or Clade's own.",
   "goals": [
@@ -3201,7 +3201,7 @@
  },
  {
   "id": "UR-101",
-  "needs": "To reach a first goal with Clade in their first session, without training beforehand.",
+  "needs": "To reach a first goal with Clade in the person's first session, without training beforehand.",
   "true_when": "The person reaches a first goal with Clade in their first session, without training beforehand.",
   "effect": "People reach a first result in their first session.",
   "goals": [
@@ -3226,7 +3226,7 @@
  },
  {
   "id": "UR-102",
-  "needs": "To use Clade as themselves, so everything they do in it is known to be theirs.",
+  "needs": "To use Clade in the person's own name, so everything they do in it is known to be theirs.",
   "true_when": "Everything the person does in Clade is known to be theirs.",
   "effect": "Every answer and approval can be traced to the person who gave it.",
   "goals": [
@@ -3254,7 +3254,7 @@
  },
  {
   "id": "UR-103",
-  "needs": "To keep their own accounts and credentials to themselves, never passed by Clade to anyone else.",
+  "needs": "To keep the person's own accounts and credentials to themselves, never passed by Clade to anyone else.",
   "true_when": "Clade passes no one's accounts or credentials to anyone else.",
   "effect": "What is done under each account is done by its owner.",
   "goals": [
@@ -3344,7 +3344,7 @@
  },
  {
   "id": "UR-106",
-  "needs": "To know that no one outside the team can see their goals, their work, or what Clade keeps.",
+  "needs": "To know that no one outside the team can see the team's goals, its work, or what Clade keeps.",
   "true_when": "No one outside the team can see the team's goals, its work, or what Clade keeps.",
   "effect": "The company's work stays within the company.",
   "goals": [
@@ -3400,7 +3400,7 @@
  },
  {
   "id": "UR-108",
-  "needs": "To have everything Clade keeps about their goals kept in their own repositories, where they can read it.",
+  "needs": "To have everything Clade keeps about the team's goals kept in their own repositories, where they can read it.",
   "true_when": "Everything Clade keeps about the team's goals is in the team's own repositories, where they can read it.",
   "effect": "People can check what Clade keeps, and take it with them.",
   "goals": [
@@ -3513,7 +3513,7 @@
  },
  {
   "id": "UR-112",
-  "needs": "To see and correct what Clade keeps about them as a person, such as their way of working.",
+  "needs": "To see and correct what Clade keeps about the person, such as their way of working.",
   "true_when": "The person can see and correct what Clade keeps about them, such as their way of working.",
   "effect": "What Clade keeps about each person stays accurate.",
   "goals": [
@@ -3609,7 +3609,7 @@
  },
  {
   "id": "UR-116",
-  "needs": "To use Clade with the Claude or ChatGPT account they already have.",
+  "needs": "To use Clade with the Claude or ChatGPT account the person already has.",
   "true_when": "The person can use Clade with the Claude or ChatGPT account they already have.",
   "effect": "No one pays for a second account to use Clade.",
   "goals": [
@@ -3634,7 +3634,7 @@
  },
  {
   "id": "UR-117",
-  "needs": "To use Clade with the repositories where their applications already live, on GitHub.",
+  "needs": "To use Clade with the repositories where the person's applications already live, on GitHub.",
   "true_when": "The person can use Clade with the repositories on GitHub where their applications already live.",
   "effect": "No work has to move for the team to use Clade.",
   "goals": [
@@ -3661,7 +3661,7 @@
  },
  {
   "id": "UR-118",
-  "needs": "To follow Clade's view beside their conversation with their agent.",
+  "needs": "To follow Clade's view beside the person's conversation with their agent.",
   "true_when": "Where the person works in VS Code, Clade's view opens inside it, beside their agent's chat, when they open the project; anywhere else, in the web browser they already use; a person who asks for the other place has it from then on.",
   "effect": "People follow the work with nothing new to install.",
   "goals": [
@@ -3711,7 +3711,7 @@
  },
  {
   "id": "UR-120",
-  "needs": "To see whatever they ask Clade's view to show within 2 seconds.",
+  "needs": "To see whatever the person asks Clade's view to show within 2 seconds.",
   "true_when": "Whatever the person asks Clade's view to show appears within 2 seconds.",
   "effect": "People decide without waiting on the view.",
   "goals": [
@@ -3764,7 +3764,7 @@
  },
  {
   "id": "UR-122",
-  "needs": "To know within 1 minute when work running in the background needs something from them.",
+  "needs": "To know within 1 minute when work running in the background needs something from the person.",
   "true_when": "Within 1 minute of work running in the background needing something from the person, they are told.",
   "effect": "Work does not wait on a person who does not know they are needed.",
   "goals": [
@@ -3908,7 +3908,7 @@
  },
  {
   "id": "UR-127",
-  "needs": "To have each change Clade makes to their application either made in full or not at all.",
+  "needs": "To have each change Clade makes to the person's application either made in full or not at all.",
   "true_when": "Each change Clade makes to an application is made in full or not at all.",
   "effect": "What worked before a failed change still works after it.",
   "goals": [
@@ -4001,7 +4001,7 @@
  },
  {
   "id": "UR-130",
-  "needs": "To know when a newer version of Clade than the one their repository runs fixes a problem they have.",
+  "needs": "To know when a newer version of Clade than the one the Developer's repository runs fixes a problem they have.",
   "true_when": "A Developer is told when a newer version of Clade than the one their repository runs fixes a problem they have.",
   "effect": "They take a fix they need without a Maintainer looking into their work.",
   "goals": [
@@ -4148,7 +4148,7 @@
  },
  {
   "id": "UR-135",
-  "needs": "To be told when a part of their goal has shown what it must to run without a person checking it.",
+  "needs": "To be told when a part of the person's goal has shown what it must to run without a person checking it.",
   "true_when": "The person is told when a part has shown what it must to run without a person checking it.",
   "effect": "People step back from a part as soon as it has earned it.",
   "goals": [
@@ -4203,7 +4203,7 @@
  },
  {
   "id": "UR-137",
-  "needs": "To have Clade work the same for them whichever coding agent or machine they start it from.",
+  "needs": "To have Clade work the same for the person whichever coding agent or machine they start it from.",
   "true_when": "Clade works the same whichever coding agent or machine the person starts it from.",
   "effect": "Everyone on the team works with the same Clade, on any of their agents or machines.",
   "goals": [
@@ -4233,7 +4233,7 @@
  },
  {
   "id": "UR-138",
-  "needs": "To have everything the agent learns from them kept in Clade or in one of the repositories named for their goal, never only in one agent's memory.",
+  "needs": "To have everything the agent learns from the person kept in Clade or in one of the repositories named for their goal, never only in one agent's memory.",
   "true_when": "Everything the agent learns from the person is kept in Clade or in one of the repositories named for the goal, never only in one agent's memory.",
   "effect": "What one person teaches the agent is there for every person and agent working in the same repository.",
   "goals": [
@@ -4354,7 +4354,7 @@
  },
  {
   "id": "UR-142",
-  "needs": "To have better ways found even where more than one part of their goal must change, such as keeping something not kept before.",
+  "needs": "To have better ways found even where more than one part of the person's goal must change, such as keeping something not kept before.",
   "true_when": "Better ways are found even where more than one part must change, such as keeping something not kept before.",
   "effect": "Gains that need a change across parts are found, not only those inside one part.",
   "goals": [
@@ -4380,7 +4380,7 @@
  },
  {
   "id": "UR-143",
-  "needs": "To judge the ways proposed for reaching each part of their goal, instead of working them out themselves.",
+  "needs": "To judge the ways proposed for reaching each part of the person's goal, instead of working them out themselves.",
   "true_when": "The person is shown ways proposed for each part to judge, and works out none themselves.",
   "effect": "People decide between ways instead of designing them from nothing.",
   "goals": [
@@ -4407,7 +4407,7 @@
  },
  {
   "id": "UR-144",
-  "needs": "To have Clade run on a model they may use in any way, including commercially and in products they keep closed.",
+  "needs": "To have Clade run on a model the people using it may use in any way, including commercially and in products they keep closed.",
   "true_when": "Clade can run on a model that may be used in any way, including commercially and in products kept closed.",
   "effect": "What Clade makes can be sold or kept private without a model's terms standing in the way.",
   "goals": [],
@@ -4430,7 +4430,7 @@
  },
  {
   "id": "UR-145",
-  "needs": "To have the parts of their goal right with at most one correction.",
+  "needs": "To have the parts of the person's goal right with at most one correction.",
   "true_when": "The person adds, removes, merges or splits at most one part before approving the parts.",
   "effect": "The parts need almost no reworking before work starts.",
   "goals": [
@@ -4456,7 +4456,7 @@
  },
  {
   "id": "UR-146",
-  "needs": "To spend at most 5 minutes of their own time on the parts of a goal.",
+  "needs": "To spend at most 5 minutes of the person's own time on the parts of a goal.",
   "true_when": "The person spends at most 5 minutes on the parts of a goal.",
   "effect": "Breaking a goal into parts takes little of the person's time.",
   "goals": [
@@ -4506,7 +4506,7 @@
  },
  {
   "id": "UR-148",
-  "needs": "To have the parts of their goal within 10 minutes of starting.",
+  "needs": "To have the parts of the person's goal within 10 minutes of starting.",
   "true_when": "The parts of the goal are handed on within 10 minutes of starting.",
   "effect": "The parts are ready soon after the goal and its limits are known.",
   "goals": [
@@ -4531,7 +4531,7 @@
  },
  {
   "id": "UR-149",
-  "needs": "To see only what they need to make their next decision.",
+  "needs": "To see only what the person needs to make their next decision.",
   "true_when": "Everything Clade shows a person bears on the next decision they make, and they make it without looking anywhere else.",
   "effect": "Each person decides with less to read, and misses less of what bears on the decision.",
   "goals": [
@@ -4574,8 +4574,8 @@
  },
  {
   "id": "UR-150",
-  "needs": "To name the repositories their goal's information must stay within.",
-  "true_when": "Everything Clade keeps or writes for a goal stays within the repositories named for it, the shared and the team's library named for every goal; anything read from outside them, such as a public source or a linked page, is copied into one first and read from there; it reads no other repository.",
+  "needs": "To name the repositories the information of the person's goal must stay within.",
+  "true_when": "Everything Clade keeps or writes for a goal stays within the repositories named for it, the shared and the team's library named for every goal; anything read from outside them, such as a public source or a linked page, is copied into one first and read from there; Clade reads no other repository.",
   "effect": "The team's information never ends up anywhere they did not choose.",
   "goals": [
    "G-1"
@@ -4619,7 +4619,7 @@
  },
  {
   "id": "UR-151",
-  "needs": "To have the agent work on their goal only when it is started in one of the repositories named for it.",
+  "needs": "To have the agent work on the person's goal only when it is started in one of the repositories named for it.",
   "true_when": "Started outside the repositories named for a goal, the agent says so and does no work on it.",
   "effect": "The settings each named repository carries, such as the agent's memory turned off, apply to everything the agent does on the goal.",
   "goals": [
@@ -4649,7 +4649,7 @@
  },
  {
   "id": "UR-152",
-  "needs": "To have each repository named for their goal that they work in set up for them, with the settings it carries.",
+  "needs": "To have each repository named for the person's goal that they work in set up for them, with the settings it carries.",
   "true_when": "Each person who works in a repository named for a goal finds it set up for them, with its settings in force, such as the agent's memory turned off.",
   "effect": "No one works in a named repository with its settings missing, such as with the agent's memory on.",
   "goals": [
@@ -4720,7 +4720,7 @@
  },
  {
   "id": "UR-154",
-  "needs": "To be asked only for access or details that only they can grant or give, each once, with why.",
+  "needs": "To be asked only for access or details that only an Administrator can grant or give, each once, with why.",
   "true_when": "An Administrator is asked only to grant access or give a detail that no one else on the team can, each once, in an issue in the repository it concerns or as a team-level request, with who needs it and why.",
   "effect": "Administrators spend time on Clade only where no one else can act.",
   "goals": [
@@ -4748,7 +4748,7 @@
  },
  {
   "id": "UR-155",
-  "needs": "To set Clade up for their team by installing one GitHub App, asked nothing more where the team uses the hosted API.",
+  "needs": "To set Clade up for the Administrator's team by installing one GitHub App, asked nothing more where the team uses the hosted API.",
   "true_when": "A hosted team's Administrator installs Clade's GitHub App on the team's repositories, asked nothing else; a self-run team's makes one GitHub App, to sign people in and act for the team, and puts Clade's API up once from the released image, entering only that app and the API's address.",
   "effect": "A team starts on Clade by installing one app.",
   "goals": [
@@ -5239,7 +5239,7 @@
  },
  {
   "id": "UR-166",
-  "needs": "To be asked only what is new to them, each step they do passing to a model once it decides as they would.",
+  "needs": "To be asked only what is new to the person, each step they do passing to a model once it decides as they would.",
   "true_when": "Each step a person does keeps its inputs, answer and why; a model learned from those runs beside them and takes each kind of question, such as code by language and purpose, after K agreements in a row on it; a new kind still comes to them; a severe step, and any approval one waits on, stays theirs.",
   "effect": "People give only what only they can give, and each new kind of question reaches them once.",
   "goals": [
@@ -5382,7 +5382,7 @@
  },
  {
   "id": "UR-168",
-  "needs": "To try each change to their application running at its own address, on test data, before it takes effect.",
+  "needs": "To try each change to the person's application running at its own address, on test data, before it takes effect.",
   "true_when": "While a change's branch is open, the application runs with it at an address of its own, on test data only, where its realistic runs are driven and the person can try it before it takes effect; the address is taken down when the branch merges or is dropped.",
   "effect": "Each change is seen working before it reaches anyone who relies on the app.",
   "goals": [
@@ -5497,7 +5497,7 @@
  },
  {
   "id": "UR-171",
-  "needs": "To sign in once and stay signed in while they work.",
+  "needs": "To sign in once and stay signed in while the person works.",
   "true_when": "A person signs in with GitHub once through the connector and is not asked again unless six months pass unused or their access is taken back; each request still acts with only the access they have at that moment.",
   "effect": "People work without being sent back to sign in.",
   "goals": [
@@ -5538,7 +5538,7 @@
  },
  {
   "id": "UR-172",
-  "needs": "To always know which repository they're working in, and switch if it's the wrong one.",
+  "needs": "To always know which repository the person is working in, and switch if it's the wrong one.",
   "true_when": "Every session's first line names the repository it is in, with a way to switch.",
   "effect": "No one works in the wrong repository without knowing it.",
   "goals": [
@@ -5582,7 +5582,7 @@
  },
  {
   "id": "UR-173",
-  "needs": "To point Clade at anything they can see, an app or a page, and have Clade see it too.",
+  "needs": "To point Clade at anything the person can see, an app or a page, and have Clade see it too.",
   "true_when": "An app a goal names whose code Clade can read is run by Clade in a closed space on test data and seen screen by screen; a page only the person can open is read by their helper in their own browser, with their yes; Clade never asks for a password or signs in to a live app.",
   "effect": "People show Clade what they mean by pointing at it, without explaining or copying it.",
   "goals": [
@@ -5623,7 +5623,7 @@
  },
  {
   "id": "UR-174",
-  "needs": "To know up front what a step will ask them, and answer it without waiting in between.",
+  "needs": "To know up front what a step will ask the person, and answer it without waiting in between.",
   "true_when": "Before a step's questions, the person sees how many there are and what each is about; they are asked one at a time, or all at once if they ask, kept as their way; the next question shows within 2 seconds of an answer, anything slower running behind, and a question an answer settles is crossed off.",
   "effect": "People know what a step needs from them before answering, and never wait between answers.",
   "goals": [
@@ -5660,7 +5660,7 @@
  },
  {
   "id": "UR-175",
-  "needs": "To say once what matters more and what is never allowed, for the team, a goal and themselves, and have Clade settle each choice those decide.",
+  "needs": "To say once what matters more and what is never allowed, for the team, a goal and the person, and have Clade settle each choice those decide.",
   "true_when": "Weights and rules are kept at four levels, each over the one above: Clade, the team, the goal, the person; a choice below severe they decide is settled by Clade, naming the weight or rule, shown with a way to undo it; only what they leave open, or a severe step, is asked.",
   "effect": "People say what matters once, at the level it holds for, and Clade settles the rest, asking only what is open or severe.",
   "goals": [
@@ -5712,7 +5712,7 @@
  },
  {
   "id": "UR-176",
-  "needs": "To be served by Clade whenever they use it.",
+  "needs": "To be served by Clade whenever the person uses it.",
   "true_when": "Nothing a person uses Clade for stops because part of Clade is broken, being fixed or being changed.",
   "effect": "People keep working on their goals whatever state Clade is in.",
   "goals": [
