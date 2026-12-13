@@ -2186,6 +2186,7 @@
   "id": "UR-72",
   "needs": "To have each thing that went wrong with their goal kept, so it is guarded against in every later thing of its kind.",
   "true_when": "Each thing that went wrong is kept with the kind of thing it happened to, such as a step, or code by language and purpose; every later thing of that kind on the team is proven against it before it is used.",
+  "effect": "A thing that went wrong once is guarded against in everything of its kind that comes after.",
   "goals": [
    "G-67"
   ],
@@ -3052,6 +3053,7 @@
   "id": "UR-100",
   "needs": "To understand everything Clade says, shows or asks them without knowing anything technical.",
   "true_when": "Everything Clade's agent says, shows or asks uses everyday words a child would know; a word it must use, such as repository, is explained in a few plain words the first time, unless the person knows it or asks for less, which is kept as their way.",
+  "effect": "Anyone acts on what Clade says without first learning technical words or Clade's own.",
   "goals": [
    "G-1"
   ],
@@ -3218,6 +3220,7 @@
   "id": "UR-105",
   "needs": "To have Clade do only what the person may do, never more.",
   "true_when": "Clade reads only what the person may read on GitHub, and changes only what the person's role in the team's groups lets the person change.",
+  "effect": "The team's permissions hold, whether the work is done by a person or by Clade.",
   "goals": [
    "G-1"
   ],
@@ -3551,6 +3554,7 @@
   "id": "UR-118",
   "needs": "To follow Clade's view beside their conversation with their agent.",
   "true_when": "Where the person works in VS Code, Clade's view opens inside it, beside their agent's chat, when they open the project; anywhere else, in the web browser they already use; a person who asks for the other place has it from then on.",
+  "effect": null,
   "goals": [
    "G-1"
   ],
@@ -3981,6 +3985,7 @@
   "id": "UR-133",
   "needs": "To get help when Clade cannot settle something.",
   "true_when": "When Clade cannot settle something, the person is helped by the teammate who knows or whoever stated the goal, and, for a problem in Clade itself, by Clade's maintainers through the exchange.",
+  "effect": null,
   "goals": [
    "G-1"
   ],
@@ -4343,6 +4348,7 @@
   "id": "UR-147",
   "needs": "To have a goal broken into parts using at most 10 minutes of the team's GPU server and no money spent.",
   "true_when": "Breaking a goal into parts uses at most 10 minutes of the team's GPU server and spends no money.",
+  "effect": null,
   "goals": [
    "G-3"
   ],
@@ -4433,6 +4439,7 @@
   "id": "UR-150",
   "needs": "To name the repositories their goal's information must stay within.",
   "true_when": "Everything Clade keeps or writes for a goal stays within the repositories named for it, the shared and the team's library named for every goal; anything read from outside them, such as a public source or a linked page, is copied into one first and read from there; it reads no other repository.",
+  "effect": null,
   "goals": [
    "G-1"
   ],
@@ -4547,6 +4554,7 @@
   "id": "UR-153",
   "needs": "To have the team's model server reachable only by the team, kept updated and locked down, with its keys rotated on a set schedule, and each of these checked every day.",
   "true_when": "The team's model server listens only on the team's private network, has no security update waiting, runs only the services Clade and the team need, each reachable only from the team's machines, and has each key rotated on its record's schedule; the daily look checks each and keeps any failure.",
+  "effect": "The team's server, and what runs and is kept on it, stays the team's alone.",
   "goals": [
    "G-1"
   ],
@@ -4575,6 +4583,7 @@
   "id": "UR-154",
   "needs": "To be asked only for access or details that only they can grant or give, each once, with why.",
   "true_when": "An Administrator is asked only to grant access or give a detail that no one else on the team can, each once, in an issue in the repository it concerns or as a team-level request, with who needs it and why.",
+  "effect": "Administrators spend time on Clade only where no one else can act.",
   "goals": [
    "G-1"
   ],
@@ -4602,6 +4611,7 @@
   "id": "UR-155",
   "needs": "To set Clade up for their team by installing one GitHub App, asked nothing more where the team uses the hosted API.",
   "true_when": "A hosted team's Administrator installs Clade's GitHub App on the team's repositories, asked nothing else; a self-run team's makes one GitHub App, to sign people in and act for the team, and puts Clade's API up once from the released image, entering only that app and the API's address.",
+  "effect": "A team starts on Clade by installing one app.",
   "goals": [
    "G-1"
   ],
@@ -4629,6 +4639,7 @@
   "id": "UR-156",
   "needs": "To approve everything a goal must comply with before any work rests on it: each law, standard and agreement, each duty, and each commitment.",
   "true_when": "No work rests on a goal's duties until someone in Legal and compliance has approved its laws, standards, agreements, duties and commitments.",
+  "effect": "The team's work rests only on duties someone answerable for the law has approved.",
   "goals": [
    "G-40"
   ],
@@ -4673,6 +4684,7 @@
   "id": "UR-157",
   "needs": "To approve each contract and governance document a goal needs, against each duty it answers, before it is taken to meet them.",
   "true_when": "No contract or governance document is taken to meet a duty until someone in Legal and compliance has approved it, shown each section beside the duties it answers and their sources' own words; and again after each change, beside what it replaces.",
+  "effect": "Each contract and policy the team relies on was approved by someone answerable for the law.",
   "goals": [
    "G-61"
   ],
@@ -4732,6 +4744,7 @@
   "id": "UR-158",
   "needs": "To see in one place whether each duty on each of the team's goals is met, open or at risk.",
   "true_when": "One page lists every law, standard and agreement binding any of the team's goals the person can reach, each duty's state in each goal, and opens each duty to its source's words, commitments, evidence, and who approved each and when.",
+  "effect": "Legal sees where every obligation of the team stands without opening each goal.",
   "goals": [
    "G-182"
   ],
@@ -4775,6 +4788,7 @@
   "id": "UR-159",
   "needs": "To keep each contract and governance document, with the duties drawn from it, from anyone on the team not chosen to see it.",
   "true_when": "Each contract and governance document, and each duty drawn from it, is seen only by the people chosen for it: the whole team by default for a governance document, Legal and compliance for a contract; anyone else sees that it exists, whether it is met, and each commitment they must carry out.",
+  "effect": "Policies reach the people who must follow them, and confidential terms stay with those chosen.",
   "goals": [
    "G-183"
   ],
@@ -4822,6 +4836,7 @@
   "id": "UR-160",
   "needs": "To have each duty a signed contract places bind each goal the contract covers.",
   "true_when": "Once a contract's signed copy is given, each duty its terms place binds each goal it covers, shown beside the contract's own words; a contract redrafted since it was signed shows as unsigned until signed again.",
+  "effect": "Each goal is held to the contracts the team signed.",
   "goals": [
    "G-40"
   ],
@@ -4866,6 +4881,7 @@
   "id": "UR-161",
   "needs": "To have each governance document stay true to the system it describes.",
   "true_when": "No change takes effect while it would leave a governance document stating something its goal's system no longer does.",
+  "effect": "What the team's policies say stays what its systems do.",
   "goals": [
    "G-117"
   ],
@@ -4894,6 +4910,7 @@
   "id": "UR-162",
   "needs": "To have each contract drafted from the team's own template for its kind, never on its own.",
   "true_when": "Each contract's draft is its kind's template, approved by Legal and compliance, filled in only where the template leaves open; a changed template redrafts each unsigned contract drawn from it, and each signed copy shows where it differs from its template.",
+  "effect": "The team's contracts say the same thing wherever they should, and Legal sees each one that differs.",
   "goals": [
    "G-40"
   ],
@@ -4952,6 +4969,7 @@
   "id": "UR-163",
   "needs": "To choose who on the team holds each of Clade's roles, with one person holding any number of them.",
   "true_when": "Each person holds exactly the roles an Administrator gave them in the team's GitHub, from none to all, and a change there holds in Clade the next time that person acts.",
+  "effect": "A team of any size and shape uses Clade without changing how it is organized.",
   "goals": [
    "G-183"
   ],
@@ -4996,6 +5014,7 @@
   "id": "UR-164",
   "needs": "To choose which of the team's people may see each repository Clade keeps the team's work in.",
   "true_when": "Clade shows each person only what the team's GitHub lets them reach, and never copies anything from a repository into one more people can see.",
+  "effect": "An Administrator controls who sees what in one place, the team's GitHub.",
   "goals": [
    "G-183"
   ],
@@ -5028,6 +5047,7 @@
   "id": "UR-165",
   "needs": "To hand an auditor, for the duties an audit covers, everything that shows whether each was met over the period the audit asks about.",
   "true_when": "Within 10 minutes of asking, one pack holds only the duties the audit covers, each with its source's words, commitments, evidence and every change over the period, who approved each and when, and the Git mark anyone can check it against.",
+  "effect": "An audit is answered from one pack instead of gathered by hand.",
   "goals": [
    "G-61"
   ],
@@ -5082,6 +5102,7 @@
   "id": "UR-166",
   "needs": "To be asked only what is new to them, each step they do passing to a model once it decides as they would.",
   "true_when": "Each step a person does keeps its inputs, answer and why; a model learned from those runs beside them and takes each kind of question, such as code by language and purpose, after K agreements in a row on it; a new kind still comes to them; a severe step, and any approval one waits on, stays theirs.",
+  "effect": "People give only what only they can give, and each new kind of question reaches them once.",
   "goals": [
    "G-8"
   ],
@@ -5149,6 +5170,7 @@
   "id": "UR-167",
   "needs": "To have a rebuilt application take over from the old one without its users losing any data or service, with a way back.",
   "true_when": "The live address moves to a rebuilt application only once its goal is proven; the old one is frozen first, every record written to it since the last carry-over is carried and proven, and a way back is kept until the person retires the old one.",
+  "effect": "A team replaces an application without its users losing data or service.",
   "goals": [
    "G-188"
   ],
@@ -5223,6 +5245,7 @@
   "id": "UR-168",
   "needs": "To try each change to their application running at its own address, on test data, before it takes effect.",
   "true_when": "While a change's branch is open, the application runs with it at an address of its own, on test data only, where its realistic runs are driven and the person can try it before it takes effect; the address is taken down when the branch merges or is dropped.",
+  "effect": "Each change is seen working before it reaches anyone who relies on the app.",
   "goals": [
    "G-6",
    "G-117"
@@ -5294,6 +5317,7 @@
   "id": "UR-170",
   "needs": "To decide which teams may use the hosted Clade.",
   "true_when": "The hosted API serves only GitHub organizations Clade's maintainers have approved; a sign-in or background work from any other installation of Clade's app is refused, saying who to ask.",
+  "effect": "Only teams Clade's maintainers chose draw on the hosted Clade.",
   "goals": [
    "G-183"
   ],
@@ -5336,6 +5360,7 @@
   "id": "UR-171",
   "needs": "To sign in once and stay signed in while they work.",
   "true_when": "A person signs in with GitHub once through the connector and is not asked again unless six months pass unused or their access is taken back; each request still acts with only the access they have at that moment.",
+  "effect": "People work without being sent back to sign in.",
   "goals": [
    "G-185"
   ],
@@ -5376,6 +5401,7 @@
   "id": "UR-172",
   "needs": "To always know which repository they're working in, and switch if it's the wrong one.",
   "true_when": "Every session's first line names the repository it is in, with a way to switch.",
+  "effect": "No one works in the wrong repository without knowing it.",
   "goals": [
    "G-181"
   ],
@@ -5419,6 +5445,7 @@
   "id": "UR-173",
   "needs": "To point Clade at anything they can see, an app or a page, and have Clade see it too.",
   "true_when": "An app a goal names whose code Clade can read is run by Clade in a closed space on test data and seen screen by screen; a page only the person can open is read by their helper in their own browser, with their yes; Clade never asks for a password or signs in to a live app.",
+  "effect": "People show Clade what they mean by pointing at it, without explaining or copying it.",
   "goals": [
    "G-2"
   ],
@@ -5459,6 +5486,7 @@
   "id": "UR-174",
   "needs": "To know up front what a step will ask them, and answer it without waiting in between.",
   "true_when": "Before a step's questions, the person sees how many there are and what each is about; they are asked one at a time, or all at once if they ask, kept as their way; the next question shows within 2 seconds of an answer, anything slower running behind, and a question an answer settles is crossed off.",
+  "effect": "People know what a step needs from them before answering, and never wait between answers.",
   "goals": [
    "G-1"
   ],
@@ -5495,6 +5523,7 @@
   "id": "UR-175",
   "needs": "To say once what matters more and what is never allowed, for the team, a goal and themselves, and have Clade settle each choice those decide.",
   "true_when": "Weights and rules are kept at four levels, each over the one above: Clade, the team, the goal, the person; a choice below severe they decide is settled by Clade, naming the weight or rule, shown with a way to undo it; only what they leave open, or a severe step, is asked.",
+  "effect": "People say what matters once, at the level it holds for, and Clade settles the rest, asking only what is open or severe.",
   "goals": [
    "G-8"
   ],
@@ -5546,6 +5575,7 @@
   "id": "UR-176",
   "needs": "To be served by Clade whenever they use it.",
   "true_when": "Nothing a person uses Clade for stops because part of Clade is broken, being fixed or being changed.",
+  "effect": "People keep working on their goals whatever state Clade is in.",
   "goals": [
    "G-34"
   ],
@@ -5584,8 +5614,9 @@
  },
  {
   "id": "UR-177",
-  "needs": "To use their coding agent outside their Clade projects without Clade getting in the way.",
-  "true_when": "Outside a project added to Clade, Clade says nothing unless they ask, or another need says they must be told.",
+  "needs": "To use the person's coding agent outside the person's Clade projects without Clade getting in the way.",
+  "true_when": "Outside a project added to Clade, Clade says nothing unless the person asks, or another need says the person must be told.",
+  "effect": "People use their coding agent freely outside their Clade projects.",
   "goals": [
    "G-181"
   ],
@@ -5610,6 +5641,7 @@
   "id": "UR-178",
   "needs": "To ask their agent about a Clade project and keep the answer to themselves.",
   "true_when": "Their agent answers any question about a project added to Clade by reading it, and the answer is kept nowhere.",
+  "effect": "People ask about their projects freely, and nothing they did not choose to keep is kept.",
   "goals": [
    "G-181"
   ],
@@ -5646,6 +5678,7 @@
   "id": "UR-179",
   "needs": "To reach any goal with Clade while working only at the level the person chooses: needs, the system, or its design.",
   "true_when": "At every stage of a goal, the person can stay with needs or go into the system or its design; Clade settles what the person leaves, asks only what a person must answer, in words at the person's level, and sends code only to the team's Developers.",
+  "effect": "Anyone on a team with a Developer can reach a goal working only with needs; anyone who wants more can go into the system or its design.",
   "goals": [
    "G-181"
   ],
@@ -5673,6 +5706,7 @@
   "id": "UR-180",
   "needs": "To know whose rule stops something whenever Clade says it cannot or should not be done.",
   "true_when": "Each time Clade says something cannot or should not be done, Clade names whose rule stops it: a law, standard or agreement, with its source; a setting of Clade's, which the team can change; a protection of Clade's, which no setting can cross; or Clade's own judgment.",
+  "effect": "People know which limits they can change, which they cannot, and which are only Clade's judgment.",
   "goals": [
    "G-181"
   ],

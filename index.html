@@ -1802,6 +1802,7 @@ function buildRisks() {
   const LV = [['severe', 'Severe'], ['serious', 'Serious'], ['minor', 'Minor'], ['negligible', 'Negligible']];
   const row = (n) => `<div class="dec"><button aria-expanded="false"><span class="no">${esc(n.id)}</span><span class="q">${esc(n.needs)}</span><span class="rec" data-full="${esc(levelTip(n.level))}">${esc(n.level || '')}</span></button><div class="more" hidden>
     <div><div class="lab">True once met</div><p>${esc(n.true_when || '')}</p></div>
+    ${n.effect ? `<div><div class="lab">Effect</div><p>${esc(n.effect)}</p></div>` : ''}
     ${(n.risks || []).map((r) => `<div><div class="lab" data-full="${esc(levelTip(r.level))}">Could be missed: ${esc(r.level)}</div><p><b>${esc(r.misses)}</b></p><p class="muted">${(r.because || []).map(esc).join(' · ')}${r.harms_a_person ? ' · harms a person' : ''}</p></div>`).join('') || '<div><p class="muted">No risks drafted.</p></div>'}
   </div></div>`;
   const byGoal = (list) => { const m = new Map(); list.forEach((n) => { const g = ((n.goals && n.goals[0]) || '') + '|' + (n.goal_name || 'Met in every stage'); if (!m.has(g)) m.set(g, []); m.get(g).push(n); }); return [...m.entries()].sort((a, b) => (parseInt((a[0].match(/\d+/) || [9999])[0]) - parseInt((b[0].match(/\d+/) || [9999])[0]))); };

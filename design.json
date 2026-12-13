@@ -1746,6 +1746,12 @@
        "required": true
       },
       {
+       "name": "effect",
+       "type": "text",
+       "holds": "What meeting it most likely brings about, in one plain sentence.",
+       "required": true
+      },
+      {
        "name": "measure",
        "type": "record",
        "holds": "The bar each run is measured against, as true_when states it.",
@@ -1786,12 +1792,6 @@
         "quality",
         "cost"
        ]
-      },
-      {
-       "name": "effect",
-       "type": "text",
-       "holds": "What meeting it most likely brings about, in one plain sentence.",
-       "required": true
       },
       {
        "name": "risks",
@@ -67111,6 +67111,19 @@
    "why": "Nothing decides anything from a section; a grouping worked out from the design needs no one to choose it and cannot go out of date.",
    "settled": {
     "answer": "Yes (Evren, 12 Dec). The needs data keeps its old sections until build step 4 brings the needs in under the new contract, which has none.",
+    "on": "12 Dec"
+   }
+  },
+  {
+   "question": "In what order does a need's record hold its fields?",
+   "options": [
+    "Its effect straight after true_when and before measure, in the contract and in every need, since what changes for people once it is met reads best beside what is true once it is met",
+    "As before, effect after serves"
+   ],
+   "recommendation": "Effect after true_when",
+   "why": "A person reads a need as what is wanted, what is true once met, and what that changes, before how it is measured and what it serves.",
+   "settled": {
+    "answer": "Yes (Evren, 12 Dec): a change in Clade, not a personal preference.",
     "on": "12 Dec"
    }
   }
