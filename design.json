@@ -5325,7 +5325,7 @@
   },
   {
    "id": "people",
-   "holds": "Each of the team's own people, apart from Clade's maintainers, with their way of working: how they want to be led.",
+   "holds": "Each of the team's own people, with their way of working: how they want to be led.",
    "lives_in": "team-repository",
    "lasts": "the team",
    "fields": [
