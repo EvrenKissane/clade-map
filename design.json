@@ -67485,7 +67485,7 @@
      },
      {
       "path": "clade/<goal>/",
-      "holds": "Every record of one goal, under a short name in plain words given once, such as altio-platform: words, goal, available, needs, complies-with, commitments, proof, parts, design, bars, ways, proposals, evidence, told, requests, kept, and settings, severity and rules where the goal overrides its team's or Clade's."
+      "holds": "Every record of one goal, its folder named as start-a-goal says: words, goal, available, needs, complies-with, commitments, proof, parts, design, bars, ways, proposals, evidence, told, requests, kept, and settings, severity and rules where the goal overrides its team's or Clade's."
      },
      {
       "path": "clade/<goal>/runs/",
