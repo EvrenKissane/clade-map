@@ -24258,8 +24258,7 @@
        "is": "done"
       }
      ],
-     "checked_by": "tool",
-     "meets_person": null
+     "checked_by": "tool"
     },
     {
      "id": "share",
