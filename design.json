@@ -374,7 +374,7 @@
   },
   {
    "id": "room-shell",
-   "name": "Closed room E-3: our shell reaching nothing, beside Clade's API, driven by a model outside it",
+   "name": "Closed room E-1: our shell reaching nothing, beside Clade's API, driven by a model outside it",
    "reaches": [
     "only for drive-the-screens at an application's realistic setting: the change's own preview address, on test data, from the browser alone"
    ],
@@ -385,7 +385,7 @@
     "for a run whose case is used through screens, the application started from the run's copy and a headless browser driving it, reaching nothing else, or, at an application's realistic setting, the browser alone, reaching only the change's own preview address (run.preview), no model in the room",
     "for the application a goal replaces, looked at when the goal is stated, a copy started from its code on test data and a headless browser driving it, reaching nothing else, never its live place (decision 99)"
    ],
-   "exists": "environments/environments.json, E-3",
+   "exists": "environments/environments.json, E-1",
    "why": "Every worker runs here: the model its step runs on runs each command in a room with no network, so nothing it is given can leave (UR-106, UR-107); rooms propose ways here (decisions 12 and 17). No model reaches the internet: a document a reference cites is named here by its identifier, and a resolver tool builds its address.",
    "deployed_from": "environments"
   },
@@ -1019,7 +1019,7 @@
   },
   {
    "id": "build-the-rooms",
-   "does": "Builds each closed room's template from its pinned record, beside Clade's API; E-3, the only room, reaches nothing, so no way out is started.",
+   "does": "Builds each closed room's template from its pinned record, beside Clade's API; E-1, the only room, reaches nothing, so no way out is started.",
    "refuses": [
     "a room whose record has no approving review at its mark",
     "a machine where Podman does not answer, with how to start or install it there"
@@ -5442,7 +5442,7 @@
      ]
     }
    ],
-   "from_today": "set-up/machine.json, shrunk now that Clade is an API: a coding agent on the person's own Claude or ChatGPT account (UR-116), Clade's connector added to it, the same from any agent (UR-137), the team's private network, and a pass from signing in with GitHub once through the connector (UR-105). Dropped, since they run in or come from the API: Clade at the pinned version, the hooks path, GitHub signed in on the machine, the rooms and their way out, the model token, the agent's memory setting (any clone still carries it, and everything said reaches Clade through the connector, so nothing lives only in an agent's memory, UR-138), the code editor and its trust of the folder. Required by: UR-105, UR-115, UR-116, UR-137. At build step 1, before the API exists, today's list is carried without T-8 (the Claude account's token), T-9 and T-10 (E-1's and E-2's way out), which no step needs; it shrinks to the above at build step 5."
+   "from_today": "set-up/machine.json, shrunk now that Clade is an API: a coding agent on the person's own Claude or ChatGPT account (UR-116), Clade's connector added to it, the same from any agent (UR-137), the team's private network, and a pass from signing in with GitHub once through the connector (UR-105). Dropped, since they run in or come from the API: Clade at the pinned version, the hooks path, GitHub signed in on the machine, the rooms and their way out, the model token, the agent's memory setting (any clone still carries it, and everything said reaches Clade through the connector, so nothing lives only in an agent's memory, UR-138), the code editor and its trust of the folder. Required by: UR-105, UR-115, UR-116, UR-137. At build step 1, before the API exists, today's list is carried, numbered afresh, without what no step needs: Podman and its memory, since the rooms and the model run on the GPU server; the Claude account's token; and the two rooms' ways out; it shrinks to the above at build step 5."
   },
   {
    "id": "environments",
@@ -5544,7 +5544,7 @@
      ]
     }
    ],
-   "from_today": "environments/environments.json, changed: E-2 goes, since no model reaches the internet: a reference's document is named by its identifier in E-3 and its address built by a resolver tool (the owner's decision on resolvers); E-1 goes, since no step runs on Claude, not even as a fallback (decision 17), and with it account and settings, which only a room running Claude Code used; status goes, since a room's approval is the review of this file at its mark. Required by: UR-107 (closed rooms), UR-137 (pinned)."
+   "from_today": "environments/environments.json, changed: the room reaching the internet goes, since no model reaches the internet: a reference's document is named by its identifier in the shell room, now E-1, and its address built by a resolver tool (the owner's decision on resolvers); the room running Claude Code goes, since no step runs on Claude, not even as a fallback (decision 17), and with it account and settings, which only a room running Claude Code used; status goes, since a room's approval is the review of this file at its mark. Required by: UR-107 (closed rooms), UR-137 (pinned)."
   },
   {
    "id": "models",
@@ -67251,8 +67251,8 @@
    },
    {
     "path": "environments/",
-    "holds": "The closed rooms: environments.json and its contract, build-the-rooms, and the shell server room E-3 runs its commands through.",
-    "from_today": "environments/; E-1 and E-2 go, since no step runs on Claude and no model reaches the internet. The shell server comes from propose-the-ways/."
+    "holds": "The closed rooms: environments.json and its contract, build-the-rooms, and the shell server room E-1 runs its commands through.",
+    "from_today": "environments/; the rooms running Claude Code and reaching the internet go, since no step runs on Claude and no model reaches the internet. The shell server comes from propose-the-ways/."
    },
    {
     "path": "the-open-model/",
