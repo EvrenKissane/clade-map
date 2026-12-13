@@ -583,16 +583,17 @@ function roundedPath(pts, r = 9) {
 function tpIcon(kind) { return (TP[kind] && TP[kind].icon) || (ICON[kind] ? kind : 'dot'); }
 /* a need in plain words: its own sentence on one line, its id small; click (or hover) for the whole sentence and what is true once it is met */
 function needsHtml(ids) {
-  return `<ul class="needs">${arr(ids).map((id) => {
+  return `<ul class="needs">${arr(ids).map((x) => {
+    const id = x && typeof x === 'object' ? (x.kind === 'need' ? x.id : `${x.kind} ${x.id}`) : x;
     const n = S.needs.get(id);
     if (!n) return `<li class="need"><span class="nid">${esc(id)}</span></li>`;
-    return `<li><details class="need"><summary title="${esc(`${n.needs}\nTrue once met: ${n.true_when} (${id})`)}"><span class="nt">${esc(n.needs)}</span><span class="nid">${esc(id)}</span></summary><p class="met"><b>True once met:</b> ${esc(n.true_when)}</p></details></li>`;
+    return `<li><details class="need"><summary title="${esc(`${n.needs}\nTrue once met: ${n.true_when} (need ${id})`)}"><span class="nt">${esc(n.needs)}</span><span class="nid">${esc(id)}</span></summary><p class="met"><b>True once met:</b> ${esc(n.true_when)}</p></details></li>`;
   }).join('')}</ul>`;
 }
-const NEED_RE = /\bUR-\d+\b/g;
-function needIds(t) { return [...new Set(String(t ?? '').match(NEED_RE) || [])]; }
-/* prose that names a need by its id: the id stays small, with the need's sentence on hover */
-function prose(t) { return esc(t).replace(NEED_RE, (id) => { const n = S.needs.get(id); return n ? `<span class="needref" tabindex="0" title="${esc(`${n.needs}\nTrue once met: ${n.true_when}`)}">${id}</span>` : id; }); }
+const NEED_RE = /\b([Nn]eeds?) (\d+(?:(?:,? and |, | to )\d+)*)\b/g;
+function needIds(t) { return [...new Set([...String(t ?? '').matchAll(NEED_RE)].flatMap((m) => m[2].match(/\d+/g).map(Number)))]; }
+/* prose that names a need, as need and its number: the number stays small, with the need's sentence on hover */
+function prose(t) { return esc(t).replace(NEED_RE, (all, word, run) => `${word} ${run.replace(/\d+/g, (id) => { const n = S.needs.get(+id); return n ? `<span class="needref" tabindex="0" title="${esc(`${n.needs}\nTrue once met: ${n.true_when}`)}">${id}</span>` : id; })}`); }
 function tpSvg(kind) { return `<svg class="tp-ic" viewBox="-9 -9 18 18" aria-hidden="true"><circle r="8.5" fill="var(--person)"/><path d="${ICON[tpIcon(kind)]}" fill="none" stroke="var(--surface)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`; }
 
 /* ---------- state ---------- */
@@ -902,7 +903,7 @@ function processModel() {
   return { root, loops, chainLoop, groups, chain, groupOf, extras, around, recFrom, recTo, recStep, tps };
 }
 function designed(wf) { return S.wfs.has(wf); }
-function goalLabel(g) { const m = String(g || '').match(/^G-\d+/); return m ? m[0] : 'goal to add'; }
+function goalLabel(g) { const v = Array.isArray(g) ? g[0] : g; if (Number.isInteger(v)) return `goal ${v}`; const m = String(v ?? '').match(/^Goal (\d+)/); return m ? `goal ${m[1]}` : 'goal to add'; }
 
 /* ---------- top-level rendering ---------- */
 function buildSeg() {
@@ -1703,8 +1704,8 @@ function buildRepository() {
       rg.append('text').attr('class', f ? 't-mono t-ink' : 't-mono t-faint').attr('x', x + 21).attr('y', y + 17).attr('font-size', 12).text(clip(name, TW - x - 120, 12, 'mono'));
       let tx = x + 21 + Math.min(tw(name, 12, 'mono'), TW - x - 120) + 8;
       if (f && /^new\b/i.test(String(f.from_today || ''))) { const tg = rg.append('g').attr('class', 'newtag'); tg.append('rect').attr('x', tx).attr('y', y + 5).attr('width', 34).attr('height', 16).attr('rx', 8); tg.append('text').attr('x', tx + 17).attr('y', y + 16.5).attr('text-anchor', 'middle').attr('font-size', 10).text('new'); }
-      const gid = f && String(f.holds || '').match(/^G-\d+/);
-      if (gid) rg.append('text').attr('class', 't-mono t-muted').attr('x', TW).attr('y', y + 17).attr('text-anchor', 'end').attr('font-size', 10.5).text(gid[0]);
+      const gid = f && String(f.holds || '').match(/^Goal (\d+)/);
+      if (gid) rg.append('text').attr('class', 't-mono t-muted').attr('x', TW).attr('y', y + 17).attr('text-anchor', 'end').attr('font-size', 10.5).text(`goal ${gid[1]}`);
       if (f) { const b = { x: -6, y, w: TW + 12, h: RH }; clickable(rg, `${f.path}: what it holds`, () => { lT.selectAll('.trow.on').classed('on', false); rg.classed('on', true); openCard({ title: `<h3><span class="mono">${esc(f.path)}</span></h3>`, body: `<p>${esc(f.holds)}</p><div class="row"><span class="lab">From today</span><p>${esc(f.from_today)}</p></div>` }, b); }, `${f.path}. Click for what it holds.`); }
     });
     return ty0 + rows.length * RH;
@@ -1918,8 +1919,8 @@ function wayLabel(o, outs) {
   return goesTo(o.to) + ' · ' + (lead.length && lead.length <= 5 ? lead.join(' ') : o.otherwise ? 'otherwise' : lead.slice(0, 4).join(' ') + (lead.length > 4 ? '…' : ''));
 }
 function checkParts(c) {
-  if (c && typeof c === 'object') return { rule: String(c.rule || ''), check: String(c.check || '') };
-  const m = String(c ?? '').match(/^(R-\d+(?:\s*(?:,|and)\s*R-\d+)*)\s*(\([^)]*\))?\s*:\s*(.*)$/s);
+  if (c && typeof c === 'object') return { rule: c.rule != null ? `rule ${c.rule}` : '', check: String(c.check || '') };
+  const m = String(c ?? '').match(/^([Rr]ules? \d+(?:\s*(?:,|and)\s*\d+)*)\s*(\([^)]*\))?\s*:\s*(.*)$/s);
   return m ? { rule: m[1], check: (m[2] ? m[2] + ' ' : '') + m[3], old: true } : { rule: '', check: String(c ?? ''), old: true };
 }
 /* What is known for a step's kind: the kinds of step in rules (a tool, a model, the person, a tool acting outside the records), and any kind the step names. */
@@ -1941,7 +1942,7 @@ const USES_WORDS = { "a person's time": "a person's time", 'model time': 'model 
 function usesHtml(u) {
   if (!u || typeof u !== 'object') return esc(String(u));
   const a = u.of && S.available.get(u.of);
-  const of = u.of ? ` of <span class="fp" data-full="${esc(a ? `${u.of}: ${a.what}${a.amount != null ? ` (${a.amount} ${a.unit || ''})` : ''}` : u.of)}">${esc(a ? a.what : u.of)}</span><code class="fc">· ${esc(u.of)}</code>` : '';
+  const of = u.of ? ` of <span class="fp" data-full="${esc(a ? `amount ${u.of}: ${a.what}${a.amount != null ? ` (${a.amount} ${a.unit || ''})` : ''}` : `amount ${u.of}`)}">${esc(a ? a.what : `amount ${u.of}`)}</span><code class="fc">· amount ${esc(u.of)}</code>` : '';
   const bar = u.expected == null ? `<span class="muted">its bar set from its first real runs, in ${esc(u.unit || 'a unit to name')}</span>` : `expected <b class="val">${esc(u.expected)} ${esc(u.unit || '')}</b>`;
   return `<b>${esc(USES_WORDS[u.kind] || u.kind)}</b>${of} · ${bar}`;
 }
@@ -2265,7 +2266,7 @@ async function load() {
   if (!S.session.length) { try { const r = await fetch('session.json', { cache: 'no-store' }); if (r.ok) { const j = await r.json(); S.session = arr(Array.isArray(j) ? j : j.session).filter(Boolean); } } catch (e) { S.session = []; } }
   if (!S.session.length) { try { const r = await fetch('sample-session.json', { cache: 'no-store' }); const j = await r.json(); S.session = arr(j.session || j); S.sample = S.session.length > 0; } catch (e) { S.session = []; } }
   try { const r = await fetch('needs.json', { cache: 'no-store' }); if (r.ok) { const j = await r.json(); arr(Array.isArray(j) ? j : j.needs).forEach((n) => n && n.id && S.needs.set(n.id, n)); } } catch (e) { /* the ids alone are shown */ }
-  // what a step uses up names an A- id of Clade's limits: its words come from the design, or from available.json beside the page where there is one
+  // what a step uses up names an amount of Clade's limits by its number: its words come from the design, or from available.json beside the page where there is one
   arr(S.D.available).forEach((a) => a && a.id && S.available.set(a.id, a));
   if (!S.available.size) { try { const r = await fetch('available.json', { cache: 'no-store' }); if (r.ok) { const j = await r.json(); arr(Array.isArray(j) ? j : j.available).forEach((a) => a && a.id && S.available.set(a.id, a)); } } catch (e) { /* the ids alone are shown */ } }
   index(); buildSeg(); $('#loading').hidden = true; route();
