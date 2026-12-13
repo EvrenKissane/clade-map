@@ -5641,5 +5641,32 @@
    }
   ],
   "goal_name": "Each person is led by their coding agent through every part, in their own way of working and in words they already know, and can carry on wherever anyone left off."
+ },
+ {
+  "id": "UR-179",
+  "needs": "To reach any goal with Clade while working only at the level the person using Clade chooses: needs, the system, or its design.",
+  "true_when": "At every stage of a goal, the person using Clade can stay with needs or go into the system or its design; Clade settles what that person leaves, asks only what a person must answer, in words at that person's level, and sends code only to the team's Developers.",
+  "goals": [
+   "G-181"
+  ],
+  "level": "serious",
+  "risks": [
+   {
+    "misses": "A person is made to work at a deeper level than they chose to reach a goal",
+    "reaches": [
+     "the work built on it"
+    ],
+    "harms_a_person": false,
+    "uses_up": [
+     "Evren's working time"
+    ],
+    "level": "serious",
+    "because": [
+     "kind drawn on: time",
+     "reaches: the work built on it"
+    ]
+   }
+  ],
+  "goal_name": "Each person is led by their coding agent through every part, in their own way of working and in words they already know, and can carry on wherever anyone left off."
  }
 ]
