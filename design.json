@@ -10234,7 +10234,7 @@
     },
     {
      "id": "set-it-up",
-     "true_once_done": "In one commit through keep-a-record, the repository holds the latest released Clade, the agent's and VS Code's settings, the hooks, checks on GitHub, main protected, a pointer in AGENTS.md, its team-link and reviews records under clade/; once per self-run team, its server and API records from its API.",
+     "true_once_done": "In one commit through keep-a-record, the repository holds the latest released Clade, the agent's and VS Code's settings, the hooks, checks on GitHub, main protected, a pointer in AGENTS.md, team-link and reviews under clade/; once per self-run team, its server and API records from its API.",
      "who": "tool",
      "uses": "set-up-an-apps-repository",
      "place": "clade-api",
