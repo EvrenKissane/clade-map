@@ -24086,8 +24086,8 @@
      ],
      "outcomes": [
       {
-       "when": "approved, more than one part",
-       "to": "share",
+       "when": "approved: each part's proof is drawn next",
+       "to": "part-proofs",
        "if": [
         {
          "field": "run:ended",
@@ -24100,32 +24100,6 @@
         {
          "field": "parts:parts.needs_finer",
          "empty": true
-        },
-        {
-         "field": "parts:parts",
-         "at_least": 2
-        }
-       ]
-      },
-      {
-       "when": "approved, one part: nothing to share",
-       "to": "each-part",
-       "if": [
-        {
-         "field": "run:ended",
-         "is": "done"
-        },
-        {
-         "field": "reviews:reviews.outcome",
-         "is": "as proposed"
-        },
-        {
-         "field": "parts:parts.needs_finer",
-         "empty": true
-        },
-        {
-         "field": "parts:parts",
-         "at_most": 1
         }
        ]
       },
@@ -24199,6 +24173,93 @@
       }
      ],
      "checked_by": "tool"
+    },
+    {
+     "id": "part-proofs",
+     "true_once_done": "Each approved part has its proof, drawn from what it serves before its way is chosen and checked by a tool; after a split, only the new parts'.",
+     "who": "a workflow",
+     "uses": "setting-the-proof",
+     "reads": [
+      {
+       "record": "parts",
+       "fields": [
+        "parts.id",
+        "parts.serves",
+        "parts.needs_finer",
+        "parts"
+       ]
+      },
+      {
+       "record": "run",
+       "fields": [
+        "ended"
+       ]
+      }
+     ],
+     "writes": [
+      {
+       "record": "proof",
+       "fields": [
+        "proofs"
+       ]
+      },
+      {
+       "record": "run",
+       "fields": [
+        "ended"
+       ]
+      }
+     ],
+     "outcomes": [
+      {
+       "when": "drawn, more than one part",
+       "to": "share",
+       "if": [
+        {
+         "field": "run:ended",
+         "is": "done"
+        },
+        {
+         "field": "parts:parts",
+         "at_least": 2
+        }
+       ]
+      },
+      {
+       "when": "drawn, one part: nothing to share",
+       "to": "each-part",
+       "if": [
+        {
+         "field": "run:ended",
+         "is": "done"
+        },
+        {
+         "field": "parts:parts",
+         "at_most": 1
+        }
+       ]
+      },
+      {
+       "when": "still broken",
+       "to": "keep-it-reached",
+       "otherwise": true
+      }
+     ],
+     "serves": [
+      "UR-10",
+      "UR-60"
+     ],
+     "level": "serious",
+     "enters_at": "draw-the-proofs",
+     "uses_up": [],
+     "done_when": [
+      {
+       "field": "run:ended",
+       "is": "done"
+      }
+     ],
+     "checked_by": "tool",
+     "meets_person": null
     },
     {
      "id": "share",
@@ -25726,6 +25787,16 @@
         {
          "field": "run:next_step",
          "is": "reaching-a-goal/parts"
+        }
+       ]
+      },
+      {
+       "when": "drawing each part's proof: parts approved, a part with no proof yet",
+       "to": "part-proofs",
+       "if": [
+        {
+         "field": "run:next_step",
+         "is": "reaching-a-goal/part-proofs"
         }
        ]
       },
@@ -32988,11 +33059,12 @@
     "G-61"
    ],
    "section": "in order",
-   "outcome": "Before any work: each case met in use has the case tried for it, and each thing intended, need without a measure and commitment what would show it met, in which cases, and who or what checks it, the person agreeing; and, once guarded, each part and step its proof.",
+   "outcome": "Before any work: each case has how it is tried, and each thing intended, need without a measure and commitment what would show it met, in which cases, and who or what checks it, the person agreeing; each part its proof once the parts are approved, before its way; once guarded, each step its.",
    "starts_when": [
     "The limits are known, or needs were added for a part, at reaching-a-goal/proof (at set-the-proof).",
     "Resumed by reaching-a-goal/what-comes-next, or run again in the copy of a change by proving-a-change where it touches a thing intended, a need, a duty or a case (at set-the-proof).",
-    "Every part's way is guarded, at reaching-each-part/prove-each-level, or guarded again in the copy of a change: each part's and each step's proof is drawn from its rules (at draw-the-proofs)."
+    "The person approved the parts, at reaching-a-goal/part-proofs, or a split made new ones: each part's proof is drawn from what it serves, before its way is chosen (at draw-the-proofs).",
+    "Every part's way is guarded, at reaching-each-part/prove-each-level, or guarded again in the copy of a change: each step's proof is drawn from its rules (at draw-the-proofs)."
    ],
    "steps": [
     {
@@ -33425,7 +33497,7 @@
     },
     {
      "id": "draw-the-proofs",
-     "true_once_done": "Each part has a proof for each thing it serves, and each step one whose cases are one for each way on and one for each bad thing known for its kind, drawn by rule from the guarded design and checked by a tool; the goal's proofs are kept as they are.",
+     "true_once_done": "Once the parts are approved, each has a proof for each thing it serves, before its way is chosen; once a way is guarded, each step one with a case for each way on and each bad thing known for its kind; drawn by rule, checked by a tool; earlier proofs kept.",
      "who": "tool",
      "uses": "guard-the-ways",
      "place": "clade-api",
@@ -50411,7 +50483,7 @@
     },
     {
      "id": "prove-each-level",
-     "true_once_done": "Every part and every step of each part's way in use has its proof, drawn from its rules and checked by a tool, and the person has agreed each severe step's.",
+     "true_once_done": "Every step of each part's way in use has its proof, drawn from its rules and checked by a tool, and the person has agreed each severe step's; each part's own proof was drawn when the parts were approved.",
      "who": "a workflow",
      "uses": "setting-the-proof",
      "reads": [
@@ -67020,6 +67092,19 @@
    "why": "One flow, one thing (Evren's way of working); the person meets setting up a place in session 4, so session 1's flow should hold only what happens when a project is added.",
    "settled": {
     "answer": "Yes (Evren, 12 Dec, session 1's walk). To build with session 1's build.",
+    "on": "12 Dec"
+   }
+  },
+  {
+   "question": "When is each part's proof set: once its way is chosen and guarded, or as soon as the part is approved?",
+   "options": [
+    "As soon as the parts are approved, before any way is chosen, the same as the goal's: reaching-a-goal/part-proofs draws each part's proof from what it serves; step proofs stay after the way is guarded, since steps exist only once the way does",
+    "After the way is guarded, as before"
+   ],
+   "recommendation": "As soon as the parts are approved",
+   "why": "How we'll know something is done is set before how to do it, at every level, so the test cannot be bent to fit the way; bars were already set before the way.",
+   "settled": {
+    "answer": "Yes (Evren, 12 Dec, from the notes list).",
     "on": "12 Dec"
    }
   }
