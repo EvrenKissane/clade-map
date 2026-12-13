@@ -66996,6 +66996,19 @@
     "answer": "Yes (Evren, 12 Dec, session 1's walk). Words only, in carry-on, find-the-teams-repository, name-the-teams-repository and give-the-roles.",
     "on": "12 Dec"
    }
+  },
+  {
+   "question": "Session 1's walk: a session starts by itself when a person opens their coding agent with Clade's connector, but a coding agent cannot speak first, and a person may open it for something else. When does Clade run and speak?",
+   "options": [
+    "By where they are: setup puts a start hook in the project's coding-agent settings that runs starting-a-session's checks silently on open; in a project added to Clade everything they ask goes through Clade, even questions, and the project refuses any change Clade did not make, on their machine and on GitHub; anywhere else (another project or none) Clade says nothing unless asked, except once, in one line, when something waits on them or something severe needs them; opened outside any project, it no longer asks which project",
+    "Clade speaks at every session"
+   ],
+   "recommendation": "By where they are",
+   "why": "No one works in a Clade project without Clade, so every change there is proven and reviewed (UR-68), while a person using their coding agent for other things is not interrupted. Needs UR-177.",
+   "settled": {
+    "answer": "Yes (Evren, 12 Dec, session 1's walk): no one works in a Clade repository without Clade; elsewhere Clade is quiet unless asked or something waits. UR-177 approved. To build with session 1's build.",
+    "on": "12 Dec"
+   }
   }
  ],
  "repository": {

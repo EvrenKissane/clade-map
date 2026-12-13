@@ -5580,5 +5580,42 @@
    }
   ],
   "goal_name": "Each thing that goes wrong in reaching a goal is caught, and put right along with the harm done."
+ },
+ {
+  "id": "UR-177",
+  "needs": "To use their coding agent outside their Clade projects without Clade getting in the way.",
+  "true_when": "In a project added to Clade, everything they ask goes through Clade; anywhere else, Clade says nothing unless asked, except once, in one line, when something waits on them or something severe needs them.",
+  "goals": [
+   "G-181"
+  ],
+  "level": "serious",
+  "risks": [
+   {
+    "misses": "Clade interrupts work outside its projects",
+    "reaches": [],
+    "harms_a_person": false,
+    "uses_up": [
+     "Evren's working time"
+    ],
+    "level": "minor",
+    "because": [
+     "kind drawn on: time"
+    ]
+   },
+   {
+    "misses": "Work in a Clade project happens without Clade",
+    "reaches": [
+     "the work built on it",
+     "other goals"
+    ],
+    "harms_a_person": false,
+    "uses_up": [],
+    "level": "serious",
+    "because": [
+     "reaches: the work built on it, other goals"
+    ]
+   }
+  ],
+  "goal_name": "Each person is led by their coding agent through every part, in their own way of working and in words they already know, and can carry on wherever anyone left off."
  }
 ]
