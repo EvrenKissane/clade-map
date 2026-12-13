@@ -9367,7 +9367,7 @@
    "section": "around every step",
    "outcome": "The repository an app lives in is private and set up with Clade at a pinned version, its settings, hook and checks, pointing to the team's repository, once the team's app is installed and Developers and Legal and compliance hold someone; any further place a step needs is named with a yes and set up.",
    "starts_when": [
-    "A person asks, in the chat, for Clade to be set up in the repository the session's first line named, as starting-a-session offers where it is not set up: asking is their yes to that repository, so setup does not ask again, and only a Developer goes on, checked first (at find-the-teams-repository)",
+    "A person asks, in the chat, for the repository the session's first line named to be added to Clade, as starting-a-session offers where it is not added yet: asking is their yes to that repository, so setup does not ask again, and only a Developer goes on, checked first (at find-the-teams-repository)",
     "keep-a-record or run-a-worker refuses a path outside a goal's places, or fixing-what-the-parts-share/check-what-they-share finds the shared layer uses a place not among the goal's, handing back a question about the goal's places carrying the place in its fields (at may-it-go-there)",
     "A session starts in a repository set up for Clade that the team's app-repositories does not list yet, from starting-a-session (at check-the-roles)",
     "The person says the team's repository Clade named as it linked it is not theirs (at name-the-teams-repository)",
@@ -9566,7 +9566,7 @@
        "check": "set-up-an-apps-repository refuses anyone not in Developers, but an Administrator beginning where it holds no one → end, told it is a developer's job with a message to one by name, or ask-an-administrator where Developers holds no one"
       }
      ],
-     "meets_person": "Nothing is asked. Clade first checks they're a developer; if not, it names one and gives a message to send. A shared folder it finds is named as it's linked, so they can say 'not that one'.",
+     "meets_person": "Nothing is asked. Clade checks they're a developer, else names one with a message to send. A team folder it finds is named, the team set up, so they can say 'not that one'.",
      "done_when": [
       {
        "field": "run:ended",
@@ -9618,7 +9618,7 @@
       }
      ],
      "person": {
-      "asks": "Your team needs one shared folder for things every project uses, like who's on the team. You don't have one yet. Should I make one called <owner>/<team>-team?",
+      "asks": "Your team hasn't started using Clade yet, so first I'll set up your team, just once: a shared folder for things every project uses, like who's on the team, your groups, and Clade's app on GitHub. Then I'll add this project. Should I make the shared folder, called <owner>/<team>-team?",
       "shown": [
        "the name it would have, <owner>/<team>-team, as the first team's is altio-team, in the same place on GitHub as this project; private, so only your team sees it, and everyone on the team can change it",
        "what goes in it: who is on the team and how each likes to work, answers that count for every goal, and the list of projects using Clade",
@@ -9626,7 +9626,7 @@
       ],
       "kept_in": "team-link.team in this repository, written here in the step's copy and committed by set-it-up; this repository is added to app-repositories.json in the team's repository once the team's setup is finished"
      },
-     "meets_person": "Asked one yes: may Clade make the team's shared folder, private, by the name it offers? They can name the one their team has instead, or another for Clade to make.",
+     "meets_person": "The team's first time: asked one yes to set the team up once, starting with its private shared folder by the name offered; they can name their team's own, or another to make.",
      "done_when": [
       {
        "field": "run:ended",
@@ -10817,12 +10817,12 @@
       }
      ],
      "person": {
-      "asks": "Clade is set up here. Your first goal needs one more thing: someone on your team for legal questions, who approves the rules each goal must follow. Only your admin, <Administrator>, can add them.",
+      "asks": "This project is added to Clade. Your first goal needs one more thing: someone on your team for legal questions, who approves the rules each goal must follow. Only your admin, <Administrator>, can add them.",
       "shown": [
        "I left <Administrator> a note on GitHub: here it is, with its link. GitHub usually emails <Administrator> too.",
        "If your team talks somewhere else, send <Administrator> this: 'Hi <Administrator>, could you add someone for legal questions to our team on GitHub, so I can start using Clade? Here's exactly what to do: <link>.'",
        "I'll tell you when it's done.",
-       "where it is developers that are missing, from find-the-teams-repository, so Clade is not set up yet: 'Setting up Clade is a developer's job, and no one on your team is one in Clade yet. Only your admin, <Administrator>, can add them.', then the same note, message and promise",
+       "where it is developers that are missing, from find-the-teams-repository, so this project can't be added yet: 'Setting up Clade is a developer's job, and no one on your team is one in Clade yet. Only your admin, <Administrator>, can add them.', then the same note, message and promise",
        "to an admin, only GitHub's page to add them, themselves too if they are one, and: 'Tell me when it's done.'"
       ],
       "kept_in": "nothing: the request is kept in the team's repository by the person's part, and the groups stay in GitHub alone"
@@ -12776,7 +12776,7 @@
      ],
      "outcomes": [
       {
-       "when": "no clade/team-link.json here: the agent says, as walk-a-goal's refusal words it, that Clade isn't set up here yet, and offers to set it up, asking for which is the yes to this repository: checked first, and nothing here is noticed",
+       "when": "no clade/team-link.json here: the agent says this project isn't added to Clade yet, and offers to add it, asking for which is the yes to this repository: checked first, and nothing here is noticed",
        "to": "end",
        "if": [
         {
@@ -12975,10 +12975,10 @@
      "checks": [
       {
        "rule": "R-1",
-       "check": "walk-a-goal refuses a goal folder outside the repository the session is in → end, the agent saying Clade isn't set up here yet and offering to set it up; a clash → settle-the-clash"
+       "check": "walk-a-goal refuses a goal folder outside the repository the session is in → end, the agent saying this project isn't added to Clade yet and offering to add it; a clash → settle-the-clash"
       }
      ],
-     "meets_person": "Nothing is asked. If Clade isn't set up here yet, they're told so and offered to set it up; if GitHub can't be reached, they're told nothing can go on.",
+     "meets_person": "Nothing is asked. If this project isn't added to Clade yet, they're told so and offered to add it; if GitHub can't be reached, they're told nothing can go on.",
      "done_when": [
       {
        "field": "run:found.reached",
@@ -66981,6 +66981,19 @@
    "why": "Reuse before adding: limits.json's A-13 is the time the GPU server, and so its card, can serve models, and it is of kind hardware, which model time may use up; machine time stays unnamed, since the API moves off that server later (deployment.place) and runs on its processor, not its card.",
    "settled": {
     "answer": "Settled in this build, not asked: every step's model time is of A-13.",
+    "on": "12 Dec"
+   }
+  },
+  {
+   "question": "Session 1's walk: the person hears 'Clade isn't set up here yet', but Clade is set up once for a team (its shared folder, groups and GitHub App) and then added to each project. Should what they hear say which?",
+   "options": [
+    "Say it as it works: a project not yet added hears 'This project isn't added to Clade yet. Want me to add it?'; the team's first project then hears that the team is set up first, just once (its shared folder, groups and Clade's app on GitHub), then the project added; a later project hears the team is already set up, so adding it is quick. What the steps do is unchanged.",
+    "As now: 'Clade isn't set up here yet'"
+   ],
+   "recommendation": "Say it as it works",
+   "why": "Setting up a team and adding a project are different things done at different times; one phrase for both confuses the person (UR-100).",
+   "settled": {
+    "answer": "Yes (Evren, 12 Dec, session 1's walk). Words only, in carry-on, find-the-teams-repository, name-the-teams-repository and give-the-roles.",
     "on": "12 Dec"
    }
   }
