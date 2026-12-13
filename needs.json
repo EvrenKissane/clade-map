@@ -3216,8 +3216,8 @@
  },
  {
   "id": "UR-105",
-  "needs": "To have Clade act with only the access they themselves have, never more.",
-  "true_when": "Clade acts with only the access of the person it acts for, never more.",
+  "needs": "To have Clade do only what the person using it may do, never more.",
+  "true_when": "Clade reads only what the person using it may read on GitHub, and changes only what that person's role in the team's groups lets that person change.",
   "goals": [
    "G-1"
   ],
@@ -3235,7 +3235,8 @@
     ],
     "level": "serious",
     "because": [
-     "reaches: other goals, the work built on it"
+     "kind drawn on: time",
+     "reaches: the work built on it, other goals"
     ]
    }
   ],
