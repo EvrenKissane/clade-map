@@ -4681,7 +4681,7 @@
   },
   {
    "id": "asks",
-   "holds": "Each question or task asked of a person, kept beside the answers that may settle it until answered: a goal's in its folder; one belonging to no goal, such as a task at a session's start, in the team's repository, its answer in team-kept.",
+   "holds": "Each question or task asked of a person.",
    "lives_in": "app-repository",
    "lasts": "a goal",
    "fields": [
@@ -4946,7 +4946,7 @@
   },
   {
    "id": "kept",
-   "holds": "Each answer to an ask of this goal, the person's who gave it or an earlier one that settles it, named, with how they did a task, and each thing said unasked about the goal, filed under the fields it concerns; one holding for every goal of the team is kept in team-kept.",
+   "holds": "Each answer to an ask of this goal, the person's who gave it or an earlier one that settles it, named, with how they did a task, and each thing said unasked about the goal, filed under the fields it concerns.",
    "lives_in": "app-repository",
    "lasts": "a goal",
    "fields": [
@@ -5246,7 +5246,7 @@
   },
   {
    "id": "reviews",
-   "holds": "Each decision a person made on something made, kept only by the person's part: the file, how they resolved it, what they picked, who and when, why, and Git's mark of what they were shown.",
+   "holds": "Each decision a person made on something made: the file, how they resolved it, what they picked, who and when, why, and Git's mark of what they were shown.",
    "lives_in": "app-repository",
    "lasts": "a goal",
    "fields": [
@@ -5325,7 +5325,7 @@
   },
   {
    "id": "people",
-   "holds": "Each person on the team's way of working: how they want to be led. It lists the team's own people only, apart from Clade's maintainers. Clade's roles, Administrators, Developers and Legal and compliance, each a team in the team's GitHub organization, are read there alone and kept nowhere else.",
+   "holds": "Each of the team's own people, apart from Clade's maintainers, with their way of working: how they want to be led.",
    "lives_in": "team-repository",
    "lasts": "the team",
    "fields": [
@@ -5404,7 +5404,7 @@
   },
   {
    "id": "machine",
-   "holds": "The few things a person's machine must have to work with Clade, each shown by the connector's call: a coding agent on their own account, Clade's connector added to it, and the team's private network; Clade's tools, rooms and pinned copy run in the API instead.",
+   "holds": "The few things a person's machine must have to work with Clade: a coding agent on their own account, Clade's connector added to it, and the team's private network.",
    "lives_in": "clade-repository",
    "lasts": "Clade",
    "fields": [
@@ -5446,7 +5446,7 @@
   },
   {
    "id": "environments",
-   "holds": "Every closed room a worker can run in: everything it has there besides its brief and the folder it is given. A room is approved where reviews holds an approval of this file at its mark.",
+   "holds": "Every closed room a worker can run in: everything it has there besides its brief and the folder it is given.",
    "lives_in": "clade-repository",
    "lasts": "Clade",
    "fields": [
@@ -5929,7 +5929,7 @@
   },
   {
    "id": "severity",
-   "holds": "The levels of how bad it is to miss a need or a duty, each with the facts about a miss that give it: Clade's default, which a team or a goal may override in the same contract, never lowering a floor.",
+   "holds": "The levels of how bad it is to miss a need or a duty, each with the facts about a miss that give it.",
    "lives_in": "clade-repository",
    "lasts": "Clade",
    "fields": [
@@ -5984,7 +5984,7 @@
   },
   {
    "id": "rules",
-   "holds": "Each kind of step and each check a step of that kind needs, of what, by what, placed where, from the level it starts at: Clade's default, which a team or a goal may override in the same contract, never dropping a floor.",
+   "holds": "Each kind of step and each check a step of that kind needs, of what, by what, placed where, from the level it starts at.",
    "lives_in": "clade-repository",
    "lasts": "Clade",
    "fields": [
@@ -6452,7 +6452,7 @@
   },
   {
    "id": "build-order",
-   "holds": "How far building Clade has come: each step of the build order in the design whose proof is shown, with the run that showed it; read with design.build, which holds what each step builds, how and what proves it.",
+   "holds": "How far building Clade has come: each step of the build order in the design whose proof is shown, with the run that showed it.",
    "lives_in": "clade-repository",
    "lasts": "a goal",
    "fields": [
