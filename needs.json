@@ -5778,25 +5778,21 @@
  },
  {
   "id": "UR-178",
-  "needs": "To ask their agent about a Clade project and keep the answer to themselves.",
-  "true_when": "Their agent answers any question about a project added to Clade by reading it, and the answer is kept nowhere.",
+  "needs": "To ask the person's agent about a Clade project, with the answer staying with the person alone.",
+  "true_when": "The person's agent answers any question about a project added to Clade by reading it, and the answer is kept nowhere.",
   "effect": "People ask about their projects freely, and nothing they did not choose to keep is kept.",
   "goals": [
    "G-181"
   ],
-  "level": "severe",
+  "level": "minor",
   "risks": [
    {
-    "misses": "An answer meant for the person is kept where others see it",
-    "reaches": [
-     "people outside the team"
-    ],
+    "misses": "An answer meant for the person is kept where teammates see it",
+    "reaches": [],
     "harms_a_person": false,
     "uses_up": [],
-    "level": "severe",
-    "because": [
-     "reaches: people outside the team"
-    ]
+    "level": "negligible",
+    "because": []
    },
    {
     "misses": "A question needlessly runs a workflow",
