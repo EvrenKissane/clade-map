@@ -315,7 +315,7 @@
  "places": [
   {
    "id": "persons-machine",
-   "name": "The person's machine: a desktop or laptop on macOS or Windows, holding only their coding agent, its connector and the clones they choose",
+   "name": "The person's machine: a desktop or laptop on macOS, Windows or Ubuntu, holding only their coding agent, its connector and the clones they choose",
    "reaches": [
     "Clade's API, only through the connector, over the team's private network",
     "GitHub, with the person's own account, to sign in once through the connector and for any clone they choose",
@@ -331,7 +331,7 @@
     "while building by hand, the copy the agent builds each step in, outside every repository: steps 1 and 2 before the API is up, then each handed in through the connector"
    ],
    "exists": "set-up/machine.json lists what it must have, to shrink to a coding agent, the connector and the team's private network",
-   "why": "With every tool, room and pinned copy of Clade in the API, the machine needs only what the person's coding agent needs, and its connector: on macOS or Windows (need 115), with the account they have (need 116), the same from any coding agent (need 137), Clade acting only with their access (need 105)."
+   "why": "With every tool, room and pinned copy of Clade in the API, the machine needs only what the person's coding agent needs, and its connector: on macOS, Windows or Ubuntu (need 115), with the account they have (need 116), the same from any coding agent (need 137), Clade acting only with their access (need 105)."
   },
   {
    "id": "clade-api",
@@ -71287,7 +71287,7 @@
    "order": 5,
    "builds": "Starting a session and seeing where things stand: the connector's session start from any coding agent, a smaller what-is-missing in the API, walk-a-goal, which in Clade's repository names the first build step whose proof is not shown, and the view's page around the pane, beside the chat in VS Code.",
    "how": "By hand from starting a session and seeing where things stand in this design; Evren decides each change in the pane.",
-   "proves": "A session from Claude Code and from Codex, on macOS and Windows, with or without a clone, names its repository first and says the same next build step with no one remembering; a pass renews unasked; a cut-off run shows not done; a clash goes to keeping a record; the view answers within 2 seconds.",
+   "proves": "A session from Claude Code and from Codex, on macOS, Windows and Ubuntu, with or without a clone, names its repository first, then the same next build step, no one remembering; a pass renews unasked; a cut-off run shows not done; a clash goes to keeping a record; the view answers within 2 seconds.",
    "uses": [
     "connector",
     "what-is-missing",

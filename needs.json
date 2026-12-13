@@ -3584,8 +3584,8 @@
  },
  {
   "id": 115,
-  "needs": "To use Clade on macOS or Windows.",
-  "true_when": "The person can use Clade on macOS or Windows.",
+  "needs": "To use Clade on macOS, Windows or Ubuntu.",
+  "true_when": "The person can use Clade on macOS, Windows or Ubuntu.",
   "effect": "No one has to change machines to use Clade.",
   "goals": [
    1
@@ -3593,7 +3593,7 @@
   "level": "minor",
   "risks": [
    {
-    "misses": "Clade does not run on the person's macOS or Windows machine",
+    "misses": "Clade does not run on the person's macOS, Windows or Ubuntu machine",
     "reaches": [],
     "harms_a_person": false,
     "uses_up": [
