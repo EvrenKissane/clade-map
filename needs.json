@@ -3216,8 +3216,8 @@
  },
  {
   "id": "UR-105",
-  "needs": "To have Clade do only what the person using it may do, never more.",
-  "true_when": "Clade reads only what the person using it may read on GitHub, and changes only what that person's role in the team's groups lets that person change.",
+  "needs": "To have Clade do only what the person may do, never more.",
+  "true_when": "Clade reads only what the person may read on GitHub, and changes only what the person's role in the team's groups lets the person change.",
   "goals": [
    "G-1"
   ],
@@ -5644,8 +5644,8 @@
  },
  {
   "id": "UR-179",
-  "needs": "To reach any goal with Clade while working only at the level the person using Clade chooses: needs, the system, or its design.",
-  "true_when": "At every stage of a goal, the person using Clade can stay with needs or go into the system or its design; Clade settles what that person leaves, asks only what a person must answer, in words at that person's level, and sends code only to the team's Developers.",
+  "needs": "To reach any goal with Clade while working only at the level the person chooses: needs, the system, or its design.",
+  "true_when": "At every stage of a goal, the person can stay with needs or go into the system or its design; Clade settles what the person leaves, asks only what a person must answer, in words at the person's level, and sends code only to the team's Developers.",
   "goals": [
    "G-181"
   ],
