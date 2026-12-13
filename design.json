@@ -1008,6 +1008,7 @@
    "does": "Gets any of the team's models ready on the server its models record names for it; swaps the model on a server's card for the one a step needs, once the conversations on the one it stops end; starts it and waits until it answers, stops it, and says which answers and how much graphics memory is in use. Where other work on the server holds the card, the run takes its turn until the card is free: the server is not booked, so more work only takes longer.",
    "refuses": [
     "a GPU server it cannot reach",
+    "a GPU server lacking Podman, NVIDIA's driver or its container support, curl or Python 3, naming each with how to install it",
     "a card with too little graphics memory for the model even when free",
     "a server that runs without answering",
     "a second model of the first's family, or one without a licence for any use"
@@ -1020,7 +1021,8 @@
    "id": "build-the-rooms",
    "does": "Builds each closed room's template from its pinned record, beside Clade's API; E-3, the only room, reaches nothing, so no way out is started.",
    "refuses": [
-    "a room whose record has no approving review at its mark"
+    "a room whose record has no approving review at its mark",
+    "a machine where Podman does not answer, with how to start or install it there"
    ],
    "acts_outside": [],
    "exists": "environments/put_up_the_way_out.py, to rename",
