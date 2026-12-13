@@ -451,7 +451,7 @@
    "name": "Clade's own repository, clade: a new private repository in Clade-AI, Clade's GitHub organization, made at build step 1, private to Clade's maintainers; teams receive only its releases",
    "reaches": [],
    "holds": [
-    "Clade itself in the folders repository.folders lists, its own goal in clade/g-1/ among them, nothing under clade/ ever released",
+    "Clade itself in the folders repository.folders lists, its own goal in clade/clade/ among them, nothing under clade/ ever released",
     "each released version: Clade the product alone, every file of main but those under clade/, made by make-a-version once Clade's own cases pass and tagged, which a team installs and pins in each application's repository, with the API's container image of it, pinned by its digest: the self-run product, for internal use under licence",
     "the exchange's issues, written only by it: what a team sent with its yes (a problem in Clade or the shared library alone, the misses of Clade's steps), each labelled with its team, which no team sees"
    ],
@@ -514,7 +514,7 @@
   },
   {
    "id": "start-a-goal",
-   "does": "Makes the folder of a goal a person states in the application's repository and keeps their words as the agent passes them in through the connector, word for word, with a copy of each file and link, a page the person's helper read in their own browser with their yes among them, and who gave them and when; what it cannot open, it names in plain words with every way in.",
+   "does": "Makes the folder of a goal a person states in the application's repository, under clade/, named once by a short name in plain words from the goal, such as altio-platform, and never renamed, and keeps their words as the agent passes them in through the connector, word for word, with a copy of each file and link, a page the person's helper read in their own browser with their yes among them, and who gave them and when; what it cannot open, it names in plain words with every way in.",
    "refuses": [
     "empty words, asking for the goal instead",
     "a file or link it cannot open, such as a page behind the person's own sign-in, a locked zip or a file it cannot read, naming it in plain words with every way in: for a page, their helper reading it in their own browser, with their yes, page by page, and passing a copy in through the connector; for anything, the files dropped in themselves, such as a page saved as a PDF or a zip unzipped; never asking for a password",
@@ -3413,7 +3413,7 @@
       {
        "name": "measure",
        "type": "pointer",
-       "holds": "The measure: of this goal's bars, or for a run of one of Clade's own workflows on the goal (the person's part, setting up an application's repository, the view), of Clade's own bars in clade/g-1/ at its repository's pin.",
+       "holds": "The measure: of this goal's bars, or for a run of one of Clade's own workflows on the goal (the person's part, setting up an application's repository, the view), of Clade's own bars in clade/clade/ at its repository's pin.",
        "required": true,
        "points_to": "bars:bars.measures.id"
       },
@@ -6025,7 +6025,7 @@
      ]
     }
    ],
-   "from_today": "checks/checks.json as it is; every_data_file_sits_beside_its_contract learns goal folders, and every_committed_change_was_reviewed accepts a change the rules let take effect without a person once trust is earned. Required by: UR-111, guides/tool.md. New: from the end of building by hand, each commit is made by take-effect or keep-a-record with the run that made it (decision 18). At build step 1: every_committed_change_was_reviewed reads each repository's reviews.json where the design puts it (clade/reviews.json in clade, at the root in altio-team and clade-library); every_workflow_holds_together and every_workflow_step_meets_the_rules_for_its_kind give way to check_design.py's checks of clade/g-1/design.json, carried into checks/, since workflows.json and goals.json are not carried."
+   "from_today": "checks/checks.json as it is; every_data_file_sits_beside_its_contract learns goal folders, and every_committed_change_was_reviewed accepts a change the rules let take effect without a person once trust is earned. Required by: UR-111, guides/tool.md. New: from the end of building by hand, each commit is made by take-effect or keep-a-record with the run that made it (decision 18). At build step 1: every_committed_change_was_reviewed reads each repository's reviews.json where the design puts it (clade/reviews.json in clade, at the root in altio-team and clade-library); every_workflow_holds_together and every_workflow_step_meets_the_rules_for_its_kind give way to check_design.py's checks of clade/clade/design.json, carried into checks/, since workflows.json and goals.json are not carried."
   },
   {
    "id": "sources-to-read",
@@ -67126,6 +67126,19 @@
     "answer": "Yes (Evren, 12 Dec): a change in Clade, not a personal preference.",
     "on": "12 Dec"
    }
+  },
+  {
+   "question": "How is a goal's folder named?",
+   "options": [
+    "By a short name in plain words from the goal, given once when it is stated and never renamed, such as clade/altio-platform/; Clade's own goal is clade/clade/",
+    "By the goal's id, such as clade/g-1/"
+   ],
+   "recommendation": "A short name in plain words",
+   "why": "An id such as g-1 tells a person nothing; a name given once and kept for good is as stable as an id.",
+   "settled": {
+    "answer": "Yes (Evren, 13 Dec).",
+    "on": "13 Dec"
+   }
   }
  ],
  "repository": {
@@ -67161,7 +67174,7 @@
     "from_today": "New, at build step 1; today's reviews.json stays in clade-v1."
    },
    {
-    "path": "clade/g-1/",
+    "path": "clade/clade/",
     "holds": "Clade's own goal, here for building, never released: design.json (this file), build-order.json, requests.json and kept.json from the first commit; then every record, runs/ and noticed/ any goal's folder holds, as Each application's repository's clade/<goal>/ lists them.",
     "from_today": "the-persons-part/kept.json and Evren's decisions so far at build step 1, K-15 and K-16 left behind since map decision 3 hands no part down; goals.json and know-the-limits/limits.json at build step 4; workflows.json and tools/what-steps-can-use.json are this design."
    },
@@ -67472,7 +67485,7 @@
      },
      {
       "path": "clade/<goal>/",
-      "holds": "Every record of one goal: words, goal, available, needs, complies-with, commitments, proof, parts, design, bars, ways, proposals, evidence, told, requests, kept, and settings, severity and rules where the goal overrides its team's or Clade's."
+      "holds": "Every record of one goal, under a short name in plain words given once, such as altio-platform: words, goal, available, needs, complies-with, commitments, proof, parts, design, bars, ways, proposals, evidence, told, requests, kept, and settings, severity and rules where the goal overrides its team's or Clade's."
      },
      {
       "path": "clade/<goal>/runs/",
@@ -67544,9 +67557,9 @@
   },
   {
    "order": 4,
-   "builds": "Clade's own goal records in clade/g-1/: words and goal from G-1 with g1-goal-entries.json's intended and cases in use; available; needs (limits.json's 146 and new-needs.json's approved: 169, P-4, P-5); parts (each goal with nothing under it); proof (g1-proof.json); A-1 to A-14 into team-available.",
+   "builds": "Clade's own goal records in clade/clade/: words and goal from G-1 with g1-goal-entries.json's intended and cases in use; available; needs (limits.json's 146 and new-needs.json's approved: 169, P-4, P-5); parts (each goal with nothing under it); proof (g1-proof.json); A-1 to A-14 into team-available.",
    "how": "By hand: a migration run once; Evren decides it in the pane as one group. Every need, party, goal and rewording new-needs.json holds as approved is carried from it as it stands, never retyped, as are g1-goal-entries.json's intended and cases in use, which the proof points to.",
-   "proves": "run-the-checks passes on clade/g-1/, proof included, each id it names found; nothing of today's is lost, by a count against today's files and new-needs.json: 169 needs, reworded ones in their new words, P-4, P-5 on its eight, G-188, every goal and kept answer; EvrenKissane/loop not carried (UR-150).",
+   "proves": "run-the-checks passes on clade/clade/, proof included, each id it names found; nothing of today's is lost, counted against today's files and new-needs.json: 174 needs, reworded ones in their new words, P-4, P-5 on its eight, G-188, every goal and kept answer; EvrenKissane/loop not carried (UR-150).",
    "uses": [
     "run-the-checks",
     "check-a-record",
