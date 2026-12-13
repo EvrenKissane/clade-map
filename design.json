@@ -5603,15 +5603,9 @@
        ]
       },
       {
-       "name": "image",
-       "type": "text",
-       "required": true,
-       "holds": "The server program's image it is served by, pinned by its digest."
-      },
-      {
        "name": "settings",
        "type": "list of records",
-       "holds": "Each setting given to the server program for this model, with what it does, and why it is set to its value where that needs saying, as a fact true now.",
+       "holds": "Each setting given to the server program for this model alone, never one its server's settings name, with what it does, and why it is set to its value where that needs saying, as a fact true now.",
        "required": true
       },
       {
@@ -5639,6 +5633,18 @@
        "name": "machine",
        "type": "record",
        "holds": "The machine it runs on: its name, SSH port and folder.",
+       "required": true
+      },
+      {
+       "name": "image",
+       "type": "text",
+       "required": true,
+       "holds": "The server program's image, pinned by its digest, which every model it serves runs on."
+      },
+      {
+       "name": "settings",
+       "type": "list of records",
+       "holds": "Each setting given to the server program for every model it serves, with what it does, and why it is set to its value where that needs saying, as a fact true now.",
        "required": true
       },
       {
@@ -10380,7 +10386,7 @@
         "models.reads": [
          "outside:clade-api"
         ],
-        "models.image": [
+        "servers.image": [
          "outside:clade-api"
         ],
         "models.settings": [
@@ -10438,6 +10444,9 @@
          "outside:clade-api"
         ],
         "models.server": [
+         "outside:clade-api"
+        ],
+        "servers.settings": [
          "outside:clade-api"
         ]
        },
@@ -20183,7 +20192,7 @@
        "record": "models",
        "fields": [
         "models.name",
-        "models.image",
+        "servers.image",
         "models.settings",
         "servers.machine",
         "servers.address",
@@ -20194,7 +20203,8 @@
         "servers.name",
         "models.repository",
         "models.revision",
-        "models.answered_as"
+        "models.answered_as",
+        "servers.settings"
        ]
       }
      ],
@@ -20206,7 +20216,7 @@
          "models:servers.port",
          "models:servers.port_on_the_machine",
          "models:models.name",
-         "models:models.image",
+         "models:servers.image",
          "models:models.settings",
          "models:servers.machine",
          "models:servers.address",
@@ -20216,7 +20226,8 @@
          "models:servers.name",
          "models:models.repository",
          "models:models.revision",
-         "models:models.answered_as"
+         "models:models.answered_as",
+         "models:servers.settings"
         ]
        }
       }
@@ -37877,7 +37888,7 @@
        "record": "models",
        "fields": [
         "models.name",
-        "models.image",
+        "servers.image",
         "servers.network",
         "servers.services",
         "servers.keys",
@@ -37993,7 +38004,7 @@
          "available:available",
          "team-available:amounts",
          "models:models.name",
-         "models:models.image",
+         "models:servers.image",
          "models:servers.network",
          "models:servers.services",
          "models:servers.keys",
@@ -38035,7 +38046,7 @@
          "environments:environments.system",
          "environments:environments.programs.name",
          "models:models.name",
-         "models:models.image",
+         "models:servers.image",
          "models:servers.services.name",
          "models:servers.keys.name",
          "deployment:image",
@@ -38060,7 +38071,7 @@
        "fields": {
         "new": [
          "models:models.name",
-         "models:models.image",
+         "models:servers.image",
          "environments:environments.system",
          "environments:environments.programs",
          "deployment:image",
@@ -46736,7 +46747,7 @@
          "change:id",
          "outside:github"
         ],
-        "models.image": [
+        "servers.image": [
          "change:id",
          "outside:github"
         ],
@@ -46761,6 +46772,10 @@
          "outside:github"
         ],
         "uses.chosen_by": [
+         "change:id",
+         "outside:github"
+        ],
+        "servers.settings": [
          "change:id",
          "outside:github"
         ]
@@ -67084,7 +67099,7 @@
   {
    "question": "How does a team use more than one model, at different times and in different rooms?",
    "options": [
-    "A list of the team's models in place of one that works and one that judges: each pinned, with its licence, family, what it reads, its settings and the server it runs on; the servers they take turns on; and which step runs on which. A step runs on the model proving a change found best there, or one the team pinned, else the first; a judge on the first of another family that reads what is judged; a model added is tried on every step. server.json becomes models.json",
+    "A list of the team's models in place of one that works and one that judges: each pinned, with its licence, family, what it reads, its own settings and the server it runs on; the servers they take turns on, each with the program's image and the settings for every model it serves; and which step runs on which. A step runs on the model proving a change found best there, or one the team pinned, else the first; a judge on the first of another family that reads what is judged; a model added is tried on every step. server.json becomes models.json",
     "Keep one model that works and one that judges"
    ],
    "recommendation": "A list of the team's models",
