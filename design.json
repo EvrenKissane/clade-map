@@ -5942,8 +5942,14 @@
       {
        "name": "name",
        "type": "text",
-       "holds": "Its name, in one word.",
-       "required": true
+       "holds": "Its name.",
+       "required": true,
+       "choices": [
+        "negligible",
+        "minor",
+        "serious",
+        "severe"
+       ]
       },
       {
        "name": "when_any",
@@ -6041,10 +6047,15 @@
       },
       {
        "name": "from_level",
-       "type": "pointer",
+       "type": "text",
        "holds": "The least severe level it applies at.",
        "required": true,
-       "points_to": "severity:levels.name"
+       "choices": [
+        "negligible",
+        "minor",
+        "serious",
+        "severe"
+       ]
       },
       {
        "name": "check_of",
