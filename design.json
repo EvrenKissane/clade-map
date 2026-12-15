@@ -191,7 +191,7 @@
    },
    {
     "id": "switch",
-    "goal": 188,
+    "goal": "A new goal under goal 1, goal 188: where a goal replaces something already in use, the new one takes its place only once the goal is proven, with every record carried over and a way back kept until the old one is retired (approved by Evren, 11 Dec)",
     "name": "Switching over",
     "workflow": "switching-over",
     "hands_on": [
@@ -1839,7 +1839,7 @@
      ]
     }
    ],
-   "from_today": "Split out of know-the-limits/limits.schema.json (parties, user_requirements). goals is dropped: which part serves a need is held once, in parts.serves. A need a duty places is now a commitment, in commitments; uses_up points to available or team-available. Clade's own 146 needs move here at build step 4 with every party, need and rewording new-needs.json holds (party 4 Administrators and party 5 Legal and compliance; needs 153 to 165; needs 133, 147 and 150 reworded), so 159 in all. Required by: parties need 12; user_requirements goal 39; category need 14; measure need 32; serves the rank of measures (need 42); risks each step's level and checks (rules); effect need 12's why; for_part map decision 3."
+   "from_today": "Split out of know-the-limits/limits.schema.json (parties, user_requirements). goals is dropped: which part serves a need is held once, in parts.serves. A need a duty places is now a commitment, in commitments; uses_up points to available or team-available. Clade's own needs have been in clade/clade/needs.json since build step 1, in today's form: today's 146 with every party, need and rewording approved since (party 4 Administrators and party 5 Legal and compliance, party 5 also on needs 16, 35, 36, 60, 61, 62, 69 and 109; needs 153 to 168 and 170 to 184; 104 reworded), so 177 in all, reshaped there to this record at build step 4. Required by: parties need 12; user_requirements goal 39; category need 14; measure need 32; serves the rank of measures (need 42); risks each step's level and checks (rules); effect need 12's why; for_part map decision 3."
   },
   {
    "id": "duties",
@@ -70704,11 +70704,11 @@
   {
    "question": "Build step 4 counted 146 needs with needs 153 to 165, and goal.json held nothing for the intended things and cases Clade's own proof points to.",
    "options": [
-    "Carry every need, party, goal and rewording new-needs.json holds as approved (169 needs), and goal.json's intended and cases_in_use from g1-goal-entries.json",
+    "Carry every need, party, goal and rewording approved since today's limits (169 needs then; 177 now, in clade/clade/needs.json since build step 1), and goal.json's intended and cases_in_use from g1-goal-entries.json",
     "Keep the count as it was"
    ],
    "recommendation": "As the first option",
-   "why": "Needs 166 to 176 were approved since (new-needs.json); every pointer points to something (build step 3); say a thing once: new-needs.json and g1-goal-entries.json hold them, and the step only carries them. Build step 9's count of needs found again moves with it.",
+   "why": "Needs 166 to 176 were approved since; every pointer points to something (build step 3); say a thing once: clade/clade/needs.json and g1-goal-entries.json hold them, and the step only reshapes and carries them. Build step 9's count of needs found again moves with it.",
    "settled": {
     "answer": "Settled in this build, not asked: as the first option.",
     "on": "12 Dec"
@@ -71274,9 +71274,9 @@
   },
   {
    "order": 4,
-   "builds": "Clade's own goal records in clade/clade/: goal 1's words and goal, g1-goal-entries.json's intended and cases in use; available; needs (limits.json's 146 and new-needs.json's approved: 169, parties 4, 5); parts (goals with none under them); proof (g1-proof.json); amounts 1 to 14 to team-available.",
-   "how": "By hand: a migration run once; Evren decides it in the pane as one group. Every need, party, goal and rewording new-needs.json holds as approved is carried from it as it stands, never retyped, as are g1-goal-entries.json's intended and cases in use, which the proof points to.",
-   "proves": "run-the-checks passes on clade/clade/, proof included, each id it names found; nothing of today's lost, counted against today's files and new-needs.json: 174 needs, reworded ones in new words, parties 4, 5 on its eight, goal 188, each goal and kept answer; EvrenKissane/loop not carried (need 150).",
+   "builds": "In clade/clade/: goal 1's words and goal, g1-goal-entries.json's intended and cases in use; available; needs (in needs.json since step 1 in today's form, reshaped to this record: 177, parties 1 to 5); parts (goals with none below); proof (in proof.json since step 1); amounts 1-14 to team-available.",
+   "how": "By hand: a migration run once; Evren decides it in the pane as one group. needs.json is reshaped in place, each need kept in its words, never retyped; goal 188 is carried from the switch stage's words, and g1-goal-entries.json's intended and cases in use, which the proof points to, as they stand.",
+   "proves": "run-the-checks passes on clade/clade/, proof included, each id it names found; nothing lost, counted against today's files and step 1's needs.json: 177 needs as worded, parties 1 to 5, party 5 on its eight, goal 188, each goal and kept answer; EvrenKissane/loop not carried (need 150).",
    "uses": [
     "run-the-checks",
     "check-a-record",
@@ -71335,7 +71335,7 @@
    "order": 9,
    "builds": "Knowing the limits: what-is-available with team-available; the needs page; the pages naming the sources, identifying a reference, placing the goal, stating duties and setting commitments; resolve-an-address, then fetch-a-source behind its address check; parse-a-source; both libraries.",
    "how": "By hand from knowing the limits in this design; Evren decides each change in the pane. The exchange is built here too, since a team's goal reads the shared library through it; step 14 proves the rest of it.",
-   "proves": "On the two goals, available, needs, complies-with and commitments pass check-a-record, seen by their person; each parser and resolver proven on real cases, each parser on each bad thing known for its type; a cited document read; a team's own reading wins; Clade's needs found again match the 169.",
+   "proves": "On the two goals, available, needs, complies-with and commitments pass check-a-record, seen by their person; each parser and resolver proven on real cases, each parser on each bad thing known for its type; a cited document read; a team's own reading wins; Clade's needs found again match the 177.",
    "uses": [
     "what-is-available",
     "resolve-an-address",
@@ -71522,10 +71522,10 @@
   {
    "moment": "1 · Clade's own goal records moved",
    "you": "Approves the move as one group.",
-   "agent": "Runs a migration it wrote once outside the repository, moving Clade's goal, needs and parts into its goal folder; hands the result in through the connector; counts them: none lost.",
+   "agent": "Runs a migration it wrote once outside the repository, moving Clade's goal and parts into its goal folder and reshaping its needs; hands the result in through the connector; counts them: none lost.",
    "clade": "In clade-api: check-a-record on every moved record, the decision pane, and keep-a-record committing through the hook.",
-   "kept": "words, goal, available, team-available, needs, parts: carried over; reviews: his yes",
-   "you_see": "Decision pane: the moved records as one group; 146 needs carried, none lost; two reworded; thirteen added; two new parties, Legal also on eight."
+   "kept": "words, goal, available, team-available, parts: carried over; needs: reshaped in place; reviews: his yes",
+   "you_see": "Decision pane: the moved records as one group; 177 needs reshaped in place, none lost; parties 1 to 5, Legal also on eight."
   },
   {
    "moment": "1 · From step 5, each session finds the next step",
