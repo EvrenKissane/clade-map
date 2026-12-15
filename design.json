@@ -700,7 +700,7 @@
   },
   {
    "id": "guard-the-ways",
-   "does": "Works out each need's level from its risks and duties by the severity table in force (the goal's, else the team's, else Clade's); each step's level across every part's way: the highest of what it serves and of every later step that acts on what it makes, never of one that only copies it, unchanged, into what a model is sent, which check-before-sending checks just before it goes; and each check the rules in force require that a step lacks, placing each as the standard step its rule names; for each risk, the first protection its level's demands list that the way allows, its test pointing back at the risk and run when they say; works out each part's risks, their harm and how often each happened. At setting-the-proof's draw-the-proofs, it draws from these each part's proofs, one for each thing the part serves, and each step's, its cases one for each way on and one for each bad thing known for its kind, each checked by a tool.",
+   "does": "Works out each need's level from its risks and duties by the severity table in force (the goal's, else the team's, else Clade's); each part's and way's level, the highest of the needs it serves; each step's level across every part's way: the highest of what it serves and of every later step that acts on what it makes, never of one that only copies it, unchanged, into what a model is sent, which check-before-sending checks just before it goes; and each check the rules in force require that a step lacks, placing each as the standard step its rule names; for each risk, the first protection its level's demands list that the way allows, its test pointing back at the risk and run when they say; works out each part's risks, their harm and how often each happened. At setting-the-proof's draw-the-proofs, it draws from these each part's proofs, one for each thing the part serves, and each step's, its cases one for each way on and one for each bad thing known for its kind, each checked by a tool.",
    "refuses": [
     "a way outside its form, kept as something broken"
    ],
@@ -789,7 +789,7 @@
   },
   {
    "id": "prove-the-goal",
-   "does": "Names each proof entry's evidence in each case, deciding what a rule can (no run, a command's result, one part's judged values, the person's pick in their review), giving none to an entry whose part is not reached, so the verdict counts it open; checks each verdict rests on evidence there, a contract's or governance document's only on its approval at see-the-duties at the Git mark it has now, and each duty is met only once, for each role someone holds (what-applies), each commitment answering it is made and proven; works out whether the goal is reached, every measured benefit's miss put right as the noticed items show, and what is open. At switching over, decides again only the entries the parts carrying records over serve (parts.carries_over), on their newest real run, every other entry standing as it is.",
+   "does": "Names each proof entry's evidence in each case, deciding what a rule can (no run, a command's result, one part's judged values, the person's pick in their review), giving none to an entry whose part is not reached, so the verdict counts it open; checks each verdict rests on evidence there, a contract's or governance document's only on its approval at see-the-duties at the Git mark it has now, and each duty is met only once, for each role someone holds (what-applies), each commitment answering it is made and proven; works out whether each need is good enough and whether the goal is reached, every measured benefit's miss put right as the noticed items show, and what is open. At switching over, decides again only the entries the parts carrying records over serve (parts.carries_over), on their newest real run, every other entry standing as it is.",
    "refuses": [
     "a proof changed after the first run, to set it again",
     "a verdict resting on evidence that is not there"
@@ -1674,7 +1674,7 @@
   },
   {
    "id": "needs",
-   "holds": "Each party the goal touches and each thing it needs, with each good thing meeting it brings, what is true once it is gained and its measure where it has one, and every way it could be missed with the facts its level follows from.",
+   "holds": "Each party the goal touches and each thing it needs, with each good thing meeting it brings, what is true once it is gained and its measure where it has one, and every way it could be missed or harm it could cause, with the facts its level follows from and what guards it.",
    "lives_in": "app-repository",
    "lasts": "a goal",
    "fields": [
@@ -1726,7 +1726,7 @@
       {
        "name": "for_part",
        "type": "pointer",
-       "holds": "The id of the part it was added for, where that part was too big for one way or needed needs the goal lacked; kept once the part is split, so where the need came from can be traced.",
+       "holds": "The id of the part it was added for, where that part was too big for one way, needed needs the goal lacked, or showed a good or bad thing no need holds; kept once the part is split, so where the need came from can be traced.",
        "required": false,
        "absent_means": "A need of the goal as a whole, not added for one part.",
        "points_to": "parts:parts.id"
@@ -1747,7 +1747,7 @@
       {
        "name": "benefits",
        "type": "list of records",
-       "holds": "Each good thing meeting the need brings, at least one, each with its own proof as each risk has; where two conflict, the part's bar decides by rank.",
+       "holds": "Each good thing meeting the need brings, at least one, two where one could hold and the other fail, each with its own proof; its test is its true_when, checked at each readiness level, closer to real use each time, good enough at 6, trusted at 7; where two conflict, the part's bar decides by rank.",
        "required": true,
        "fields": [
         {
@@ -1814,7 +1814,7 @@
       {
        "name": "risks",
        "type": "list of records",
-       "holds": "Each way it could be missed, at least one, with the facts its level is worked out from.",
+       "holds": "Each way it could be missed, at least one: each way a benefit's true_when could fail (not done, done wrong, too late, for the wrong person) and each harm meeting it could cause; two where one could be stopped while the other gets through; with the facts severity works out its level from.",
        "required": true,
        "fields": [
         {
@@ -1828,6 +1828,41 @@
          "type": "text",
          "holds": "What goes wrong, in a few words.",
          "required": true
+        },
+        {
+         "name": "threatens",
+         "type": "pointer",
+         "holds": "The benefit of this need the risk would undo, by its number; null where it is a side effect, a harm meeting the need could cause, not a way a benefit fails. A benefit's level is not kept: it is the highest of the risks naming it, and sets how its true_when is tested, as for a risk at that level.",
+         "required": false,
+         "absent_means": "Not worked out yet: so on all of Clade's risks until build step 9 fills it and makes it required.",
+         "points_to": "benefits.id"
+        },
+        {
+         "name": "guarded_by",
+         "type": "list of records",
+         "holds": "Each guard that stops the risk, at least one: a check every commit must pass, a rule of the checks each kind of step needs, or a decision that makes it impossible by design. A guard is a piece on the nine levels, its planted tests its cases; the risk is proven as far as its guard's level.",
+         "required": false,
+         "absent_means": "Not worked out yet: so on all of Clade's risks until build step 9 fills it and makes it required.",
+         "fields": [
+          {
+           "name": "kind",
+           "type": "text",
+           "holds": "What it points to: check, rule or decision.",
+           "required": true,
+           "choices": [
+            "check",
+            "rule",
+            "decision"
+           ]
+          },
+          {
+           "name": "id",
+           "type": "pointer",
+           "holds": "Its id, among those of its kind: a check by its file as a path, a rule by its number, a decision by its number among the design's decisions.",
+           "required": true,
+           "points_to": "checks:checks.file, rules:rules.id"
+          }
+         ]
         },
         {
          "name": "harms_a_person",
@@ -1858,7 +1893,7 @@
      ]
     }
    ],
-   "from_today": "Split out of know-the-limits/limits.schema.json (parties, user_requirements). goals is dropped: which part serves a need is held once, in parts.serves. A need a duty places is now a commitment, in commitments; uses_up points to available or team-available. Clade's own needs have been in clade/clade/needs.json since build step 1, reshaped there to this record: today's 146 with every party, need and rewording approved since (party 4 Administrators and party 5 Legal and compliance, party 5 also on needs 16, 35, 36, 60, 61, 62, 69 and 109; needs 153 to 168 and 170 to 184; 104 reworded), so 177 in all, each party's cases added at build step 4, once the goal record holds them. Required by: parties need 12; user_requirements goal 39; benefits.measure need 32; benefits.serves the rank of measures (need 42); risks each step's level and checks (rules); benefits.gains need 12's why; for_part map decision 3. benefits, new (decision 155): each good thing meeting a need is a benefit of its own with its own proof, as each risk is, and each risk is numbered within its need; at build step 1 each of Clade's needs had its effect, true_when, measure and serves made its benefit 1 and its risks numbered in list order, and category, goals and duties went. The five wording fixes of 14 Dec (decision 159) are in needs, true_when, measure and harms_a_person."
+   "from_today": "Split out of know-the-limits/limits.schema.json (parties, user_requirements). goals is dropped: which part serves a need is held once, in parts.serves. A need a duty places is now a commitment, in commitments; uses_up points to available or team-available. Clade's own needs have been in clade/clade/needs.json since build step 1, reshaped there to this record: today's 146 with every party, need and rewording approved since (party 4 Administrators and party 5 Legal and compliance, party 5 also on needs 16, 35, 36, 60, 61, 62, 69 and 109; needs 153 to 168 and 170 to 184; 104 reworded), so 177 in all, each party's cases added at build step 4, once the goal record holds them. Required by: parties need 12; user_requirements goal 39; benefits.measure need 32; benefits.serves the rank of measures (need 42); risks each step's level and checks (rules); benefits.gains need 12's why; for_part map decision 3. benefits, new (decision 155): each good thing meeting a need is a benefit of its own with its own proof, as each risk is, and each risk is numbered within its need; at build step 1 each of Clade's needs had its effect, true_when, measure and serves made its benefit 1 and its risks numbered in list order, and category, goals and duties went. The five wording fixes of 14 Dec (decision 159) are in needs, true_when, measure and harms_a_person. Decision 160: the good and bad of what Clade makes are recorded on needs today; parts, steps and ways take their level from the needs they serve, a good or bad thing found at a part that no need holds becomes a need added for it, named in for_part, and duties, commitments and what is available wait on decision 158. threatens, new (decision 161): each risk names the benefit of its need it would undo, or null for a side effect; absent on all 267 of Clade's risks until build step 9 makes it required and fills it. The four rules for writing benefits and risks (decision 161) are in benefits and risks, and decision 160's guard and tests stay in severity's demands. guarded_by, new (decision 162): each risk names each guard that stops it, a check, a rule or a design decision, by kind and id; absent on all 267 of Clade's risks until build step 9 makes it required and fills it. Decision 162's two rules are in threatens and guarded_by: a benefit's level is the highest of the risks that threaten it, and a risk is proven as far as its guard's readiness level."
   },
   {
    "id": "duties",
@@ -10279,7 +10314,7 @@
   {
    "id": "better",
    "name": "Better than the way in use",
-   "means": "On the same cases: whether every bar held, the first measure in the part's order where the two ways differ, by how much, and how often chance alone gives that difference; a way replaces the one in use only by the margin set, chance under 1 in 20.",
+   "means": "Never a level or state of a benefit: two ways compared on the same cases, whether every bar held, the first measure in the part's order where they differ, by how much, and how often chance alone gives that difference; a way replaces the one in use only by replace_by, chance under 1 in 20.",
    "applies_to": "each way of a part",
    "set_in": "proving-a-change",
    "read_by": [
@@ -10397,7 +10432,7 @@
   {
    "id": "readiness-7",
    "name": "Readiness 7: Trusted to run without the person",
-   "means": "Each real run at its current version has a value on each measure; a model piece's last proven_after real runs in a row at its level miss nothing; a tool's or person's cover every case. It lifts the look at each run, and at its code to 1 in 10, not a Maintainer's approval. Not at severe.",
+   "means": "Each real run at its current version has a value on each measure; a model's last proven_after runs in a row miss nothing, never at severe, a miss starting the count again; a tool's or person's cover every case, a tool only for kinds of input it ran on: a new kind is a new case until a run covers it.",
    "applies_to": "each piece",
    "set_in": "proving-each-part",
    "read_by": [
@@ -10442,7 +10477,7 @@
   {
    "id": "goal-reached",
    "name": "Whether the goal is reached",
-   "means": "Reached where every proof entry is met in every case, every measured benefit is measured with each miss put right, and every part is used for real (level 6): worked out by prove-the-goal each time it is asked, with what is still open.",
+   "means": "Worked out by prove-the-goal, never tracked: a need is good enough where every piece serving it is at readiness 6 or above and each benefit's true_when held in real runs; the goal is reached where every need is, every proof entry met in every case, each miss put right and every part used for real.",
    "applies_to": "each goal",
    "set_in": "proving-the-goal",
    "read_by": [
@@ -71145,6 +71180,33 @@
     "answer": "Approved by Evren, 14 Dec: the five wording fixes, in the requirement contract and wherever the design holds the same rule: the needs record's needs, true_when, measure and harms_a_person, the needs check, and each floor naming harm to a person.",
     "on": "14 Dec"
    }
+  },
+  {
+   "question": "Does every thing Clade makes hold the good it brings and the bad it could cause, and how is each conclusion about it reached?",
+   "recommendation": "Every thing Clade makes, a need, goal, part, step or way, holds the good it brings and the bad it could cause, and every conclusion about it comes from structured fields by a written rule, never by feel. A risk's facts give its level by severity, and the level's demands set its guard and tests, as decisions 155 and 156 made. A benefit's true_when is checked at each readiness level, in a place closer to real use each time; good enough is readiness 6, trusted is readiness 7; there is no separate test field: the test is true_when checked at a level. Better is not a level or state of a benefit: it is two good-enough ways compared on their measures, one replacing the other by its margin (compare-ways, bars.replace_by, proving a change). Trust follows who does the piece: a model after its level's proven_after clean real runs in a row, never at severe, a miss starting the count again; a tool or a person once their runs cover every case, and a tool only for the kinds of input it has run on: a new kind of input is a new case until a run covers it. A need's being good enough is worked out, never tracked: a need is good enough when every piece serving it stands at readiness 6 or above and each of its benefits' true_when held in real runs. It is recorded on needs today; parts, steps and ways take their level from the needs they serve, and a good or bad thing found at a part that no need holds becomes a need added for that part (for_part); duties, commitments and what is available wait on open decision 158. Carried into needs' benefits, risks, for_part and from_today, the measures better, readiness-7 and goal-reached, and the tools guard-the-ways and prove-the-goal.",
+   "why": "A conclusion drawn from structured fields by a written rule comes out the same for every person and model, and anyone can check it; one drawn by feel cannot be checked.",
+   "settled": {
+    "answer": "Yes (Evren, 14 Dec).",
+    "on": "14 Dec"
+   }
+  },
+  {
+   "question": "How does a risk say which benefit of its need it would undo, and how are a need's benefits and risks found and split?",
+   "recommendation": "A new field on each risk, threatens: the id of the benefit of the same need this risk would undo, or null where it is a side effect of meeting the need rather than a way a benefit fails. It may be left out, meaning not yet worked out, and is left out on all 267 of Clade's risks now. Four rules for writing benefits and risks: two benefits where one could hold while the other fails; risks are found from each benefit, each way its true_when could fail: not done, done wrong, too late, or for the wrong person; risks also hold each harm meeting the need could cause, a side effect, with threatens null; two risks where one could be stopped while the other gets through. Build step 9 makes threatens required, fills it on every one of Clade's needs and adds any benefit or side-effect risk the rules find, each shown to Evren as a change. Carried into the needs contract, the needs record's benefits, risks and threatens, and build step 9.",
+   "why": "A risk tied to the benefit it would undo shows what each guard protects and which benefit has no risk found yet; the four rules make each benefit and each risk one thing that can be proven or guarded on its own.",
+   "settled": {
+    "answer": "Yes (Evren, 14 Dec).",
+    "on": "14 Dec"
+   }
+  },
+  {
+   "question": "How much does a benefit matter, how far is a risk proven, and how does a risk name what guards it?",
+   "recommendation": "Two rules and one field. How much a benefit matters is not kept as facts of its own: it is the highest severity of the risks that threaten it, through each risk's threatens, and that level sets how its true_when is tested, by the same demands as a risk at that level; if a central benefit ranks low, the facts on its risks are understated, and the fix is there. How far a risk is proven is the readiness level of its guard: the check, rule or design that stops it. A guard is a piece, so it climbs the same nine levels, its planted tests being its cases; one guard may guard several risks, each taking its level. A new field on each risk, guarded_by, after threatens: each guard that stops it, at least one, by kind and id: a check every commit must pass, by its file; a rule of the checks each kind of step needs, by its number; or a design decision that makes the risk impossible, by its number among the decisions. It may be left out, meaning not yet worked out, and is left out on all 267 of Clade's risks now. Build step 9 also makes guarded_by required and fills it on every one of Clade's needs, with threatens; its how is at its length limit, so this decision carries it. Carried into the needs contract's description, benefits and guarded_by, and the needs record's holds, threatens, guarded_by and from_today.",
+   "why": "A thing is worked in this order: its condition (a benefit's true_when, or what a risk misses), how much it matters, the proof plan its level sets, then the build, the evidence, and how far it is proven. Drawing a benefit's level from its risks and a risk's proof from its guard's level keeps how much it matters and how far it is proven each worked out from fields by a written rule, never kept twice or judged by feel.",
+   "settled": {
+    "answer": "Yes (Evren, 14 Dec).",
+    "on": "14 Dec"
+   }
   }
  ],
  "repository": {
@@ -71623,7 +71685,7 @@
   {
    "order": 9,
    "builds": "Knowing the limits: what-is-available with team-available; the needs page; the pages naming the sources, identifying a reference, placing the goal, stating duties and setting commitments; resolve-an-address, then fetch-a-source behind its address check; parse-a-source; both libraries.",
-   "how": "By hand from knowing the limits in this design; Evren decides each change in the pane. The exchange is built here too, since a team's goal reads the shared library through it; step 14 proves the rest of it.",
+   "how": "By hand from knowing the limits in this design: threatens required and filled on Clade's needs, adding each benefit or side-effect risk the rules find; Evren decides each change in the pane. The exchange is built here too, a team's goal reading the shared library through it; step 14 proves the rest.",
    "proves": "On the two goals, available, needs, complies-with and commitments pass check-a-record, seen by their person; each parser and resolver proven on real cases, each parser on each bad thing known for its type; a cited document read; a team's own reading wins; Clade's needs found again match the 177.",
    "uses": [
     "what-is-available",
