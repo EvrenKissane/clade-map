@@ -607,7 +607,7 @@
   },
   {
    "id": "check-a-record",
-   "does": "Checks one record against its contract and each rule across records written for it as a check (every thing intended, need and commitment served by a part; each duty's words in its parts at their stamps, each part its own parts refer to in a source held among them, every part with a force cue covered, each role and situation in the source's own; each applying duty and role with a commitment at the duty's current stamp; each document's linked sections real headings, its quotes exact; a meaning traced to an answer; a number beside each vague word plain-words lists; a problem for Clade holding no phrase of five words or more, id, path or name from the goal's records; each unreached part's draws within what is left of each amount that runs out, the goal's or the team's; where a step was to change only some items, every other as committed before; each part a change touches with cases in the proof, and its runs, at each one's last cost, within what is left of the cost limit); for a proposal, also the design it sits in: everything it names is there, a way in reaches every step, every read is written before it, and each thing intended, need and commitment it must make true has a step that makes it true; for a team's or goal's settings, severity or rules, each value in range, K at severe not below serious, and none past a floor settings' contract names; hands back a pass, with what its rules work out, or each break, and where every break left is a limit passed, how far over each.",
+   "does": "Checks one record against its contract and each rule across records written for it as a check (every thing intended, need and commitment served by a part; each duty's words in its parts at their stamps, each part its own parts refer to in a source held among them, every part with a force cue covered, each role and situation in the source's own; each applying duty and role with a commitment at the duty's current stamp; each document's linked sections real headings, its quotes exact; a meaning traced to an answer; a number beside each vague word plain-words lists; a problem for Clade holding no phrase of five words or more, id, path or name from the goal's records; each unreached part's draws within what is left of each amount that runs out, the goal's or the team's; where a step was to change only some items, every other as committed before; each part a change touches with cases in the proof, and its runs, at each one's last cost, within what is left of the cost limit); for a proposal, also the design it sits in: everything it names is there, a way in reaches every step, every read is written before it, and each thing intended, need and commitment it must make true has a step that makes it true; for a team's or goal's settings, severity or rules, each value in range, proven_after at severe not below serious, and none past a floor settings' contract names; hands back a pass, with what its rules work out, or each break, and where each break left is a limit passed, how far over.",
    "refuses": [
     "a record whose contract it cannot find"
    ],
@@ -670,7 +670,7 @@
   },
   {
    "id": "set-the-bars",
-   "does": "Draws each part's bar from what it serves and what is across parts, by its written rule: one measure for each thing intended, need and commitment, and cost, minutes and the person's minutes for every part, each with its bar, gain to replace and rank in the order settings give (the goal's, else the team's, else Clade's: quality, then the person's time, then cost, then speed), keeping each value a person set in settings.bars.",
+   "does": "Draws each part's bar from what it serves and what is across parts, by its written rule: one measure for each thing intended, benefit of a need and commitment, and cost, minutes and the person's minutes for every part, each with its bar, gain to replace and rank in the order settings give (the goal's, else the team's, else Clade's: quality, then the person's time, then cost, then speed), keeping each value a person set in settings.bars.",
    "refuses": [
     "a setting out of its range, back to the person with why",
     "a part that serves nothing, kept as something broken"
@@ -700,7 +700,7 @@
   },
   {
    "id": "guard-the-ways",
-   "does": "Works out each need's level from its risks and duties by the severity table in force (the goal's, else the team's, else Clade's); each step's level across every part's way: the highest of what it serves and of every later step that acts on what it makes, never of one that only copies it, unchanged, into what a model is sent, which check-before-sending checks just before it goes; and each check the rules in force require that a step lacks, placing each as the standard step its rule names; works out each part's risks, their harm and how often each happened. At setting-the-proof's draw-the-proofs, it draws from these each part's proofs, one for each thing the part serves, and each step's, its cases one for each way on and one for each bad thing known for its kind, each checked by a tool.",
+   "does": "Works out each need's level from its risks and duties by the severity table in force (the goal's, else the team's, else Clade's); each step's level across every part's way: the highest of what it serves and of every later step that acts on what it makes, never of one that only copies it, unchanged, into what a model is sent, which check-before-sending checks just before it goes; and each check the rules in force require that a step lacks, placing each as the standard step its rule names; for each risk, the first protection its level's demands list that the way allows, its test pointing back at the risk and run when they say; works out each part's risks, their harm and how often each happened. At setting-the-proof's draw-the-proofs, it draws from these each part's proofs, one for each thing the part serves, and each step's, its cases one for each way on and one for each bad thing known for its kind, each checked by a tool.",
    "refuses": [
     "a way outside its form, kept as something broken"
    ],
@@ -776,7 +776,7 @@
   },
   {
    "id": "readiness",
-   "does": "Works out each piece's level of the nine from the runs, ways, bars, proof, evidence, noticed items, reviews and rules by its written rule, with proven_by, and K by level, from settings in force; a changed piece starts again from level 2, or at 5 once a copy runs it on every case, keeping 7 only where it met every bar on all the old way's real cases; each part's (its lowest critical piece's), each goal's and each workflow's; the gate each part stands at, whether the runs it allows fit what is left of the part's expected cost and the cost limit, what keeps it from the next level, what crossed level 7 either way; whether a person must approve a change (severe, rule 7; its maker below 7, rule 6; a pin move; a change to Clade, moving the hosted API included, at every level, since trust lifts only the look at each run, never a Maintainer's approval of a change to Clade; a setting or answer a person changed; a rerun stage's own decision; else no one), who approves being the person's part's one rule; and whether code must be seen: any code a piece below 7 adds or changes, never Clade's own a pin move brings, comes to a Developer, beside what it replaces, before it takes effect, and once the piece is trusted, 1 of its code changes in 10. Counts each parser's types in its library's sources.parsers: a wrong part sets its type back to 0; trusted once right reaches needed, the person checking only until the judge has agreed with them as often.",
+   "does": "Works out each piece's level of the nine from the runs, ways, bars, proof, evidence, noticed items, reviews and rules by its written rule, with the clean runs in a row severity's proven_after gives each level, from the severity in force; a changed piece starts again from level 2, or at 5 once a copy runs it on every case, keeping 7 only where it met every bar on all the old way's real cases; each part's (its lowest critical piece's), each goal's and each workflow's; the gate each part stands at, whether the runs it allows fit what is left of the part's expected cost and the cost limit, what keeps it from the next level, what crossed level 7 either way; whether a person must approve a change (severe, rule 7; its maker below 7, rule 6; a pin move; a change to Clade, moving the hosted API included, at every level, since trust lifts only the look at each run, never a Maintainer's approval of a change to Clade; a setting or answer a person changed; a rerun stage's own decision; else no one), who approves being the person's part's one rule; and whether code must be seen: any code a piece below 7 adds or changes, never Clade's own a pin move brings, comes to a Developer, beside what it replaces, before it takes effect, and once the piece is trusted, 1 of its code changes in 10. Counts each parser's types in its library's sources.parsers: a wrong part sets its type back to 0; trusted once right reaches needed, the person checking only until the judge has agreed with them as often.",
    "refuses": [
     "a record outside its form, kept as something broken"
    ],
@@ -789,7 +789,7 @@
   },
   {
    "id": "prove-the-goal",
-   "does": "Names each proof entry's evidence in each case, deciding what a rule can (no run, a command's result, one part's judged values, the person's pick in their review), giving none to an entry whose part is not reached, so the verdict counts it open; checks each verdict rests on evidence there, a contract's or governance document's only on its approval at see-the-duties at the Git mark it has now, and each duty is met only once, for each role someone holds (what-applies), each commitment answering it is made and proven; works out whether the goal is reached, every measured need's miss put right as the noticed items show, and what is open. At switching over, decides again only the entries the parts carrying records over serve (parts.carries_over), on their newest real run, every other entry standing as it is.",
+   "does": "Names each proof entry's evidence in each case, deciding what a rule can (no run, a command's result, one part's judged values, the person's pick in their review), giving none to an entry whose part is not reached, so the verdict counts it open; checks each verdict rests on evidence there, a contract's or governance document's only on its approval at see-the-duties at the Git mark it has now, and each duty is met only once, for each role someone holds (what-applies), each commitment answering it is made and proven; works out whether the goal is reached, every measured benefit's miss put right as the noticed items show, and what is open. At switching over, decides again only the entries the parts carrying records over serve (parts.carries_over), on their newest real run, every other entry standing as it is.",
    "refuses": [
     "a proof changed after the first run, to set it again",
     "a verdict resting on evidence that is not there"
@@ -906,12 +906,12 @@
     "Where everyone it could go to has passed it, no one on the team knows: no one is called, only the step that asked waits, with what rests on it, and the view shows it to the goal's people.",
     "A decision of knowing what it must comply with's see-the-duties (a goal's sources, duties and commitments, with each contract, governance document and contract template they hold) → someone holding Legal and compliance, which every team has from its setup on; a step of that stage needing what only they reach, such as a contract kept for them alone, waits only for the session of one of them.",
     "One whose kind team-kept's ask_first names a teammate for → that teammate.",
-    "An ask or decision of a step below severe that settings.learned names a model for → that model first, at answer-as-they-would: in shadow, its answer kept unseen in its run and the item routed by these rules, until it has agreed with the person's own answers to that step the last K times in a row (settings' one_in.k for the step's level); then in their place, by no one's login, checked as theirs, unless it hands the item back as unlike what it learned from. Never a step at severe, nor an approval a severe step waits on (rule 9).",
+    "An ask or decision of a step below severe that settings.learned names a model for → that model first, at answer-as-they-would: in shadow, its answer kept unseen in its run and the item routed by these rules, until it has agreed with the person's own answers to that step the last K times in a row (K severity's proven_after for the step's level); then in their place, by no one's login, checked as theirs, unless it hands the item back as unlike what it learned from. Never a step at severe, nor an approval a severe step waits on (rule 9).",
     "Clade's own goal → a Maintainer.",
     "An ask or decision of no goal → an Administrator.",
     "Else the goal's words.by.",
     "A decision on code (code a piece below readiness 7 added or changed, a trusted piece's change drawn for sampling, or a file of kind tool, check or environment) goes only to a Developer: the one the rule gives where they are one, else another Developer who can reach the repository; with none, it waits for one, as keeping-watch's daily look notices.",
-    "A model learning a person's step takes it one kind at a time (decision 105): an ask's or decision's kind is worked out from its records, for code from each file's ending and the workflow that made the change, never guessed from a folder; K agreements in a row at the step's level pass that kind alone to it, a severe step staying the person's; a correction sets that kind's count back to 0.",
+    "A model learning a person's step takes it one kind at a time (decision 105): an ask's or decision's kind is worked out from its records, for code from each file's ending and the workflow that made the change, never guessed from a folder; as many agreements in a row as severity's proven_after gives the step's level pass that kind alone to it, a severe step staying the person's; a correction sets that kind's count back to 0.",
     "Settling by the weights and rules (decision 106), from asks.weighed alone: an option breaking a rule of any level is dropped; a choice where one option is as good or better on every weight is settled (every weight); where options trade, the weight first in the order of the lowest level that ranks both settles it, the person's over the goal's, the team's and Clade's; what is left, a clash of rules, an unrated weight or a trade no level ranks, is grouped by the trade it hinges on.",
     "Only the trade with the biggest pile is asked, as one question about settings:order holding for the level it is asked at, its asks.settles naming the pile, which waits on it, a tie going to the pile a step needs soonest; its answer is kept at its level and the rest settled again. Nothing at severe, no task and no free-word question is settled; an undone choice reopens its trade for that step until answered (decision 106).",
     "At a goal's start, the questions state-it hands back on its first pass are shown as one list, each with its guess filled in from the code, records and past answers, whatever the person's way of working, so the start asks once; anything missed is asked when it comes up (decision 108).",
@@ -935,7 +935,7 @@
    "exists": "listed as a label in tools/what-steps-can-use.json; tools/open_every_change.py does it in editor tabs, carried over at build step 1 and used until the decision pane replaces it at build step 2",
    "place": "clade-api",
    "rules": [
-    "A change with any file of a kind no model has earned goes to a Developer whole: those files first and open, the rest folded with the learned model's one-line answer and why. A Developer correcting a folded file sets that kind's count back to 0, so its files come open again until the model agrees K times in a row (decision 105)."
+    "A change with any file of a kind no model has earned goes to a Developer whole: those files first and open, the rest folded with the learned model's one-line answer and why. A Developer correcting a folded file sets that kind's count back to 0, so its files come open again until the model agrees as many times in a row as severity's proven_after gives its level (decision 105)."
    ]
   },
   {
@@ -1286,7 +1286,7 @@
     {
      "name": "cases_in_use",
      "type": "list of records",
-     "holds": "Each case the goal will meet in use, at least one: what the proof stands for and the watch compares real runs against.",
+     "holds": "Each case the goal meets in use, at least one, for proof and watch: its own case only where passing in another does not show it passes here, as who meets the goal, what they start from or what they do with it changes what Clade must do; never a risk, a place Clade runs or one need's condition.",
      "required": true,
      "fields": [
       {
@@ -1381,7 +1381,7 @@
      ]
     }
    ],
-   "from_today": "state-the-goal/goal.schema.json, changed: adds solves (need 8), intended.from in place of said (need 28), intended.measure (need 29), meanings.from (need 27). Required by: goal, problem, solved_when goal 2; kind need 30; intended goal 59; cases_in_use goal 62 and the watch (need 69). replaces, new: the application in use a rebuilt one takes over from, its repository and live place, so nothing of the new one deploys there before switching over (decision 79, need 167). replaces.seen, new: the run in which Clade looked at the application the goal replaces, screen by screen, in a closed room on test data, never its live place (decision 99)."
+   "from_today": "state-the-goal/goal.schema.json, changed: adds solves (need 8), intended.from in place of said (need 28), intended.measure (need 29), meanings.from (need 27). Required by: goal, problem, solved_when goal 2; kind need 30; intended goal 59; cases_in_use goal 62 and the watch (need 69). replaces, new: the application in use a rebuilt one takes over from, its repository and live place, so nothing of the new one deploys there before switching over (decision 79, need 167). replaces.seen, new: the run in which Clade looked at the application the goal replaces, screen by screen, in a closed room on test data, never its live place (decision 99). cases_in_use, what a case is (decision 157): a case of its own only where passing in another does not show it passes here; a risk, a place Clade runs or one need's condition never is. Clade's own goal has three: its Maintainers building Clade, Altio's team rebuilding Altio Platform, and Altio's team making Open Altio."
   },
   {
    "id": "available",
@@ -1674,7 +1674,7 @@
   },
   {
    "id": "needs",
-   "holds": "Each party the goal touches and each thing it needs, with why, what is true once met, its measure where it has one, and every way it could be missed with the facts its level follows from.",
+   "holds": "Each party the goal touches and each thing it needs, with each good thing meeting it brings, what is true once it is gained and its measure where it has one, and every way it could be missed with the facts its level follows from.",
    "lives_in": "app-repository",
    "lasts": "a goal",
    "fields": [
@@ -1741,61 +1741,74 @@
       {
        "name": "needs",
        "type": "text",
-       "holds": "What the party needs, in one sentence starting with To: one need, never how it is met. It stands on its own: it names what it is about, and never leans on another line or on how anything else is handled, as 'bind it as a law's duties do' would.",
+       "holds": "What the party needs, in one sentence starting with To: one need, never how it is met. It stands on its own, naming what it is about, never leaning on another line. Two needs joined by and are two requirements, but a list of kinds, such as each law, standard and agreement, is one.",
        "required": true
       },
       {
-       "name": "true_when",
-       "type": "text",
-       "holds": "What anyone can check is true once it is met, in one sentence that stands on its own, never leaning on the need's words, another line or how anything else is handled, with its number where it has one and never a word such as quickly without one.",
-       "required": true
-      },
-      {
-       "name": "effect",
-       "type": "text",
-       "holds": "What meeting it most likely brings about, in one plain sentence.",
-       "required": true
-      },
-      {
-       "name": "measure",
-       "type": "record",
-       "holds": "The bar each run is measured against, as true_when states it.",
-       "required": false,
-       "absent_means": "Steps make the need true in each run, so it has no number.",
+       "name": "benefits",
+       "type": "list of records",
+       "holds": "Each good thing meeting the need brings, at least one, each with its own proof as each risk has; where two conflict, the part's bar decides by rank.",
+       "required": true,
        "fields": [
         {
-         "name": "amount",
+         "name": "id",
          "type": "number",
-         "holds": "How much, as a number.",
+         "holds": "Its number within the need, given once and kept for good.",
          "required": true
         },
         {
-         "name": "unit",
+         "name": "gains",
          "type": "text",
-         "holds": "The unit of the amount, in a few words, such as minutes or dollars.",
+         "holds": "What the party gains, in one plain sentence.",
          "required": true
         },
         {
-         "name": "bound",
+         "name": "true_when",
          "type": "text",
-         "holds": "Whether the amount is the most a run may reach or the least.",
+         "holds": "What anyone can check is true once it is gained, in one sentence that stands on its own, never leaning on the need's words, another line or how anything else is handled, with its measure's amount written in it where it has a measure, and never a word such as quickly without a number.",
+         "required": true
+        },
+        {
+         "name": "measure",
+         "type": "record",
+         "holds": "The bar each run is measured against, as true_when states it; null where the benefit is simply met or not, with no number.",
+         "required": true,
+         "fields": [
+          {
+           "name": "amount",
+           "type": "number",
+           "holds": "How much, as a number.",
+           "required": true
+          },
+          {
+           "name": "unit",
+           "type": "text",
+           "holds": "The unit of the amount, in a few words, such as minutes or dollars.",
+           "required": true
+          },
+          {
+           "name": "bound",
+           "type": "text",
+           "holds": "Whether the amount is the most a run may reach or the least.",
+           "required": true,
+           "choices": [
+            "at most",
+            "at least"
+           ]
+          }
+         ]
+        },
+        {
+         "name": "serves",
+         "type": "list of text",
+         "holds": "What this gain makes reaching goals: faster, better or cheaper, at least one.",
          "required": true,
          "choices": [
-          "at most",
-          "at least"
+          "speed",
+          "quality",
+          "cost"
          ]
         }
-       ]
-      },
-      {
-       "name": "serves",
-       "type": "list of text",
-       "holds": "What meeting it makes reaching goals: faster, better or cheaper.",
-       "required": true,
-       "choices": [
-        "speed",
-        "quality",
-        "cost"
        ]
       },
       {
@@ -1805,6 +1818,12 @@
        "required": true,
        "fields": [
         {
+         "name": "id",
+         "type": "number",
+         "holds": "Its number within the need, given once and kept for good.",
+         "required": true
+        },
+        {
          "name": "misses",
          "type": "text",
          "holds": "What goes wrong, in a few words.",
@@ -1813,7 +1832,7 @@
         {
          "name": "harms_a_person",
          "type": "true or false",
-         "holds": "Whether an uncaught miss would hurt someone's health, safety or wellbeing.",
+         "holds": "Whether an uncaught miss would harm a person's health, safety, privacy or legal rights.",
          "required": true
         },
         {
@@ -1839,7 +1858,7 @@
      ]
     }
    ],
-   "from_today": "Split out of know-the-limits/limits.schema.json (parties, user_requirements). goals is dropped: which part serves a need is held once, in parts.serves. A need a duty places is now a commitment, in commitments; uses_up points to available or team-available. Clade's own needs have been in clade/clade/needs.json since build step 1, in today's form: today's 146 with every party, need and rewording approved since (party 4 Administrators and party 5 Legal and compliance, party 5 also on needs 16, 35, 36, 60, 61, 62, 69 and 109; needs 153 to 168 and 170 to 184; 104 reworded), so 177 in all, reshaped there to this record at build step 4. Required by: parties need 12; user_requirements goal 39; category need 14; measure need 32; serves the rank of measures (need 42); risks each step's level and checks (rules); effect need 12's why; for_part map decision 3."
+   "from_today": "Split out of know-the-limits/limits.schema.json (parties, user_requirements). goals is dropped: which part serves a need is held once, in parts.serves. A need a duty places is now a commitment, in commitments; uses_up points to available or team-available. Clade's own needs have been in clade/clade/needs.json since build step 1, reshaped there to this record: today's 146 with every party, need and rewording approved since (party 4 Administrators and party 5 Legal and compliance, party 5 also on needs 16, 35, 36, 60, 61, 62, 69 and 109; needs 153 to 168 and 170 to 184; 104 reworded), so 177 in all, each party's cases added at build step 4, once the goal record holds them. Required by: parties need 12; user_requirements goal 39; benefits.measure need 32; benefits.serves the rank of measures (need 42); risks each step's level and checks (rules); benefits.gains need 12's why; for_part map decision 3. benefits, new (decision 155): each good thing meeting a need is a benefit of its own with its own proof, as each risk is, and each risk is numbered within its need; at build step 1 each of Clade's needs had its effect, true_when, measure and serves made its benefit 1 and its risks numbered in list order, and category, goals and duties went. The five wording fixes of 14 Dec (decision 159) are in needs, true_when, measure and harms_a_person."
   },
   {
    "id": "duties",
@@ -2097,7 +2116,7 @@
   },
   {
    "id": "proof",
-   "holds": "Before any work: for each case met in use, the case tried to stand for it; for each thing intended, need (a measured one beyond its measure) and commitment, what evidence would show it met, in which cases, and who or what checks it; and, once parts are guarded, each part's and step's proof.",
+   "holds": "Before any work: for each case met in use, the case tried to stand for it; for each thing intended, benefit and risk of a need, and commitment, what evidence would show it met, in which cases, and who or what checks it; and, once parts are guarded, each part's and step's proof.",
    "lives_in": "app-repository",
    "lasts": "a goal",
    "fields": [
@@ -2145,7 +2164,7 @@
     {
      "name": "proofs",
      "type": "list of records",
-     "holds": "Each thing to prove, at least one, at the goal's level, each part's and each step's. A need with a measure has none for what its measure measures, its bar against each run being its proof, and one for the rest where its true_when says more.",
+     "holds": "Each thing to prove, at least one, at the goal's level, each part's and each step's. Each benefit of a need has one, a measured one only for what its true_when says beyond its measure; each risk above negligible as many planted as its level demands.",
      "required": true,
      "fields": [
       {
@@ -2157,7 +2176,7 @@
       {
        "name": "proves",
        "type": "record",
-       "holds": "The thing intended, need or commitment it proves: a need with a measure only for what its true_when says beyond its measure.",
+       "holds": "The thing intended, need or commitment it proves; for a need, the one benefit or the one risk it proves, never both.",
        "required": false,
        "absent_means": "A part's proof of the part as a whole, which of already names, so it is not said twice.",
        "fields": [
@@ -2178,6 +2197,22 @@
          "holds": "Its id, among those of its kind.",
          "required": true,
          "points_to": "goal:intended.id, needs:user_requirements.id, commitments:commitments.id"
+        },
+        {
+         "name": "benefit",
+         "type": "pointer",
+         "holds": "For a need, the benefit it proves, by its number within the need: a measured one only for what its true_when says beyond its measure.",
+         "required": false,
+         "absent_means": "It proves a risk of a need, a thing intended or a commitment.",
+         "points_to": "needs:user_requirements.benefits.id"
+        },
+        {
+         "name": "risk",
+         "type": "pointer",
+         "holds": "For a need, the risk it proves by planting it, by its number within the need.",
+         "required": false,
+         "absent_means": "It proves a benefit of a need, a thing intended or a commitment.",
+         "points_to": "needs:user_requirements.risks.id"
         }
        ]
       },
@@ -2252,7 +2287,7 @@
      ]
     }
    ],
-   "from_today": "New: the audit found evidence.json cannot meet its contract while the proof is only set. Takes over would_prove and cases_tried from prove-the-goal/evidence.schema.json, set before the work. Required by: cases goal 62, need 60's risk that a proof is fitted after the work; proofs needs 60, 10; proves, for each commitment, need 62; checked_by and command goal 117 reruns it, and a judge apart from the doer (goal 33). cases.kind: the kind of input each case stands for, by which a rule matches a real run to its case where a tool reads its kind (map decision 42). cases.through_screens, new: a case a person uses through screens is driven by drive-the-screens (decision 74). proofs.level and proofs.of, new (decision 107): proof at every level, the goal's set before any work and agreed by the person, each part's and each step's drawn from its rules once its way is guarded and checked by a tool, a severe step's also agreed by the person."
+   "from_today": "New: the audit found evidence.json cannot meet its contract while the proof is only set. Takes over would_prove and cases_tried from prove-the-goal/evidence.schema.json, set before the work. Required by: cases goal 62, need 60's risk that a proof is fitted after the work; proofs needs 60, 10; proves, for each commitment, need 62; checked_by and command goal 117 reruns it, and a judge apart from the doer (goal 33). cases.kind: the kind of input each case stands for, by which a rule matches a real run to its case where a tool reads its kind (map decision 42). cases.through_screens, new: a case a person uses through screens is driven by drive-the-screens (decision 74). proofs.level and proofs.of, new (decision 107): proof at every level, the goal's set before any work and agreed by the person, each part's and each step's drawn from its rules once its way is guarded and checked by a tool, a severe step's also agreed by the person. proves.benefit and proves.risk, new (decision 155): each proof of a need points at one benefit or one risk, every benefit proven and every risk above negligible planted, as many times as its level's demands say. Clade's own proof is no longer carried in: it is drawn fresh at build step 4 from the reshaped needs, one for each benefit and planted ones for each risk above negligible, as its level's demands say (decision 157)."
   },
   {
    "id": "parts",
@@ -3166,7 +3201,7 @@
       {
        "name": "measures",
        "type": "list of records",
-       "holds": "Each measure of the part, at least one: one for each thing intended, need and commitment it serves or keeps, and cost, minutes and the person's minutes.",
+       "holds": "Each measure of the part, at least one: one for each thing intended, benefit of a need and commitment it serves or keeps, and cost, minutes and the person's minutes.",
        "required": true,
        "fields": [
         {
@@ -3184,7 +3219,7 @@
         {
          "name": "requirement",
          "type": "record",
-         "holds": "The thing intended, need or commitment it comes from.",
+         "holds": "The thing intended, need or commitment it comes from; for a need, also which benefit.",
          "required": false,
          "absent_means": "It is cost, minutes or the person's minutes, which every part has.",
          "fields": [
@@ -3205,6 +3240,14 @@
            "holds": "Its id, among those of its kind.",
            "required": true,
            "points_to": "goal:intended.id, needs:user_requirements.id, commitments:commitments.id"
+          },
+          {
+           "name": "benefit",
+           "type": "pointer",
+           "holds": "For a need, the benefit it measures, by its number within the need.",
+           "required": false,
+           "absent_means": "It comes from a thing intended or a commitment.",
+           "points_to": "needs:user_requirements.benefits.id"
           }
          ]
         },
@@ -3239,7 +3282,7 @@
         {
          "name": "rank",
          "type": "number",
-         "holds": "Which measure decides first where two conflict: 1 comes first.",
+         "holds": "Which measure decides first where two conflict, two benefits of one need among them: 1 comes first.",
          "required": true
         }
        ]
@@ -3247,7 +3290,7 @@
      ]
     }
    ],
-   "from_today": "New, from choose-the-way/ways.schema.json's better: floor becomes bar, by_at_least replace_by, higher_is_better better. Not stored, being worked out: the person's order (rank carries it) and what a part must show to run without them (from the rules at its level). Required by: says need 39; bar needs 40, 41; rank need 42; replace_by need 79; requirement goal 33 proves each thing intended, need and commitment; unit need 40."
+   "from_today": "New, from choose-the-way/ways.schema.json's better: floor becomes bar, by_at_least replace_by, higher_is_better better. Not stored, being worked out: the person's order (rank carries it) and what a part must show to run without them (from the rules at its level). Required by: says need 39; bar needs 40, 41; rank need 42; replace_by need 79; requirement goal 33 proves each thing intended, need and commitment; unit need 40. requirement.benefit, new (decision 155): a measure drawn from a need comes from one of its benefits, and two benefits that conflict are decided by rank."
   },
   {
    "id": "ways",
@@ -6259,7 +6302,7 @@
   },
   {
    "id": "severity",
-   "holds": "The levels of how bad it is to miss a need or a duty, each with the facts about a miss that give it.",
+   "holds": "The levels of how bad it is to miss a need or a duty, each with the facts about a miss that give it and what it demands of how a miss is kept out and tested.",
    "lives_in": "clade-repository",
    "lasts": "Clade",
    "fields": [
@@ -6306,17 +6349,127 @@
          "required": true
         }
        ]
+      },
+      {
+       "name": "demands",
+       "type": "record",
+       "holds": "What a miss at this level demands: how a miss is kept out, how its risks are tried before release and when, who agrees each test, and how many clean runs prove a piece.",
+       "required": true,
+       "fields": [
+        {
+         "name": "protection",
+         "type": "list of text",
+         "holds": "Each way a miss is kept out, best first, in ISO 14971's order of risk control: safe by design, then protective measures, then information for safety; picked when each step is guarded, its test pointing back at the risk, never written in a need.",
+         "required": true
+        },
+        {
+         "name": "planted",
+         "type": "text",
+         "holds": "How its risks are tried before release by planting each miss, in a few words: every way it could come in, each risk once, or none.",
+         "required": true
+        },
+        {
+         "name": "runs_at",
+         "type": "list of text",
+         "holds": "When its tests run, in order: every commit, the hook on the person's machine; every push, CI on three systems; each release, a build step done, from step 16 each new version; in use, each real run in the daily look. A test needing what is off the machine runs at release and in use.",
+         "required": true,
+         "choices": [
+          "every commit",
+          "every push",
+          "each release",
+          "in use"
+         ]
+        },
+        {
+         "name": "test_agreed_by",
+         "type": "text",
+         "holds": "Who agrees each planted test of a risk at this level before it counts as proof; null where none is planted.",
+         "required": true,
+         "choices": [
+          "the person",
+          "a tool"
+         ]
+        },
+        {
+         "name": "proven_after",
+         "type": "number",
+         "holds": "How many clean runs in a row prove a piece at this level, lift a check or trust a parser type, K: no miss in K runs is 95% sure its miss rate is under 3 in K (the rule of three); null where nothing at this level waits to be proven.",
+         "required": true
+        }
+       ]
       }
      ]
     },
     {
      "name": "otherwise",
      "type": "record",
-     "holds": "The level where no condition is met: the least severe.",
-     "required": true
+     "holds": "The level where no condition is met: the least severe, with what it demands.",
+     "required": true,
+     "fields": [
+      {
+       "name": "name",
+       "type": "text",
+       "holds": "The level's name.",
+       "required": true,
+       "choices": [
+        "negligible",
+        "minor",
+        "serious",
+        "severe"
+       ]
+      },
+      {
+       "name": "demands",
+       "type": "record",
+       "holds": "What the least severe level demands: how a miss is kept out, how its risks are tried before release and when, who agrees each test, and how many clean runs prove a piece.",
+       "required": true,
+       "fields": [
+        {
+         "name": "protection",
+         "type": "list of text",
+         "holds": "Each way a miss is kept out, best first, in ISO 14971's order of risk control: safe by design, then protective measures, then information for safety; picked when each step is guarded, its test pointing back at the risk, never written in a need.",
+         "required": true
+        },
+        {
+         "name": "planted",
+         "type": "text",
+         "holds": "How its risks are tried before release by planting each miss, in a few words: every way it could come in, each risk once, or none.",
+         "required": true
+        },
+        {
+         "name": "runs_at",
+         "type": "list of text",
+         "holds": "When its tests run, in order: every commit, the hook on the person's machine; every push, CI on three systems; each release, a build step done, from step 16 each new version; in use, each real run in the daily look. A test needing what is off the machine runs at release and in use.",
+         "required": true,
+         "choices": [
+          "every commit",
+          "every push",
+          "each release",
+          "in use"
+         ]
+        },
+        {
+         "name": "test_agreed_by",
+         "type": "text",
+         "holds": "Who agrees each planted test of a risk at this level before it counts as proof; null where none is planted.",
+         "required": true,
+         "choices": [
+          "the person",
+          "a tool"
+         ]
+        },
+        {
+         "name": "proven_after",
+         "type": "number",
+         "holds": "How many clean runs in a row prove a piece at this level, lift a check or trust a parser type, K: no miss in K runs is 95% sure its miss rate is under 3 in K (the rule of three); null where nothing at this level waits to be proven.",
+         "required": true
+        }
+       ]
+      }
+     ]
     }
    ],
-   "from_today": "know-the-limits/severity.json as it is. Required by: a need's risks give it a level, and the level decides each step's checks (the foundation); the risks are read the narrow way until reviewed (decision 19). For a commitment, force_of_a_duty_it_comes_from is the force of each duty it answers. Clade's is now the default, which a team or a goal may override, each change proven and approved, showing which steps' levels or checks move (Severity per team and per goal, and Every rule that is a choice has a default and can be overridden, 10 Dec). A team keeps its own in its repository for all its goals, a goal in its folder; none may lower a duty a law says must be met, or harm to a person, below severe, nor drop a check that keeps a credential from every model, the goal's places, a yes before anything leaves the team, or a change proven before it takes effect."
+   "from_today": "know-the-limits/severity.json as it is. Required by: a need's risks give it a level, and the level decides each step's checks (the foundation); the risks are read the narrow way until reviewed (decision 19). For a commitment, force_of_a_duty_it_comes_from is the force of each duty it answers. Clade's is now the default, which a team or a goal may override, each change proven and approved, showing which steps' levels or checks move (Severity per team and per goal, and Every rule that is a choice has a default and can be overridden, 10 Dec). A team keeps its own in its repository for all its goals, a goal in its folder; none may lower a duty a law says must be met, or harm to a person's health, safety, privacy or legal rights, below severe, nor drop a check that keeps a credential from every model, the goal's places, a yes before anything leaves the team, or a change proven before it takes effect. demands, new (decision 156): what each level asks of how a miss is kept out, in the order ISO 14971 gives risk control (inherent safety by design first, then protective measures, then information for safety), of how its risks are planted before release and when the tests run, of who agrees each test, and how many clean runs in a row prove a piece. proven_after is K's one home: settings.one_in and proven_by go, and rules.lifts_once_proven alone says whether a check lifts."
   },
   {
    "id": "rules",
@@ -6423,7 +6576,7 @@
       {
        "name": "lifts_once_proven",
        "type": "true or false",
-       "holds": "Whether it no longer applies to a piece once proven: its last proven_by times K runs in a row missing nothing, K from settings.one_in at the piece's level.",
+       "holds": "Whether it no longer applies to a piece once proven: its last runs in a row missing nothing, as many as severity's proven_after gives the piece's level.",
        "required": true
       },
       {
@@ -6435,7 +6588,7 @@
      ]
     }
    ],
-   "from_today": "guard-each-step/rules.json as it is, with a word in rule 6 on when work in a copy is relied on, and that code a model makes is seen by a Developer, by sampling once trusted (decisions); and a word in rule 9: the person's look may sit anywhere before the tool's check, so rules 3 and 9 both hold at severe (findings). Required by: the foundation (a step's level and kind decide its checks), decision 7. Clade's is now the default, which a team or a goal may override, each change proven and approved, showing which steps' levels or checks move (Severity per team and per goal, and Every rule that is a choice has a default and can be overridden, 10 Dec). A team keeps its own in its repository for all its goals, a goal in its folder; none may lower a duty a law says must be met, or harm to a person, below severe, nor drop a check that keeps a credential from every model, the goal's places, a yes before anything leaves the team, or a change proven before it takes effect. A rule only says whether it lifts once proven (lifts_once_proven); how rarely a piece may miss before it is proven is K in settings.one_in by level, said once (decision 57)."
+   "from_today": "guard-each-step/rules.json as it is, with a word in rule 6 on when work in a copy is relied on, and that code a model makes is seen by a Developer, by sampling once trusted (decisions); and a word in rule 9: the person's look may sit anywhere before the tool's check, so rules 3 and 9 both hold at severe (findings). Required by: the foundation (a step's level and kind decide its checks), decision 7. Clade's is now the default, which a team or a goal may override, each change proven and approved, showing which steps' levels or checks move (Severity per team and per goal, and Every rule that is a choice has a default and can be overridden, 10 Dec). A team keeps its own in its repository for all its goals, a goal in its folder; none may lower a duty a law says must be met, or harm to a person's health, safety, privacy or legal rights, below severe, nor drop a check that keeps a credential from every model, the goal's places, a yes before anything leaves the team, or a change proven before it takes effect. A rule only says whether it lifts once proven (lifts_once_proven); how many clean runs in a row prove a piece is K, severity's proven_after by level, said once (decision 156)."
   },
   {
    "id": "checks",
@@ -6714,7 +6867,7 @@
     {
      "name": "reached",
      "type": "true or false",
-     "holds": "Whether the goal is reached: every proof entry met in every case, every need with a number measured with each miss put right as the noticed items show, and every part used for real.",
+     "holds": "Whether the goal is reached: every proof entry met in every case, every measured benefit measured with each miss put right as the noticed items show, and every part used for real.",
      "required": true
     },
     {
@@ -7040,7 +7193,7 @@
         {
          "name": "needed",
          "type": "number",
-         "holds": "How many in a row it takes: settings' proven_by times the K settings give the level of the duties resting on it, or every part of it where there are fewer.",
+         "holds": "How many in a row it takes: the proven_after severity gives the level of the duties resting on it, or every part of it where there are fewer.",
          "required": true
         }
        ]
@@ -8144,38 +8297,9 @@
      ]
     },
     {
-     "name": "proven_by",
-     "type": "number",
-     "holds": "How many times K in a row prove a piece, lift a check, or trust a parser on a type; Clade's default 3.",
-     "required": false,
-     "absent_means": "Clade's default holds, or the team's."
-    },
-    {
-     "name": "one_in",
-     "type": "list of records",
-     "holds": "For each level, the K every piece at it, and every parser type by the level of the duties resting on it, is proven to: fewer than 1 in K wrong with 95% confidence, in proven_by times K in a row, such as K 100 at serious, 300 in a row; K at severe never below serious.",
-     "required": false,
-     "absent_means": "Clade's default holds, or the team's.",
-     "fields": [
-      {
-       "name": "level",
-       "type": "pointer",
-       "holds": "The level.",
-       "required": true,
-       "points_to": "severity:levels.name"
-      },
-      {
-       "name": "k",
-       "type": "number",
-       "holds": "Its K.",
-       "required": true
-      }
-     ]
-    },
-    {
      "name": "learned",
      "type": "list of records",
-     "holds": "Each step a person does that a model learned from the team's answers to it may take, never one at severe nor an approval a severe step waits on: beside the person, its answer unseen, until it agrees with them K times in a row, K from one_in for the step's level; then in their place.",
+     "holds": "Each step a person does that a model learned from the team's answers to it may take, never one at severe nor an approval a severe step waits on: beside the person, its answer unseen, until it agrees with them as often in a row as proven_after at the step's level; then in their place.",
      "required": false,
      "absent_means": "No model has learned a person's step: each still comes to a person.",
      "fields": [
@@ -8195,7 +8319,7 @@
       {
        "name": "kind",
        "type": "record",
-       "holds": "The kind of the step's work it may take, one at a time, its K counted, and reset by a correction, for that kind alone: for code, the file's language and the change's purpose.",
+       "holds": "The kind of the step's work it may take, one at a time, its agreements in a row counted, and reset by a correction, for that kind alone: for code, the file's language and the change's purpose.",
        "required": false,
        "absent_means": "The step's work has one kind, so the model takes all of it once it has earned it.",
        "fields": [
@@ -8254,7 +8378,7 @@
      ]
     }
    ],
-   "from_today": "New (Every rule that is a choice has a default and can be overridden, and Severity per team and per goal, 10 Dec; map decision 35): what a person says they want, in their own words, our open model structures into these fields, a tool checks and the person confirms in one line; each change is proven and approved like any other, showing what it affects, and finding other ways may measure which setting does better. A new Clade version that changes a default reaches only those following it. The floors no setting may cross are protections, never settings: a duty a law says must be met stays severe; harm to a person stays severe; no credential ever reaches a model; nothing leaves the goal's allowed places; nothing goes outside the team beyond what the work needs and without a yes; every change is proven before it takes effect; a step at severe, and an approval a severe step waits on (rule 9), stays a person's, never taken by a model learned from their answers. check-a-record refuses a team's or goal's settings, severity or rules that cross one, at keep-it and at every commit."
+   "from_today": "New (Every rule that is a choice has a default and can be overridden, and Severity per team and per goal, 10 Dec; map decision 35): what a person says they want, in their own words, our open model structures into these fields, a tool checks and the person confirms in one line; each change is proven and approved like any other, showing what it affects, and finding other ways may measure which setting does better. A new Clade version that changes a default reaches only those following it. The floors no setting may cross are protections, never settings: a duty a law says must be met stays severe; harm to a person's health, safety, privacy or legal rights stays severe; no credential ever reaches a model; nothing leaves the goal's allowed places; nothing goes outside the team beyond what the work needs and without a yes; every change is proven before it takes effect; a step at severe, and an approval a severe step waits on (rule 9), stays a person's, never taken by a model learned from their answers. check-a-record refuses a team's or goal's settings, severity or rules that cross one, at keep-it and at every commit. proven_by and one_in go (decision 156): how many clean runs in a row prove a piece, lift a check, trust a parser type or pass a person's step to a learned model is severity's proven_after at the level."
   }
  ],
  "needs": [
@@ -10087,8 +10211,8 @@
  "measures": [
   {
    "id": "need-bar",
-   "name": "Each need's bar",
-   "means": "What is true once a need is met and, for a measured need, its amount, unit and bound: each run that meets the need is measured against it and each miss noticed; a bar, never a gate that stops a run (map decision 1).",
+   "name": "Each benefit's bar",
+   "means": "What is true once each benefit of a need is gained and, for a measured one, its amount, unit and bound: each run that meets the need is measured against it and each miss noticed; a bar, never a gate that stops a run (map decision 1).",
    "applies_to": "each goal",
    "set_in": "knowing-each-groups-needs",
    "read_by": [
@@ -10102,7 +10226,7 @@
   {
    "id": "intended-measure",
    "name": "Each thing intended's number",
-   "means": "The number, unit and bound a thing intended holds where its words need one, such as a word like quickly: carried into its part's bar and watched like a need's bar.",
+   "means": "The number, unit and bound a thing intended holds where its words need one, such as a word like quickly: carried into its part's bar and watched like a benefit's bar.",
    "applies_to": "each goal",
    "set_in": "stating-the-goal",
    "read_by": [
@@ -10115,7 +10239,7 @@
   {
    "id": "proof",
    "name": "The proof for each case",
-   "means": "For each thing intended, need without a measure and commitment: what evidence would show it met, in which cases, and whether a tool, a model or the person checks it; with what is tried for each case. Set and agreed before any work.",
+   "means": "For each thing intended, commitment, benefit of a need beyond its measure and risk above negligible: what evidence would show it met, in which cases, and whether a tool, a model or the person checks it; with what is tried for each case. Set and agreed before any work.",
    "applies_to": "each goal",
    "set_in": "setting-the-proof",
    "read_by": [
@@ -10129,7 +10253,7 @@
   {
    "id": "part-bar",
    "name": "Each part's bar",
-   "means": "For each part: its measures in order (one for each thing intended, need and commitment it serves or keeps, and cost, minutes and the person's minutes), the number each run is measured against, blocking use only where judged met or not, and how much better another way must be to replace it.",
+   "means": "For each part: its measures in order (one for each thing intended, benefit of a need and commitment it serves or keeps, and cost, minutes and the person's minutes), the number each run is measured against, blocking use only where judged met or not, and how much better another must be to replace it.",
    "applies_to": "each part",
    "set_in": "knowing-what-better-means",
    "read_by": [
@@ -10273,7 +10397,7 @@
   {
    "id": "readiness-7",
    "name": "Readiness 7: Trusted to run without the person",
-   "means": "Each real run at its current version has a value on each measure; a model piece's last proven_by times K real runs in a row miss nothing, K from settings; a tool's or person's cover every case. It lifts the look at each run, and at its code to 1 in 10, not a Maintainer's approval. Not at severe.",
+   "means": "Each real run at its current version has a value on each measure; a model piece's last proven_after real runs in a row at its level miss nothing; a tool's or person's cover every case. It lifts the look at each run, and at its code to 1 in 10, not a Maintainer's approval. Not at severe.",
    "applies_to": "each piece",
    "set_in": "proving-each-part",
    "read_by": [
@@ -10318,7 +10442,7 @@
   {
    "id": "goal-reached",
    "name": "Whether the goal is reached",
-   "means": "Reached where every proof entry is met in every case, every measured need is measured with each miss put right, and every part is used for real (level 6): worked out by prove-the-goal each time it is asked, with what is still open.",
+   "means": "Reached where every proof entry is met in every case, every measured benefit is measured with each miss put right, and every part is used for real (level 6): worked out by prove-the-goal each time it is asked, with what is still open.",
    "applies_to": "each goal",
    "set_in": "proving-the-goal",
    "read_by": [
@@ -10331,7 +10455,7 @@
   {
    "id": "agreement",
    "name": "A learned model's agreement",
-   "means": "Whether a model learning a person's step, one kind at a time, answered as the person did: 1 where it agreed, 0 where not; K in a row at the step's level passes that kind to it, and a correction sets that kind's count back to 0.",
+   "means": "Whether a model learning a person's step, one kind at a time, answered as the person did: 1 where it agreed, 0 where not; as many in a row as severity's proven_after gives the step's level pass that kind to it, and a correction sets that kind's count back to 0.",
    "applies_to": "each run",
    "set_in": "the-persons-part",
    "read_by": [
@@ -17000,7 +17124,7 @@
     },
     {
      "id": "answer-as-they-would",
-     "true_once_done": "The model settings.learned names for the asking step has answered each ask or decision waiting as the person would, from the step's earlier answers and why: in their place once it agreed with them K times in a row at the step's level, else only in its run, unseen.",
+     "true_once_done": "The model settings.learned names for the asking step has answered each ask or decision waiting as the person would, from the step's earlier answers and why: in their place once it agreed as many times in a row as proven_after gives the step's level, else only in its run, unseen.",
      "who": "worker",
      "uses": "run-a-worker",
      "place": "room-shell",
@@ -17058,8 +17182,7 @@
       {
        "record": "settings",
        "fields": [
-        "learned",
-        "one_in"
+        "learned"
        ]
       },
       {
@@ -17070,6 +17193,13 @@
         "ended",
         "takers",
         "signed_in"
+       ]
+      },
+      {
+       "record": "severity",
+       "fields": [
+        "levels.demands.proven_after",
+        "levels.name"
        ]
       }
      ],
@@ -17237,8 +17367,8 @@
         ],
         "ended": [
          "run:values.value",
-         "settings:one_in.k",
-         "settings:one_in.level",
+         "severity:levels.demands.proven_after",
+         "severity:levels.name",
          "settings:learned.step",
          "design:workflows.steps.level",
          "run:ended"
@@ -17252,7 +17382,7 @@
      ],
      "outcomes": [
       {
-       "when": "taken, an ask: it agreed with the person on this step and kind the last K times in a row, K settings' one_in.k for its level, and found it like those it learned from: its answer kept in the person's place, by no one's login",
+       "when": "taken, an ask: it agreed with the person on this step and kind the last K times in a row, K severity's proven_after for its level, and found it like those it learned from: its answer kept in the person's place, by no one's login",
        "to": "check-the-answer",
        "if": [
         {
@@ -17280,7 +17410,7 @@
        ]
       },
       {
-       "when": "in shadow, fewer than K in a row, handed back as unlike what it learned from, or still broken: its answer kept only in its run, unseen, and a taker other than the person in this session, or any taker of work in the background",
+       "when": "in shadow, fewer in a row than its level's proven_after, handed back as unlike what it learned from, or still broken: its answer kept only in its run, unseen, and a taker other than the person in this session, or any taker of work in the background",
        "to": "call-them",
        "if": [
         {
@@ -20042,8 +20172,6 @@
         "rounds",
         "brief",
         "simplest",
-        "proven_by",
-        "one_in",
         "rules",
         "person"
        ]
@@ -20174,28 +20302,6 @@
          "breaks:breaks",
          "settings:simplest"
         ],
-        "proven_by": [
-         "kept:kept.answer",
-         "team-kept:kept.answer",
-         "kept:kept.about",
-         "team-kept:kept.about",
-         "kept:kept.on",
-         "team-kept:kept.on",
-         "asks:asks.about",
-         "breaks:breaks",
-         "settings:proven_by"
-        ],
-        "one_in": [
-         "kept:kept.answer",
-         "team-kept:kept.answer",
-         "kept:kept.about",
-         "team-kept:kept.about",
-         "kept:kept.on",
-         "team-kept:kept.on",
-         "asks:asks.about",
-         "breaks:breaks",
-         "settings:one_in"
-        ],
         "said": [
          "kept:kept.id",
          "team-kept:kept.id"
@@ -20320,8 +20426,7 @@
          "settings:rounds",
          "settings:brief",
          "settings:simplest",
-         "settings:proven_by",
-         "settings:one_in",
+         "severity:levels.demands.proven_after",
          "severity:levels",
          "severity:otherwise",
          "rules:rules",
@@ -20344,8 +20449,7 @@
          "settings:rounds",
          "settings:brief",
          "settings:simplest",
-         "settings:proven_by",
-         "settings:one_in",
+         "severity:levels.demands.proven_after",
          "severity:levels",
          "severity:otherwise",
          "rules:rules",
@@ -20368,8 +20472,7 @@
          "settings:rounds",
          "settings:brief",
          "settings:simplest",
-         "settings:proven_by",
-         "settings:one_in",
+         "severity:levels.demands.proven_after",
          "severity:levels",
          "severity:otherwise",
          "rules:rules",
@@ -20512,7 +20615,7 @@
     },
     {
      "id": "check-the-settings",
-     "true_once_done": "Each setting structured is in its range, K at severe not below serious, and crosses no floor: no duty a law says must be met, nor harm to a person, below severe; no check dropped that keeps a credential from a model, the goal's places, a yes before anything leaves the team, or a change proven first.",
+     "true_once_done": "Each setting is in its range, proven_after at severe not below serious, and crosses no floor settings' contract names, such as a duty a law says must be met, or harm to a person's health, safety, privacy or legal rights, below severe.",
      "who": "tool",
      "uses": "check-a-record",
      "place": "clade-api",
@@ -20527,8 +20630,6 @@
         "rounds",
         "brief",
         "simplest",
-        "proven_by",
-        "one_in",
         "said"
        ]
       },
@@ -20557,7 +20658,7 @@
        "record": "needs",
        "fields": [
         "user_requirements.id",
-        "user_requirements.measure"
+        "user_requirements.benefits.measure"
        ]
       },
       {
@@ -20579,8 +20680,7 @@
          "settings:rounds",
          "settings:brief",
          "settings:simplest",
-         "settings:proven_by",
-         "settings:one_in",
+         "severity:levels.demands.proven_after",
          "settings:said",
          "severity:levels",
          "severity:otherwise",
@@ -20589,7 +20689,7 @@
          "bars:bars.part",
          "bars:bars.measures",
          "needs:user_requirements.id",
-         "needs:user_requirements.measure"
+         "needs:user_requirements.benefits.measure"
         ]
        },
        "on": [
@@ -20608,8 +20708,7 @@
          "settings:rounds",
          "settings:brief",
          "settings:simplest",
-         "settings:proven_by",
-         "settings:one_in",
+         "severity:levels.demands.proven_after",
          "settings:said",
          "severity:levels",
          "severity:otherwise",
@@ -20618,7 +20717,7 @@
          "bars:bars.part",
          "bars:bars.measures",
          "needs:user_requirements.id",
-         "needs:user_requirements.measure"
+         "needs:user_requirements.benefits.measure"
         ]
        },
        "on": [
@@ -20637,8 +20736,7 @@
          "settings:rounds",
          "settings:brief",
          "settings:simplest",
-         "settings:proven_by",
-         "settings:one_in",
+         "severity:levels.demands.proven_after",
          "settings:said",
          "severity:levels",
          "severity:otherwise",
@@ -20647,7 +20745,7 @@
          "bars:bars.part",
          "bars:bars.measures",
          "needs:user_requirements.id",
-         "needs:user_requirements.measure"
+         "needs:user_requirements.benefits.measure"
         ],
         "try": [
          "run:try"
@@ -20658,12 +20756,11 @@
          "settings:tries",
          "settings:versions",
          "settings:rounds",
-         "settings:proven_by",
-         "settings:one_in",
+         "severity:levels.demands.proven_after",
          "severity:levels",
          "rules:rules",
          "bars:bars.measures",
-         "needs:user_requirements.measure",
+         "needs:user_requirements.benefits.measure",
          "run:try"
         ]
        }
@@ -20685,7 +20782,7 @@
        ]
       },
       {
-       "when": "breaks (a bar looser than its need's own number, a rank outside 1 to the count, a number below 1, K at severe below K at serious, or past a floor), the first, second or third time in a row",
+       "when": "breaks (a bar looser than its benefit's own number, a rank outside 1 to the count, a number below 1, proven_after at severe below serious's, or past a floor), the first, second or third time in a row",
        "to": "structure-the-settings",
        "if": [
         {
@@ -20759,8 +20856,6 @@
         "rounds",
         "brief",
         "simplest",
-        "proven_by",
-        "one_in",
         "said"
        ]
       },
@@ -20780,6 +20875,12 @@
         "kept.answer",
         "kept.by",
         "kept.on"
+       ]
+      },
+      {
+       "record": "severity",
+       "fields": [
+        "levels.demands.proven_after"
        ]
       }
      ],
@@ -26066,9 +26167,11 @@
        "fields": [
         "user_requirements.id",
         "user_requirements.needs",
-        "user_requirements.true_when",
-        "user_requirements.measure",
-        "user_requirements.for_part"
+        "user_requirements.benefits.true_when",
+        "user_requirements.benefits.measure",
+        "user_requirements.for_part",
+        "user_requirements.benefits.id",
+        "user_requirements.risks.id"
        ]
       },
       {
@@ -26225,8 +26328,8 @@
        "fields": [
         "user_requirements.id",
         "user_requirements.needs",
-        "user_requirements.true_when",
-        "user_requirements.measure",
+        "user_requirements.benefits.true_when",
+        "user_requirements.benefits.measure",
         "user_requirements.for_part"
        ]
       },
@@ -26635,7 +26738,7 @@
        "fields": [
         "user_requirements.id",
         "user_requirements.needs",
-        "user_requirements.true_when"
+        "user_requirements.benefits.true_when"
        ]
       },
       {
@@ -26828,9 +26931,9 @@
        "fields": [
         "user_requirements.id",
         "user_requirements.needs",
-        "user_requirements.true_when",
-        "user_requirements.measure",
-        "user_requirements.serves",
+        "user_requirements.benefits.true_when",
+        "user_requirements.benefits.measure",
+        "user_requirements.benefits.serves",
         "user_requirements.risks"
        ]
       },
@@ -27222,8 +27325,8 @@
        "record": "needs",
        "fields": [
         "user_requirements.id",
-        "user_requirements.true_when",
-        "user_requirements.measure"
+        "user_requirements.benefits.true_when",
+        "user_requirements.benefits.measure"
        ]
       },
       {
@@ -27899,8 +28002,8 @@
         "parties",
         "user_requirements.id",
         "user_requirements.needs",
-        "user_requirements.true_when",
-        "user_requirements.measure",
+        "user_requirements.benefits.true_when",
+        "user_requirements.benefits.measure",
         "user_requirements.for_part",
         "user_requirements.risks"
        ]
@@ -28049,8 +28152,8 @@
          "needs:parties",
          "needs:user_requirements.id",
          "needs:user_requirements.needs",
-         "needs:user_requirements.true_when",
-         "needs:user_requirements.measure",
+         "needs:user_requirements.benefits.true_when",
+         "needs:user_requirements.benefits.measure",
          "needs:user_requirements.for_part",
          "needs:user_requirements.risks",
          "duties:duties.id",
@@ -28120,8 +28223,8 @@
          "needs:parties",
          "needs:user_requirements.id",
          "needs:user_requirements.needs",
-         "needs:user_requirements.true_when",
-         "needs:user_requirements.measure",
+         "needs:user_requirements.benefits.true_when",
+         "needs:user_requirements.benefits.measure",
          "needs:user_requirements.for_part",
          "needs:user_requirements.risks",
          "duties:duties.id",
@@ -29273,7 +29376,7 @@
        "That each meaning and each thing intended the person never said names the kept answer it came from, and is asked, with a recommended answer, where none does",
        "That a goal which would not solve its problem is put to them as a question naming the goal that would",
        "The rules for the sentence (one meaning, checkable, a number beside each word like quickly)",
-       "The cases met in use",
+       "The cases met in use, a case of its own only where passing in another case does not show it passes here, because who meets the goal, what they start from or what they do with it changes what Clade must do; a risk, a place Clade runs, or one need's condition is never a case of its own",
        "For an application that already exists, the goal stated fresh from the person's words, with its needs and proof, never read off its code, which shows only what it does today",
        "For an application rebuilt to take over from one in use, what it replaces (goal.replaces), from the person's words, asked where they do not say: the old repository, never the one the goal lives in, and the live place its users reach; nothing where it replaces nothing",
        "That it hands back goal or questions",
@@ -31395,7 +31498,7 @@
    "name": "Knowing each group's needs",
    "goal": 39,
    "section": "in order",
-   "outcome": "Each party the goal touches and each thing it needs are known, with why, checkable with a measure where one is needed, and every way it could be missed; each gap was asked with a recommended answer, and the person corrected each need, or each change to one with all it touches.",
+   "outcome": "Each party the goal touches and each thing it needs are known, with each good thing it brings, checkable with a measure where one is needed, and every way it could be missed; each gap was asked with a recommended answer, and the person corrected each need, or each change to one with all it touches.",
    "starts_when": [
     "What is available is known, at knowing-the-limits/know-each-groups-needs (at find-the-needs).",
     "A part is too big for one way or needs needs the goal lacks, at knowing-the-limits/add-what-the-part-needs (at find-the-needs): only the needs it lacks are found, each linked to it.",
@@ -31404,7 +31507,7 @@
    "steps": [
     {
      "id": "find-the-needs",
-     "true_once_done": "Each party and each need, with why, its check, its measure where needed and every way it could be missed, are written; for a part, only the needs it lacks, each linked to it; for a change, the record with only that change; or each question only the person can settle, with a recommended answer.",
+     "true_once_done": "Each party and need, with each benefit, its check and measure where needed, and each way it could be missed, are written; for a part, only the needs it lacks, each linked to it; for a change, the record with only that change; or each question only the person can settle, with a recommended answer.",
      "who": "worker",
      "uses": "run-a-worker",
      "place": "room-shell",
@@ -31866,8 +31969,9 @@
        "Goal 39 and its needs",
        "What a party is, and each kind to ask about where the words leave it out (who pays, who answers for it, each kind of customer, each company it works with, each group it affects that never uses it)",
        "What each field of a need holds",
-       "A number beside each word like quickly, kept in measure",
-       "Risks as facts, never a level",
+       "Each good thing meeting a need brings as a benefit of its own, numbered within the need: what the party gains, what is true once it is gained, its measure where it has one, and what it makes faster, better or cheaper",
+       "A number beside each word like quickly, kept in the benefit's measure",
+       "Risks as facts, each numbered within the need, never a level nor how a miss is kept out",
        "A need in the person's words where they gave them",
        "For a part too big for one way, only the needs it lacks, for what is in its needs_finer or why no way stayed within the limits, each naming the part in for_part",
        "For a change, the whole record rewritten with only that change",
@@ -32011,7 +32115,7 @@
     },
     {
      "id": "check-the-needs",
-     "true_once_done": "needs meets its contract: true_when has a number only with a measure, equal to its amount; no word like quickly without one; a risk per need; each uses_up a thing available; a need added for a part names it in for_part, a part with needs_finer has one; for a part or change, the rest as committed.",
+     "true_once_done": "needs meets its contract: a benefit and a risk per need; a measure's amount written in its true_when; no word like quickly without one; each uses_up a thing available; a need added for a part names it in for_part, a part with needs_finer has one; for a part or change, the rest as committed.",
      "who": "tool",
      "uses": "check-a-record",
      "place": "clade-api",
@@ -32128,7 +32232,7 @@
         "ended": [
          "needs:parties.id",
          "needs:user_requirements.parties",
-         "needs:user_requirements.measure.amount",
+         "needs:user_requirements.benefits.measure.amount",
          "needs:user_requirements.risks.uses_up",
          "needs:user_requirements.for_part",
          "available:available.id",
@@ -32230,10 +32334,12 @@
         "user_requirements.for_part",
         "user_requirements.parties",
         "user_requirements.needs",
-        "user_requirements.true_when",
-        "user_requirements.measure",
-        "user_requirements.effect",
-        "user_requirements.risks"
+        "user_requirements.benefits.true_when",
+        "user_requirements.benefits.measure",
+        "user_requirements.benefits.gains",
+        "user_requirements.risks",
+        "user_requirements.benefits.id",
+        "user_requirements.benefits.serves"
        ]
       },
       {
@@ -32357,14 +32463,14 @@
       "asks": "Is each need right, and is any group or need missing? On a change: make this change, with everything it touches?",
       "shown": [
        "needs.parties (name, does)",
-       "needs.user_requirements by party, then the stage each is met in, from the steps that serve it: needs, true_when, measure, effect, and risks with the level severity.levels gives each",
+       "needs.user_requirements by party, then the stage each is met in, from the steps that serve it: needs, each benefit (gains, true_when, measure, serves), and risks with the level severity.levels gives each",
        "on a change, each changed need beside the one it replaces, and proven.touches: each step and part that rests on it",
        "for needs added for a part, only those needs, beside the part (parts.part) and what made them needed: the item of its needs_finer, or ways.why"
       ],
       "kept_in": "reviews (outcome, why, by, on, shown), in this repository"
      },
      "enters_at": "who-takes-it",
-     "meets_person": "Shown each group and what it needs, with why, what is true once met, its number and how it could be missed, and asked what is wrong or missing; for a part or a change, only what changed.",
+     "meets_person": "Shown each group and what it needs, each good thing it brings, what is true once gained, its number and how it could be missed, asked what is wrong or missing; for a part or change, only what changed.",
      "uses_up": [],
      "done_when": [
       {
@@ -35854,7 +35960,7 @@
     61
    ],
    "section": "in order",
-   "outcome": "Before any work: each case has how it is tried, and each thing intended, need without a measure and commitment what would show it met, in which cases, and who or what checks it, the person agreeing; each part its proof once the parts are approved, before its way; once guarded, each step its.",
+   "outcome": "Before any work: each case has how it is tried; each thing intended, commitment, need's benefit and risk above negligible what would show it met, in which cases, and who or what checks it, the person agreeing; each part its proof once parts are approved, before its way; once guarded, each step its.",
    "starts_when": [
     "The limits are known, or needs were added for a part, at reaching-a-goal/proof (at set-the-proof).",
     "Resumed by reaching-a-goal/what-comes-next, or run again in the copy of a change by proving-a-change where it touches a thing intended, a need, a duty or a case (at set-the-proof).",
@@ -35864,7 +35970,7 @@
    "steps": [
     {
      "id": "set-the-proof",
-     "true_once_done": "At the goal's level, each case has how it will be tried; each thing intended, need without a measure and commitment of a duty has what would show it, the cases it covers, who or what checks it and, for a tool, its command; or the questions only the person can settle.",
+     "true_once_done": "At the goal's level, each case has how it will be tried; each thing intended, commitment of a duty, benefit of a need and risk above negligible has what would show it, the cases it covers, who or what checks it and, for a tool, its command; or the questions only the person can settle.",
      "who": "worker",
      "uses": "run-a-worker",
      "place": "room-shell",
@@ -35883,9 +35989,11 @@
        "record": "needs",
        "fields": [
         "user_requirements.id",
-        "user_requirements.true_when",
-        "user_requirements.measure",
-        "user_requirements.for_part"
+        "user_requirements.benefits.true_when",
+        "user_requirements.benefits.measure",
+        "user_requirements.for_part",
+        "user_requirements.benefits.id",
+        "user_requirements.risks"
        ]
       },
       {
@@ -35980,6 +36088,13 @@
         "items.says",
         "items.checked_by"
        ]
+      },
+      {
+       "record": "severity",
+       "fields": [
+        "levels",
+        "otherwise"
+       ]
       }
      ],
      "writes": [
@@ -36010,8 +36125,8 @@
          "reviews:reviews.why",
          "breaks:breaks",
          "needs:user_requirements.id",
-         "needs:user_requirements.true_when",
-         "needs:user_requirements.measure",
+         "needs:user_requirements.benefits.true_when",
+         "needs:user_requirements.benefits.measure",
          "needs:user_requirements.for_part",
          "commitments:commitments.id",
          "commitments:commitments.kind",
@@ -36027,7 +36142,11 @@
          "known:items.kind",
          "known:items.good",
          "known:items.says",
-         "known:items.checked_by"
+         "known:items.checked_by",
+         "needs:user_requirements.benefits.id",
+         "needs:user_requirements.risks",
+         "severity:levels",
+         "severity:otherwise"
         ]
        },
        "on": [
@@ -36044,7 +36163,7 @@
         "questions.question": [
          "goal:intended",
          "goal:cases_in_use",
-         "needs:user_requirements.true_when",
+         "needs:user_requirements.benefits.true_when",
          "commitments:commitments.true_when",
          "kept:kept.answer",
          "team-kept:kept.answer",
@@ -36053,13 +36172,13 @@
         ],
         "questions.why_a_person": [
          "goal:cases_in_use",
-         "needs:user_requirements.true_when",
+         "needs:user_requirements.benefits.true_when",
          "commitments:commitments.true_when"
         ],
         "questions.given": [
          "goal:intended",
          "goal:cases_in_use",
-         "needs:user_requirements.true_when",
+         "needs:user_requirements.benefits.true_when",
          "commitments:commitments.true_when",
          "duties:duties.action"
         ],
@@ -36069,7 +36188,7 @@
         "questions.recommended": [
          "goal:intended",
          "goal:cases_in_use",
-         "needs:user_requirements.true_when",
+         "needs:user_requirements.benefits.true_when",
          "commitments:commitments.true_when",
          "kept:kept.answer",
          "team-kept:kept.answer",
@@ -36178,7 +36297,7 @@
        "A case tried for each case met in use, as close to its use as can be tried, with the kind of input it stands for",
        "For each case, whether a person uses it through the application's screens (cases.through_screens), so its runs drive them as a person would",
        "One proof for each commitment a duty needs",
-       "For a need with a measure, none for what its measure measures, whose bar against each run is its proof; one for the rest where its true_when says more, such as what an audit pack holds beside how fast it is made",
+       "One for each benefit of a need, a measured one only for what its true_when says beyond its measure, whose bar against each run is its proof, such as what an audit pack holds beside how fast it is made; for each risk above negligible, as many planted as its level's demands say, each test agreed by whom they name",
        "Where needs were added for a part, proofs for those needs only, every other proof kept",
        "Evidence a command can decide preferred, then a model that did no step serving it, then the person",
        "Every proof it writes is at the goal's level (proofs.level goal), one also for each bad thing known for goals of its kind (known, level goal); each part's and each step's are drawn from its rules at draw-the-proofs",
@@ -36472,7 +36591,7 @@
     },
     {
      "id": "check-the-proof",
-     "true_once_done": "proof meets its contract: each thing intended, need without a measure and commitment of each duty has a proof, a measured need at most one, for the rest, each case a proof covering it, each tool's proof its command, each part's and step's of one the design holds; the rest as committed.",
+     "true_once_done": "proof meets its contract: each thing intended, duty's commitment and need's benefit has a proof, a measured one for the rest; each risk planted as its level demands; each case a proof covering it, each tool's proof its command, each part's and step's of one the design holds; the rest as committed.",
      "who": "tool",
      "uses": "check-a-record",
      "place": "clade-api",
@@ -36495,7 +36614,9 @@
        "record": "needs",
        "fields": [
         "user_requirements.id",
-        "user_requirements.measure"
+        "user_requirements.benefits.measure",
+        "user_requirements.benefits.id",
+        "user_requirements.risks"
        ]
       },
       {
@@ -36541,6 +36662,13 @@
         "reviews.outcome",
         "reviews.shown"
        ]
+      },
+      {
+       "record": "severity",
+       "fields": [
+        "levels",
+        "otherwise"
+       ]
       }
      ],
      "writes": [
@@ -36553,11 +36681,15 @@
          "goal:intended",
          "goal:cases_in_use",
          "needs:user_requirements.id",
-         "needs:user_requirements.measure",
+         "needs:user_requirements.benefits.measure",
          "duties:duties.id",
          "commitments:commitments.id",
          "design:workflows.steps.id",
-         "parts:parts.id"
+         "parts:parts.id",
+         "needs:user_requirements.benefits.id",
+         "needs:user_requirements.risks",
+         "severity:levels",
+         "severity:otherwise"
         ]
        },
        "on": [
@@ -36574,11 +36706,15 @@
          "goal:intended",
          "goal:cases_in_use",
          "needs:user_requirements.id",
-         "needs:user_requirements.measure",
+         "needs:user_requirements.benefits.measure",
          "duties:duties.id",
          "commitments:commitments.id",
          "design:workflows.steps.id",
-         "parts:parts.id"
+         "parts:parts.id",
+         "needs:user_requirements.benefits.id",
+         "needs:user_requirements.risks",
+         "severity:levels",
+         "severity:otherwise"
         ]
        },
        "on": [
@@ -36595,9 +36731,13 @@
          "goal:intended",
          "goal:cases_in_use",
          "needs:user_requirements.id",
-         "needs:user_requirements.measure",
+         "needs:user_requirements.benefits.measure",
          "duties:duties.id",
-         "commitments:commitments.id"
+         "commitments:commitments.id",
+         "needs:user_requirements.benefits.id",
+         "needs:user_requirements.risks",
+         "severity:levels",
+         "severity:otherwise"
         ],
         "try": [
          "run:try"
@@ -36611,7 +36751,7 @@
          "goal:intended.id",
          "goal:cases_in_use.id",
          "needs:user_requirements.id",
-         "needs:user_requirements.measure.amount",
+         "needs:user_requirements.benefits.measure.amount",
          "duties:duties.id",
          "commitments:commitments.id",
          "run:try",
@@ -36625,7 +36765,11 @@
          "proof:proofs",
          "goal:intended",
          "goal:cases_in_use",
-         "needs:user_requirements.measure"
+         "needs:user_requirements.benefits.measure",
+         "needs:user_requirements.benefits.id",
+         "needs:user_requirements.risks",
+         "severity:levels",
+         "severity:otherwise"
         ],
         "next_step": [
          "proof:proofs",
@@ -36746,8 +36890,11 @@
        "record": "needs",
        "fields": [
         "user_requirements.needs",
-        "user_requirements.true_when",
-        "user_requirements.measure"
+        "user_requirements.benefits.true_when",
+        "user_requirements.benefits.measure",
+        "user_requirements.benefits.id",
+        "user_requirements.risks.id",
+        "user_requirements.risks.misses"
        ]
       },
       {
@@ -36840,7 +36987,7 @@
        "proof.cases.kind: the kind of input each situation stands for, such as a law in HTML at its publisher",
        "each proof covering it at the goal's level, and each severe step's (proof.proofs.level, proof.proofs.of): what it proves in its own words, proof.proofs.shows, proof.proofs.checked_by",
        "not shown: each part's proof and each step's below severe, drawn from its rules and checked by a tool",
-       "each need with a measure, with its true_when and measure as its proof, and the proof for the rest where its true_when says more"
+       "each benefit of a need, with its true_when, its measure where it has one as its proof, and the proof for the rest; each risk above negligible with its planted proofs"
       ],
       "kept_in": "reviews (outcome, why, by, on, shown), in this repository"
      },
@@ -36897,8 +37044,8 @@
        "fields": [
         "user_requirements.id",
         "user_requirements.needs",
-        "user_requirements.true_when",
-        "user_requirements.measure",
+        "user_requirements.benefits.true_when",
+        "user_requirements.benefits.measure",
         "user_requirements.for_part"
        ]
       },
@@ -37048,8 +37195,8 @@
          "goal:kind",
          "needs:user_requirements.id",
          "needs:user_requirements.needs",
-         "needs:user_requirements.true_when",
-         "needs:user_requirements.measure",
+         "needs:user_requirements.benefits.true_when",
+         "needs:user_requirements.benefits.measure",
          "needs:user_requirements.for_part",
          "commitments:commitments.id",
          "commitments:commitments.true_when",
@@ -37109,8 +37256,8 @@
          "goal:kind",
          "needs:user_requirements.id",
          "needs:user_requirements.needs",
-         "needs:user_requirements.true_when",
-         "needs:user_requirements.measure",
+         "needs:user_requirements.benefits.true_when",
+         "needs:user_requirements.benefits.measure",
          "needs:user_requirements.for_part",
          "commitments:commitments.id",
          "commitments:commitments.true_when",
@@ -37158,8 +37305,8 @@
          "goal:kind",
          "needs:user_requirements.id",
          "needs:user_requirements.needs",
-         "needs:user_requirements.true_when",
-         "needs:user_requirements.measure",
+         "needs:user_requirements.benefits.true_when",
+         "needs:user_requirements.benefits.measure",
          "needs:user_requirements.for_part",
          "commitments:commitments.id",
          "commitments:commitments.true_when",
@@ -37207,8 +37354,8 @@
          "goal:kind",
          "needs:user_requirements.id",
          "needs:user_requirements.needs",
-         "needs:user_requirements.true_when",
-         "needs:user_requirements.measure",
+         "needs:user_requirements.benefits.true_when",
+         "needs:user_requirements.benefits.measure",
          "needs:user_requirements.for_part",
          "commitments:commitments.id",
          "commitments:commitments.true_when",
@@ -37256,8 +37403,8 @@
          "goal:kind",
          "needs:user_requirements.id",
          "needs:user_requirements.needs",
-         "needs:user_requirements.true_when",
-         "needs:user_requirements.measure",
+         "needs:user_requirements.benefits.true_when",
+         "needs:user_requirements.benefits.measure",
          "needs:user_requirements.for_part",
          "commitments:commitments.id",
          "commitments:commitments.true_when",
@@ -37305,8 +37452,8 @@
          "goal:kind",
          "needs:user_requirements.id",
          "needs:user_requirements.needs",
-         "needs:user_requirements.true_when",
-         "needs:user_requirements.measure",
+         "needs:user_requirements.benefits.true_when",
+         "needs:user_requirements.benefits.measure",
          "needs:user_requirements.for_part",
          "commitments:commitments.id",
          "commitments:commitments.true_when",
@@ -37354,8 +37501,8 @@
          "goal:kind",
          "needs:user_requirements.id",
          "needs:user_requirements.needs",
-         "needs:user_requirements.true_when",
-         "needs:user_requirements.measure",
+         "needs:user_requirements.benefits.true_when",
+         "needs:user_requirements.benefits.measure",
          "needs:user_requirements.for_part",
          "commitments:commitments.id",
          "commitments:commitments.true_when",
@@ -37403,8 +37550,8 @@
          "goal:kind",
          "needs:user_requirements.id",
          "needs:user_requirements.needs",
-         "needs:user_requirements.true_when",
-         "needs:user_requirements.measure",
+         "needs:user_requirements.benefits.true_when",
+         "needs:user_requirements.benefits.measure",
          "needs:user_requirements.for_part",
          "commitments:commitments.id",
          "commitments:commitments.true_when",
@@ -37452,8 +37599,8 @@
          "goal:kind",
          "needs:user_requirements.id",
          "needs:user_requirements.needs",
-         "needs:user_requirements.true_when",
-         "needs:user_requirements.measure",
+         "needs:user_requirements.benefits.true_when",
+         "needs:user_requirements.benefits.measure",
          "needs:user_requirements.for_part",
          "commitments:commitments.id",
          "commitments:commitments.true_when",
@@ -38512,7 +38659,7 @@
        "fields": [
         "user_requirements.id",
         "user_requirements.needs",
-        "user_requirements.true_when"
+        "user_requirements.benefits.true_when"
        ]
       },
       {
@@ -38629,7 +38776,7 @@
          "goal:kind",
          "needs:user_requirements.id",
          "needs:user_requirements.needs",
-         "needs:user_requirements.true_when",
+         "needs:user_requirements.benefits.true_when",
          "duties:duties.id",
          "duties:duties.action",
          "available:places",
@@ -38671,7 +38818,7 @@
          "goal:kind",
          "needs:user_requirements.id",
          "needs:user_requirements.needs",
-         "needs:user_requirements.true_when",
+         "needs:user_requirements.benefits.true_when",
          "duties:duties.id",
          "duties:duties.action",
          "available:places",
@@ -38721,7 +38868,7 @@
          "goal:kind",
          "needs:user_requirements.id",
          "needs:user_requirements.needs",
-         "needs:user_requirements.true_when",
+         "needs:user_requirements.benefits.true_when",
          "duties:duties.id",
          "duties:duties.action",
          "available:places",
@@ -38763,7 +38910,7 @@
          "goal:kind",
          "needs:user_requirements.id",
          "needs:user_requirements.needs",
-         "needs:user_requirements.true_when",
+         "needs:user_requirements.benefits.true_when",
          "duties:duties.id",
          "duties:duties.action",
          "available:places",
@@ -38805,7 +38952,7 @@
          "goal:kind",
          "needs:user_requirements.id",
          "needs:user_requirements.needs",
-         "needs:user_requirements.true_when",
+         "needs:user_requirements.benefits.true_when",
          "duties:duties.id",
          "duties:duties.action",
          "available:places",
@@ -38847,7 +38994,7 @@
          "goal:kind",
          "needs:user_requirements.id",
          "needs:user_requirements.needs",
-         "needs:user_requirements.true_when",
+         "needs:user_requirements.benefits.true_when",
          "duties:duties.id",
          "duties:duties.action",
          "available:places",
@@ -38889,7 +39036,7 @@
          "goal:kind",
          "needs:user_requirements.id",
          "needs:user_requirements.needs",
-         "needs:user_requirements.true_when",
+         "needs:user_requirements.benefits.true_when",
          "duties:duties.id",
          "duties:duties.action",
          "available:places",
@@ -38931,7 +39078,7 @@
          "goal:kind",
          "needs:user_requirements.id",
          "needs:user_requirements.needs",
-         "needs:user_requirements.true_when",
+         "needs:user_requirements.benefits.true_when",
          "duties:duties.id",
          "duties:duties.action",
          "available:places",
@@ -38973,7 +39120,7 @@
          "goal:kind",
          "needs:user_requirements.id",
          "needs:user_requirements.needs",
-         "needs:user_requirements.true_when",
+         "needs:user_requirements.benefits.true_when",
          "duties:duties.id",
          "duties:duties.action",
          "available:places",
@@ -39015,7 +39162,7 @@
          "goal:kind",
          "needs:user_requirements.id",
          "needs:user_requirements.needs",
-         "needs:user_requirements.true_when",
+         "needs:user_requirements.benefits.true_when",
          "duties:duties.id",
          "duties:duties.action",
          "available:places",
@@ -42795,8 +42942,8 @@
        "fields": [
         "user_requirements.id",
         "user_requirements.needs",
-        "user_requirements.true_when",
-        "user_requirements.measure"
+        "user_requirements.benefits.true_when",
+        "user_requirements.benefits.measure"
        ]
       },
       {
@@ -42890,8 +43037,8 @@
          "bars:bars.measures.bar",
          "needs:user_requirements.id",
          "needs:user_requirements.needs",
-         "needs:user_requirements.true_when",
-         "needs:user_requirements.measure",
+         "needs:user_requirements.benefits.true_when",
+         "needs:user_requirements.benefits.measure",
          "commitments:commitments.id",
          "commitments:commitments.answers",
          "commitments:commitments.true_when",
@@ -43039,7 +43186,7 @@
          "proof:proofs.shows",
          "bars:bars.measures.says",
          "needs:user_requirements.needs",
-         "needs:user_requirements.true_when",
+         "needs:user_requirements.benefits.true_when",
          "commitments:commitments.true_when",
          "available:cost_limit",
          "kept:kept.answer",
@@ -43071,7 +43218,7 @@
          "proof:proofs.shows",
          "bars:bars.measures.says",
          "needs:user_requirements.needs",
-         "needs:user_requirements.true_when",
+         "needs:user_requirements.benefits.true_when",
          "commitments:commitments.true_when",
          "available:cost_limit",
          "kept:kept.answer",
@@ -43103,7 +43250,7 @@
          "proof:proofs.shows",
          "bars:bars.measures.says",
          "needs:user_requirements.needs",
-         "needs:user_requirements.true_when",
+         "needs:user_requirements.benefits.true_when",
          "commitments:commitments.true_when",
          "available:cost_limit",
          "kept:kept.answer",
@@ -43135,7 +43282,7 @@
          "proof:proofs.shows",
          "bars:bars.measures.says",
          "needs:user_requirements.needs",
-         "needs:user_requirements.true_when",
+         "needs:user_requirements.benefits.true_when",
          "commitments:commitments.true_when",
          "available:cost_limit",
          "kept:kept.answer",
@@ -43167,7 +43314,7 @@
          "proof:proofs.shows",
          "bars:bars.measures.says",
          "needs:user_requirements.needs",
-         "needs:user_requirements.true_when",
+         "needs:user_requirements.benefits.true_when",
          "commitments:commitments.true_when",
          "available:cost_limit",
          "kept:kept.answer",
@@ -43199,7 +43346,7 @@
          "proof:proofs.shows",
          "bars:bars.measures.says",
          "needs:user_requirements.needs",
-         "needs:user_requirements.true_when",
+         "needs:user_requirements.benefits.true_when",
          "commitments:commitments.true_when",
          "available:cost_limit",
          "kept:kept.answer",
@@ -43231,7 +43378,7 @@
          "proof:proofs.shows",
          "bars:bars.measures.says",
          "needs:user_requirements.needs",
-         "needs:user_requirements.true_when",
+         "needs:user_requirements.benefits.true_when",
          "commitments:commitments.true_when",
          "available:cost_limit",
          "kept:kept.answer",
@@ -47517,9 +47664,7 @@
         "versions",
         "rounds",
         "brief",
-        "simplest",
-        "proven_by",
-        "one_in"
+        "simplest"
        ]
       },
       {
@@ -47528,6 +47673,12 @@
         "places.id",
         "places.kind",
         "places.identifier"
+       ]
+      },
+      {
+       "record": "severity",
+       "fields": [
+        "levels.demands.proven_after"
        ]
       }
      ],
@@ -47567,8 +47718,7 @@
          "settings:rounds",
          "settings:brief",
          "settings:simplest",
-         "settings:proven_by",
-         "settings:one_in",
+         "severity:levels.demands.proven_after",
          "outside:github",
          "run:through"
         ]
@@ -49343,8 +49493,6 @@
         "rounds",
         "brief",
         "simplest",
-        "proven_by",
-        "one_in",
         "said"
        ]
       },
@@ -49410,6 +49558,12 @@
        ],
        "on": [
         "a change to what is known"
+       ]
+      },
+      {
+       "record": "severity",
+       "fields": [
+        "levels.demands.proven_after"
        ]
       }
      ],
@@ -50977,8 +51131,8 @@
        "fields": [
         "user_requirements.id",
         "user_requirements.needs",
-        "user_requirements.true_when",
-        "user_requirements.measure"
+        "user_requirements.benefits.true_when",
+        "user_requirements.benefits.measure"
        ]
       },
       {
@@ -51124,8 +51278,8 @@
          "available:cost_limit",
          "needs:user_requirements.id",
          "needs:user_requirements.needs",
-         "needs:user_requirements.true_when",
-         "needs:user_requirements.measure",
+         "needs:user_requirements.benefits.true_when",
+         "needs:user_requirements.benefits.measure",
          "duties:duties.id",
          "duties:duties.action",
          "commitments:commitments.id",
@@ -51240,8 +51394,8 @@
          "available:cost_limit",
          "needs:user_requirements.id",
          "needs:user_requirements.needs",
-         "needs:user_requirements.true_when",
-         "needs:user_requirements.measure",
+         "needs:user_requirements.benefits.true_when",
+         "needs:user_requirements.benefits.measure",
          "duties:duties.id",
          "duties:duties.action",
          "commitments:commitments.id",
@@ -54713,7 +54867,7 @@
    "steps": [
     {
      "id": "set-the-bars",
-     "true_once_done": "Each part has its bar in bars: a measure for each thing intended, need and commitment it serves or keeps, and cost, minutes and the person's minutes, each with its bar, gain to replace and rank, in the team's order (quality, the person's time, cost, speed until it sets another).",
+     "true_once_done": "Each part has its bar in bars: a measure for each thing intended, benefit of a need and commitment it serves or keeps, and cost, minutes and the person's minutes, each with its bar, gain to replace and rank, in the team's order (quality, the person's time, cost, speed until it sets another).",
      "who": "tool",
      "uses": "set-the-bars",
      "place": "clade-api",
@@ -54730,10 +54884,11 @@
        "record": "needs",
        "fields": [
         "user_requirements.id",
-        "user_requirements.true_when",
-        "user_requirements.measure",
-        "user_requirements.serves",
-        "user_requirements.risks"
+        "user_requirements.benefits.true_when",
+        "user_requirements.benefits.measure",
+        "user_requirements.benefits.serves",
+        "user_requirements.risks",
+        "user_requirements.benefits.id"
        ]
       },
       {
@@ -54794,7 +54949,7 @@
          "available:places.acting_there"
         ],
         "bars.measures.says": [
-         "needs:user_requirements.true_when",
+         "needs:user_requirements.benefits.true_when",
          "goal:intended.says",
          "commitments:commitments.true_when",
          "bars:bars.measures.requirement"
@@ -54804,22 +54959,23 @@
          "parts:across_parts",
          "needs:user_requirements.id",
          "goal:intended.id",
-         "commitments:commitments.id"
+         "commitments:commitments.id",
+         "needs:user_requirements.benefits.id"
         ],
         "bars.measures.unit": [
-         "needs:user_requirements.measure.unit",
+         "needs:user_requirements.benefits.measure.unit",
          "goal:intended.measure.unit",
          "commitments:commitments.measure.unit",
          "bars:bars.measures.requirement"
         ],
         "bars.measures.better": [
-         "needs:user_requirements.measure.bound",
+         "needs:user_requirements.benefits.measure.bound",
          "goal:intended.measure.bound",
          "commitments:commitments.measure.bound",
          "bars:bars.measures.requirement"
         ],
         "bars.measures.bar": [
-         "needs:user_requirements.measure.amount",
+         "needs:user_requirements.benefits.measure.amount",
          "goal:intended.measure.amount",
          "commitments:commitments.measure.amount",
          "settings:bars.part",
@@ -54833,7 +54989,7 @@
          "settings:bars.replace_by"
         ],
         "bars.measures.rank": [
-         "needs:user_requirements.serves",
+         "needs:user_requirements.benefits.serves",
          "needs:user_requirements.risks",
          "commitments:commitments.answers.duty",
          "duties:duties.id",
@@ -54864,8 +55020,8 @@
          "settings:bars.measure",
          "settings:bars.bar",
          "settings:bars.rank",
-         "needs:user_requirements.measure.amount",
-         "needs:user_requirements.measure.bound",
+         "needs:user_requirements.benefits.measure.amount",
+         "needs:user_requirements.benefits.measure.bound",
          "goal:intended.measure.amount",
          "goal:intended.measure.bound",
          "commitments:commitments.measure.amount",
@@ -54889,8 +55045,8 @@
          "settings:bars.measure",
          "settings:bars.bar",
          "settings:bars.rank",
-         "needs:user_requirements.measure.amount",
-         "needs:user_requirements.measure.bound",
+         "needs:user_requirements.benefits.measure.amount",
+         "needs:user_requirements.benefits.measure.bound",
          "goal:intended.measure.amount",
          "goal:intended.measure.bound",
          "commitments:commitments.measure.amount",
@@ -54914,8 +55070,8 @@
          "settings:bars.measure",
          "settings:bars.bar",
          "settings:bars.rank",
-         "needs:user_requirements.measure.amount",
-         "needs:user_requirements.measure.bound",
+         "needs:user_requirements.benefits.measure.amount",
+         "needs:user_requirements.benefits.measure.bound",
          "goal:intended.measure.amount",
          "goal:intended.measure.bound",
          "commitments:commitments.measure.amount",
@@ -54936,7 +55092,7 @@
        ]
       },
       {
-       "when": "a setting out of its range (a bar looser than its need's own number, or a rank outside 1 to the count)",
+       "when": "a setting out of its range (a bar looser than its benefit's own number, or a rank outside 1 to the count)",
        "to": "change-a-bar",
        "if": [
         {
@@ -55180,8 +55336,8 @@
        "fields": [
         "user_requirements.id",
         "user_requirements.needs",
-        "user_requirements.true_when",
-        "user_requirements.measure"
+        "user_requirements.benefits.true_when",
+        "user_requirements.benefits.measure"
        ]
       },
       {
@@ -55334,8 +55490,8 @@
          "team-available:amounts",
          "needs:user_requirements.id",
          "needs:user_requirements.needs",
-         "needs:user_requirements.true_when",
-         "needs:user_requirements.measure",
+         "needs:user_requirements.benefits.true_when",
+         "needs:user_requirements.benefits.measure",
          "duties:duties.id",
          "duties:duties.action",
          "commitments:commitments.id",
@@ -55421,8 +55577,8 @@
          "team-available:amounts",
          "needs:user_requirements.id",
          "needs:user_requirements.needs",
-         "needs:user_requirements.true_when",
-         "needs:user_requirements.measure",
+         "needs:user_requirements.benefits.true_when",
+         "needs:user_requirements.benefits.measure",
          "duties:duties.id",
          "duties:duties.action",
          "commitments:commitments.id",
@@ -55491,8 +55647,8 @@
          "team-available:amounts",
          "needs:user_requirements.id",
          "needs:user_requirements.needs",
-         "needs:user_requirements.true_when",
-         "needs:user_requirements.measure",
+         "needs:user_requirements.benefits.true_when",
+         "needs:user_requirements.benefits.measure",
          "duties:duties.id",
          "duties:duties.action",
          "commitments:commitments.id",
@@ -55569,8 +55725,8 @@
          "team-available:amounts",
          "needs:user_requirements.id",
          "needs:user_requirements.needs",
-         "needs:user_requirements.true_when",
-         "needs:user_requirements.measure",
+         "needs:user_requirements.benefits.true_when",
+         "needs:user_requirements.benefits.measure",
          "duties:duties.id",
          "duties:duties.action",
          "commitments:commitments.id",
@@ -55632,8 +55788,8 @@
          "team-available:amounts",
          "needs:user_requirements.id",
          "needs:user_requirements.needs",
-         "needs:user_requirements.true_when",
-         "needs:user_requirements.measure",
+         "needs:user_requirements.benefits.true_when",
+         "needs:user_requirements.benefits.measure",
          "duties:duties.id",
          "duties:duties.action",
          "commitments:commitments.id",
@@ -55695,8 +55851,8 @@
          "team-available:amounts",
          "needs:user_requirements.id",
          "needs:user_requirements.needs",
-         "needs:user_requirements.true_when",
-         "needs:user_requirements.measure",
+         "needs:user_requirements.benefits.true_when",
+         "needs:user_requirements.benefits.measure",
          "duties:duties.id",
          "duties:duties.action",
          "commitments:commitments.id",
@@ -55758,8 +55914,8 @@
          "team-available:amounts",
          "needs:user_requirements.id",
          "needs:user_requirements.needs",
-         "needs:user_requirements.true_when",
-         "needs:user_requirements.measure",
+         "needs:user_requirements.benefits.true_when",
+         "needs:user_requirements.benefits.measure",
          "duties:duties.id",
          "duties:duties.action",
          "commitments:commitments.id",
@@ -55821,8 +55977,8 @@
          "team-available:amounts",
          "needs:user_requirements.id",
          "needs:user_requirements.needs",
-         "needs:user_requirements.true_when",
-         "needs:user_requirements.measure",
+         "needs:user_requirements.benefits.true_when",
+         "needs:user_requirements.benefits.measure",
          "duties:duties.id",
          "duties:duties.action",
          "commitments:commitments.id",
@@ -55884,8 +56040,8 @@
          "team-available:amounts",
          "needs:user_requirements.id",
          "needs:user_requirements.needs",
-         "needs:user_requirements.true_when",
-         "needs:user_requirements.measure",
+         "needs:user_requirements.benefits.true_when",
+         "needs:user_requirements.benefits.measure",
          "duties:duties.id",
          "duties:duties.action",
          "commitments:commitments.id",
@@ -55947,8 +56103,8 @@
          "team-available:amounts",
          "needs:user_requirements.id",
          "needs:user_requirements.needs",
-         "needs:user_requirements.true_when",
-         "needs:user_requirements.measure",
+         "needs:user_requirements.benefits.true_when",
+         "needs:user_requirements.benefits.measure",
          "duties:duties.id",
          "duties:duties.action",
          "commitments:commitments.id",
@@ -57948,7 +58104,8 @@
         "levels.name",
         "levels.when_any.fact",
         "levels.when_any.is_one_of",
-        "otherwise"
+        "otherwise",
+        "levels.demands"
        ]
       },
       {
@@ -57995,13 +58152,6 @@
        "record": "proof",
        "fields": [
         "cases"
-       ]
-      },
-      {
-       "record": "settings",
-       "fields": [
-        "proven_by",
-        "one_in"
        ]
       }
      ],
@@ -58062,8 +58212,7 @@
          "design:tools",
          "design:places",
          "available:places.acting_there",
-         "settings:proven_by",
-         "settings:one_in",
+         "severity:levels.demands",
          "run:part",
          "run:step",
          "run:values",
@@ -60787,16 +60936,15 @@
        ]
       },
       {
-       "record": "settings",
-       "fields": [
-        "proven_by",
-        "one_in"
-       ]
-      },
-      {
        "record": "levels",
        "fields": [
         "crossed.to"
+       ]
+      },
+      {
+       "record": "severity",
+       "fields": [
+        "levels.demands.proven_after"
        ]
       }
      ],
@@ -60850,8 +60998,7 @@
          "noticed:id",
          "noticed:against",
          "noticed:in",
-         "settings:proven_by",
-         "settings:one_in"
+         "severity:levels.demands.proven_after"
         ],
         "crossed.to": [
          "run:id",
@@ -60894,8 +61041,7 @@
          "noticed:id",
          "noticed:against",
          "noticed:in",
-         "settings:proven_by",
-         "settings:one_in"
+         "severity:levels.demands.proven_after"
         ]
        },
        "on": [
@@ -60944,8 +61090,7 @@
          "run:values.value",
          "bars:bars.measures.bar",
          "reviews:reviews.outcome",
-         "settings:proven_by",
-         "settings:one_in.k",
+         "severity:levels.demands.proven_after",
          "design:workflows.steps.level",
          "evidence:entries.verdict",
          "ways:ways.chosen"
@@ -61460,7 +61605,7 @@
     },
     {
      "id": "work-out-the-verdict",
-     "true_once_done": "Whether the goal is reached is worked out, with each thing still open: each entry not met or without evidence, each duty with a commitment missing, each case no proof covers, each measured need's miss not put right, each part not reached.",
+     "true_once_done": "Whether the goal is reached is worked out, with each thing still open: each entry not met or without evidence, each duty with a commitment missing, each case no proof covers, each measured benefit's miss not put right, each part not reached.",
      "who": "tool",
      "uses": "prove-the-goal",
      "place": "clade-api",
@@ -61501,7 +61646,7 @@
        "record": "needs",
        "fields": [
         "user_requirements.id",
-        "user_requirements.measure"
+        "user_requirements.benefits.measure"
        ]
       },
       {
@@ -61558,7 +61703,7 @@
          "run:case",
          "run:values",
          "needs:user_requirements.id",
-         "needs:user_requirements.measure",
+         "needs:user_requirements.benefits.measure",
          "noticed:id",
          "noticed:against",
          "commitments:commitments.id",
@@ -61588,7 +61733,7 @@
          "run:case",
          "run:values",
          "needs:user_requirements.id",
-         "needs:user_requirements.measure",
+         "needs:user_requirements.benefits.measure",
          "noticed:id",
          "noticed:against",
          "commitments:commitments.id",
@@ -61706,7 +61851,7 @@
        "record": "needs",
        "fields": [
         "user_requirements.id",
-        "user_requirements.true_when"
+        "user_requirements.benefits.true_when"
        ]
       },
       {
@@ -62811,7 +62956,8 @@
        "record": "needs",
        "fields": [
         "user_requirements.id",
-        "user_requirements.true_when"
+        "user_requirements.benefits.true_when",
+        "user_requirements.risks.misses"
        ]
       }
      ],
@@ -62849,7 +62995,7 @@
      "person": {
       "asks": "Does this evidence show it met in this case? Pick met or not met, and say why.",
       "shown": [
-       "the words of what the entry proves (goal.intended.says, needs.user_requirements.true_when or commitments.true_when)",
+       "the words of what the entry proves (goal.intended.says, needs.user_requirements.benefits.true_when, needs.user_requirements.risks.misses or commitments.true_when)",
        "proof.proofs.shows for the entry, and its case",
        "the output of each run in evidence.entries.rests_on",
        "each screen's picture in the runs it rests on (run.screens), where only the look can tell and no model judged it"
@@ -66747,13 +66893,6 @@
        ]
       },
       {
-       "record": "settings",
-       "fields": [
-        "proven_by",
-        "one_in"
-       ]
-      },
-      {
        "record": "duties",
        "fields": [
         "duties.id",
@@ -66781,8 +66920,7 @@
          "reviews:reviews.file",
          "reviews:reviews.outcome",
          "reviews:reviews.picked",
-         "settings:proven_by",
-         "settings:one_in",
+         "severity:levels.demands.proven_after",
          "duties:duties.id",
          "duties:duties.force",
          "duties:duties.parts.part",
@@ -70856,6 +70994,71 @@
     "answer": "Yes (Evren, 13 Dec).",
     "on": "13 Dec"
    }
+  },
+  {
+   "question": "How does a need hold each good thing meeting it brings, so each has its own test as each way it could be missed does?",
+   "options": [
+    "A list of benefits on each need, at least one, each numbered within the need: what the party gains, what is true once it is gained, its measure or null, and what it makes faster, better or cheaper; true_when, effect, measure and serves leave the need, each risk is numbered too, and each proof of a need points at one benefit or one risk",
+    "Keep one true_when, effect, measure and serves on each need"
+   ],
+   "recommendation": "A list of benefits on each need",
+   "why": "Benefits mirror risks, so every good thing and every bad thing a need holds has its own test.",
+   "settled": {
+    "answer": "Approved by Evren, 14 Dec: each need holds benefits, at least one, each with id, gains, true_when, measure (or null) and serves; a benefit has no reaches, since where two conflict the part's bar decides by rank; each risk gets an id within its need; each proof of a need points at one benefit or one risk, every benefit proven (a measured one only beyond its measure) and every risk above negligible planted as its level demands. Clade's needs.json is reshaped at build step 1, not 4, so Evren reviews the real shape once: each need's effect, true_when, measure and serves become its benefit 1, its risks are numbered in list order, category, goals and duties go, and each party's cases wait for the goal record at build step 4, which no longer reshapes needs.",
+    "on": "14 Dec"
+   }
+  },
+  {
+   "question": "What does each level demand of how a miss is kept out and tested, and where is K, how many clean runs prove a piece, kept once, when settings.one_in and each rule disagree?",
+   "options": [
+    "A demands record on each level and on otherwise: protection, best first, in the order ISO 14971 gives risk control; planted, how its risks are tried before release; runs_at, when its tests run; test_agreed_by; and proven_after, K's one home, read by every place that takes K, settings.one_in and proven_by dropped",
+    "Keep K in settings.one_in, and leave unwritten what each level asks of protection and testing"
+   ],
+   "recommendation": "A demands record on each level",
+   "why": "A level's demands scale protection and testing to how bad a miss is.",
+   "settled": {
+    "answer": "Approved by Evren, 14 Dec. Severe: made impossible by design, else a check that stops it before it takes effect, and the person approves; every way it could come in planted; run at every commit, every push, each release and in use; tests agreed by the person; proven after 300 clean runs. Serious: a check that stops it before it takes effect; each risk once; every push, each release, in use; a tool; 100. Minor: a check after it, before anything uses what it made; each risk once; each release, in use; a tool; 20. Negligible: counted in use and put right when seen; none planted; in use; no one; none. The hook must stay fast or people skip it, so only severe runs there; a push has time across three systems; a release passes everything; a test needing what is off the machine runs at each release and in use. Whether a check lifts stays in rules.lifts_once_proven, rule 7 never lifting. Replaces decision 57's settings.one_in.",
+    "on": "14 Dec"
+   }
+  },
+  {
+   "question": "Is Clade's own proof carried in at build step 4 or drawn fresh from its needs, which cases in use does Clade's goal meet, and what makes a case one of its own?",
+   "options": [
+    "Drawn fresh at build step 4 from the reshaped needs, one proof for each benefit and planted ones for each risk above negligible, as its level's demands say; three cases in use: Clade's Maintainers building Clade itself, Altio's team rebuilding Altio Platform, and Altio's team making Open Altio; a case of its own only where passing in another does not show it passes there",
+    "Carry in the proof set before the build, with its five cases"
+   ],
+   "recommendation": "Drawn fresh, three cases, and the rule for what a case is",
+   "why": "A proof drawn from each benefit and each risk tests every good and bad thing a need holds, and a case earns its own proof only where passing elsewhere would not show it passes there.",
+   "settled": {
+    "answer": "Approved by Evren, 14 Dec. It replaces one part of decision 107: Clade's own proof, set before the build and carried in at build step 4, is instead drawn fresh at build step 4 from the reshaped needs, one proof for each benefit and planted ones for each risk above negligible, as its level's demands say; the rest of decision 107 stands. Clade's goal has three cases in use: 1 Clade's Maintainers building Clade itself; 2 Altio's team rebuilding an application in use, Altio Platform; 3 Altio's team making a new application, Open Altio. The former case 4, an organization Clade's maintainers have not approved, becomes a planted test of need 170's risk; the former case 5, a team running Clade on its own server, a test of need 155. A separate case is one where passing in another case does not show it passes here, because who meets the goal, what they start from or what they do with it changes what Clade must do; a risk, a place Clade runs, or one need's condition is never a case of its own.",
+    "on": "14 Dec"
+   }
+  },
+  {
+   "question": "Should duties, commitments and what is available each carry an explicit list of good things and bad things, each with its own test, as needs now do with benefits and risks, each in a form that fits it?",
+   "options": [
+    "Yes: a duty's good thing is the duty met and its bad thing a breach, tested by a planted breach being stopped; a commitment's good thing is the duty met the way chosen and its bad thing the commitment missed, its level the duty's; an available thing's good thing is work done within it and its bad thing running over, counted each run against the amount",
+    "No: keep the parts apart as today, where a duty's force sets a level in severity (must severe, should serious), the proof record covers commitments, and a risk's uses_up of an available thing sets a level (money serious, time minor)"
+   ],
+   "recommendation": "Yes, settled when build step 9 builds duties and commitments, and build step 4 brings in what is available",
+   "why": "The parts already exist apart, a duty's force and an available thing's kind each setting a level and the proof covering commitments, so one list of good and bad things for each, each tested, would hold them together as benefits and risks hold a need's.",
+   "blocks": [
+    "knowing-what-it-must-comply-with",
+    "knowing-what-is-available"
+   ]
+  },
+  {
+   "question": "How does the requirement contract word a need joined by and, harm to a person, the number in true_when, an empty measure and uses_up, so each rule is said once and plainly?",
+   "options": [
+    "Five wording fixes: two needs joined by and are two requirements, but a list of kinds, such as each law, standard and agreement, is one; harms_a_person is true where an uncaught miss would harm a person's health, safety, privacy or legal rights, the same four words wherever harm to a person is named; true_when writes its measure's amount where it has a measure, a number in it no longer forcing a measure; a measure is null where the benefit is simply met or not, with no number; uses_up drops its sentence that whether the work goes beyond what there is is never said of one miss",
+    "Keep the wording as it was"
+   ],
+   "recommendation": "The five wording fixes",
+   "why": "A rule said once, in plain words that cover every case, is read the same way by every person and model that writes a requirement.",
+   "settled": {
+    "answer": "Approved by Evren, 14 Dec: the five wording fixes, in the requirement contract and wherever the design holds the same rule: the needs record's needs, true_when, measure and harms_a_person, the needs check, and each floor naming harm to a person.",
+    "on": "14 Dec"
+   }
   }
  ],
  "repository": {
@@ -71237,9 +71440,9 @@
  "build": [
   {
    "order": 1,
-   "builds": "clade-v1, today's repository renamed; clade and clade-library in Clade-AI, a new organization, and altio-team in Altio-AI, all private; LICENSE; the foundation carried over (guides, checks, hook, severity, rules, rooms, model server, review tool, machine list); a contract for each record it commits.",
-   "how": "By hand: Evren makes Clade-AI, which no tool can, and Altio-AI's teams Developers, Legal and compliance and Administrators, himself in each for now; the agent renames EvrenKissane/clade clade-v1, points today's clone at it, makes the new ones and carries each piece where the design puts it.",
-   "proves": "run-the-checks passes in clade, each check catching its case, the commit check refusing a change with no review; today's folder links to clade-v1; LICENSE names Altio AI Platform LLC; Evren's answers are in kept and team-kept; the server answers; each room builds.",
+   "builds": "clade-v1, today's repository renamed; clade and clade-library in Clade-AI and altio-team in Altio-AI, all private; LICENSE; the foundation (guides, checks, hook, severity, rules, rooms, model server, review tool, machine list); Clade's needs, reshaped to the needs record; a contract for each record.",
+   "how": "By hand: Evren makes Clade-AI, which no tool can, and Altio-AI's teams Developers, Legal and compliance and Administrators, himself in each; the agent renames EvrenKissane/clade clade-v1, points today's clone at it, makes the new ones, carries each piece over, and reshapes Clade's needs by a script.",
+   "proves": "run-the-checks passes in clade, each check catching its case, the commit check refusing a change with no review; today's folder links to clade-v1; LICENSE names Altio AI Platform LLC; Evren's answers are in kept and team-kept; the server answers; each room builds; 177 needs reshaped, none lost.",
    "uses": [
     "run-the-checks",
     "open-model",
@@ -71266,7 +71469,7 @@
    "order": 3,
    "builds": "Every other contract in this design, proof's with its three levels and known's with the parsing problems moved in among them: one schema for each record, in the folder of the goal whose stage writes it, each with an example from a real case.",
    "how": "By hand from the records in this design; Evren decides them in the pane in a few groups, one for each stage's records, a review kept for each contract.",
-   "proves": "Every example meets its contract; every field says where its value comes from; every pointer points to something; proof holds a goal's, a part's and a step's proof, a whole part's naming it only in of, a measured need's only what its measure leaves out.",
+   "proves": "Every example meets its contract; every field says where its value comes from; every pointer points to something; proof holds a goal's, a part's and a step's proof, a whole part's naming it only in of, a measured benefit's only what its measure leaves out.",
    "uses": [
     "run-the-checks",
     "show-the-person"
@@ -71274,9 +71477,9 @@
   },
   {
    "order": 4,
-   "builds": "In clade/clade/: goal 1's words and goal, g1-goal-entries.json's intended and cases in use; available; needs (in needs.json since step 1 in today's form, reshaped to this record: 177, parties 1 to 5); parts (goals with none below); proof (in proof.json since step 1); amounts 1-14 to team-available.",
-   "how": "By hand: a migration run once; Evren decides it in the pane as one group. needs.json is reshaped in place, each need kept in its words, never retyped; goal 188 is carried from the switch stage's words, and g1-goal-entries.json's intended and cases in use, which the proof points to, as they stand.",
-   "proves": "run-the-checks passes on clade/clade/, proof included, each id it names found; nothing lost, counted against today's files and step 1's needs.json: 177 needs as worded, parties 1 to 5, party 5 on its eight, goal 188, each goal and kept answer; EvrenKissane/loop not carried (need 150).",
+   "builds": "In clade/clade/: goal 1's words and goal, g1-goal-entries.json's intended and cases in use 1 to 3; each party's cases; available; parts (goals with none below); proof, drawn fresh from the needs' benefits and risks; amounts 1-14 to team-available.",
+   "how": "By hand, one migration, Evren deciding it in the pane as one group: each party given the cases it meets the goal in; the proof drawn fresh, one for each benefit and planted ones for each risk above negligible as its level demands; goal 188 from the switch stage's words.",
+   "proves": "run-the-checks passes on clade/clade/, each id found; a proof per benefit, planted ones per risk as levels demand; nothing lost against today's files and step 1's reshaped needs.json: 177 needs as worded, parties 1 to 5, goal 188, each goal and kept answer; EvrenKissane/loop not carried.",
    "uses": [
     "run-the-checks",
     "check-a-record",
@@ -71466,7 +71669,7 @@
   {
    "moment": "1 · In today's repository, he asks to start",
    "you": "Asks his agent, in today's repository, to start building Clade anew; when asked, makes the Clade-AI organization and Altio-AI's teams for Clade's roles, himself in each, which no tool can.",
-   "agent": "Builds step 1 by hand in a copy: renames today's repository clade-v1 and relinks it; makes clade and clade-library in Clade-AI, altio-team in Altio-AI; copies the foundation in; runs the proof.",
+   "agent": "Builds step 1 by hand in a copy: renames today's repository clade-v1, relinked; makes clade, clade-library and altio-team; copies the foundation in; reshapes Clade's needs; runs the proof.",
    "clade": "Nothing of the new Clade yet. What runs for the proof is carried over from today's repository: its checks and hook, the open model's server and the rooms.",
    "kept": "run: the proof's output; kept: his answers and decisions, settled in his review of the map",
    "you_see": "Chat: clade-v1 renamed; clade, altio-team and clade-library made; each check catches its case; the model answers; each room builds."
@@ -71522,10 +71725,10 @@
   {
    "moment": "1 · Clade's own goal records moved",
    "you": "Approves the move as one group.",
-   "agent": "Runs a migration it wrote once outside the repository, moving Clade's goal and parts into its goal folder and reshaping its needs; hands the result in through the connector; counts them: none lost.",
+   "agent": "Runs a migration it wrote once outside the repository: Clade's goal and parts moved, each party given its cases, the proof drawn fresh from the needs; hands it in through the connector; none lost.",
    "clade": "In clade-api: check-a-record on every moved record, the decision pane, and keep-a-record committing through the hook.",
-   "kept": "words, goal, available, team-available, parts: carried over; needs: reshaped in place; reviews: his yes",
-   "you_see": "Decision pane: the moved records as one group; 177 needs reshaped in place, none lost; parties 1 to 5, Legal also on eight."
+   "kept": "words, goal, available, team-available, parts: carried over; needs: each party's cases; proof: drawn fresh from the needs; reviews: his yes",
+   "you_see": "Decision pane: the moved records as one group, none lost; each party's cases; a proof for each benefit and each risk above negligible."
   },
   {
    "moment": "1 · From step 5, each session finds the next step",
