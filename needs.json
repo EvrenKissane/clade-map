@@ -3160,13 +3160,14 @@
      "other goals",
      "people outside the team"
     ],
-    "harms_a_person": false,
+    "harms_a_person": true,
     "uses_up": [
      "Evren's working time"
     ],
     "level": "severe",
     "because": [
      "kind drawn on: time",
+     "harms a person: True",
      "reaches: other goals, people outside the team"
     ]
    }
@@ -5210,13 +5211,14 @@
      "people outside the team",
      "the work built on it"
     ],
-    "harms_a_person": false,
+    "harms_a_person": true,
     "uses_up": [
      "Evren's working time"
     ],
     "level": "severe",
     "because": [
      "kind drawn on: time",
+     "harms a person: True",
      "reaches: people outside the team, the work built on it"
     ]
    }
@@ -5636,7 +5638,7 @@
   "true_when": "No change reaches the main version of Clade or of a goal unless someone entitled to approve it approved that exact version, signed in as themselves, and a change to the rules that judge changes is judged by the rules it would replace.",
   "effect": "Nothing changes in Clade or in a goal that a person did not decide.",
   "goals": [],
-  "level": "serious",
+  "level": "severe",
   "risks": [
    {
     "misses": "A change takes effect that no one approved",
@@ -5670,10 +5672,11 @@
      "the work built on it",
      "other goals"
     ],
-    "harms_a_person": false,
+    "harms_a_person": true,
     "uses_up": [],
-    "level": "serious",
+    "level": "severe",
     "because": [
+     "harms a person: True",
      "reaches: other goals, the work built on it"
     ]
    },

@@ -70996,6 +70996,92 @@
    }
   },
   {
+   "question": "How does a data file find its contract?",
+   "recommendation": "The check every_data_file_sits_beside_its_contract becomes every_data_file_has_one_contract: a data file finds its one contract by name wherever it sits.",
+   "why": "Goal records and team files already sit apart from their contracts, so finding a contract by name serves every file the same way.",
+   "settled": {
+    "answer": "Yes (Evren, 13 Dec).",
+    "on": "13 Dec"
+   }
+  },
+  {
+   "question": "What do open-model and build-the-rooms do on a machine lacking what they need?",
+   "recommendation": "open-model refuses a GPU server lacking what the model's server needs, naming each with how to install it; build-the-rooms says how to start or install Podman on the machine it runs on.",
+   "why": "The person is told what is missing and how to fix it, instead of meeting a failure partway.",
+   "settled": {
+    "answer": "Yes (Evren, 13 Dec).",
+    "on": "13 Dec"
+   }
+  },
+  {
+   "question": "What does the machine list hold, now that the rooms and the model run on the GPU server?",
+   "recommendation": "The machine list drops Podman and its memory and is numbered afresh, T-1 to T-10; the only room, E-3, becomes E-1.",
+   "why": "The person's machine no longer runs the rooms or the model, so it needs neither.",
+   "settled": {
+    "answer": "Yes (Evren, 13 Dec).",
+    "on": "13 Dec"
+   }
+  },
+  {
+   "question": "How does the machine list say what must be there?",
+   "recommendation": "In plain words, naming no file or folder; while building by hand it carries GitHub's command-line tool, signed in, which reading the team's models record needs.",
+   "why": "A person can check plain words without knowing the repository, and reading the team's models record needs GitHub's tool.",
+   "settled": {
+    "answer": "Yes (Evren, 13 Dec).",
+    "on": "13 Dec"
+   }
+  },
+  {
+   "question": "What is the requests record called, so no two records' ids share a prefix?",
+   "recommendation": "The requests record becomes asks, its ids AS-, each item's words in words; the machine contract describes today's commands until build step 5.",
+   "why": "No two records' ids may share R-, which rules keep.",
+   "settled": {
+    "answer": "Yes (Evren, 13 Dec).",
+    "on": "13 Dec"
+   }
+  },
+  {
+   "question": "What does a contract's own description say?",
+   "recommendation": "A contract's own description, and the design's description of its record, says only what the data holds, in one sentence; a check keeps contracts to one sentence.",
+   "why": "A description that says more drifts from the data and from the design.",
+   "settled": {
+    "answer": "Yes (Evren, 13 Dec).",
+    "on": "13 Dec"
+   }
+  },
+  {
+   "question": "How is a level named?",
+   "recommendation": "A level is one of four fixed names, negligible, minor, serious and severe, in every record that names one; the contract guide says a value is a fixed list of choices wherever every value is fixed, the same list everywhere, else a pointer, else free words.",
+   "why": "One fixed list everywhere lets tools compare levels and catches a misspelled one.",
+   "settled": {
+    "answer": "Yes (Evren, 13 Dec).",
+    "on": "13 Dec"
+   }
+  },
+  {
+   "question": "How is each id written?",
+   "recommendation": "Every id is a plain number, given once and kept for good, its kind said in words in prose (need 181, room 1); a field that may point to more than one kind holds the kind and the number; sources are numbered as source or team source; where each thing is placed, what a step serves and what protects a touchpoint name each thing's kind, intended thing, need or commitment.",
+   "why": "A plain number given once and kept is read the same everywhere, and its kind is said in words wherever it is named.",
+   "settled": {
+    "answer": "Yes (Evren, 13 Dec).",
+    "on": "13 Dec"
+   }
+  },
+  {
+   "question": "Which systems does Clade run on?",
+   "recommendation": "macOS, Windows and Ubuntu: need 115 names all three, the tool guide asks each tool to run on each, and the design's person's machine and build step 5's proof say so.",
+   "why": "Each person on the team works on one of the three.",
+   "settled": {
+    "answer": "Yes (Evren, 13 Dec).",
+    "on": "13 Dec"
+   }
+  },
+  {
+   "question": "How is the design record kept: one file, or split by level as every other record is?",
+   "recommendation": "The design record is split by level, as every other record is: shared, the system level (places, tools, records, and where each thing intended, need and commitment is met), written by the stage that fixes what the parts share; workflow, one record per workflow, each part's way kept with its part and written when it is reached (chosen, then guarded), no file holding every workflow, the view and the map drawing the whole from these records; and, kept for Clade's own goal only and written by hand, process, measures, touchpoints, repository, build (with the session) and decisions, process, measures and touchpoints left whole while where each goes is open. Build step 3 builds these contracts and a check that every field of every contract, shared shapes included, has a description, the design contract's 107 without one given one; build step 4 lays this design into the split records.",
+   "why": "Each record is written by the stage that makes it, so no file holds every workflow; its work so far sits in a copy of the design, waiting on seven questions of where process, measures, touchpoints and the rest go."
+  },
+  {
    "question": "How does a need hold each good thing meeting it brings, so each has its own test as each way it could be missed does?",
    "options": [
     "A list of benefits on each need, at least one, each numbered within the need: what the party gains, what is true once it is gained, its measure or null, and what it makes faster, better or cheaper; true_when, effect, measure and serves leave the need, each risk is numbered too, and each proof of a need points at one benefit or one risk",
