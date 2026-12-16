@@ -37,6 +37,8 @@ h1{font-weight:600;letter-spacing:-.015em;color:var(--ink);font-size:22px;line-h
 #walk button:focus{outline:none}#walk button[hidden]{display:none}
 #walk .lvn{font-weight:700;font-size:15px;color:var(--ink)}#walk .lvn b{display:inline-grid;place-items:center;width:26px;height:24px;border-radius:6px;background:var(--clade);color:var(--bg);margin-right:7px;font-size:13px}
 #walk .cap{font-size:14px;color:var(--sub);line-height:1.3;padding-left:2px}
+#walk .earn{font-size:13px;color:var(--clade);font-weight:600;line-height:1.35;padding-left:2px}#walk .earn[hidden]{display:none}
+#walk.ea .lvn b{background:var(--bg);color:var(--clade);box-shadow:inset 0 0 0 2px var(--clade)}
 .n.lit rect{stroke:var(--clade);stroke-width:4.5;filter:drop-shadow(0 0 7px color-mix(in srgb,var(--clade) 60%,transparent))}
 .n.dimmed rect,.n.dimmed text,.n.dimmed circle{opacity:.3}
 .ladder li{cursor:pointer}.ladder li:hover{background:var(--alt)}
@@ -98,22 +100,19 @@ h3{margin:0 0 5px;font-size:13px;color:var(--ink);text-transform:uppercase;lette
 .ev{font-size:13.5px;margin:4px 0 2px;color:var(--ink);font-weight:500}.ev i{font-style:normal;color:var(--sub);font-weight:400;margin-right:8px}
 .ladder .tag{color:var(--clade);font-weight:700}.ladder .seven{color:var(--sub);font-size:12.5px}
 .sep{color:var(--sub);font-size:13px;font-weight:600}
-.order{list-style:none;margin:0;padding:0 0 34px;display:grid;grid-template-columns:repeat(5,1fr);gap:16px 10px;position:relative}
+.order{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:16px 10px;position:relative}
 .order li{flex-direction:column;text-align:center;position:relative}
 .order li .t{font-size:11.5px;line-height:1.2}
-.order li.r::after,.order li.l::after{position:absolute;top:4px;right:-12px;color:var(--sub);font-size:13px;font-weight:700}
-.order li.r::after{content:"→"}.order li.l::after{content:"←"}
-.order li.d::before{content:"↓";position:absolute;top:-17px;left:50%;transform:translateX(-50%);color:var(--sub);font-size:13px;font-weight:700}
-.loop{position:absolute;left:10%;right:10%;bottom:8px;height:14px;border:1.6px solid var(--clade);border-top:none;border-radius:0 0 9px 9px;pointer-events:none}
-.loop::after{content:"▲";position:absolute;right:-6.5px;top:-11px;color:var(--clade);font-size:10px}
-.loop span{position:absolute;left:50%;bottom:-8px;transform:translateX(-50%);background:var(--bg);padding:0 6px;font-size:11px;color:var(--clade);white-space:nowrap}
+.order li.r::after{position:absolute;top:4px;right:-12px;color:var(--sub);font-size:13px;font-weight:700;content:"→"}
+.handover{display:flex;justify-content:flex-end;margin:4px 0 2px}
+.handover button{font:600 11.5px var(--font);color:var(--clade);background:none;border:0;padding:3px 9px;border-radius:9px;cursor:pointer}
+.handover button:hover{background:var(--alt)}.handover button:focus{outline:none}
 .cap2{font-size:11.5px;color:var(--sub);margin:-2px 0 8px}
 .ladder{position:relative;padding-right:46px !important}
 .ladder::before{content:"";position:absolute;left:19px;top:10px;bottom:10px;width:2px;background:var(--line)}
 .ladder::after{content:"you";position:absolute;right:50px;top:-15px;font-size:10.5px;font-weight:600;color:var(--people)}
 .ladder .no{position:relative;background:var(--bg)}
-.ladder .at{flex:none;margin-left:auto;width:17px;height:17px;border-radius:50%;border:1.5px solid var(--struct);display:grid;place-items:center;font-size:10px;font-weight:700;color:var(--sub)}
-.ladder .you{flex:none;margin-left:6px;height:8px;border-radius:4px;background:color-mix(in srgb,var(--people) 70%,transparent)}
+.ladder .you{flex:none;margin-left:auto;height:8px;border-radius:4px;background:color-mix(in srgb,var(--people) 70%,transparent)}
 .drops{position:absolute;right:0;top:0;overflow:visible;pointer-events:none}
 .drops path{fill:none;stroke:var(--people);stroke-width:1.6}.drops text{font-size:10.5px;fill:var(--people);font-weight:600;paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round}
 .order li{display:flex;align-items:center;gap:8px;padding:2px 6px;border-radius:9px;font-size:12.5px;line-height:1.2;cursor:pointer;color:var(--ink)}
@@ -138,9 +137,9 @@ h3{margin:0 0 5px;font-size:13px;color:var(--ink);text-transform:uppercase;lette
 </head>
 <body>
 <header class="bar"><h1>How Clade is made</h1><span class="hint">walk the order, or the levels</span>
-<div class="legend"><span><i class="k-s"></i>goals</span><span><i class="k-b"></i>ways and benefits</span><span><i class="k-r"></i>risks and limits</span><span><b class="dot t"></b>trusted</span><span><b class="dot"></b>good enough</span><span><b class="dot n"></b>not yet</span></div></header>
+<div class="legend main"><span><i class="k-s"></i>goals</span><span><i class="k-b"></i>ways and benefits</span><span><i class="k-r"></i>risks and limits</span><span><b class="dot t"></b>trusted</span><span><b class="dot"></b>good enough</span><span><b class="dot n"></b>not yet</span></div></header>
 <main id="stage">
-<div id="tree" class="card"><button id="all" type="button" hidden>see it all</button><div id="walk"><div class="wbar"><button id="prev" type="button" hidden>‹</button><button id="lvb" type="button">walk the levels ›</button><span class="lvn" hidden></span><button id="next" type="button" hidden>›</button></div><div class="cap"></div></div>
+<div id="tree" class="card"><button id="all" type="button" hidden>see it all</button><div id="walk"><div class="wbar"><button id="prev" type="button" hidden>‹</button><button id="lvb" type="button">walk it ›</button><span class="lvn" hidden></span><button id="next" type="button" hidden>›</button></div><div class="cap"></div><div class="earn" hidden></div></div>
 <svg viewBox="0 0 720 600" role="img" aria-label="Clade as one tree: limits bear on the goal; the goal splits into goals; each lowest goal chooses one way; a way is a chain of steps; each step is done by a tool, a model or a person. Click a thing to open it.">
 <defs><marker id="mk" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0,0L10,5L0,10z" class="mk"/></marker><marker id="mb" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0,0L10,5L0,10z" class="mb"/></marker><marker id="mr" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0,0L10,5L0,10z" class="mr"/></marker><marker id="mrs" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" class="mr"/></marker><marker id="mg" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0,0L10,5L0,10z" class="mg"/></marker><marker id="mrl" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0,0L10,5L0,10z" class="mrl"/></marker><marker id="mrls" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" class="mrl"/></marker></defs><g id="frame"><rect/><text>everything sits within the limits</text></g><g id="lib"><rect/><text/></g><g id="region"><rect/><text/></g><g id="subs"></g><g id="edges"></g><g id="labels"></g><g id="sublabels"></g><g id="nodes"></g></svg></div>
 <section id="panel" class="card" aria-live="polite"></section>
@@ -336,7 +335,7 @@ function draw() {
 let subBoxes = [];
 const OP = {ctx: .9, sib: .45, ghost: .8, ov: 1, ovs: 1, kid: 1, focus: 1, mid: 1, wide: 1, chip: 1, lbl: 1};
 function go(f, instant, m) {
-  lvl = m && m.lv || null; ord = m && m.od || null;
+  lvl = m && m.lv || null; ord = m && m.od || null; ea = !!(lvl && m.e);
   const S = spec() || {};
   if (f && LOWEST.includes(f)) lowest = f;
   if (!f) lowest = "G11";
@@ -409,7 +408,7 @@ function go(f, instant, m) {
   if (R2) { libT.textContent = R2.label; libTo = {...R2, op: 1}; if (libCur.op < .05) libFrom = {...R2, op: 0}; } else libTo = {...libCur, op: 0};
   document.getElementById("all").hidden = !f && !lvl && !ord;
   svg.classList.toggle("nost", !!(ord || lvl));
-  history.replaceState(null, "", lvl ? "#lv" + lvl : ord ? "#od" + ord : f ? "#" + f : location.pathname);
+  history.replaceState(null, "", lvl ? "#lv" + lvl + (ea ? "e" : "") : ord ? "#od" + ord : f ? "#" + f : location.pathname);
   showPanel(f);
   showWalk();
   start = performance.now();
@@ -425,20 +424,21 @@ function go(f, instant, m) {
 }
 
 function showWalk() {
-  const w = document.getElementById("walk"), b = document.getElementById("lvb"), pv = document.getElementById("prev"), nx = document.getElementById("next"), t = w.querySelector(".lvn");
-  const n = lvl || ord, last = lvl ? 11 : 10, kind = lvl ? "lv" : "od";
-  w.classList.toggle("od", !!ord);
-  b.hidden = !!n; t.hidden = !n; pv.hidden = !n || n === 1; nx.hidden = !n || n === last;
-  b.dataset.lv = 1;
-  for (const x of [pv, nx]) { delete x.dataset.lv; delete x.dataset.od; }
-  if (n) { pv.dataset[kind] = n - 1; nx.dataset[kind] = n + 1; t.innerHTML = `<b>${n}</b>${lvl ? LEVELS[n - 1][0] : ORDER[n - 1][0]}`; }
+  const w = document.getElementById("walk"), b = document.getElementById("lvb"), pv = document.getElementById("prev"), nx = document.getElementById("next"), t = w.querySelector(".lvn"), er = w.querySelector(".earn");
+  const n = lvl || ord, i = n ? stopAt() : -1;
+  w.classList.toggle("od", !!ord); w.classList.toggle("ea", !!(lvl && ea));
+  b.hidden = !!n; t.hidden = !n; pv.hidden = !n || i <= 0; nx.hidden = !n || i >= STOPS.length - 1;
+  b.dataset.od = 1;
+  for (const x of [pv, nx]) { delete x.dataset.lv; delete x.dataset.od; delete x.dataset.e; }
+  const toStop = (x, s) => { if (!s) return; x.dataset[s[0]] = s[1]; if (s[2]) x.dataset.e = 1; };
+  if (n) { toStop(pv, STOPS[i - 1]); toStop(nx, STOPS[i + 1]); t.innerHTML = `<b>${n}</b>${lvl ? (ea ? EA[n].t : LEVELS[n - 1][0]) : ORDER[n - 1][0]}`; }
   w.querySelector(".cap").textContent = n ? spec().cap : "";
+  er.hidden = !(lvl && ea); er.textContent = lvl && ea ? EA[lvl].earns : "";
 }
 const name = id => id === "WB" ? "the chosen way of " + N[lowest].t : id && id[0] === "H" ? N[id].t + ", the who of step " + id[1] : N[id].t;
 const BR = ["", [["nb", "+ benefits"], ["nr", "− risks"]]];
 const ORDER = [["state the goal", "G", ["top"]], ["know its limits, back and forth with it", "L", ["limits"]], ["set how the goal will be proven", "G", ["top"]],
-  ["split into goals, until one way fits", "G", ["top", "goal"]], ["set each lowest goal's proof and bar", "G11", ["lowest"]], ["choose its way, by that bar", "G11", ["lowest", "way"]], ["guard its steps", "WB", ["way", "step"]],
-  ["build each step, then run it, by its who", "S2", ["step", "who"]], ["prove the goal", "G", ["top"]], ["keep it reached, and make it better", "G", ["top"]]];
+  ["split into goals, until one way fits", "G", ["top", "goal"]], ["set each lowest goal's proof and bar", "G11", ["lowest"]]];
 const K = {
   overview: {title: "Every thing", kind: "limits, goals, ways, steps, who",
     rows: [["from", [["lim", "limits"]]], BR, ["to", [["", "goals"], ["sep", "→"], ["", "ways"], ["sep", "→"], ["", "steps"]]],
@@ -472,9 +472,6 @@ const OWN = {
   H2: {job: "its output varies", ge: "its step's", tr: "many runs in a row, no miss"},
   H3: {job: "varies, like a model", ge: "its step's", tr: "like a model: many runs in a row, no miss"}
 };
-// For each level: how many steps of the order are done before it, and the step it is reached in.
-const EARN = n => n === 1 ? 6 : n === 2 ? 7 : n <= 7 ? 8 : n === 8 ? 9 : 10;
-const AT = Object.fromEntries([...Array(11)].map((_, i) => [i + 1, [EARN(i + 1) - 1, EARN(i + 1)]]));
 const LV = {
   1: {at: "G11", lit: ["WA", "WB", "WC"], ghost: ["WB"], wayText: "a way", cap: "at a lowest goal: ways are proposed, and researched if none fits"},
   2: {at: "G11", lit: ["WB"], cap: "one is chosen, the best expected on its bar, and its steps are guarded"},
@@ -514,7 +511,7 @@ const LV = {
   11: {at: null, P: () => ({P: {WB: place(330, 50, "ctx"), RN1: place(150, 150, "chip"), RN2: place(270, 150, "chip"), RN3: place(390, 150, "chip"),
         MS: place(510, 150, "chip"), BK: place(510, 250, "wide")}}),
       E: () => [["WB", "RN1", "k"], ["RN1", "RN2", "k"], ["RN2", "RN3", "k"], ["RN3", "MS", "k"], ["MS", "BK", "r"]],
-      lit: ["BK"], nodim: true, hot: (a, b) => b === "BK", cap: "it keeps holding, run after run; a miss drops it back, and a better way sends it back to 9"}
+      lit: ["BK"], nodim: true, hot: (a, b) => b === "BK", cap: "it keeps holding, run after run; a miss drops it back, and a better way is tried from 1, in a copy, till proven better"}
 };
 // The order, walked: the tree grows a step at a time; what is new at each step glows.
 const T4 = ["L", "G", "G1", "G2", "G11", "G12"], SS = ["S1", "S2", "S3"], HH = ["H1", "H2", "H3"];
@@ -556,15 +553,21 @@ const OD = {
       E: () => [["L", "G11", "rr"], ["L", "LN", "r"], ["L", "LM", "r"], ["L", "LA", "r"], ["G11", "TI", "k"], ["LN", "RK", "r"], ["LN", "BN", "b"],
         ["RK", "PF", "r"], ["BN", "PF", "b"], ["LM", "PF", "r"], ["TI", "PF", "k"], ["BN", "BA11", "b"], ["LM", "BA11", "r"], ["TI", "BA11", "k"], ["LA", "CT", "r"], ["CT", "BA11", "k"]],
       lit: ["PF", "BA11"], hot: (a, b) => b === "PF" || b === "BA11",
-      cap: "each lowest goal: its proof from all it serves; its bar from the same, without the risks, plus time, and cost up to its share of what's available"},
-  6: {at: null, P: grow([...T4, "WA", "WB", "WC"]), lit: ["WB"], hot: (a, b) => b === "WB", cap: "ways proposed within what's available, judged on its bar; one chosen"},
-  7: {at: "WB", P: () => ({P: {WB: place(360, 50, "ctx"), S1: place(150, 150, "kid"), S2: place(360, 150, "kid"), S3: place(570, 150, "kid"),
+      cap: "each lowest goal: its proof from all it serves; its bar from the same, without the risks, plus time, and cost up to its share of what's available"}
+};
+// Then up, level by level: the work that earns the levels, each slide under the first level it earns; the later levels name it.
+const EA = {
+  1: {t: "choose its way, by that bar", earns: "earns level 1, Finding a way, and, once its steps are guarded, level 2, Chosen",
+      at: null, P: grow([...T4, "WA", "WB", "WC"]), lit: ["WB"], hot: (a, b) => b === "WB", cap: "ways proposed within what's available, judged on its bar; one chosen"},
+  2: {t: "guard its steps", earns: "earns level 2, Chosen, with the way chosen under level 1",
+      at: "WB", P: () => ({P: {WB: place(360, 50, "ctx"), S1: place(150, 150, "kid"), S2: place(360, 150, "kid"), S3: place(570, 150, "kid"),
         RU: place(250, 300, "mid"), RK: place(470, 300, "mid"), PF: place(360, 410, "kid")},
         R: {x: 140, y: 255, w: 440, h: 210, label: "for each step"}}),
       E: () => [["WB", "S1", "k"], ["WB", "S2", "k"], ["WB", "S3", "k"], ["S1", "S2", "b"], ["S2", "S3", "b"], ["RU", "PF", "k"], ["RK", "PF", "r"]],
       guard: SS, lit: ["PF"], hot: (a, b) => b === "PF",
       cap: "each step gets a check for each risk, and its proof: cases from the rules for its kind, as strict as the worst risk it serves"},
-  8: {at: null, P: () => ({P: {
+  3: {t: "build each step, then run it, by its who", earns: "earns levels 3 to 7, Each step alone up to Good enough",
+      at: null, P: () => ({P: {
         BN: place(70, 110, "chip"), BA11: place(230, 110, "kid"), VAL: place(580, 110, "wide"),
         IN: place(75, 230, "mid"), S1: place(205, 230, "ovs"), S2: place(335, 230, "ovs"), S3: place(465, 230, "ovs"), OUT: place(615, 230, "mid"),
         LOG: place(500, 330, "wide"),
@@ -574,18 +577,26 @@ const OD = {
         ["RK", "CK", "r"], ["CK", "S1", "r"], ["CK", "S2", "r"], ["CK", "S3", "r"], ["CK", "PS", "r"]],
       lit: ["VAL", "LOG", "PS"], hot: (a, b) => b === "VAL" || b === "LOG" || b === "PS",
       cap: "each step built, then run from input to output by its who, held to its proof and checks; the way is measured on its bar, and each step's time and cost show where to make it efficient"},
-  9: {at: null, P: grow([...T4, "WB", ...SS, ...HH], {}, R8), E: E => E.map(([a, b, k]) => k === "k" ? [b, a, k] : [a, b, k]), hot: (a, b) => parentOf(a) === b, lit: ["G"],
+  8: {t: "prove the goal", earns: "earns level 8, Every case: the whole goal, not only each part",
+      at: null, P: grow([...T4, "WB", ...SS, ...HH], {}, R8), E: E => E.map(([a, b, k]) => k === "k" ? [b, a, k] : [a, b, k]), hot: (a, b) => parentOf(a) === b, lit: ["G"],
       cap: "everything below adds up to the goal, checked against its proof"},
-  10: {at: null, P: grow([...T4, "WA", "WB", "WC", ...SS, ...HH], {}, R8), lit: ["WA", "WC"], hot: (a, b) => b === "WA" || b === "WC",
+  9: {t: "keep it reached, and make it better", earns: "earns levels 9 to 11, Optimized up to Holding",
+      at: null, P: grow([...T4, "WA", "WB", "WC", ...SS, ...HH], {}, R8), lit: ["WA", "WC"], hot: (a, b) => b === "WA" || b === "WC",
       cap: "watched as it runs, and made better in order: question each requirement, delete, simplify, make it efficient, automate; each change judged on its bar"}
 };
 for (const k in OD) OD[k].nodim = true;
-let lvl = null, ord = null;
-const spec = () => lvl ? LV[lvl] : ord ? OD[ord] : null;
-const pick = (kind, n) => { if (kind === "od") lowest = "G11"; return kind === "lv" ? go(LV[n].at, false, {lv: n}) : go(OD[n].at, false, {od: n}); };
-const LEVELS = [["Finding a way", "ways proposed, researched if none fits"], ["Chosen", "best expected on its bar, and guarded"], ["Each step alone", "built, passes alone; every case, in copies"],
+for (const k in EA) EA[k].nodim = true;
+// The one walk: the order down, then the levels up, each level followed by the slide of the work it is first earned by.
+const STOPS = [...ORDER.map((_, i) => ["od", i + 1, 0]), ...[...Array(11)].flatMap((_, i) => EA[i + 1] ? [["lv", i + 1, 0], ["lv", i + 1, 1]] : [["lv", i + 1, 0]])];
+const OLD_OD = {6: 1, 7: 2, 8: 3, 9: 8, 10: 9};
+let lvl = null, ord = null, ea = false;
+const spec = () => lvl ? (ea ? EA[lvl] : LV[lvl]) : ord ? OD[ord] : null;
+const stopAt = () => STOPS.findIndex(([k, n, e]) => (lvl ? k === "lv" && n === lvl && !!e === ea : k === "od" && n === ord));
+const pick = (kind, n, e) => { if (kind === "od" || e) lowest = "G11"; return kind === "lv" ? (e ? go(EA[n].at, false, {lv: n, e: true}) : go(LV[n].at, false, {lv: n})) : go(OD[n].at, false, {od: n}); };
+const pickStop = i => { const s = STOPS[i]; if (s) pick(s[0], s[1], s[2]); };
+const LEVELS = [["Finding a way", "ways proposed by its bar, researched if none fits"], ["Chosen", "best expected on its bar, and guarded"], ["Each step alone", "built, passes alone; every case, in copies"],
   ["The way, joined", "steps pass together; every case, in copies"], ["The ways together", "fed by the ways before; every case, in copies"], ["Realistic", "real places and models; every case, in a copy"],
-  ["Good enough", "holds for real; you check each run"], ["Every case", "every case met for real; nothing open"], ["Optimized", "questioned, cut, simplified, made efficient, on smaller models"],
+  ["Good enough", "holds for real; you check each run"], ["Every case", "the whole goal judged by its proof, for real; nothing open"], ["Optimized", "questioned, cut, simplified, made efficient, on smaller models"],
   ["Automated, trusted", "you're removed where the evidence allows"], ["Holding", "keeps holding; a miss drops it back"]];
 function now(f) {
   if (!f) return `<div class="now"><span class="dot t"></span>trusted <span class="dot" style="margin-left:12px"></span>good enough <span class="dot n" style="margin-left:12px"></span>not yet, as marked in the tree</div>`;
@@ -601,13 +612,12 @@ function showPanel(f) {
   const YOU = n => n >= 10 ? 6 : 26;
   const rows = LEVELS.map(([nm, mean], i) => {
     const n = i + 1, key = n === 7 || n === 10, tag = n === 7 ? ` <span class="tag">good enough</span>` : n === 10 ? ` <span class="tag">trusted</span>` : "";
-    return `<li data-lv="${n}" class="${key ? "key" : ""}${n === lvl ? " on" : ""}"><span class="no${n === 7 ? " six" : n === 10 ? " sev" : ""}">${n}</span><span class="nm">${nm}</span><span class="mean">${mean}${tag}</span><span class="at" title="earned at order step ${EARN(n)}">${EARN(n)}</span><span class="you" style="width:${YOU(n)}px" title="how much of you it needs"></span></li>`;
+    return `<li data-lv="${n}" class="${key ? "key" : ""}${n === lvl ? " on" : ""}"><span class="no${n === 7 ? " six" : n === 10 ? " sev" : ""}">${n}</span><span class="nm">${nm}</span><span class="mean">${mean}${tag}</span><span class="you" style="width:${YOU(n)}px" title="how much of you it needs"></span></li>`;
   }).reverse().join("");
-  const html = `<section><h3>The order</h3><div class="cap2">the work, step by step; to find a better way, it goes back to 6, in a copy</div><ol class="order">${ORDER.map(([t, go, kinds], i) => { const n = i + 1, [d, h] = lvl ? AT[lvl] : ord ? [ord - 1, ord] : [0, 0];
+  const html = `<section><h3>The order</h3><div class="cap2">the work, step by step</div><ol class="order">${ORDER.map(([t], i) => { const n = i + 1, [d, h] = lvl ? [ORDER.length, 0] : ord ? [ord - 1, ord] : [0, 0];
       const c = n <= d ? "done" : n === h ? "here" : h ? "later" : "";
-      const row = n <= 5 ? 1 : 2, col = n <= 5 ? n : 11 - n, dir = n <= 4 ? " r" : n >= 7 ? " l" : n === 6 ? " d" : "";
-      return `<li data-od="${n}" class="${c}${dir}" style="grid-row:${row};grid-column:${col}"><span class="on">${c === "done" ? "✓" : n}</span><span class="t">${t}</span></li>`; }).join("")}<div class="loop"><span>find a better way: back to 6, in a copy</span></div></ol></section>
-    <section class="lv"><h3>The levels</h3><div class="cap2">how far you can rely on it: each is earned at the order step in its circle, and drops on a miss; the bar is how much of you it needs</div>
+      return `<li data-od="${n}" class="${c}${n < ORDER.length ? " r" : ""}"><span class="on">${c === "done" ? "✓" : n}</span><span class="t">${t}</span></li>`; }).join("")}</ol><div class="handover"><button type="button" data-lv="1">↓ then up, level by level</button></div></section>
+    <section class="lv"><h3>The levels</h3><div class="cap2">how far you can rely on it: each drops on a miss;<br>the bar is how much of you it needs</div>
     <ol class="ladder">${rows}</ol></section>`;
   p.classList.add("fade");
   setTimeout(() => { p.innerHTML = html; p.classList.remove("fade"); drawDrops(p); }, 160);
@@ -616,26 +626,29 @@ function showPanel(f) {
 function drawDrops(p) {
   const ol = p.querySelector(".ladder"); if (!ol) return;
   const box = ol.getBoundingClientRect(), y = n => { const r = ol.querySelector(`[data-lv="${n}"]`).getBoundingClientRect(); return r.top - box.top + r.height / 2; };
-  const y11 = y(11), y9 = y(9), y7 = y(7), svg = el("svg", {class: "drops", width: 46, height: box.height});
+  const y11 = y(11), y7 = y(7), y1 = y(1), svg = el("svg", {class: "drops", width: 46, height: box.height});
   svg.innerHTML = `<defs><marker id="dra" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" style="fill:var(--people);stroke:none"/></marker></defs>
-    <path d="M2,${y11 - 3}H14V${y9}H4" marker-end="url(#dra)"/><path d="M2,${y11 + 3}H34V${y7}H4" marker-end="url(#dra)"/>
-    <text x="14" y="${(y11 + y9) / 2}" transform="rotate(90 14 ${(y11 + y9) / 2})" text-anchor="middle">proven better</text><text x="38" y="${(y9 + y7) / 2 + 3}" transform="rotate(90 38 ${(y9 + y7) / 2})" text-anchor="middle">a miss</text>`;
+    <path d="M2,${y11 - 3}H14V${y7}H4" marker-end="url(#dra)"/><path d="M2,${y11 + 3}H34V${y1}H4" marker-end="url(#dra)"/>
+    <text x="14" y="${(y11 + y7) / 2}" transform="rotate(90 14 ${(y11 + y7) / 2})" text-anchor="middle">a miss</text><text x="34" y="${(y11 + y1) / 2}" transform="rotate(90 34 ${(y11 + y1) / 2})" text-anchor="middle">a better way: tried from 1, in a copy, till proven better</text>`;
   ol.append(svg);
 }
+
 document.addEventListener("click", e => {
   const v = e.target.closest && e.target.closest("[data-lv],[data-od]");
-  if (v) { v.dataset.lv ? pick("lv", +v.dataset.lv) : pick("od", +v.dataset.od); return; }
+  if (v) { e.preventDefault(); v.dataset.lv ? pick("lv", +v.dataset.lv, !!v.dataset.e) : pick("od", +v.dataset.od); return; }
   if (e.target.closest && e.target.closest("#walk")) return;
   if (e.target.closest && e.target.closest("#tree") && !e.target.closest("#all") && (lvl || ord)) go(null);
 });
 document.addEventListener("keydown", e => {
-  if (e.key === "Escape") go(null);
-  if ((lvl || ord) && (e.key === "ArrowRight" || e.key === "ArrowLeft")) { const n = (lvl || ord) + (e.key === "ArrowRight" ? 1 : -1); if ((lvl ? LV : OD)[n]) pick(lvl ? "lv" : "od", n); }
+  if (e.key === "Escape" && !/TEXTAREA|INPUT/.test(e.target.tagName)) go(null);
+  if ((lvl || ord) && (e.key === "ArrowRight" || e.key === "ArrowLeft")) pickStop(stopAt() + (e.key === "ArrowRight" ? 1 : -1));
 });
 document.getElementById("all").onclick = e => { e.stopPropagation(); go(null); };
 {
-  const h = location.hash.slice(1), m = /^(lv|od)(\d+)$/.exec(h);
-  if (m && (m[1] === "lv" ? LV : OD)[+m[2]]) { const n = +m[2]; go((m[1] === "lv" ? LV : OD)[n].at, true, {[m[1]]: n}); }
+  const h = location.hash.slice(1), m0 = /^(lv|od)(\d+)(e?)$/.exec(h), old = m0 && m0[1] === "od" && OLD_OD[+m0[2]];
+  const m = old ? ["", "lv", String(old), "e"] : m0;
+  const S0 = m && (m[1] === "od" ? OD : m[3] ? EA : LV)[+m[2]];
+  if (S0) { const n = +m[2]; if (m[1] === "od" || m[3]) lowest = "G11"; go(S0.at, true, m[1] === "od" ? {od: n} : {lv: n, e: !!m[3]}); }
   else go(null, true);
 }
 {
