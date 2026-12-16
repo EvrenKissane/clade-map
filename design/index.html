@@ -163,10 +163,12 @@ const N = {
   TI: {t: "things intended", c: "goal"}, DOC: {t: "documents, outlined", c: "pfk"}, CA1: {t: "a case", c: "pfk"}, CA2: {t: "a case", c: "pfk"}, CA3: {t: "a case", c: "pfk"}, CA4: {t: "a case", c: "pfk"},
   RN1: {t: "✓ a run", c: "pfk"}, RN2: {t: "✓ a run", c: "pfk"}, RN3: {t: "✓ a run", c: "pfk"}, MS: {t: "✗ a miss", c: "riskk"}, BK: {t: "back to good enough", c: "pfk"}, SG: {t: "smallest goals", c: "goal"}, FL: {t: "▽ its parties' roles", c: "filtk"}, IN: {t: "structured input", c: "pfk"}, SP: {t: "the step, by its who", c: "goal"}, OUT: {t: "structured output", c: "pfk"}, LOG: {t: "what each step did, kept", c: "pfk"},
   CK: {t: "its checks", c: "pfk"}, VAL: {t: "the way's values", c: "pfk"}, PS: {t: "passed or broke", c: "pfk"}, WK: {t: "the goal's work", c: "pfk"}, PT: {t: "parties", c: "limk"},
-  Q1: {t: "1 · what's available", c: "lbl"}, Q2: {t: "2 · each party's needs", c: "lbl"}, Q3: {t: "3 · what it complies with", c: "lbl"}, CT: {t: "cost and time", c: "pfk"}, RU: {t: "rules for its kind", c: "pfk"}
+  Q1: {t: "1 · what's available", c: "lbl"}, Q2: {t: "2 · each party's needs", c: "lbl"}, Q3: {t: "3 · what it complies with", c: "lbl"}, CT: {t: "cost and time", c: "pfk"}, RU: {t: "rules for its kind", c: "pfk"},
+  RES: {t: "its result, in plain words", c: "pfk"}, PC: {t: "its proof, for its case", c: "pfk"}, U1: {t: "use it", c: "pfk"}, U2: {t: "correct it", c: "pfk"}, U3: {t: "turn it down", c: "pfk"},
+  FT: {t: "each step's runs", c: "pfk"}, PV: {t: "a preview to try", c: "pfk"}
 };
 const LOWEST = ["G2", "G11", "G12"];
-const INERT = new Set(["LA", "LN", "LC", "LM", "KT", "KR", "KC", "KG", "LS", "LD", "LB", "BN", "RK", "PF", "BA2", "BA11", "BA12", "TI", "CT", "RU", "DOC", "WK", "PT", "Q1", "Q2", "Q3", "SG", "FL", "CA1", "CA2", "CA3", "CA4", "RN1", "RN2", "RN3", "MS", "BK", "IN", "SP", "OUT", "LOG", "CK", "VAL", "PS", "SV", "Y1", "Y2", "Y3", "Y4", "Z1", "Z2", "Z3", "Z4", "MD1", "MD2"]);
+const INERT = new Set(["LA", "LN", "LC", "LM", "KT", "KR", "KC", "KG", "LS", "LD", "LB", "BN", "RK", "PF", "BA2", "BA11", "BA12", "TI", "CT", "RU", "DOC", "WK", "PT", "Q1", "Q2", "Q3", "SG", "FL", "CA1", "CA2", "CA3", "CA4", "RN1", "RN2", "RN3", "MS", "BK", "IN", "SP", "OUT", "LOG", "CK", "VAL", "PS", "SV", "Y1", "Y2", "Y3", "Y4", "Z1", "Z2", "Z3", "Z4", "MD1", "MD2", "RES", "PC", "U1", "U2", "U3", "FT", "PV"]);
 const STEP = {S1: "t", S2: "g", S3: "t", G12: "t", G2: "n"}, RANK = {n: 0, g: 1, t: 2}, WORD = {t: "trusted", g: "good enough", n: "not yet"};
 const BELOW = {G: ["G1", "G2"], G1: ["G11", "G12"], G11: ["WB"], WB: ["S1", "S2", "S3"]};
 function status(id) { if (STEP[id]) return [STEP[id], null]; const b = BELOW[id]; if (!b) return [null, null];
@@ -174,7 +176,7 @@ function status(id) { if (STEP[id]) return [STEP[id], null]; const b = BELOW[id]
 let lowest = "G11";
 const parentOf = id => ({G1: "G", G2: "G", G11: "G1", G12: "G1", WA: lowest, WB: lowest, WC: lowest,
   S1: "WB", S2: "WB", S3: "WB", H1: "S1", H2: "S2", H3: "S3", LA: "L", LN: "L", LC: "L", LM: "L", KT: "LM", KR: "LM", KC: "LM", KG: "LM", LS: "L", LD: "L", LB: "L"})[id];
-const SZ = {ov: [118, 38, 15], ovs: [96, 32, 13], ctx: [112, 30, 13], focus: [190, 50, 18], kid: [138, 40, 15], sib: [124, 36, 14], ghost: [124, 36, 14], wide: [176, 40, 14], chip: [92, 30, 12], mid: [128, 36, 13], rsn: [150, 36, 13], lbl: [240, 20, 12], head: [176, 20, 12], filt: [134, 30, 12]};
+const SZ = {ov: [118, 38, 15], ovs: [96, 32, 13], ctx: [112, 30, 13], focus: [190, 50, 18], kid: [138, 40, 15], sib: [124, 36, 14], ghost: [124, 36, 14], wide: [176, 40, 14], chip: [92, 30, 12], mid: [128, 36, 13], rsn: [150, 36, 13], res: [204, 38, 14], lbl: [240, 20, 12], head: [176, 20, 12], filt: [134, 30, 12]};
 const place = (x, y, st, ghost) => { const [w, h, fs] = SZ[st]; return {x, y, w, h, fs, st, ghost: !!ghost}; };
 const chainOf = id => { const c = []; let p = parentOf(id); while (p) { c.unshift(p); p = parentOf(p); } return c; };
 const kindOf = id => !id ? "overview" : id === "L" ? "limits" : id === "G" ? "top" : id === "G1" ? "goal" : LOWEST.includes(id) ? "lowest"
@@ -471,7 +473,8 @@ const OWN = {
   H3: {job: "varies, like a model", ge: "its step's", tr: "like a model: many runs in a row, no miss"}
 };
 // For each level: how many steps of the order are done before it, and the step it is reached in.
-const AT = {1: [5, 6], 2: [7, 8], 3: [7, 8], 4: [7, 8], 5: [7, 8], 6: [7, 8], 7: [7, 8], 8: [8, 9], 9: [9, 10], 10: [9, 10], 11: [9, 10]};
+const EARN = n => n === 1 ? 6 : n === 2 ? 7 : n <= 7 ? 8 : n === 8 ? 9 : 10;
+const AT = Object.fromEntries([...Array(11)].map((_, i) => [i + 1, [EARN(i + 1) - 1, EARN(i + 1)]]));
 const LV = {
   1: {at: "G11", lit: ["WA", "WB", "WC"], ghost: ["WB"], wayText: "a way", cap: "at a lowest goal: ways are proposed, and researched if none fits"},
   2: {at: "G11", lit: ["WB"], cap: "one is chosen, the best expected on its bar, and its steps are guarded"},
@@ -483,29 +486,31 @@ const LV = {
         R: {x: 70, y: 115, w: 580, h: 200, label: "in a copy: real places and models, nothing real changed"}}),
       E: () => [["WB", "S1", "k"], ["WB", "S2", "k"], ["WB", "S3", "k"], ["S1", "S2", "b"], ["S2", "S3", "b"], ["S1", "H1", "k"], ["S2", "H2", "k"], ["S3", "H3", "k"]],
       lit: ["S1", "S2", "S3"], nodim: true, cap: "all of it, each step by its who, on every case, in a copy of the real places, on the real models"},
-  7: {at: null, P: () => ({P: {IN: place(85, 140, "mid"), S1: place(215, 140, "ovs"), S2: place(335, 140, "ovs"), S3: place(455, 140, "ovs"), OUT: place(605, 140, "mid"),
-        LOG: place(335, 230, "wide"), H3: place(335, 330, "mid"), PF: place(605, 330, "kid")},
-        R: {x: 20, y: 100, w: 680, h: 275, label: "for real"}}),
-      E: () => [["IN", "S1", "k"], ["S1", "S2", "k"], ["S2", "S3", "k"], ["S3", "OUT", "k"], ["S1", "LOG", "k"], ["S2", "LOG", "k"], ["S3", "LOG", "k"],
-        ["IN", "H3", "b"], ["LOG", "H3", "b"], ["OUT", "H3", "b"], ["PF", "H3", "b"]],
-      lit: ["H3"], nodim: true, hot: (a, b) => b === "H3", cap: "for real; you check each run: its input, what each step did, and its output beside what its proof says: good enough"},
+  7: {at: null, P: () => ({P: {RES: place(200, 160, "res"), PC: place(520, 160, "res"), H3: place(360, 250, "mid"),
+        U1: place(220, 335, "chip"), U2: place(360, 335, "chip"), U3: place(500, 335, "chip"), FT: place(185, 465, "mid"), PV: place(535, 465, "mid")},
+        R: {x: 20, y: 100, w: 680, h: 290, label: "for real"},
+        SUB: [{x: 20, y: 420, w: 330, h: 92, label: "the first time, also: in copies", bottom: true}, {x: 370, y: 420, w: 330, h: 92, label: "for an application", bottom: true}]}),
+      E: () => [["RES", "H3", "b"], ["PC", "H3", "b"], ["H3", "U1", "k"], ["H3", "U2", "k"], ["H3", "U3", "k"], ["FT", "H3", "b"], ["PV", "H3", "b"]],
+      lit: ["H3"], nodim: true, hot: (a, b) => b === "H3",
+      cap: "for real; you check each run: its result in plain words beside what its proof says for its case, then use it, correct it or turn it down; the first time, also each step's runs in copies: good enough"},
   8: {at: null, P: () => ({P: {CA1: place(150, 70, "chip"), CA2: place(290, 70, "chip"), CA3: place(430, 70, "chip"), CA4: place(570, 70, "chip"),
         WB: place(360, 170, "kid"), PF: place(360, 270, "kid")},
         R: {x: 80, y: 20, w: 560, h: 85, label: "every case it's meant to handle, for real", top: true}}),
       E: () => [["CA1", "WB", "k"], ["CA2", "WB", "k"], ["CA3", "WB", "k"], ["CA4", "WB", "k"], ["WB", "PF", "b"]],
       lit: ["PF"], nodim: true, hot: (a, b) => b === "PF", cap: "everything it's meant to do is shown on real runs, in every case; nothing left open"},
-  9: {at: null, P: () => ({P: {WB: place(360, 50, "ctx"), BA11: place(600, 50, "kid"), S1: place(170, 150, "kid"), S3: place(550, 150, "kid"), S2: place(360, 240, "ghost", true)}}),
-      E: () => [["WB", "S1", "k"], ["WB", "S3", "k"], ["S1", "S3", "b"], ["BA11", "WB", "b"]],
-      lit: ["S1", "S3"], nodim: true, hot: (a, b) => a === "S1" && b === "S3", cap: "each requirement questioned, what isn't needed cut, then simplified and sped up; each change judged on its bar"},
+  9: {at: null, P: () => ({P: {WB: place(360, 50, "ctx"), BA11: place(600, 50, "kid"), S1: place(170, 150, "kid"), S3: place(550, 150, "kid"), S2: place(360, 240, "ghost", true),
+        MD1: place(180, 335, "rsn"), MD2: place(540, 335, "rsn")},
+        SUB: [{x: 20, y: 290, w: 680, h: 92, label: "made efficient, at a model's step: a smaller model, if it meets its bar", bottom: true}]}),
+      E: () => [["WB", "S1", "k"], ["WB", "S3", "k"], ["S1", "S3", "b"], ["BA11", "WB", "b"], ["MD1", "MD2", "b"]],
+      lit: ["S1", "S3", "MD2"], nodim: true, hot: (a, b) => (a === "S1" && b === "S3") || (a === "MD1" && b === "MD2"),
+      cap: "each requirement questioned, what isn't needed cut, then simplified and made efficient, faster or cheaper as you rank them, a model's step on a smaller model; each change judged on its bar"},
   10: {at: null, P: () => ({P: {H3: place(360, 50, "ctx"),
         Y1: place(105, 150, "rsn"), Y2: place(275, 150, "rsn"), Y3: place(445, 150, "rsn"), Y4: place(615, 150, "rsn"),
-        Z1: place(105, 265, "rsn"), Z2: place(275, 265, "rsn"), Z3: place(445, 265, "rsn"), Z4: place(615, 265, "rsn"),
-        MD1: place(180, 400, "rsn"), MD2: place(540, 400, "rsn")},
-        SUB: [{x: 20, y: 222, w: 680, h: 100, label: "a person's step: what takes your place, while it still meets its bar", bottom: true},
-          {x: 20, y: 352, w: 680, h: 92, label: "a model's step: what takes its place, while it still meets its bar", bottom: true}]}),
-      E: () => [["H3", "Y1", "k"], ["H3", "Y2", "k"], ["H3", "Y3", "k"], ["H3", "Y4", "k"], ["Y1", "Z1", "g"], ["Y2", "Z2", "b"], ["Y3", "Z3", "b"], ["Y4", "Z4", "b"], ["MD1", "MD2", "b"]],
-      lit: ["Y1", "Y2", "Y3", "Y4", "MD2"], nodim: true,
-      cap: "a person's step: you're removed where the evidence allows, a model learning your answers and decisions, never at severe; a model's step: a smaller one; both only while it meets its bar"},
+        Z1: place(105, 265, "rsn"), Z2: place(275, 265, "rsn"), Z3: place(445, 265, "rsn"), Z4: place(615, 265, "rsn")},
+        SUB: [{x: 20, y: 222, w: 680, h: 100, label: "a person's step: what takes your place, while it still meets its bar", bottom: true}]}),
+      E: () => [["H3", "Y1", "k"], ["H3", "Y2", "k"], ["H3", "Y3", "k"], ["H3", "Y4", "k"], ["Y1", "Z1", "g"], ["Y2", "Z2", "b"], ["Y3", "Z3", "b"], ["Y4", "Z4", "b"]],
+      lit: ["Y1", "Y2", "Y3", "Y4"], nodim: true,
+      cap: "a person's step: you're removed where the evidence allows, a model learning your answers and decisions, never at severe, and only while it still meets its bar"},
   11: {at: null, P: () => ({P: {WB: place(330, 50, "ctx"), RN1: place(150, 150, "chip"), RN2: place(270, 150, "chip"), RN3: place(390, 150, "chip"),
         MS: place(510, 150, "chip"), BK: place(510, 250, "wide")}}),
       E: () => [["WB", "RN1", "k"], ["RN1", "RN2", "k"], ["RN2", "RN3", "k"], ["RN3", "MS", "k"], ["MS", "BK", "r"]],
@@ -545,11 +550,11 @@ const OD = {
       lit: ["G1", "G2", "G11", "G12"], nodim: true, hot: (a, b) => (a[0] === "G" && b[0] === "G") || a === "SV",
       cap: "split until each lowest goal has one way that fits, within what's available: grouped by the benefits each serves, each severe risk in as few goals as possible; each document a goal of its own"},
   5: {at: "G11", P: () => ({P: {L: place(200, 50, "ctx"), G11: place(470, 50, "focus"),
-        LN: place(110, 150, "mid"), LM: place(290, 150, "mid"), TI: place(470, 150, "mid"), CT: place(630, 245, "mid"),
+        LN: place(110, 150, "mid"), LM: place(270, 150, "mid"), LA: place(430, 150, "mid"), TI: place(590, 150, "mid"), CT: place(430, 245, "chip"),
         RK: place(72, 245, "chip"), BN: place(175, 245, "chip"), PF: place(200, 360, "kid"), BA11: place(470, 360, "kid")},
-        R: {x: 8, y: 100, w: 536, h: 180, label: "what it serves", top: true}}),
-      E: () => [["L", "G11", "rr"], ["L", "LN", "r"], ["L", "LM", "r"], ["G11", "TI", "k"], ["LN", "RK", "r"], ["LN", "BN", "b"],
-        ["RK", "PF", "r"], ["BN", "PF", "b"], ["LM", "PF", "r"], ["TI", "PF", "k"], ["BN", "BA11", "b"], ["LM", "BA11", "r"], ["TI", "BA11", "k"], ["CT", "BA11", "k"]],
+        R: {x: 8, y: 100, w: 506, h: 180, label: "from its limits", top: true}}),
+      E: () => [["L", "G11", "rr"], ["L", "LN", "r"], ["L", "LM", "r"], ["L", "LA", "r"], ["G11", "TI", "k"], ["LN", "RK", "r"], ["LN", "BN", "b"],
+        ["RK", "PF", "r"], ["BN", "PF", "b"], ["LM", "PF", "r"], ["TI", "PF", "k"], ["BN", "BA11", "b"], ["LM", "BA11", "r"], ["TI", "BA11", "k"], ["LA", "CT", "r"], ["CT", "BA11", "k"]],
       lit: ["PF", "BA11"], hot: (a, b) => b === "PF" || b === "BA11",
       cap: "each lowest goal: its proof from all it serves; its bar from the same, without the risks, plus time, and cost up to its share of what's available"},
   6: {at: null, P: grow([...T4, "WA", "WB", "WC"]), lit: ["WB"], hot: (a, b) => b === "WB", cap: "ways proposed within what's available, judged on its bar; one chosen"},
@@ -568,11 +573,11 @@ const OD = {
         ["IN", "S1", "k"], ["S1", "S2", "k"], ["S2", "S3", "k"], ["S3", "OUT", "k"], ["S1", "LOG", "k"], ["S2", "LOG", "k"], ["S3", "LOG", "k"],
         ["RK", "CK", "r"], ["CK", "S1", "r"], ["CK", "S2", "r"], ["CK", "S3", "r"], ["CK", "PS", "r"]],
       lit: ["VAL", "LOG", "PS"], hot: (a, b) => b === "VAL" || b === "LOG" || b === "PS",
-      cap: "each step built, then run from input to output by its who, held to its proof and checks; the way is measured on its bar, and each step's time and cost show where to speed it up"},
+      cap: "each step built, then run from input to output by its who, held to its proof and checks; the way is measured on its bar, and each step's time and cost show where to make it efficient"},
   9: {at: null, P: grow([...T4, "WB", ...SS, ...HH], {}, R8), E: E => E.map(([a, b, k]) => k === "k" ? [b, a, k] : [a, b, k]), hot: (a, b) => parentOf(a) === b, lit: ["G"],
       cap: "everything below adds up to the goal, checked against its proof"},
   10: {at: null, P: grow([...T4, "WA", "WB", "WC", ...SS, ...HH], {}, R8), lit: ["WA", "WC"], hot: (a, b) => b === "WA" || b === "WC",
-      cap: "watched as it runs, and made better in order: question each requirement, delete, simplify, speed up, automate; each change judged on its bar"}
+      cap: "watched as it runs, and made better in order: question each requirement, delete, simplify, make it efficient, automate; each change judged on its bar"}
 };
 for (const k in OD) OD[k].nodim = true;
 let lvl = null, ord = null;
@@ -580,7 +585,7 @@ const spec = () => lvl ? LV[lvl] : ord ? OD[ord] : null;
 const pick = (kind, n) => { if (kind === "od") lowest = "G11"; return kind === "lv" ? go(LV[n].at, false, {lv: n}) : go(OD[n].at, false, {od: n}); };
 const LEVELS = [["Finding a way", "ways proposed, researched if none fits"], ["Chosen", "best expected on its bar, and guarded"], ["Each step alone", "built, passes alone; every case, in copies"],
   ["The way, joined", "steps pass together; every case, in copies"], ["The ways together", "fed by the ways before; every case, in copies"], ["Realistic", "real places and models; every case, in a copy"],
-  ["Good enough", "holds for real; you check each run"], ["Every case", "every case met for real; nothing open"], ["Optimized", "questioned, cut, simplified, sped up"],
+  ["Good enough", "holds for real; you check each run"], ["Every case", "every case met for real; nothing open"], ["Optimized", "questioned, cut, simplified, made efficient, on smaller models"],
   ["Automated, trusted", "you're removed where the evidence allows"], ["Holding", "keeps holding; a miss drops it back"]];
 function now(f) {
   if (!f) return `<div class="now"><span class="dot t"></span>trusted <span class="dot" style="margin-left:12px"></span>good enough <span class="dot n" style="margin-left:12px"></span>not yet, as marked in the tree</div>`;
@@ -593,7 +598,7 @@ function showPanel(f) {
   const title = f ? name(f) : k.title;
   const flow = (k.rows || []).map(([lab, items], i) => (i ? `<div class="dn">↓</div>` : "") + `<div class="fr"><i>${lab}</i>${items.map(item).join("")}</div>`).join("");
   const o = OWN[f && kindOf(f) === "who" ? f : kindOf(f)] || {};
-  const YOU = n => n >= 10 ? 6 : 26, EARN = n => n === 1 ? 6 : n === 2 ? 7 : n <= 7 ? 8 : n === 8 ? 9 : 10;
+  const YOU = n => n >= 10 ? 6 : 26;
   const rows = LEVELS.map(([nm, mean], i) => {
     const n = i + 1, key = n === 7 || n === 10, tag = n === 7 ? ` <span class="tag">good enough</span>` : n === 10 ? ` <span class="tag">trusted</span>` : "";
     return `<li data-lv="${n}" class="${key ? "key" : ""}${n === lvl ? " on" : ""}"><span class="no${n === 7 ? " six" : n === 10 ? " sev" : ""}">${n}</span><span class="nm">${nm}</span><span class="mean">${mean}${tag}</span><span class="at" title="earned at order step ${EARN(n)}">${EARN(n)}</span><span class="you" style="width:${YOU(n)}px" title="how much of you it needs"></span></li>`;
